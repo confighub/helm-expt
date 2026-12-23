@@ -5,6 +5,7 @@ defaultQueue:
   createDefaultQueue: true
   parentName: default-parent-queue
 global:
+  gpuSharingMode: Disabled
   nodeSelector:
     nodeGroup: system-worker
   tolerations:

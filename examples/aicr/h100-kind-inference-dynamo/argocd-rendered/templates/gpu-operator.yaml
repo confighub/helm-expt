@@ -22,6 +22,7 @@ spec:
                   tolerations: []
                 dcgm:
                   enabled: false
+                  version: 4.6.1-1-ubuntu24.04
                 dcgmExporter:
                   config:
                     create: false
@@ -31,6 +32,7 @@ spec:
                     enabled: true
                     honorLabels: true
                     interval: 30s
+                  version: 4.6.1-4.8.4-distroless
                 devicePlugin:
                   enabled: true
                   env: []
@@ -55,8 +57,6 @@ spec:
                 nfd:
                   enabled: false
                 operator:
-                  nodeSelector:
-                    nodeGroup: system-worker
                   resources:
                     limits:
                       cpu: 500m
@@ -75,7 +75,7 @@ spec:
                     - name: WITH_WORKLOAD
                       value: "false"
         repoURL: https://helm.ngc.nvidia.com/nvidia
-        targetRevision: 26.7.1
+        targetRevision: 26.7.3
     syncPolicy:
         automated:
             prune: true

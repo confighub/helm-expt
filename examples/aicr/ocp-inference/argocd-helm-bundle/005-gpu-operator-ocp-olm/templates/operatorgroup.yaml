@@ -16,7 +16,9 @@ kind: OperatorGroup
 metadata:
   name: gpu-operator-group
   namespace: gpu-operator
-  annotations: {}
+  annotations:
+    # A release resource, not a Helm hook, like the Subscription; see there.
+    aicr/skip-hook-validation: "true"
   labels:
     app.kubernetes.io/managed-by: Helm
 spec:

@@ -9,8 +9,6 @@ controllerManager:
       requests:
         cpu: 250m
         memory: 512Mi
-  selectors:
-    nodeGroup: system-worker
   tolerations:
     - operator: Exists
 fullnameOverride: skyhook-operator

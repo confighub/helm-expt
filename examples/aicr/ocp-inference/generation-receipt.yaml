@@ -1,24 +1,24 @@
 apiVersion: "catalog.confighub.com/v1alpha1"
 kind: "SourceGenerationReceipt"
 metadata:
-  name: "aicr-ocp-inference-v1-0-0"
+  name: "aicr-ocp-inference-v1-5-0"
 spec:
   purpose: "The ocp-inference overlay from NVIDIA AICR's recipe catalog, mirrored into a Catalog entry by scripts/generate-aicr-from-overlay.mjs so it can be reviewed the same way a Helm variant is: pinned source, retained bundle, checked render, one digest."
   source:
     name: "NVIDIA AICR"
-    version: "v1.0.0"
-    commit: "82bccef69855c70e151f8b5e6ed9d04d70a30f81"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
     repository: "https://github.com/NVIDIA/aicr"
     releaseAsset:
-      name: "aicr_1.0.0_darwin_arm64.tar.gz"
-      sha256: "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
-    binarySha256: "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc"
-    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
+      name: "aicr_1.5.0_darwin_arm64.tar.gz"
+      sha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
     provenance:
-      receipt: "runs/aicr-provenance-v1-0-0/receipt.yaml"
-      checksumList: "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt"
-      binaryAttestation: "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json"
-      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+      receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml"
+      checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+      binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
   overlay:
     name: "ocp-inference"
     leaf: false
@@ -99,6 +99,9 @@ spec:
         name: "nfd"
         reason: "AICR logged this component as disabled in the recipe and skipped it."
       -
+        name: "nktp"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
         name: "nodewright-operator"
         reason: "AICR logged this component as disabled in the recipe and skipped it."
       -
@@ -115,26 +118,26 @@ spec:
         reason: "AICR logged this component as disabled in the recipe and skipped it."
     overlaysResolved: 4
     renderedApplications: 14
-    argocdBundleFiles: 64
+    argocdBundleFiles: 65
     recipeDigests:
-      selectedRecipe: "sha256:aa221f1eaf420e6ec797d50c3a8ef3f183e222ce673f2912500c2b0e9c969bcf"
-      bundledRecipe: "sha256:2caa3bc7f91e3a45afac4f7c9f447aa0ac616621b2d4a2eca4a8bb08f6594f85"
+      selectedRecipe: "sha256:a6dca779c4da21763898f01352eb3c5115d0963ed36c511a760d3c1210525e5b"
+      bundledRecipe: "sha256:a2000c11e8602fd289a1a16b4c7916fa05c909a5bc4151be5fc12fe512869baa"
       note: "The bundled recipe is the selected recipe without the components the bundle leaves out. bundle-info.yaml records its digest, and the rendered sync-waves are compared with it."
     bundleNotes:
       - "Warning: AICR did not configure automatic eviction for nvidia-dra-driver-gpu-ocp: no DRA eviction node label is set, so the kubelet plugin is not descheduled before a GPU driver container restart. The plugin runs on every accelerated node and needs no extra node label. On a driver upgrade the module unload can fail with \"failed to uninstall nvidia driver components\"; on an unchanged-config restart the stale driver rootfs is unmounted underneath the running plugin, which upstream documents as leaving NodePrepareResources unable to build CDI specs for full-GPU allocation, with no error at restart time. Set --dra-eviction-node-label (or scheduling.draEvictionNodeLabel) to opt in; the bundle then carries dra-node-labeler, which applies the label from GFD's nvidia.com/gpu.present, so no node-pool labeling is needed (pass --set dra-node-labeler:enabled=false to provision it yourself)"
-      - "Warning: gpu-operator-ocp installs a GPU-managed driver with driver.enabled=true and driver.rdma.enabled=true while network-operator-ocp installs OFED/DOCA, but component readiness gating is disabled. dependencyRefs only orders manifest submission; it does not wait for NicClusterPolicy.status.state=ready before deploying gpu-operator-ocp. Use --readiness-hooks with Helm or Argo CD, or provide an equivalent external barrier; Flux, Helmfile, and the bundle REST API cannot request this gate yet (#2499)."
+      - "Warning: gpu-operator-ocp installs a GPU-managed driver with driver.enabled=true and driver.rdma.enabled=true while network-operator-ocp installs OFED/DOCA, but component readiness gating is disabled. dependencyRefs only orders manifest submission; it does not wait for NicClusterPolicy.status.state=ready before deploying gpu-operator-ocp. Use --readiness-hooks with Helm, Argo CD or Terraform, or provide an equivalent external barrier; Flux, Helmfile, and the bundle REST API cannot request this gate yet (#2499)."
   retained:
     recipe: "examples/aicr/ocp-inference/recipe.yaml"
     sourceBundle: "examples/aicr/ocp-inference/argocd-helm-bundle"
     sourceBundleInventory:
       path: "examples/aicr/ocp-inference/argocd-helm-bundle-checksums.txt"
-      sha256: "9c57e3879276124ee217dee28e7bfa6b175e8ad60d85ede6087acf933dd9ecb4"
-      files: 64
+      sha256: "166d8529aae98f6454db207d164391e34aad3f7602a93a07c6fd6da78c9671ef"
+      files: 65
     renderedApplications: "examples/aicr/ocp-inference/argocd-rendered"
   plannedArtifacts:
     sourcePackage:
       role: "source-package"
-      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference/aicr-bundle:1.0.0"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-ocp-inference/aicr-bundle:1.5.0"
       statement: "The rendered Applications name this reference. It is the address a publication of the retained bundle uses."
     publication: "This receipt records generation and retention. It does not say whether the source package or the literal configuration bundle of this entry is published. Each one counts as published only when a tracked receipt under runs/aicr-mirror-artifacts/ocp-inference/ records a push and an anonymous pull of the digest planned for it."
   boundary:

@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "8"
+        argocd.argoproj.io/sync-wave: "12"
     name: 'slinky-slurm-pre'
     namespace: argocd
 spec:
@@ -16,9 +16,9 @@ spec:
         helm:
             values: |-
                 {}
-        path: 017-slinky-slurm-pre
+        path: 018-slinky-slurm-pre
         repoURL: 'oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-eks-ubuntu-training-slurm/aicr-bundle'
-        targetRevision: '1.0.0'
+        targetRevision: '1.5.0'
     syncPolicy:
         automated:
             prune: true

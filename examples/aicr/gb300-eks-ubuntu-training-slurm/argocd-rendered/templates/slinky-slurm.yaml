@@ -58,6 +58,8 @@ spec:
                       tag: 3.23.3
                   metrics:
                     enabled: true
+                    serviceMonitor:
+                      enabled: true
                   persistence:
                     accessModes:
                     - ReadWriteOnce
@@ -210,7 +212,7 @@ spec:
                     dcgm:
                       enabled: false
         repoURL: oci://ghcr.io/slinkyproject/charts/slurm
-        targetRevision: 1.2.0
+        targetRevision: 1.2.5
     syncPolicy:
         automated:
             prune: true

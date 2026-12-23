@@ -2,9 +2,9 @@ apiVersion: aicr.run/v1
 build:
   deployer: argocd-helm
   recipe:
-    digest: sha256:cc326419829cf0b4faba9965c81dffc1738e665414197a3c30c0ddc5b38d6723
+    digest: sha256:3901072037d51f46853c891a646a8b8a52b97e2f814e225a2498c7281e7c0076
     path: recipe.yaml
-    version: 1.0.0
+    version: 1.5.0
   settings:
     appName: aicr-stack
     attested: false
@@ -16,8 +16,6 @@ build:
         tolerations:
           - operator: Exists
       system:
-        selector:
-          nodeGroup: system-worker
         tolerations:
           - operator: Exists
     readinessHooks: false
@@ -28,75 +26,80 @@ kind: BundleInfo
 layout:
   entrypoint: Chart.yaml
   releases:
-    - component: cert-manager
-      manifest: templates/cert-manager.yaml
-      name: cert-manager
-      namespace: cert-manager
-      path: 001-cert-manager
-    - component: nfd
-      manifest: templates/nfd.yaml
-      name: nfd
-      namespace: node-feature-discovery
-      path: 002-nfd
-    - component: network-operator
-      manifest: templates/network-operator.yaml
-      name: network-operator
-      namespace: nvidia-network-operator
-      path: 003-network-operator
     - component: nodewright-operator
       manifest: templates/nodewright-operator.yaml
       name: nodewright-operator
       namespace: nodewright
-      path: 004-nodewright-operator
+      path: 001-nodewright-operator
     - component: prometheus-operator-crds
       manifest: templates/prometheus-operator-crds.yaml
       name: prometheus-operator-crds
       namespace: monitoring
-      path: 005-prometheus-operator-crds
+      path: 002-prometheus-operator-crds
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 003-cert-manager
     - component: kube-prometheus-stack
       manifest: templates/kube-prometheus-stack.yaml
       name: kube-prometheus-stack
       namespace: monitoring
-      path: 006-kube-prometheus-stack
+      path: 004-kube-prometheus-stack
+    - component: k8s-ephemeral-storage-metrics
+      manifest: templates/k8s-ephemeral-storage-metrics.yaml
+      name: k8s-ephemeral-storage-metrics
+      namespace: monitoring
+      path: 005-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 006-nfd
     - component: gpu-operator
       manifest: templates/gpu-operator.yaml
       name: gpu-operator
       namespace: gpu-operator
       path: 007-gpu-operator
-    - component: k8s-ephemeral-storage-metrics
-      manifest: templates/k8s-ephemeral-storage-metrics.yaml
-      name: k8s-ephemeral-storage-metrics
-      namespace: monitoring
-      path: 008-k8s-ephemeral-storage-metrics
     - component: kai-scheduler
       manifest: templates/kai-scheduler.yaml
       name: kai-scheduler
       namespace: kai-scheduler
-      path: 009-kai-scheduler
+      path: 008-kai-scheduler
     - component: kubeflow-trainer
       manifest: templates/kubeflow-trainer.yaml
       name: kubeflow-trainer
       namespace: kubeflow
-      path: 010-kubeflow-trainer
+      path: 009-kubeflow-trainer
     - component: kubeflow-trainer
       manifest: templates/kubeflow-trainer-post.yaml
       name: kubeflow-trainer-post
       namespace: kubeflow
-      path: 011-kubeflow-trainer-post
+      path: 010-kubeflow-trainer-post
+    - component: network-operator
+      manifest: templates/network-operator.yaml
+      name: network-operator
+      namespace: nvidia-network-operator
+      path: 011-network-operator
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 012-nktp
     - component: nvidia-dra-driver-gpu
       manifest: templates/nvidia-dra-driver-gpu.yaml
       name: nvidia-dra-driver-gpu
       namespace: nvidia-dra-driver
-      path: 012-nvidia-dra-driver-gpu
+      path: 013-nvidia-dra-driver-gpu
     - component: nvsentinel
       manifest: templates/nvsentinel.yaml
       name: nvsentinel
       namespace: nvsentinel
-      path: 013-nvsentinel
+      path: 014-nvsentinel
     - component: prometheus-adapter
       manifest: templates/prometheus-adapter.yaml
       name: prometheus-adapter
       namespace: monitoring
-      path: 014-prometheus-adapter
+      path: 015-prometheus-adapter
 metadata:
-  version: 1.0.0
+  version: 1.5.0

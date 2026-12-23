@@ -1,0 +1,191 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "AICRPlatformDigestIndex",
+  "metadata": {
+    "name": "aicr-h100-kind-training-kueue-v1-5-0-digest-index"
+  },
+  "spec": {
+    "platformDigest": "sha256:2179e907bada10aaca3d003e58803b64a5a82c9ac82b19a75454b9fcdae0113d",
+    "source": {
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
+      "name": "NVIDIA AICR",
+      "provenance": {
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+      },
+      "releaseAsset": {
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+      },
+      "repository": "https://github.com/NVIDIA/aicr",
+      "version": "v1.5.0"
+    },
+    "criteria": {
+      "accelerator": "h100",
+      "intent": "training",
+      "os": "any",
+      "platform": "kueue",
+      "service": "kind"
+    },
+    "transports": [],
+    "members": [
+      {
+        "component": "aicr-stack",
+        "role": "platform-root",
+        "syncWave": null,
+        "payloadSha256": "ca378537ee61b09399933046696065414b84226d7541f97170b057ad6a8a486f",
+        "payloadPath": "payloads/aicr-stack-ca378537ee61b09399933046696065414b84226d7541f97170b057ad6a8a486f.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/aicr-stack:payload-ca378537ee61b09399933046696065414b84226d7541f97170b057ad6a8a486f"
+      },
+      {
+        "component": "cert-manager",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
+      },
+      {
+        "component": "gpu-operator",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "68e79c09f7a263ecea5aa1f9dceaad881558a0d33aa942f449b67da8f937ac80",
+        "payloadPath": "payloads/gpu-operator-68e79c09f7a263ecea5aa1f9dceaad881558a0d33aa942f449b67da8f937ac80.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/gpu-operator:payload-68e79c09f7a263ecea5aa1f9dceaad881558a0d33aa942f449b67da8f937ac80"
+      },
+      {
+        "component": "k8s-ephemeral-storage-metrics",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
+      },
+      {
+        "component": "kai-scheduler",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95",
+        "payloadPath": "payloads/kai-scheduler-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/kai-scheduler:payload-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95"
+      },
+      {
+        "component": "kube-prometheus-stack",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "8e5bfd4dd1c165f705707899ce18aff73ab17e7abf4782cb70bfb46d8115d980",
+        "payloadPath": "payloads/kube-prometheus-stack-8e5bfd4dd1c165f705707899ce18aff73ab17e7abf4782cb70bfb46d8115d980.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/kube-prometheus-stack:payload-8e5bfd4dd1c165f705707899ce18aff73ab17e7abf4782cb70bfb46d8115d980"
+      },
+      {
+        "component": "kueue-post",
+        "role": "component-application",
+        "syncWave": 10,
+        "payloadSha256": "3829ba421bc7939507dafd55a6fb086652add286b1a0fe8b76e4f56cb78ed7f2",
+        "payloadPath": "payloads/kueue-post-3829ba421bc7939507dafd55a6fb086652add286b1a0fe8b76e4f56cb78ed7f2.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/kueue-post:payload-3829ba421bc7939507dafd55a6fb086652add286b1a0fe8b76e4f56cb78ed7f2"
+      },
+      {
+        "component": "kueue",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "95188ff3cdf8e4e9daf1250251aadabe05289e2e58257934cce3ed06898718ea",
+        "payloadPath": "payloads/kueue-95188ff3cdf8e4e9daf1250251aadabe05289e2e58257934cce3ed06898718ea.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/kueue:payload-95188ff3cdf8e4e9daf1250251aadabe05289e2e58257934cce3ed06898718ea"
+      },
+      {
+        "component": "network-operator",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "6e8f075973a636bc2a540c638c51c0c8dacd2cd3a943ccbf995c3d99407a59db",
+        "payloadPath": "payloads/network-operator-6e8f075973a636bc2a540c638c51c0c8dacd2cd3a943ccbf995c3d99407a59db.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/network-operator:payload-6e8f075973a636bc2a540c638c51c0c8dacd2cd3a943ccbf995c3d99407a59db"
+      },
+      {
+        "component": "nfd",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "916c980cf681d8691c606c79f7de5e99a094df5c1ca8172824ab1704ec57c2ca",
+        "payloadPath": "payloads/nfd-916c980cf681d8691c606c79f7de5e99a094df5c1ca8172824ab1704ec57c2ca.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/nfd:payload-916c980cf681d8691c606c79f7de5e99a094df5c1ca8172824ab1704ec57c2ca"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "f2253796110af0e70edb9659ad38d7568e9bf8d56cd29874bd5cf62f0310b16e",
+        "payloadPath": "payloads/nktp-f2253796110af0e70edb9659ad38d7568e9bf8d56cd29874bd5cf62f0310b16e.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/nktp:payload-f2253796110af0e70edb9659ad38d7568e9bf8d56cd29874bd5cf62f0310b16e"
+      },
+      {
+        "component": "nodewright-operator",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "f38fbbd547ea04c8f1e4d357b46156965c706132ecf3cdbb9ea489e3712c0bdd",
+        "payloadPath": "payloads/nodewright-operator-f38fbbd547ea04c8f1e4d357b46156965c706132ecf3cdbb9ea489e3712c0bdd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/nodewright-operator:payload-f38fbbd547ea04c8f1e4d357b46156965c706132ecf3cdbb9ea489e3712c0bdd"
+      },
+      {
+        "component": "nvidia-dra-driver-gpu",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/nvidia-dra-driver-gpu:payload-4521197d1aa022fc43228633756b7a1e4afd10f6ca5642bc42a15bb361fcca79"
+      },
+      {
+        "component": "nvsentinel",
+        "role": "component-application",
+        "syncWave": 13,
+        "payloadSha256": "8c8f8d2f1e736fa9ee5f794c87311b7fc88097510ab6f1c9542c2e43b8b7ef16",
+        "payloadPath": "payloads/nvsentinel-8c8f8d2f1e736fa9ee5f794c87311b7fc88097510ab6f1c9542c2e43b8b7ef16.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/nvsentinel:payload-8c8f8d2f1e736fa9ee5f794c87311b7fc88097510ab6f1c9542c2e43b8b7ef16"
+      },
+      {
+        "component": "prometheus-adapter",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68",
+        "payloadPath": "payloads/prometheus-adapter-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/prometheus-adapter:payload-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68"
+      },
+      {
+        "component": "prometheus-operator-crds",
+        "role": "component-application",
+        "syncWave": 1,
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
+      },
+      {
+        "component": "topograph",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "970a45daed960b52bf28777d02eef9ff13e0d2d30e57d4ca38e1e2240df84ee6",
+        "payloadPath": "payloads/topograph-970a45daed960b52bf28777d02eef9ff13e0d2d30e57d4ca38e1e2240df84ee6.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-components/topograph:payload-970a45daed960b52bf28777d02eef9ff13e0d2d30e57d4ca38e1e2240df84ee6"
+      }
+    ],
+    "aggregate": {
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-kind-training-kueue-digest-index:platform-2179e907bada10aaca3d003e58803b64a5a82c9ac82b19a75454b9fcdae0113d",
+      "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
+    },
+    "boundary": {
+      "configPlaneOnly": true,
+      "publication": "not-recorded-in-this-index",
+      "publicationReceipts": "runs/aicr-mirror-artifacts/h100-kind-training-kueue",
+      "gpuWorkloadsProven": false,
+      "secretValuesIncluded": false,
+      "liveRegistryPublicationClaimed": false,
+      "statement": "This index pins config-plane content by digest. No GPU workload ran to produce or verify it; workload-plane claims stay absent rather than implied."
+    }
+  },
+  "status": {
+    "result": "compiled-offline",
+    "liveRegistryPublicationClaimed": false
+  }
+}

@@ -1,0 +1,149 @@
+apiVersion: "catalog.confighub.com/v1alpha1"
+kind: "SourceGenerationReceipt"
+metadata:
+  name: "aicr-b300-mk8s-ubuntu-inference-dynamo-v1-5-0"
+spec:
+  purpose: "The b300-mk8s-ubuntu-inference-dynamo overlay from NVIDIA AICR's recipe catalog, mirrored into a Catalog entry by scripts/generate-aicr-from-overlay.mjs so it can be reviewed the same way a Helm variant is: pinned source, retained bundle, checked render, one digest."
+  source:
+    name: "NVIDIA AICR"
+    version: "v1.5.0"
+    commit: "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e"
+    repository: "https://github.com/NVIDIA/aicr"
+    releaseAsset:
+      name: "aicr_1.5.0_darwin_arm64.tar.gz"
+      sha256: "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
+    binarySha256: "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9"
+    binaryVerifiedBeforeUse: "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum."
+    provenance:
+      receipt: "runs/aicr-provenance-v1-5-0/receipt.yaml"
+      checksumList: "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt"
+      binaryAttestation: "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json"
+      recipeCatalogSignature: "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
+  overlay:
+    name: "b300-mk8s-ubuntu-inference-dynamo"
+    leaf: true
+  criteria:
+    accelerator: "b300"
+    intent: "inference"
+    os: "ubuntu"
+    platform: "dynamo"
+    service: "mk8s"
+  generationInputs:
+    storageClass: "gp3"
+    acceleratedNodeSelector: "nvidia.com/gpu.present=true"
+    workloadSelector: "app.kubernetes.io/part-of=inference"
+    repoURL: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo"
+  commands:
+    recipe:
+      - "aicr"
+      - "recipe"
+      - "--criteria-strict"
+      - "--service"
+      - "mk8s"
+      - "--accelerator"
+      - "b300"
+      - "--os"
+      - "ubuntu"
+      - "--intent"
+      - "inference"
+      - "--platform"
+      - "dynamo"
+      - "--output"
+      - "recipe.yaml"
+    bundle:
+      - "aicr"
+      - "bundle"
+      - "--recipe"
+      - "recipe.yaml"
+      - "--deployer"
+      - "argocd-helm"
+      - "--output"
+      - "./argocd-helm-bundle"
+      - "--storage-class"
+      - "gp3"
+      - "--accelerated-node-selector"
+      - "nvidia.com/gpu.present=true"
+      - "--workload-selector"
+      - "app.kubernetes.io/part-of=inference"
+    render:
+      - "helm"
+      - "template"
+      - "aicr-argocd"
+      - "./argocd-helm-bundle"
+      - "--namespace"
+      - "argocd"
+      - "--set"
+      - "repoURL=oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo"
+      - "--output-dir"
+      - "rendered"
+  toolchain:
+    helm: "v4.1.4+g05fa379"
+  result:
+    recipeApiVersion: "aicr.run/v1"
+    componentCount: 7
+    bundledComponentCount: 7
+    componentsLeftOutOfBundle:
+      -
+        name: "dra-node-labeler"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "k8s-ephemeral-storage-metrics"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "kube-prometheus-stack"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nfd"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nktp"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nodewright-operator"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "nvsentinel"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "prometheus-adapter"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+      -
+        name: "prometheus-operator-crds"
+        reason: "AICR logged this component as disabled in the recipe and skipped it."
+    overlaysResolved: 6
+    renderedApplications: 9
+    argocdBundleFiles: 36
+    recipeDigests:
+      selectedRecipe: "sha256:540003a77fe08d8e7814ada2122c0a5356076e3b6740b993f9474cfff254e96f"
+      bundledRecipe: "sha256:3b3d9ac20337e7d8401a8ed4656bab4eaf6185b2e625e1d287052cd5074bc3fb"
+      note: "The bundled recipe is the selected recipe without the components the bundle leaves out. bundle-info.yaml records its digest, and the rendered sync-waves are compared with it."
+    bundleNotes:
+      - "grove requires manual steps when upgrading from >=0.1.0-alpha.13 <0.1.0-alpha.17; read UPGRADING.md before applying this bundle over an existing installation"
+      - "network-operator requires manual steps when upgrading from >=25.4.0 <25.7.0; read UPGRADING.md before applying this bundle over an existing installation"
+      - "gpu-operator requires manual steps when upgrading from >=26.7.2 <26.7.3; read UPGRADING.md before applying this bundle over an existing installation"
+      - "kai-scheduler requires manual steps when upgrading from >=0.17.1 <0.18.8; read UPGRADING.md before applying this bundle over an existing installation"
+      - "dynamo-platform requires manual steps when upgrading from >=1.5.0 <1.6.2; read UPGRADING.md before applying this bundle over an existing installation"
+      - "Warning: AICR did not configure automatic eviction for nvidia-dra-driver-gpu: no DRA eviction node label is set, so the kubelet plugin is not descheduled before a GPU driver container restart. The plugin runs on every accelerated node and needs no extra node label. On a driver upgrade the module unload can fail with \"failed to uninstall nvidia driver components\"; on an unchanged-config restart the stale driver rootfs is unmounted underneath the running plugin, which upstream documents as leaving NodePrepareResources unable to build CDI specs for full-GPU allocation, with no error at restart time. Set --dra-eviction-node-label (or scheduling.draEvictionNodeLabel) to opt in; the bundle then carries dra-node-labeler, which applies the label from GFD's nvidia.com/gpu.present, so no node-pool labeling is needed (pass --set dra-node-labeler:enabled=false to provision it yourself)"
+  retained:
+    recipe: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/recipe.yaml"
+    sourceBundle: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-helm-bundle"
+    sourceBundleInventory:
+      path: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-helm-bundle-checksums.txt"
+      sha256: "96b4f23f526f88f1caa43df8ff1027f0c96d082b28ae637a920cc41763967883"
+      files: 36
+    renderedApplications: "examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered"
+  plannedArtifacts:
+    sourcePackage:
+      role: "source-package"
+      reference: "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-b300-mk8s-ubuntu-inference-dynamo/aicr-bundle:1.5.0"
+      statement: "The rendered Applications name this reference. It is the address a publication of the retained bundle uses."
+    publication: "This receipt records generation and retention. It does not say whether the source package or the literal configuration bundle of this entry is published. Each one counts as published only when a tracked receipt under runs/aicr-mirror-artifacts/b300-mk8s-ubuntu-inference-dynamo/ records a push and an anonymous pull of the digest planned for it."
+  boundary:
+    configPlaneOnly: true
+    gpuWorkloadsProven: false
+    ngcContacted: false
+    imagesPulled: false
+    statement: "Config-plane only. No GPU workload ran, no container started, and no model was fetched to produce or verify this entry."
+status:
+  result: "retained-offline"
+  liveRegistryPublicationClaimed: false

@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "5"
+        argocd.argoproj.io/sync-wave: "9"
     name: 'slinky-slurm-operator'
     namespace: argocd
 spec:
@@ -21,17 +21,13 @@ spec:
                 crds:
                   enabled: false
                 operator:
-                  nodeSelector:
-                    nodeGroup: system-worker
                   tolerations:
                   - operator: Exists
                 webhook:
-                  nodeSelector:
-                    nodeGroup: system-worker
                   tolerations:
                   - operator: Exists
         repoURL: oci://ghcr.io/slinkyproject/charts/slurm-operator
-        targetRevision: 1.2.0
+        targetRevision: 1.2.5
     syncPolicy:
         automated:
             prune: true

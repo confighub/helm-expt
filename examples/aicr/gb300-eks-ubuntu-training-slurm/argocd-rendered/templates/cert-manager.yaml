@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "1"
+        argocd.argoproj.io/sync-wave: "5"
     name: 'cert-manager'
     namespace: argocd
 spec:
@@ -35,7 +35,7 @@ spec:
                   nodeGroup: system-worker
                 prometheus:
                   servicemonitor:
-                    enabled: false
+                    enabled: true
                 resources:
                   limits:
                     cpu: 50m
@@ -64,7 +64,7 @@ spec:
                   tolerations:
                   - operator: Exists
         repoURL: https://charts.jetstack.io
-        targetRevision: 1.20.2
+        targetRevision: 1.20.5
     syncPolicy:
         automated:
             prune: true

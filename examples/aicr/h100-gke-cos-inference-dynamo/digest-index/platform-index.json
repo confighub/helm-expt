@@ -2,27 +2,27 @@
   "apiVersion": "catalog.confighub.com/v1alpha1",
   "kind": "AICRPlatformDigestIndex",
   "metadata": {
-    "name": "aicr-h100-gke-cos-inference-dynamo-v1-0-0-digest-index"
+    "name": "aicr-h100-gke-cos-inference-dynamo-v1-5-0-digest-index"
   },
   "spec": {
-    "platformDigest": "sha256:7993ed67246b2893e1a927d3ec1291f77044931f34a3f979dbad3b6e143ff7a9",
+    "platformDigest": "sha256:f4dc1d3b76092817938e395ae7195f1276db3ec7c2e4bcc1354c2431aca954af",
     "source": {
-      "binarySha256": "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
-      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
-      "commit": "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
       "name": "NVIDIA AICR",
       "provenance": {
-        "binaryAttestation": "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-        "checksumList": "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-        "receipt": "runs/aicr-provenance-v1-0-0/receipt.yaml",
-        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
       },
       "releaseAsset": {
-        "name": "aicr_1.0.0_darwin_arm64.tar.gz",
-        "sha256": "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
       },
       "repository": "https://github.com/NVIDIA/aicr",
-      "version": "v1.0.0"
+      "version": "v1.5.0"
     },
     "criteria": {
       "accelerator": "h100",
@@ -37,173 +37,189 @@
         "component": "agentgateway-crds-post",
         "role": "component-application",
         "syncWave": 2,
-        "payloadSha256": "2ed01cd31ceaf457ab0993ceec1b96e521625925a54fedcd127eb0aafb1e187a",
-        "payloadPath": "payloads/agentgateway-crds-post-2ed01cd31ceaf457ab0993ceec1b96e521625925a54fedcd127eb0aafb1e187a.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-crds-post:payload-2ed01cd31ceaf457ab0993ceec1b96e521625925a54fedcd127eb0aafb1e187a"
+        "payloadSha256": "5e5d48f5bd10e88ce13529906dad0145a994e4fb3f93661c61645197d6989bce",
+        "payloadPath": "payloads/agentgateway-crds-post-5e5d48f5bd10e88ce13529906dad0145a994e4fb3f93661c61645197d6989bce.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-crds-post:payload-5e5d48f5bd10e88ce13529906dad0145a994e4fb3f93661c61645197d6989bce"
       },
       {
         "component": "agentgateway-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "904ad6d7450debe3f8c32a83c4e7190a120eafc2b591c0daaaf63dd7306928a5",
-        "payloadPath": "payloads/agentgateway-crds-904ad6d7450debe3f8c32a83c4e7190a120eafc2b591c0daaaf63dd7306928a5.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-crds:payload-904ad6d7450debe3f8c32a83c4e7190a120eafc2b591c0daaaf63dd7306928a5"
+        "payloadSha256": "ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b",
+        "payloadPath": "payloads/agentgateway-crds-ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-crds:payload-ebade3c1027130be7030a1e38434e8613c3e6cf832eb9a541b708a5bb1fe1c7b"
       },
       {
         "component": "agentgateway-post",
         "role": "component-application",
-        "syncWave": 6,
-        "payloadSha256": "faf2e499d09d4e4a4a521c9fd049a0a9e0cc37b215eae71ac383a4d3e5e088ba",
-        "payloadPath": "payloads/agentgateway-post-faf2e499d09d4e4a4a521c9fd049a0a9e0cc37b215eae71ac383a4d3e5e088ba.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-post:payload-faf2e499d09d4e4a4a521c9fd049a0a9e0cc37b215eae71ac383a4d3e5e088ba"
+        "syncWave": 10,
+        "payloadSha256": "1f8158c6d3b30d0cb9c7f9ab5317c1fa99338b258d8d347dfee653fb5f215aee",
+        "payloadPath": "payloads/agentgateway-post-1f8158c6d3b30d0cb9c7f9ab5317c1fa99338b258d8d347dfee653fb5f215aee.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway-post:payload-1f8158c6d3b30d0cb9c7f9ab5317c1fa99338b258d8d347dfee653fb5f215aee"
       },
       {
         "component": "agentgateway",
         "role": "component-application",
-        "syncWave": 5,
-        "payloadSha256": "0fbd596605c40efe0c12f6c34e077638aa4f07e0118dff344fdfde4867b7aa3f",
-        "payloadPath": "payloads/agentgateway-0fbd596605c40efe0c12f6c34e077638aa4f07e0118dff344fdfde4867b7aa3f.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway:payload-0fbd596605c40efe0c12f6c34e077638aa4f07e0118dff344fdfde4867b7aa3f"
+        "syncWave": 9,
+        "payloadSha256": "8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7",
+        "payloadPath": "payloads/agentgateway-8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/agentgateway:payload-8ad3836d4f3883d45db3cfe52404cbdc506b9399c267b7a84e1d4a65517b87c7"
       },
       {
         "component": "aicr-stack",
         "role": "platform-root",
         "syncWave": null,
-        "payloadSha256": "c84905aee40da060ff462adb36105bd2673bb634ff390309ee5d6fb0f9683802",
-        "payloadPath": "payloads/aicr-stack-c84905aee40da060ff462adb36105bd2673bb634ff390309ee5d6fb0f9683802.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/aicr-stack:payload-c84905aee40da060ff462adb36105bd2673bb634ff390309ee5d6fb0f9683802"
+        "payloadSha256": "1a5f63c62ed8ec9a7b8f56c5fe08ea02d8bf293182a0d5ba5ccccbde1a159753",
+        "payloadPath": "payloads/aicr-stack-1a5f63c62ed8ec9a7b8f56c5fe08ea02d8bf293182a0d5ba5ccccbde1a159753.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/aicr-stack:payload-1a5f63c62ed8ec9a7b8f56c5fe08ea02d8bf293182a0d5ba5ccccbde1a159753"
       },
       {
         "component": "cert-manager",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00",
-        "payloadPath": "payloads/cert-manager-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/cert-manager:payload-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00"
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
       },
       {
         "component": "dynamo-platform",
         "role": "component-application",
         "syncWave": 17,
-        "payloadSha256": "18761654f88591a4b78b01b3edad709d14cf6d62d193ce3fd7b1e8e9f752a1a6",
-        "payloadPath": "payloads/dynamo-platform-18761654f88591a4b78b01b3edad709d14cf6d62d193ce3fd7b1e8e9f752a1a6.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/dynamo-platform:payload-18761654f88591a4b78b01b3edad709d14cf6d62d193ce3fd7b1e8e9f752a1a6"
+        "payloadSha256": "e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6",
+        "payloadPath": "payloads/dynamo-platform-e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/dynamo-platform:payload-e8640dab9bde9d6efbe7095dccb52178d1f0887bf3051a2e0094a18fcf43def6"
       },
       {
         "component": "gcp-driver-installer",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "b721efc6d76fa60507f8ffe899dc72a1e967c95dc7f3ebd0a8abd91c0c4a048a",
-        "payloadPath": "payloads/gcp-driver-installer-b721efc6d76fa60507f8ffe899dc72a1e967c95dc7f3ebd0a8abd91c0c4a048a.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gcp-driver-installer:payload-b721efc6d76fa60507f8ffe899dc72a1e967c95dc7f3ebd0a8abd91c0c4a048a"
+        "payloadSha256": "92c100f680e526fd2cd5d2feabb0be42ecc3c85b7d4ea3c821af55f8d61f33e9",
+        "payloadPath": "payloads/gcp-driver-installer-92c100f680e526fd2cd5d2feabb0be42ecc3c85b7d4ea3c821af55f8d61f33e9.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gcp-driver-installer:payload-92c100f680e526fd2cd5d2feabb0be42ecc3c85b7d4ea3c821af55f8d61f33e9"
       },
       {
         "component": "gpu-operator-pre",
         "role": "component-application",
         "syncWave": 8,
-        "payloadSha256": "e9e91f6d8b6ac17670503e0c21404f39705e477d21c2df3892fa1f840cf2e15e",
-        "payloadPath": "payloads/gpu-operator-pre-e9e91f6d8b6ac17670503e0c21404f39705e477d21c2df3892fa1f840cf2e15e.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gpu-operator-pre:payload-e9e91f6d8b6ac17670503e0c21404f39705e477d21c2df3892fa1f840cf2e15e"
+        "payloadSha256": "b60b24b415528f097d2b6eba4ecc4756f820aba326b298fd49551ff60ecad3d5",
+        "payloadPath": "payloads/gpu-operator-pre-b60b24b415528f097d2b6eba4ecc4756f820aba326b298fd49551ff60ecad3d5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gpu-operator-pre:payload-b60b24b415528f097d2b6eba4ecc4756f820aba326b298fd49551ff60ecad3d5"
       },
       {
         "component": "gpu-operator",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "55c6c51576de9162ee6848b894286f9d75b5f44c0376e9989ec4b57f8e6fd478",
-        "payloadPath": "payloads/gpu-operator-55c6c51576de9162ee6848b894286f9d75b5f44c0376e9989ec4b57f8e6fd478.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gpu-operator:payload-55c6c51576de9162ee6848b894286f9d75b5f44c0376e9989ec4b57f8e6fd478"
+        "payloadSha256": "c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3",
+        "payloadPath": "payloads/gpu-operator-c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/gpu-operator:payload-c1870673649a67b5dfde408e6b5a6a1a7145e2c74b632c4c38ae4f03526976d3"
       },
       {
         "component": "grove",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "68b0657c8b42e978684e4cd7239ffb3b0f6ef83763acbf4ac8710e6905784ebd",
-        "payloadPath": "payloads/grove-68b0657c8b42e978684e4cd7239ffb3b0f6ef83763acbf4ac8710e6905784ebd.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/grove:payload-68b0657c8b42e978684e4cd7239ffb3b0f6ef83763acbf4ac8710e6905784ebd"
+        "syncWave": 5,
+        "payloadSha256": "0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd",
+        "payloadPath": "payloads/grove-0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/grove:payload-0e1a20858f69b7352bd9d413a96910a49112f0c47468de20ed9a92b35c121fcd"
+      },
+      {
+        "component": "k8s-aibom",
+        "role": "component-application",
+        "syncWave": 21,
+        "payloadSha256": "1c3db62631c8c929810fca1954194b10efa6f8ee91bfbb01ab50acb6f2a5dfdf",
+        "payloadPath": "payloads/k8s-aibom-1c3db62631c8c929810fca1954194b10efa6f8ee91bfbb01ab50acb6f2a5dfdf.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/k8s-aibom:payload-1c3db62631c8c929810fca1954194b10efa6f8ee91bfbb01ab50acb6f2a5dfdf"
       },
       {
         "component": "k8s-ephemeral-storage-metrics",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329",
-        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/k8s-ephemeral-storage-metrics:payload-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329"
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
       },
       {
         "component": "kai-scheduler",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc",
-        "payloadPath": "payloads/kai-scheduler-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/kai-scheduler:payload-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc"
+        "payloadSha256": "e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470",
+        "payloadPath": "payloads/kai-scheduler-e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/kai-scheduler:payload-e0329a4aedbf031cd8f768fcfa86b56a67fa4666964eecc1d2b4e5783834e470"
       },
       {
         "component": "kube-prometheus-stack",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb",
-        "payloadPath": "payloads/kube-prometheus-stack-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/kube-prometheus-stack:payload-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb"
+        "payloadSha256": "31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292",
+        "payloadPath": "payloads/kube-prometheus-stack-31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/kube-prometheus-stack:payload-31d442b11075eca81c9cbba8ab22b27a2d4392f86867091dbc344e6e41c04292"
       },
       {
         "component": "nfd",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4",
-        "payloadPath": "payloads/nfd-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nfd:payload-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4"
+        "syncWave": 5,
+        "payloadSha256": "583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931",
+        "payloadPath": "payloads/nfd-583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nfd:payload-583d7cba51794b08781c76ddcc19822d9364da1dd0548f9427fae31c33214931"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8",
+        "payloadPath": "payloads/nktp-25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nktp:payload-25f7ad74cc704c24d38b562ffbf641d186e63a1163d0b404eaf37e338d555db8"
       },
       {
         "component": "nodewright-customizations",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "e88dab03d612851cd9635f5c26fe03da95b358f851aed06b847fd965f2593066",
-        "payloadPath": "payloads/nodewright-customizations-e88dab03d612851cd9635f5c26fe03da95b358f851aed06b847fd965f2593066.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nodewright-customizations:payload-e88dab03d612851cd9635f5c26fe03da95b358f851aed06b847fd965f2593066"
+        "payloadSha256": "e3d5bc9ce955011e408fd4ae66215d2946f40046e8a0b29a23aa7ef51af3fcab",
+        "payloadPath": "payloads/nodewright-customizations-e3d5bc9ce955011e408fd4ae66215d2946f40046e8a0b29a23aa7ef51af3fcab.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nodewright-customizations:payload-e3d5bc9ce955011e408fd4ae66215d2946f40046e8a0b29a23aa7ef51af3fcab"
       },
       {
         "component": "nodewright-operator",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce",
-        "payloadPath": "payloads/nodewright-operator-7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nodewright-operator:payload-7a9a5eafd255d38a6a665f984a267bc94a44e1ff70fc6f20af634df2912870ce"
+        "payloadSha256": "d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30",
+        "payloadPath": "payloads/nodewright-operator-d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nodewright-operator:payload-d6bd27f8b4dc95328c7deae5596ffb438bd654d4b16ec1df384763441ea27c30"
       },
       {
         "component": "nvidia-dra-driver-gpu",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nvidia-dra-driver-gpu:payload-68ff78d7cee090e6cbcb9a9fd4426cd04c24e9efeb446ae0778ed6d1a02095db"
+        "payloadSha256": "14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nvidia-dra-driver-gpu:payload-14880c33d0b7d35975cb1f8f38a1e68a35604b27170733b9b6b99f2f9108f5a8"
       },
       {
         "component": "nvsentinel",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb",
-        "payloadPath": "payloads/nvsentinel-759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nvsentinel:payload-759855ef19f57f25d3c1b4acc3a0993c0b5f9db6a3d350d070098af8be2694eb"
+        "payloadSha256": "ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b",
+        "payloadPath": "payloads/nvsentinel-ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/nvsentinel:payload-ba76919cd83ce75cd9a2a340dd26f055708c7f4502cacff1b05f3ac2d476bd0b"
       },
       {
         "component": "prometheus-adapter",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3",
-        "payloadPath": "payloads/prometheus-adapter-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/prometheus-adapter:payload-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3"
+        "payloadSha256": "2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68",
+        "payloadPath": "payloads/prometheus-adapter-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/prometheus-adapter:payload-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68"
       },
       {
         "component": "prometheus-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb",
-        "payloadPath": "payloads/prometheus-operator-crds-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/prometheus-operator-crds:payload-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb"
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
       }
     ],
     "aggregate": {
-      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-digest-index:platform-7993ed67246b2893e1a927d3ec1291f77044931f34a3f979dbad3b6e143ff7a9",
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-gke-cos-inference-dynamo-digest-index:platform-f4dc1d3b76092817938e395ae7195f1276db3ec7c2e4bcc1354c2431aca954af",
       "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
     },
     "boundary": {

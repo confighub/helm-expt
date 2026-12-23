@@ -1,0 +1,38 @@
+---
+# Source: aicr-bundle/templates/nvcre.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+    annotations:
+        argocd.argoproj.io/sync-wave: "17"
+    name: 'nvcre'
+    namespace: argocd
+spec:
+    destination:
+        namespace: nvcre
+        server: 'https://kubernetes.default.svc'
+    project: 'default'
+    source:
+        chart: cluster-readiness-engine
+        helm:
+            values: |-
+                fullnameOverride: nvcre
+                manager:
+                  image:
+                    tag: v0.12.0@sha256:50eb3e1e022bacdbf103ea4694d2a939a766596b9f13d66005457482c9370eaa
+                  tolerations:
+                  - operator: Exists
+                metrics:
+                  serviceMonitor:
+                    enabled: false
+                rbac:
+                  scope: cluster
+        repoURL: oci://ghcr.io/nvidia/cluster-readiness-engine
+        targetRevision: v0.12.0
+    syncPolicy:
+        automated:
+            prune: true
+            selfHeal: true
+        syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true

@@ -1,0 +1,115 @@
+apiVersion: aicr.run/v1
+build:
+  deployer: argocd-helm
+  recipe:
+    digest: sha256:66ae5d144288a36bdb24f768f25ca73f42ac31e2bb3c1faae3a43acdb184ea33
+    path: recipe.yaml
+    version: 1.5.0
+  settings:
+    appName: aicr-stack
+    attested: false
+    checksums: true
+    nodeScheduling:
+      accelerated:
+        selector:
+          nvidia.com/gpu.present: "true"
+        tolerations:
+          - operator: Exists
+      system:
+        tolerations:
+          - operator: Exists
+    readinessHooks: false
+    serial: false
+    storageClass: gp3
+    vendorCharts: false
+kind: BundleInfo
+layout:
+  entrypoint: Chart.yaml
+  releases:
+    - component: gcp-driver-installer
+      manifest: templates/gcp-driver-installer.yaml
+      name: gcp-driver-installer
+      namespace: kube-system
+      path: 001-gcp-driver-installer
+    - component: nodewright-operator
+      manifest: templates/nodewright-operator.yaml
+      name: nodewright-operator
+      namespace: nodewright
+      path: 002-nodewright-operator
+    - component: nodewright-customizations
+      manifest: templates/nodewright-customizations.yaml
+      name: nodewright-customizations
+      namespace: nodewright
+      path: 003-nodewright-customizations
+    - component: prometheus-operator-crds
+      manifest: templates/prometheus-operator-crds.yaml
+      name: prometheus-operator-crds
+      namespace: monitoring
+      path: 004-prometheus-operator-crds
+    - component: cert-manager
+      manifest: templates/cert-manager.yaml
+      name: cert-manager
+      namespace: cert-manager
+      path: 005-cert-manager
+    - component: kube-prometheus-stack
+      manifest: templates/kube-prometheus-stack.yaml
+      name: kube-prometheus-stack
+      namespace: monitoring
+      path: 006-kube-prometheus-stack
+    - component: k8s-ephemeral-storage-metrics
+      manifest: templates/k8s-ephemeral-storage-metrics.yaml
+      name: k8s-ephemeral-storage-metrics
+      namespace: monitoring
+      path: 007-k8s-ephemeral-storage-metrics
+    - component: nfd
+      manifest: templates/nfd.yaml
+      name: nfd
+      namespace: node-feature-discovery
+      path: 008-nfd
+    - component: gpu-operator
+      manifest: templates/gpu-operator-pre.yaml
+      name: gpu-operator-pre
+      namespace: gpu-operator
+      path: 009-gpu-operator-pre
+    - component: gpu-operator
+      manifest: templates/gpu-operator.yaml
+      name: gpu-operator
+      namespace: gpu-operator
+      path: 010-gpu-operator
+    - component: kai-scheduler
+      manifest: templates/kai-scheduler.yaml
+      name: kai-scheduler
+      namespace: kai-scheduler
+      path: 011-kai-scheduler
+    - component: kubeflow-trainer
+      manifest: templates/kubeflow-trainer.yaml
+      name: kubeflow-trainer
+      namespace: kubeflow
+      path: 012-kubeflow-trainer
+    - component: kubeflow-trainer
+      manifest: templates/kubeflow-trainer-post.yaml
+      name: kubeflow-trainer-post
+      namespace: kubeflow
+      path: 013-kubeflow-trainer-post
+    - component: nktp
+      manifest: templates/nktp.yaml
+      name: nktp
+      namespace: nktp
+      path: 014-nktp
+    - component: nvidia-dra-driver-gpu
+      manifest: templates/nvidia-dra-driver-gpu.yaml
+      name: nvidia-dra-driver-gpu
+      namespace: nvidia-dra-driver
+      path: 015-nvidia-dra-driver-gpu
+    - component: nvsentinel
+      manifest: templates/nvsentinel.yaml
+      name: nvsentinel
+      namespace: nvsentinel
+      path: 016-nvsentinel
+    - component: prometheus-adapter
+      manifest: templates/prometheus-adapter.yaml
+      name: prometheus-adapter
+      namespace: monitoring
+      path: 017-prometheus-adapter
+metadata:
+  version: 1.5.0

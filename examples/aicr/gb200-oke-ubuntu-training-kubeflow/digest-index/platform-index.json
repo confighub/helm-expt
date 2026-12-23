@@ -2,27 +2,27 @@
   "apiVersion": "catalog.confighub.com/v1alpha1",
   "kind": "AICRPlatformDigestIndex",
   "metadata": {
-    "name": "aicr-gb200-oke-ubuntu-training-kubeflow-v1-0-0-digest-index"
+    "name": "aicr-gb200-oke-ubuntu-training-kubeflow-v1-5-0-digest-index"
   },
   "spec": {
-    "platformDigest": "sha256:105ef0678644d0d535bf95beaecbb5223f35feee0739f29d729584e182ab58ba",
+    "platformDigest": "sha256:43c8ae07f0e4d20fdc36c6e46dc78a78ae1c36010058e9e9cd9f690ede9390e0",
     "source": {
-      "binarySha256": "972da08e016b3ea779cc5f51eafa3a0024a4f052fbdfbc5ea55cd6524766b8fc",
-      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.0.0 attestation names, and runs/aicr-provenance-v1-0-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
-      "commit": "82bccef69855c70e151f8b5e6ed9d04d70a30f81",
+      "binarySha256": "46586ea0d9dc77668d0cfcd51bd7edf8d0d31eafe63960e0efccdcc08b319ae9",
+      "binaryVerifiedBeforeUse": "The binary was checked against the sha256 pinned in scripts/generate-aicr-from-overlay.mjs before it ran. The pin is the binary NVIDIA's v1.5.0 attestation names, and runs/aicr-provenance-v1-5-0/receipt.yaml records the offline check of that attestation and of the release archive checksum.",
+      "commit": "aefcc3d2fd72a6d5b64dae35682c8f12be917a7e",
       "name": "NVIDIA AICR",
       "provenance": {
-        "binaryAttestation": "examples/aicr/upstream-signatures/v1.0.0/aicr-attestation.sigstore.json",
-        "checksumList": "examples/aicr/upstream-signatures/v1.0.0/aicr_checksums.txt",
-        "receipt": "runs/aicr-provenance-v1-0-0/receipt.yaml",
-        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.0.0/recipe-catalog.sigstore.json"
+        "binaryAttestation": "examples/aicr/upstream-signatures/v1.5.0/aicr-attestation.sigstore.json",
+        "checksumList": "examples/aicr/upstream-signatures/v1.5.0/aicr_checksums.txt",
+        "receipt": "runs/aicr-provenance-v1-5-0/receipt.yaml",
+        "recipeCatalogSignature": "examples/aicr/upstream-signatures/v1.5.0/recipe-catalog.sigstore.json"
       },
       "releaseAsset": {
-        "name": "aicr_1.0.0_darwin_arm64.tar.gz",
-        "sha256": "cb85cce54a82deb88e826c3e735c26e11a0863173b8aa5ff3ba4ebc2dc6af8b2"
+        "name": "aicr_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "c23575e098e56bf35a53d85c2c564558f2e9bf6ee601bff54a154130ca93be9d"
       },
       "repository": "https://github.com/NVIDIA/aicr",
-      "version": "v1.0.0"
+      "version": "v1.5.0"
     },
     "criteria": {
       "accelerator": "gb200",
@@ -37,141 +37,157 @@
         "component": "aicr-stack",
         "role": "platform-root",
         "syncWave": null,
-        "payloadSha256": "a906d1e66a6dead6c673e640ccf2d7a484d759a085ad7411732f21d9dfb8a6f2",
-        "payloadPath": "payloads/aicr-stack-a906d1e66a6dead6c673e640ccf2d7a484d759a085ad7411732f21d9dfb8a6f2.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/aicr-stack:payload-a906d1e66a6dead6c673e640ccf2d7a484d759a085ad7411732f21d9dfb8a6f2"
+        "payloadSha256": "5136d24b912d2e99a7c5cf9ec1920433a4d51f4197f408b5dd9658f4bf42d17d",
+        "payloadPath": "payloads/aicr-stack-5136d24b912d2e99a7c5cf9ec1920433a4d51f4197f408b5dd9658f4bf42d17d.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/aicr-stack:payload-5136d24b912d2e99a7c5cf9ec1920433a4d51f4197f408b5dd9658f4bf42d17d"
       },
       {
         "component": "cert-manager",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00",
-        "payloadPath": "payloads/cert-manager-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/cert-manager:payload-c75594610d836bf92b764370b7586e5d7758188213d5c40d5e60784ad68d3c00"
+        "syncWave": 5,
+        "payloadSha256": "aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075",
+        "payloadPath": "payloads/cert-manager-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/cert-manager:payload-aad3e0081e51448c0209e8d811fe776a768176828cc88cc1b30b508bd747a075"
       },
       {
         "component": "gpu-operator-pre",
         "role": "component-application",
         "syncWave": 8,
-        "payloadSha256": "73d7908c4db3e6226ea5cc4b3876285b8a486fdc4f194c20b5703dc199c7953f",
-        "payloadPath": "payloads/gpu-operator-pre-73d7908c4db3e6226ea5cc4b3876285b8a486fdc4f194c20b5703dc199c7953f.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/gpu-operator-pre:payload-73d7908c4db3e6226ea5cc4b3876285b8a486fdc4f194c20b5703dc199c7953f"
+        "payloadSha256": "7f6675e41e205162a45fa39a7db4afcb82111999f84175ac2fc77d77f57076af",
+        "payloadPath": "payloads/gpu-operator-pre-7f6675e41e205162a45fa39a7db4afcb82111999f84175ac2fc77d77f57076af.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/gpu-operator-pre:payload-7f6675e41e205162a45fa39a7db4afcb82111999f84175ac2fc77d77f57076af"
       },
       {
         "component": "gpu-operator",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "df4f42aafcbfbd2a84514b0651497ad05f2ec9a358d913be358b96e4f5d0df09",
-        "payloadPath": "payloads/gpu-operator-df4f42aafcbfbd2a84514b0651497ad05f2ec9a358d913be358b96e4f5d0df09.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/gpu-operator:payload-df4f42aafcbfbd2a84514b0651497ad05f2ec9a358d913be358b96e4f5d0df09"
+        "payloadSha256": "59e7f7b59fec0b806966a5222a4bc307a04cee9bbf5c5b380487461e0f7dfd63",
+        "payloadPath": "payloads/gpu-operator-59e7f7b59fec0b806966a5222a4bc307a04cee9bbf5c5b380487461e0f7dfd63.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/gpu-operator:payload-59e7f7b59fec0b806966a5222a4bc307a04cee9bbf5c5b380487461e0f7dfd63"
       },
       {
         "component": "k8s-ephemeral-storage-metrics",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329",
-        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/k8s-ephemeral-storage-metrics:payload-a7f25c831d1e38c77f1677ce21fdd40f322692a1ff32fc1c1b222b9b2b48a329"
+        "payloadSha256": "8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620",
+        "payloadPath": "payloads/k8s-ephemeral-storage-metrics-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/k8s-ephemeral-storage-metrics:payload-8098a33422225ecf0ee57b98582ef3d3f1e35c002ef6ff9dfe525f6b5d957620"
       },
       {
         "component": "kai-scheduler",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc",
-        "payloadPath": "payloads/kai-scheduler-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kai-scheduler:payload-500eeeb83c04cc34250528afc954d5b6915881dfba07f5006cff594a4038bbdc"
+        "payloadSha256": "3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95",
+        "payloadPath": "payloads/kai-scheduler-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kai-scheduler:payload-3dcadae5e0b9babf942bd95d770510424377576ecb69bb641e2e3d7a7469bc95"
       },
       {
         "component": "kube-prometheus-stack",
         "role": "component-application",
         "syncWave": 5,
-        "payloadSha256": "e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb",
-        "payloadPath": "payloads/kube-prometheus-stack-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kube-prometheus-stack:payload-e37a6c96c9a67d0e8578070629a87d982741c5a9d63428125aea5cb79f1515cb"
+        "payloadSha256": "bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034",
+        "payloadPath": "payloads/kube-prometheus-stack-bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kube-prometheus-stack:payload-bf47c7dbb87c54d23081473c648f0c788bb1444f66fa498e7175491db3c39034"
       },
       {
         "component": "kubeflow-trainer-post",
         "role": "component-application",
         "syncWave": 14,
-        "payloadSha256": "1ebad65f15c3b8972db8be3dccbdef5b09e1c1b2491dc3a877e8212e1fc47e83",
-        "payloadPath": "payloads/kubeflow-trainer-post-1ebad65f15c3b8972db8be3dccbdef5b09e1c1b2491dc3a877e8212e1fc47e83.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kubeflow-trainer-post:payload-1ebad65f15c3b8972db8be3dccbdef5b09e1c1b2491dc3a877e8212e1fc47e83"
+        "payloadSha256": "1d81096f3dcafba6b03572cacb181c630d2b37ff143c7145ef35dd054bd38b4c",
+        "payloadPath": "payloads/kubeflow-trainer-post-1d81096f3dcafba6b03572cacb181c630d2b37ff143c7145ef35dd054bd38b4c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kubeflow-trainer-post:payload-1d81096f3dcafba6b03572cacb181c630d2b37ff143c7145ef35dd054bd38b4c"
       },
       {
         "component": "kubeflow-trainer",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "e7cb502cfc7177ba727fbb93448a6962b4ba65d35ae0cb6a4750b36a26981d45",
-        "payloadPath": "payloads/kubeflow-trainer-e7cb502cfc7177ba727fbb93448a6962b4ba65d35ae0cb6a4750b36a26981d45.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kubeflow-trainer:payload-e7cb502cfc7177ba727fbb93448a6962b4ba65d35ae0cb6a4750b36a26981d45"
+        "payloadSha256": "a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5",
+        "payloadPath": "payloads/kubeflow-trainer-a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/kubeflow-trainer:payload-a66def557197b71fbe39be2d0a6d1aa9e7063e53adc637ce7b96249aad1730f5"
       },
       {
         "component": "network-operator-post",
         "role": "component-application",
-        "syncWave": 6,
-        "payloadSha256": "2d9aaccece4a49e6fe7862d050f05ae8ef8ad68c6b3ea421167ccda916c4eef8",
-        "payloadPath": "payloads/network-operator-post-2d9aaccece4a49e6fe7862d050f05ae8ef8ad68c6b3ea421167ccda916c4eef8.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/network-operator-post:payload-2d9aaccece4a49e6fe7862d050f05ae8ef8ad68c6b3ea421167ccda916c4eef8"
+        "syncWave": 10,
+        "payloadSha256": "a6a2d22c86a2b25c1e848334bf3b461c0cc864b903dad66bc4a3fa3b234a7465",
+        "payloadPath": "payloads/network-operator-post-a6a2d22c86a2b25c1e848334bf3b461c0cc864b903dad66bc4a3fa3b234a7465.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/network-operator-post:payload-a6a2d22c86a2b25c1e848334bf3b461c0cc864b903dad66bc4a3fa3b234a7465"
       },
       {
         "component": "network-operator",
         "role": "component-application",
-        "syncWave": 5,
-        "payloadSha256": "b93ebcdefc66617467a034045c90c843cdf306f0fa6b3523702266188035002a",
-        "payloadPath": "payloads/network-operator-b93ebcdefc66617467a034045c90c843cdf306f0fa6b3523702266188035002a.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/network-operator:payload-b93ebcdefc66617467a034045c90c843cdf306f0fa6b3523702266188035002a"
+        "syncWave": 9,
+        "payloadSha256": "107b1a4a30f4bf5f7ab4647f7dd0d7d76986df17dfcc6f25a664b09d2d627acf",
+        "payloadPath": "payloads/network-operator-107b1a4a30f4bf5f7ab4647f7dd0d7d76986df17dfcc6f25a664b09d2d627acf.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/network-operator:payload-107b1a4a30f4bf5f7ab4647f7dd0d7d76986df17dfcc6f25a664b09d2d627acf"
       },
       {
         "component": "nfd",
         "role": "component-application",
-        "syncWave": 1,
-        "payloadSha256": "a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4",
-        "payloadPath": "payloads/nfd-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nfd:payload-a03aa7c43df5768513ddeefc281823832f745db837e6f48101ea97e20b5b17b4"
+        "syncWave": 5,
+        "payloadSha256": "121a535205ca4585f832079e3a948d24b09a3ee640354def347bb34a6b89837a",
+        "payloadPath": "payloads/nfd-121a535205ca4585f832079e3a948d24b09a3ee640354def347bb34a6b89837a.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nfd:payload-121a535205ca4585f832079e3a948d24b09a3ee640354def347bb34a6b89837a"
+      },
+      {
+        "component": "nktp",
+        "role": "component-application",
+        "syncWave": 9,
+        "payloadSha256": "fc748ba7a618b8afcb17c5cfd862f52d54c28a251da4770e4272dd3773a28940",
+        "payloadPath": "payloads/nktp-fc748ba7a618b8afcb17c5cfd862f52d54c28a251da4770e4272dd3773a28940.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nktp:payload-fc748ba7a618b8afcb17c5cfd862f52d54c28a251da4770e4272dd3773a28940"
+      },
+      {
+        "component": "nodewright-customizations",
+        "role": "component-application",
+        "syncWave": 5,
+        "payloadSha256": "bf058c401534b822876debeca4dfc533e8a9fd44ca621efaebd8c4a687d31b92",
+        "payloadPath": "payloads/nodewright-customizations-bf058c401534b822876debeca4dfc533e8a9fd44ca621efaebd8c4a687d31b92.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nodewright-customizations:payload-bf058c401534b822876debeca4dfc533e8a9fd44ca621efaebd8c4a687d31b92"
       },
       {
         "component": "nodewright-operator",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb",
-        "payloadPath": "payloads/nodewright-operator-d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nodewright-operator:payload-d3cabfad44a660bda516963a44d489f06bd2a7f332efdfe591b6dc2cf80568eb"
+        "payloadSha256": "de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab",
+        "payloadPath": "payloads/nodewright-operator-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nodewright-operator:payload-de90625afaacd78a6fa16ec75501cf399a3d81fc41505d95149afa507455e8ab"
       },
       {
         "component": "nvidia-dra-driver-gpu",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "a28396351fa30d3271d663c811d7e576f4765a810b7ada26328cb9706dcb3036",
-        "payloadPath": "payloads/nvidia-dra-driver-gpu-a28396351fa30d3271d663c811d7e576f4765a810b7ada26328cb9706dcb3036.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nvidia-dra-driver-gpu:payload-a28396351fa30d3271d663c811d7e576f4765a810b7ada26328cb9706dcb3036"
+        "payloadSha256": "8e3165b2c801338f609c999310a231179ff86dd3a613ae309688ff46bb86ccb8",
+        "payloadPath": "payloads/nvidia-dra-driver-gpu-8e3165b2c801338f609c999310a231179ff86dd3a613ae309688ff46bb86ccb8.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nvidia-dra-driver-gpu:payload-8e3165b2c801338f609c999310a231179ff86dd3a613ae309688ff46bb86ccb8"
       },
       {
         "component": "nvsentinel",
         "role": "component-application",
         "syncWave": 13,
-        "payloadSha256": "3becfbf33a36ccbb1cb8054ad85fd25e2ba8cb8ffde8ac0187dbfc9339107760",
-        "payloadPath": "payloads/nvsentinel-3becfbf33a36ccbb1cb8054ad85fd25e2ba8cb8ffde8ac0187dbfc9339107760.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nvsentinel:payload-3becfbf33a36ccbb1cb8054ad85fd25e2ba8cb8ffde8ac0187dbfc9339107760"
+        "payloadSha256": "86958cbe92dbdb2d127e5d1e593d366952b6d085ae641ecd5303d453c4dfd910",
+        "payloadPath": "payloads/nvsentinel-86958cbe92dbdb2d127e5d1e593d366952b6d085ae641ecd5303d453c4dfd910.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/nvsentinel:payload-86958cbe92dbdb2d127e5d1e593d366952b6d085ae641ecd5303d453c4dfd910"
       },
       {
         "component": "prometheus-adapter",
         "role": "component-application",
         "syncWave": 9,
-        "payloadSha256": "5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3",
-        "payloadPath": "payloads/prometheus-adapter-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/prometheus-adapter:payload-5a994c6da9add7f958c10831b0beef84282a12de8de1aabe6efaf20aeb6d63e3"
+        "payloadSha256": "2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68",
+        "payloadPath": "payloads/prometheus-adapter-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/prometheus-adapter:payload-2046114085078241fc3b83185a955540ad2e4d51c9d2373363954bde92294e68"
       },
       {
         "component": "prometheus-operator-crds",
         "role": "component-application",
         "syncWave": 1,
-        "payloadSha256": "110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb",
-        "payloadPath": "payloads/prometheus-operator-crds-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb.json",
-        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/prometheus-operator-crds:payload-110cd89a793de8c7b2ffb23a7c4c86b1197eef4e587cc88da11995e3a175bdbb"
+        "payloadSha256": "d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c",
+        "payloadPath": "payloads/prometheus-operator-crds-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c.json",
+        "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-components/prometheus-operator-crds:payload-d3e7229ce28ad6fb48478cdfeef5266d142df2a854532bd3196644931126ee5c"
       }
     ],
     "aggregate": {
-      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-digest-index:platform-105ef0678644d0d535bf95beaecbb5223f35feee0739f29d729584e182ab58ba",
+      "plannedOCIRef": "oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-gb200-oke-ubuntu-training-kubeflow-digest-index:platform-43c8ae07f0e4d20fdc36c6e46dc78a78ae1c36010058e9e9cd9f690ede9390e0",
       "type": "target-neutral-index-published-only-after-member-manifest-digests-are-observed"
     },
     "boundary": {

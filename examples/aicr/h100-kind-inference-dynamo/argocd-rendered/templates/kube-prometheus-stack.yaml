@@ -17,92 +17,90 @@ spec:
         helm:
             values: |-
                 alertmanager:
-                  alertmanagerSpec:
-                    nodeSelector:
-                      nodeGroup: system-worker
-                    resources:
-                      limits:
-                        cpu: 250m
-                        memory: 256Mi
-                      requests:
-                        cpu: 50m
-                        memory: 64Mi
-                    tolerations:
-                    - operator: Exists
-                  enabled: true
+                  enabled: false
                 crds:
                   enabled: false
                 defaultRules:
                   create: false
                 fullnameOverride: kube-prometheus
                 grafana:
-                  adminPassword: admin
                   enabled: false
-                  fullnameOverride: grafana
-                  nodeSelector:
-                    nodeGroup: system-worker
-                  resources:
-                    limits:
-                      cpu: 500m
-                      memory: 512Mi
-                    requests:
-                      cpu: 100m
-                      memory: 128Mi
-                  tolerations:
-                  - operator: Exists
-                kube-state-metrics:
-                  fullnameOverride: kube-state-metrics
-                  nodeSelector:
-                    nodeGroup: system-worker
-                  tolerations:
-                  - operator: Exists
+                kubeStateMetrics:
+                  enabled: false
+                kubernetesServiceMonitors:
+                  enabled: false
                 nodeExporter:
-                  enabled: true
+                  enabled: false
                 prometheus:
                   prometheusSpec:
-                    nodeSelector:
-                      nodeGroup: system-worker
+                    podMonitorNamespaceSelector:
+                      matchExpressions:
+                      - key: kubernetes.io/metadata.name
+                        operator: In
+                        values:
+                        - dynamo-system
+                        - gpu-operator
+                        - monitoring
+                    podMonitorSelector:
+                      matchExpressions: []
+                    probeNamespaceSelector:
+                      matchExpressions:
+                      - key: kubernetes.io/metadata.name
+                        operator: DoesNotExist
                     resources:
                       limits:
                         cpu: 1
                         memory: 1Gi
                       requests:
-                        cpu: 250m
-                        memory: 512Mi
-                    retention: 7d
-                    serviceMonitorNamespaceSelector: {}
-                    serviceMonitorSelectorNilUsesHelmValues: false
+                        cpu: 100m
+                        memory: 256Mi
+                    retention: 24h
+                    retentionSize: 1GB
+                    ruleNamespaceSelector:
+                      matchExpressions:
+                      - key: kubernetes.io/metadata.name
+                        operator: DoesNotExist
+                    scrapeClasses:
+                    - default: true
+                      metricRelabelings:
+                      - action: keep
+                        regex: ^(?:(?:DCGM_FI_DEV_FB_USED)|(?:DCGM_FI_DEV_GPU_UTIL)|(?:DCGM_FI_DEV_POWER_USAGE)|(?:ai_conformance_hpa_queue_depth)|(?:dynamo_component_request_duration_seconds_(sum|count))|(?:dynamo_component_router_(kv_hit_rate|time_to_first_token_seconds|inter_token_latency_seconds|input_sequence_tokens|output_sequence_tokens)_(sum|count))|(?:dynamo_component_router_(requests_started|requests)_total)|(?:dynamo_frontend_(requests_started|requests)_total)|(?:dynamo_frontend_(time_to_first_token_seconds|inter_token_latency_seconds|request_duration_seconds|input_sequence_tokens|output_sequence_tokens)_(sum|count))|(?:sglang:spec_accept_length)|(?:trtllm_spec_decode_acceptance_length)|(?:vllm:spec_decode_num_(accepted_tokens|drafts)_total))$
+                        sourceLabels:
+                        - __name__
+                      name: aicr-promql-consumers
+                    scrapeConfigNamespaceSelector:
+                      matchExpressions:
+                      - key: kubernetes.io/metadata.name
+                        operator: DoesNotExist
+                    serviceMonitorNamespaceSelector:
+                      matchExpressions:
+                      - key: kubernetes.io/metadata.name
+                        operator: In
+                        values:
+                        - dynamo-system
+                        - gpu-operator
+                        - monitoring
+                    serviceMonitorSelector:
+                      matchExpressions: []
                     storageSpec:
                       emptyDir:
-                        medium: ""
-                        sizeLimit: 5Gi
-                      volumeClaimTemplate:
-                        spec:
-                          storageClassName: gp3
+                        sizeLimit: 2Gi
                     tolerations:
                     - operator: Exists
-                prometheus-node-exporter:
-                  fullnameOverride: prometheus-node-exporter
-                  nodeSelector:
-                    nodeGroup: system-worker
-                  tolerations:
-                  - operator: Exists
+                  serviceMonitor:
+                    selfMonitor: true
                 prometheusOperator:
                   admissionWebhooks:
-                    patch:
-                      nodeSelector:
-                        nodeGroup: system-worker
-                      tolerations:
-                      - operator: Exists
+                    enabled: false
                   alertmanagerConfigNamespaces:
                   - monitoring
                   alertmanagerInstanceNamespaces:
                   - monitoring
+                  kubeletService:
+                    enabled: false
                   livenessProbe:
                     failureThreshold: 10
                     timeoutSeconds: 10
-                  nodeSelector:
-                    nodeGroup: system-worker
                   prometheusInstanceNamespaces:
                   - monitoring
                   readinessProbe:
@@ -115,18 +113,16 @@ spec:
                     requests:
                       cpu: 100m
                       memory: 256Mi
+                  serviceMonitor:
+                    selfMonitor: false
                   thanosRulerInstanceNamespaces:
                   - monitoring
+                  tls:
+                    enabled: false
                   tolerations:
                   - operator: Exists
-                thanosRuler:
-                  thanosRulerSpec:
-                    nodeSelector:
-                      nodeGroup: system-worker
-                    tolerations:
-                    - operator: Exists
         repoURL: https://prometheus-community.github.io/helm-charts
-        targetRevision: 84.4.0
+        targetRevision: 88.6.5
     syncPolicy:
         automated:
             prune: true

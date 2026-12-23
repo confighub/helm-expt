@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "5"
+        argocd.argoproj.io/sync-wave: "9"
     name: 'network-operator'
     namespace: argocd
 spec:
@@ -19,12 +19,10 @@ spec:
                 deployCR: false
                 maintenance-operator-chart:
                   operator:
-                    nodeSelector:
-                      nodeGroup: system-worker
                     resources:
                       limits:
                         cpu: 500m
-                        memory: 1Gi
+                        memory: 12Gi
                       requests:
                         cpu: 10m
                         memory: 256Mi
@@ -36,17 +34,38 @@ spec:
                   deployNodeFeatureRules: true
                   enabled: false
                 nicClusterPolicy:
+                  deploymentNodeAffinity: {}
+                  deploymentTolerations:
+                  - key: CriticalAddonsOnly
+                    operator: Exists
                   enabled: true
+                  tolerations:
+                  - key: nvidia.com/gpu
+                    operator: Exists
+                  - key: CriticalAddonsOnly
+                    operator: Exists
+                node-feature-discovery:
+                  gc:
+                    tolerations:
+                    - operator: Exists
+                  master:
+                    tolerations:
+                    - operator: Exists
                 nvIpam:
                   enabled: false
+                ofedDriver:
+                  repoConfig:
+                    name: ""
+                  upgradePolicy:
+                    drain:
+                      timeoutSeconds: 300
+                    maxParallelUpgrades: 1
                 operator:
                   fullnameOverride: network-operator
-                  nodeSelector:
-                    nodeGroup: system-worker
                   resources:
                     limits:
                       cpu: "1"
-                      memory: 2Gi
+                      memory: 12Gi
                     requests:
                       cpu: 500m
                       memory: 2Gi
@@ -54,10 +73,14 @@ spec:
                   - operator: Exists
                 secondaryNetwork:
                   deploy: false
+                sriov-network-operator:
+                  operator:
+                    tolerations:
+                    - operator: Exists
                 sriovNetworkOperator:
                   enabled: false
         repoURL: https://helm.ngc.nvidia.com/nvidia
-        targetRevision: 26.4.1
+        targetRevision: 26.7.1
     syncPolicy:
         automated:
             prune: true

@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "1"
+        argocd.argoproj.io/sync-wave: "5"
     name: 'aws-ebs-csi-driver'
     namespace: argocd
 spec:
@@ -17,6 +17,7 @@ spec:
         helm:
             values: |-
                 controller:
+                  enableMetrics: true
                   nodeSelector:
                     nodeGroup: system-worker
                   replicaCount: 2
@@ -30,6 +31,8 @@ spec:
                     automountServiceAccountToken: true
                     create: true
                     name: ebs-csi-controller-sa
+                  serviceMonitor:
+                    forceEnable: true
                   tolerations:
                   - operator: Exists
                 defaultStorageClass:
@@ -42,6 +45,7 @@ spec:
                   repository: public.ecr.aws/ebs-csi-driver/aws-ebs-csi-driver
                 node:
                   enableLinux: true
+                  enableMetrics: true
                   enableWindows: false
                   resources:
                     limits:
@@ -53,6 +57,8 @@ spec:
                     automountServiceAccountToken: true
                     create: true
                     name: ebs-csi-node-sa
+                  serviceMonitor:
+                    forceEnable: true
                   tolerateAllTaints: true
                   tolerations:
                   - operator: Exists
@@ -78,7 +84,7 @@ spec:
                 storageClasses: []
                 volumeSnapshotClasses: []
         repoURL: https://kubernetes-sigs.github.io/aws-ebs-csi-driver
-        targetRevision: 2.59.0
+        targetRevision: 2.68.1
     syncPolicy:
         automated:
             prune: true

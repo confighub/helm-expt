@@ -11,7 +11,7 @@ and the entry has never run on a cluster.
 
 ## What it is
 
-Criteria `--service aks --accelerator h100 --os ubuntu --intent training --platform slurm` resolves nine overlays into 17 components,
+Criteria `--service aks --accelerator h100 --os ubuntu --intent training --platform slurm` resolves nine overlays into 18 components,
 and the Argo CD bundle renders into 20 Applications (one platform root plus one
 Application per rendered component, and some components render more than one
 Application for their own pre- or post-install step).
@@ -34,12 +34,12 @@ helm template aicr-argocd ./argocd-helm-bundle --namespace argocd \
 
 The [generation receipt](../../../examples/aicr/h100-aks-ubuntu-training-slurm/generation-receipt.yaml)
 records the exact commands, the criteria, and the release binary this entry
-was built with. That binary is AICR v1.0.0, and it was checked against a
+was built with. That binary is AICR v1.5.0, and it was checked against a
 pinned SHA-256 before it ran.
 
 ## Inputs you have to check
 
-AICR v1.0.0 refuses to write this bundle without a system node selector. The
+AICR v1.5.0 refuses to write this bundle without a system node selector. The
 entry carries `nodeGroup=system-worker` as a placeholder. It stands in for the
 label on your own cluster's system node group, and it is not a claim about any
 cluster. The
@@ -60,7 +60,7 @@ The [retained bundle](../../../examples/aicr/h100-aks-ubuntu-training-slurm/argo
 Helm chart AICR generated, byte for byte, and
 [its checksum list](../../../examples/aicr/h100-aks-ubuntu-training-slurm/argocd-helm-bundle-checksums.txt)
 names every file in it. The rendered Applications take their source from
-`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-slurm/aicr-bundle:1.0.0`,
+`oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-h100-aks-ubuntu-training-slurm/aicr-bundle:1.5.0`,
 which is the address a publication of that bundle uses.
 
 ## One digest pins this entry too

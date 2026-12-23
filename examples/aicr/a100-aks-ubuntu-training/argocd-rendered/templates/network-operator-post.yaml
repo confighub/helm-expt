@@ -4,7 +4,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
     annotations:
-        argocd.argoproj.io/sync-wave: "6"
+        argocd.argoproj.io/sync-wave: "10"
     name: 'network-operator-post'
     namespace: argocd
 spec:
@@ -16,9 +16,9 @@ spec:
         helm:
             values: |-
                 {}
-        path: 004-network-operator-post
+        path: 009-network-operator-post
         repoURL: 'oci://europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/aicr-a100-aks-ubuntu-training/aicr-bundle'
-        targetRevision: '1.0.0'
+        targetRevision: '1.5.0'
     syncPolicy:
         automated:
             prune: true

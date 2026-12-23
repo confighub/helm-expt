@@ -4,6 +4,8 @@ dynamo:
   enabled: false
 fullnameOverride: k8s-nim-operator
 nameOverride: k8s-nim-operator
+openshift:
+  enabled: true
 operator:
   admissionController:
     enabled: true

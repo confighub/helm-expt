@@ -381,6 +381,26 @@ spec:
       description: The overlays AICR resolved to produce the b200-gke-cos-training-kubeflow recipe.
       compute: { kind: number, file: examples/aicr/b200-gke-cos-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: b300-any-applications
+      description: The Argo CD Applications the b300-any entry renders.
+      compute: { kind: files, dir: examples/aicr/b300-any/argocd-rendered/templates, suffix: .yaml }
+    - id: b300-any-components
+      description: The components the retained b300-any recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/b300-any/recipe.yaml, path: deploymentOrder }
+    - id: b300-any-overlays
+      description: The overlays AICR resolved to produce the b300-any recipe.
+      compute: { kind: number, file: examples/aicr/b300-any/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: b300-mk8s-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the b300-mk8s-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/b300-mk8s-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: b300-mk8s-ubuntu-inference-dynamo-components
+      description: The components the retained b300-mk8s-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/b300-mk8s-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: b300-mk8s-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the b300-mk8s-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/b300-mk8s-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: bcm-applications
       description: The Argo CD Applications the bcm entry renders.
       compute: { kind: files, dir: examples/aicr/bcm/argocd-rendered/templates, suffix: .yaml }
@@ -410,6 +430,16 @@ spec:
     - id: bcm-training-overlays
       description: The overlays AICR resolved to produce the bcm-training recipe.
       compute: { kind: number, file: examples/aicr/bcm-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: cks-applications
+      description: The Argo CD Applications the cks entry renders.
+      compute: { kind: files, dir: examples/aicr/cks/argocd-rendered/templates, suffix: .yaml }
+    - id: cks-components
+      description: The components the retained cks recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/cks/recipe.yaml, path: deploymentOrder }
+    - id: cks-overlays
+      description: The overlays AICR resolved to produce the cks recipe.
+      compute: { kind: number, file: examples/aicr/cks/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: eks-applications
       description: The Argo CD Applications the eks entry renders.
@@ -451,6 +481,46 @@ spec:
       description: The overlays AICR resolved to produce the eks-ubuntu recipe.
       compute: { kind: number, file: examples/aicr/eks-ubuntu/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: gb10-nvke-ubuntu-inference-applications
+      description: The Argo CD Applications the gb10-nvke-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb10-nvke-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb10-nvke-ubuntu-inference-components
+      description: The components the retained gb10-nvke-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb10-nvke-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb10-nvke-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the gb10-nvke-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb10-nvke-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb10-nvke-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the gb10-nvke-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/gb10-nvke-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: gb10-nvke-ubuntu-inference-dynamo-components
+      description: The components the retained gb10-nvke-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb10-nvke-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: gb10-nvke-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the gb10-nvke-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/gb10-nvke-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb10-nvke-ubuntu-training-applications
+      description: The Argo CD Applications the gb10-nvke-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb10-nvke-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb10-nvke-ubuntu-training-components
+      description: The components the retained gb10-nvke-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb10-nvke-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: gb10-nvke-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the gb10-nvke-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/gb10-nvke-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb10-nvke-ubuntu-training-kubeflow-applications
+      description: The Argo CD Applications the gb10-nvke-ubuntu-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/gb10-nvke-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: gb10-nvke-ubuntu-training-kubeflow-components
+      description: The components the retained gb10-nvke-ubuntu-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb10-nvke-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: gb10-nvke-ubuntu-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the gb10-nvke-ubuntu-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/gb10-nvke-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: gb200-any-applications
       description: The Argo CD Applications the gb200-any entry renders.
       compute: { kind: files, dir: examples/aicr/gb200-any/argocd-rendered/templates, suffix: .yaml }
@@ -460,6 +530,16 @@ spec:
     - id: gb200-any-overlays
       description: The overlays AICR resolved to produce the gb200-any recipe.
       compute: { kind: number, file: examples/aicr/gb200-any/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb200-eks-amazonlinux-inference-applications
+      description: The Argo CD Applications the gb200-eks-amazonlinux-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb200-eks-amazonlinux-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb200-eks-amazonlinux-inference-components
+      description: The components the retained gb200-eks-amazonlinux-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb200-eks-amazonlinux-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb200-eks-amazonlinux-inference-overlays
+      description: The overlays AICR resolved to produce the gb200-eks-amazonlinux-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb200-eks-amazonlinux-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: gb200-eks-inference-applications
       description: The Argo CD Applications the gb200-eks-inference entry renders.
@@ -581,6 +661,46 @@ spec:
       description: The overlays AICR resolved to produce the gb200-gke-cos-training-slurm recipe.
       compute: { kind: number, file: examples/aicr/gb200-gke-cos-training-slurm/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: gb200-nvke-ubuntu-inference-applications
+      description: The Argo CD Applications the gb200-nvke-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb200-nvke-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb200-nvke-ubuntu-inference-components
+      description: The components the retained gb200-nvke-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb200-nvke-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb200-nvke-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the gb200-nvke-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb200-nvke-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb200-nvke-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the gb200-nvke-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/gb200-nvke-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: gb200-nvke-ubuntu-inference-dynamo-components
+      description: The components the retained gb200-nvke-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb200-nvke-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: gb200-nvke-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the gb200-nvke-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/gb200-nvke-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb200-nvke-ubuntu-training-applications
+      description: The Argo CD Applications the gb200-nvke-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb200-nvke-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb200-nvke-ubuntu-training-components
+      description: The components the retained gb200-nvke-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb200-nvke-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: gb200-nvke-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the gb200-nvke-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/gb200-nvke-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb200-nvke-ubuntu-training-kubeflow-applications
+      description: The Argo CD Applications the gb200-nvke-ubuntu-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/gb200-nvke-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: gb200-nvke-ubuntu-training-kubeflow-components
+      description: The components the retained gb200-nvke-ubuntu-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb200-nvke-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: gb200-nvke-ubuntu-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the gb200-nvke-ubuntu-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/gb200-nvke-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: gb200-oke-inference-applications
       description: The Argo CD Applications the gb200-oke-inference entry renders.
       compute: { kind: files, dir: examples/aicr/gb200-oke-inference/argocd-rendered/templates, suffix: .yaml }
@@ -650,6 +770,16 @@ spec:
     - id: gb300-any-overlays
       description: The overlays AICR resolved to produce the gb300-any recipe.
       compute: { kind: number, file: examples/aicr/gb300-any/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-eks-amazonlinux-inference-applications
+      description: The Argo CD Applications the gb300-eks-amazonlinux-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-eks-amazonlinux-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-eks-amazonlinux-inference-components
+      description: The components the retained gb300-eks-amazonlinux-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-eks-amazonlinux-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb300-eks-amazonlinux-inference-overlays
+      description: The overlays AICR resolved to produce the gb300-eks-amazonlinux-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb300-eks-amazonlinux-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: gb300-eks-inference-applications
       description: The Argo CD Applications the gb300-eks-inference entry renders.
@@ -730,6 +860,106 @@ spec:
     - id: gb300-generic-ubuntu-training-overlays
       description: The overlays AICR resolved to produce the gb300-generic-ubuntu-training recipe.
       compute: { kind: number, file: examples/aicr/gb300-generic-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-gke-cos-inference-applications
+      description: The Argo CD Applications the gb300-gke-cos-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-gke-cos-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-gke-cos-inference-components
+      description: The components the retained gb300-gke-cos-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-gke-cos-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb300-gke-cos-inference-overlays
+      description: The overlays AICR resolved to produce the gb300-gke-cos-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb300-gke-cos-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-gke-cos-inference-dynamo-applications
+      description: The Argo CD Applications the gb300-gke-cos-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-gke-cos-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-gke-cos-inference-dynamo-components
+      description: The components the retained gb300-gke-cos-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-gke-cos-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: gb300-gke-cos-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the gb300-gke-cos-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/gb300-gke-cos-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-gke-cos-training-applications
+      description: The Argo CD Applications the gb300-gke-cos-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-gke-cos-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-gke-cos-training-components
+      description: The components the retained gb300-gke-cos-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-gke-cos-training/recipe.yaml, path: deploymentOrder }
+    - id: gb300-gke-cos-training-overlays
+      description: The overlays AICR resolved to produce the gb300-gke-cos-training recipe.
+      compute: { kind: number, file: examples/aicr/gb300-gke-cos-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-gke-cos-training-kubeflow-applications
+      description: The Argo CD Applications the gb300-gke-cos-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-gke-cos-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-gke-cos-training-kubeflow-components
+      description: The components the retained gb300-gke-cos-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-gke-cos-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: gb300-gke-cos-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the gb300-gke-cos-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/gb300-gke-cos-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-mistral-ubuntu-training-applications
+      description: The Argo CD Applications the gb300-mistral-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-mistral-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-mistral-ubuntu-training-components
+      description: The components the retained gb300-mistral-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-mistral-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: gb300-mistral-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the gb300-mistral-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/gb300-mistral-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-nvke-ubuntu-inference-applications
+      description: The Argo CD Applications the gb300-nvke-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-nvke-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-nvke-ubuntu-inference-components
+      description: The components the retained gb300-nvke-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-nvke-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: gb300-nvke-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the gb300-nvke-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/gb300-nvke-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-nvke-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the gb300-nvke-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-nvke-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-nvke-ubuntu-inference-dynamo-components
+      description: The components the retained gb300-nvke-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-nvke-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: gb300-nvke-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the gb300-nvke-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/gb300-nvke-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-nvke-ubuntu-training-applications
+      description: The Argo CD Applications the gb300-nvke-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-nvke-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-nvke-ubuntu-training-components
+      description: The components the retained gb300-nvke-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-nvke-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: gb300-nvke-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the gb300-nvke-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/gb300-nvke-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-nvke-ubuntu-training-kubeflow-applications
+      description: The Argo CD Applications the gb300-nvke-ubuntu-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-nvke-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-nvke-ubuntu-training-kubeflow-components
+      description: The components the retained gb300-nvke-ubuntu-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-nvke-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: gb300-nvke-ubuntu-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the gb300-nvke-ubuntu-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/gb300-nvke-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: gb300-oke-ubuntu-training-applications
+      description: The Argo CD Applications the gb300-oke-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/gb300-oke-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: gb300-oke-ubuntu-training-components
+      description: The components the retained gb300-oke-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/gb300-oke-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: gb300-oke-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the gb300-oke-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/gb300-oke-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: gke-cos-applications
       description: The Argo CD Applications the gke-cos entry renders.
@@ -871,6 +1101,36 @@ spec:
       description: The overlays AICR resolved to produce the h100-bcm-ubuntu-training-kubeflow recipe.
       compute: { kind: number, file: examples/aicr/h100-bcm-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: h100-cks-ubuntu-training-applications
+      description: The Argo CD Applications the h100-cks-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-cks-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-cks-ubuntu-training-components
+      description: The components the retained h100-cks-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-cks-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: h100-cks-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the h100-cks-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/h100-cks-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: h100-eks-amazonlinux-inference-applications
+      description: The Argo CD Applications the h100-eks-amazonlinux-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-eks-amazonlinux-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-eks-amazonlinux-inference-components
+      description: The components the retained h100-eks-amazonlinux-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-eks-amazonlinux-inference/recipe.yaml, path: deploymentOrder }
+    - id: h100-eks-amazonlinux-inference-overlays
+      description: The overlays AICR resolved to produce the h100-eks-amazonlinux-inference recipe.
+      compute: { kind: number, file: examples/aicr/h100-eks-amazonlinux-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: h100-eks-amazonlinux-inference-dynamo-applications
+      description: The Argo CD Applications the h100-eks-amazonlinux-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-eks-amazonlinux-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-eks-amazonlinux-inference-dynamo-components
+      description: The components the retained h100-eks-amazonlinux-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-eks-amazonlinux-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: h100-eks-amazonlinux-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the h100-eks-amazonlinux-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/h100-eks-amazonlinux-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: h100-eks-inference-applications
       description: The Argo CD Applications the h100-eks-inference entry renders.
       compute: { kind: files, dir: examples/aicr/h100-eks-inference/argocd-rendered/templates, suffix: .yaml }
@@ -941,6 +1201,16 @@ spec:
       description: The overlays AICR resolved to produce the h100-eks-ubuntu-training-kubeflow recipe.
       compute: { kind: number, file: examples/aicr/h100-eks-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: h100-eks-ubuntu-training-kueue-applications
+      description: The Argo CD Applications the h100-eks-ubuntu-training-kueue entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-eks-ubuntu-training-kueue/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-eks-ubuntu-training-kueue-components
+      description: The components the retained h100-eks-ubuntu-training-kueue recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-eks-ubuntu-training-kueue/recipe.yaml, path: deploymentOrder }
+    - id: h100-eks-ubuntu-training-kueue-overlays
+      description: The overlays AICR resolved to produce the h100-eks-ubuntu-training-kueue recipe.
+      compute: { kind: number, file: examples/aicr/h100-eks-ubuntu-training-kueue/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: h100-eks-ubuntu-training-slurm-applications
       description: The Argo CD Applications the h100-eks-ubuntu-training-slurm entry renders.
       compute: { kind: files, dir: examples/aicr/h100-eks-ubuntu-training-slurm/argocd-rendered/templates, suffix: .yaml }
@@ -980,6 +1250,16 @@ spec:
     - id: h100-gke-cos-training-overlays
       description: The overlays AICR resolved to produce the h100-gke-cos-training recipe.
       compute: { kind: number, file: examples/aicr/h100-gke-cos-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: h100-gke-cos-training-kueue-applications
+      description: The Argo CD Applications the h100-gke-cos-training-kueue entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-gke-cos-training-kueue/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-gke-cos-training-kueue-components
+      description: The components the retained h100-gke-cos-training-kueue recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-gke-cos-training-kueue/recipe.yaml, path: deploymentOrder }
+    - id: h100-gke-cos-training-kueue-overlays
+      description: The overlays AICR resolved to produce the h100-gke-cos-training-kueue recipe.
+      compute: { kind: number, file: examples/aicr/h100-gke-cos-training-kueue/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: h100-gke-cos-training-slurm-applications
       description: The Argo CD Applications the h100-gke-cos-training-slurm entry renders.
@@ -1030,6 +1310,16 @@ spec:
     - id: h100-kind-training-kubeflow-overlays
       description: The overlays AICR resolved to produce the h100-kind-training-kubeflow recipe.
       compute: { kind: number, file: examples/aicr/h100-kind-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: h100-kind-training-kueue-applications
+      description: The Argo CD Applications the h100-kind-training-kueue entry renders.
+      compute: { kind: files, dir: examples/aicr/h100-kind-training-kueue/argocd-rendered/templates, suffix: .yaml }
+    - id: h100-kind-training-kueue-components
+      description: The components the retained h100-kind-training-kueue recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/h100-kind-training-kueue/recipe.yaml, path: deploymentOrder }
+    - id: h100-kind-training-kueue-overlays
+      description: The overlays AICR resolved to produce the h100-kind-training-kueue recipe.
+      compute: { kind: number, file: examples/aicr/h100-kind-training-kueue/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: h100-kind-training-slurm-applications
       description: The Argo CD Applications the h100-kind-training-slurm entry renders.
@@ -1131,6 +1421,36 @@ spec:
       description: The overlays AICR resolved to produce the kind-inference recipe.
       compute: { kind: number, file: examples/aicr/kind-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: l4-any-applications
+      description: The Argo CD Applications the l4-any entry renders.
+      compute: { kind: files, dir: examples/aicr/l4-any/argocd-rendered/templates, suffix: .yaml }
+    - id: l4-any-components
+      description: The components the retained l4-any recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/l4-any/recipe.yaml, path: deploymentOrder }
+    - id: l4-any-overlays
+      description: The overlays AICR resolved to produce the l4-any recipe.
+      compute: { kind: number, file: examples/aicr/l4-any/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: l4-eks-inference-applications
+      description: The Argo CD Applications the l4-eks-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/l4-eks-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: l4-eks-inference-components
+      description: The components the retained l4-eks-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/l4-eks-inference/recipe.yaml, path: deploymentOrder }
+    - id: l4-eks-inference-overlays
+      description: The overlays AICR resolved to produce the l4-eks-inference recipe.
+      compute: { kind: number, file: examples/aicr/l4-eks-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: l4-eks-ubuntu-inference-applications
+      description: The Argo CD Applications the l4-eks-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/l4-eks-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: l4-eks-ubuntu-inference-components
+      description: The components the retained l4-eks-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/l4-eks-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: l4-eks-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the l4-eks-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/l4-eks-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: l40-any-applications
       description: The Argo CD Applications the l40-any entry renders.
       compute: { kind: files, dir: examples/aicr/l40-any/argocd-rendered/templates, suffix: .yaml }
@@ -1211,6 +1531,36 @@ spec:
       description: The overlays AICR resolved to produce the lke-training recipe.
       compute: { kind: number, file: examples/aicr/lke-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: mk8s-applications
+      description: The Argo CD Applications the mk8s entry renders.
+      compute: { kind: files, dir: examples/aicr/mk8s/argocd-rendered/templates, suffix: .yaml }
+    - id: mk8s-components
+      description: The components the retained mk8s recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/mk8s/recipe.yaml, path: deploymentOrder }
+    - id: mk8s-overlays
+      description: The overlays AICR resolved to produce the mk8s recipe.
+      compute: { kind: number, file: examples/aicr/mk8s/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: mk8s-inference-applications
+      description: The Argo CD Applications the mk8s-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/mk8s-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: mk8s-inference-components
+      description: The components the retained mk8s-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/mk8s-inference/recipe.yaml, path: deploymentOrder }
+    - id: mk8s-inference-overlays
+      description: The overlays AICR resolved to produce the mk8s-inference recipe.
+      compute: { kind: number, file: examples/aicr/mk8s-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: nvke-applications
+      description: The Argo CD Applications the nvke entry renders.
+      compute: { kind: files, dir: examples/aicr/nvke/argocd-rendered/templates, suffix: .yaml }
+    - id: nvke-components
+      description: The components the retained nvke recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/nvke/recipe.yaml, path: deploymentOrder }
+    - id: nvke-overlays
+      description: The overlays AICR resolved to produce the nvke recipe.
+      compute: { kind: number, file: examples/aicr/nvke/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: ocp-applications
       description: The Argo CD Applications the ocp entry renders.
       compute: { kind: files, dir: examples/aicr/ocp/argocd-rendered/templates, suffix: .yaml }
@@ -1251,36 +1601,6 @@ spec:
       description: The overlays AICR resolved to produce the ocp-training recipe.
       compute: { kind: number, file: examples/aicr/ocp-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
-    - id: oke-ol-applications
-      description: The Argo CD Applications the oke-ol entry renders.
-      compute: { kind: files, dir: examples/aicr/oke-ol/argocd-rendered/templates, suffix: .yaml }
-    - id: oke-ol-components
-      description: The components the retained oke-ol recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/oke-ol/recipe.yaml, path: deploymentOrder }
-    - id: oke-ol-overlays
-      description: The overlays AICR resolved to produce the oke-ol recipe.
-      compute: { kind: number, file: examples/aicr/oke-ol/generation-receipt.yaml, path: spec.result.overlaysResolved }
-
-    - id: oke-ol-inference-applications
-      description: The Argo CD Applications the oke-ol-inference entry renders.
-      compute: { kind: files, dir: examples/aicr/oke-ol-inference/argocd-rendered/templates, suffix: .yaml }
-    - id: oke-ol-inference-components
-      description: The components the retained oke-ol-inference recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/oke-ol-inference/recipe.yaml, path: deploymentOrder }
-    - id: oke-ol-inference-overlays
-      description: The overlays AICR resolved to produce the oke-ol-inference recipe.
-      compute: { kind: number, file: examples/aicr/oke-ol-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
-
-    - id: oke-ol-training-applications
-      description: The Argo CD Applications the oke-ol-training entry renders.
-      compute: { kind: files, dir: examples/aicr/oke-ol-training/argocd-rendered/templates, suffix: .yaml }
-    - id: oke-ol-training-components
-      description: The components the retained oke-ol-training recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/oke-ol-training/recipe.yaml, path: deploymentOrder }
-    - id: oke-ol-training-overlays
-      description: The overlays AICR resolved to produce the oke-ol-training recipe.
-      compute: { kind: number, file: examples/aicr/oke-ol-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
-
     - id: rke2-applications
       description: The Argo CD Applications the rke2 entry renders.
       compute: { kind: files, dir: examples/aicr/rke2/argocd-rendered/templates, suffix: .yaml }
@@ -1301,6 +1621,16 @@ spec:
       description: The overlays AICR resolved to produce the rke2-inference recipe.
       compute: { kind: number, file: examples/aicr/rke2-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
+    - id: rke2-sles-applications
+      description: The Argo CD Applications the rke2-sles entry renders.
+      compute: { kind: files, dir: examples/aicr/rke2-sles/argocd-rendered/templates, suffix: .yaml }
+    - id: rke2-sles-components
+      description: The components the retained rke2-sles recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/rke2-sles/recipe.yaml, path: deploymentOrder }
+    - id: rke2-sles-overlays
+      description: The overlays AICR resolved to produce the rke2-sles recipe.
+      compute: { kind: number, file: examples/aicr/rke2-sles/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
     - id: rke2-training-applications
       description: The Argo CD Applications the rke2-training entry renders.
       compute: { kind: files, dir: examples/aicr/rke2-training/argocd-rendered/templates, suffix: .yaml }
@@ -1320,6 +1650,26 @@ spec:
     - id: rtx-pro-6000-any-overlays
       description: The overlays AICR resolved to produce the rtx-pro-6000-any recipe.
       compute: { kind: number, file: examples/aicr/rtx-pro-6000-any/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: rtx-pro-6000-cks-ubuntu-training-applications
+      description: The Argo CD Applications the rtx-pro-6000-cks-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/rtx-pro-6000-cks-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: rtx-pro-6000-cks-ubuntu-training-components
+      description: The components the retained rtx-pro-6000-cks-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/rtx-pro-6000-cks-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: rtx-pro-6000-cks-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the rtx-pro-6000-cks-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/rtx-pro-6000-cks-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: rtx-pro-6000-eks-amazonlinux-inference-applications
+      description: The Argo CD Applications the rtx-pro-6000-eks-amazonlinux-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: rtx-pro-6000-eks-amazonlinux-inference-components
+      description: The components the retained rtx-pro-6000-eks-amazonlinux-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/recipe.yaml, path: deploymentOrder }
+    - id: rtx-pro-6000-eks-amazonlinux-inference-overlays
+      description: The overlays AICR resolved to produce the rtx-pro-6000-eks-amazonlinux-inference recipe.
+      compute: { kind: number, file: examples/aicr/rtx-pro-6000-eks-amazonlinux-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
     - id: rtx-pro-6000-eks-inference-applications
       description: The Argo CD Applications the rtx-pro-6000-eks-inference entry renders.
@@ -1441,45 +1791,85 @@ spec:
       description: The overlays AICR resolved to produce the rtx-pro-6000-lke-ubuntu-training-kubeflow recipe.
       compute: { kind: number, file: examples/aicr/rtx-pro-6000-lke-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
-    - id: vr200-rke2-ubuntu-inference-applications
-      description: The Argo CD Applications the vr200-rke2-ubuntu-inference entry renders.
-      compute: { kind: files, dir: examples/aicr/vr200-rke2-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
-    - id: vr200-rke2-ubuntu-inference-components
-      description: The components the retained vr200-rke2-ubuntu-inference recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/vr200-rke2-ubuntu-inference/recipe.yaml, path: deploymentOrder }
-    - id: vr200-rke2-ubuntu-inference-overlays
-      description: The overlays AICR resolved to produce the vr200-rke2-ubuntu-inference recipe.
-      compute: { kind: number, file: examples/aicr/vr200-rke2-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-nvke-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-components
+      description: The components the retained vera-rubin-nvl72-nvke-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-nvke-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
-    - id: vr200-rke2-ubuntu-inference-dynamo-applications
-      description: The Argo CD Applications the vr200-rke2-ubuntu-inference-dynamo entry renders.
-      compute: { kind: files, dir: examples/aicr/vr200-rke2-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
-    - id: vr200-rke2-ubuntu-inference-dynamo-components
-      description: The components the retained vr200-rke2-ubuntu-inference-dynamo recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/vr200-rke2-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
-    - id: vr200-rke2-ubuntu-inference-dynamo-overlays
-      description: The overlays AICR resolved to produce the vr200-rke2-ubuntu-inference-dynamo recipe.
-      compute: { kind: number, file: examples/aicr/vr200-rke2-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-nvke-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-components
+      description: The components the retained vera-rubin-nvl72-nvke-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-nvke-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
-    - id: vr200-rke2-ubuntu-training-applications
-      description: The Argo CD Applications the vr200-rke2-ubuntu-training entry renders.
-      compute: { kind: files, dir: examples/aicr/vr200-rke2-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
-    - id: vr200-rke2-ubuntu-training-components
-      description: The components the retained vr200-rke2-ubuntu-training recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/vr200-rke2-ubuntu-training/recipe.yaml, path: deploymentOrder }
-    - id: vr200-rke2-ubuntu-training-overlays
-      description: The overlays AICR resolved to produce the vr200-rke2-ubuntu-training recipe.
-      compute: { kind: number, file: examples/aicr/vr200-rke2-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-nvke-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-components
+      description: The components the retained vera-rubin-nvl72-nvke-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-nvke-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
-    - id: vr200-rke2-ubuntu-training-kubeflow-applications
-      description: The Argo CD Applications the vr200-rke2-ubuntu-training-kubeflow entry renders.
-      compute: { kind: files, dir: examples/aicr/vr200-rke2-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
-    - id: vr200-rke2-ubuntu-training-kubeflow-components
-      description: The components the retained vr200-rke2-ubuntu-training-kubeflow recipe declares an order for.
-      compute: { kind: listLength, file: examples/aicr/vr200-rke2-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
-    - id: vr200-rke2-ubuntu-training-kubeflow-overlays
-      description: The overlays AICR resolved to produce the vr200-rke2-ubuntu-training-kubeflow recipe.
-      compute: { kind: number, file: examples/aicr/vr200-rke2-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-nvke-ubuntu-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-components
+      description: The components the retained vera-rubin-nvl72-nvke-ubuntu-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-nvke-ubuntu-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-nvke-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-rke2-ubuntu-inference entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-components
+      description: The components the retained vera-rubin-nvl72-rke2-ubuntu-inference recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-rke2-ubuntu-inference recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-rke2-ubuntu-inference-dynamo entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components
+      description: The components the retained vera-rubin-nvl72-rke2-ubuntu-inference-dynamo recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-rke2-ubuntu-inference-dynamo recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-rke2-ubuntu-training entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-components
+      description: The components the retained vera-rubin-nvl72-rke2-ubuntu-training recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-rke2-ubuntu-training recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training/generation-receipt.yaml, path: spec.result.overlaysResolved }
+
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-applications
+      description: The Argo CD Applications the vera-rubin-nvl72-rke2-ubuntu-training-kubeflow entry renders.
+      compute: { kind: files, dir: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training-kubeflow/argocd-rendered/templates, suffix: .yaml }
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-components
+      description: The components the retained vera-rubin-nvl72-rke2-ubuntu-training-kubeflow recipe declares an order for.
+      compute: { kind: listLength, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training-kubeflow/recipe.yaml, path: deploymentOrder }
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-overlays
+      description: The overlays AICR resolved to produce the vera-rubin-nvl72-rke2-ubuntu-training-kubeflow recipe.
+      compute: { kind: number, file: examples/aicr/vera-rubin-nvl72-rke2-ubuntu-training-kubeflow/generation-receipt.yaml, path: spec.result.overlaysResolved }
 
   claims:
     - id: training-renders-seventeen
@@ -1641,7 +2031,7 @@ spec:
     - id: a100-aks-training-declares-components
       quantity: a100-aks-training-components
       page: a100-aks-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: a100-aks-training-resolves-overlays
       quantity: a100-aks-training-overlays
       page: a100-aks-training.md
@@ -1653,7 +2043,7 @@ spec:
     - id: a100-aks-ubuntu-training-declares-components
       quantity: a100-aks-ubuntu-training-components
       page: a100-aks-ubuntu-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: a100-aks-ubuntu-training-resolves-overlays
       quantity: a100-aks-ubuntu-training-overlays
       page: a100-aks-ubuntu-training.md
@@ -1665,7 +2055,7 @@ spec:
     - id: a100-aks-ubuntu-training-kubeflow-declares-components
       quantity: a100-aks-ubuntu-training-kubeflow-components
       page: a100-aks-ubuntu-training-kubeflow.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: a100-aks-ubuntu-training-kubeflow-resolves-overlays
       quantity: a100-aks-ubuntu-training-kubeflow-overlays
       page: a100-aks-ubuntu-training-kubeflow.md
@@ -1673,11 +2063,11 @@ spec:
     - id: a100-any-renders-applications
       quantity: a100-any-applications
       page: a100-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: a100-any-declares-components
       quantity: a100-any-components
       page: a100-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: a100-any-resolves-overlays
       quantity: a100-any-overlays
       page: a100-any.md
@@ -1685,11 +2075,11 @@ spec:
     - id: a100-eks-training-renders-applications
       quantity: a100-eks-training-applications
       page: a100-eks-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: a100-eks-training-declares-components
       quantity: a100-eks-training-components
       page: a100-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: a100-eks-training-resolves-overlays
       quantity: a100-eks-training-overlays
       page: a100-eks-training.md
@@ -1697,11 +2087,11 @@ spec:
     - id: a100-eks-ubuntu-training-renders-applications
       quantity: a100-eks-ubuntu-training-applications
       page: a100-eks-ubuntu-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: a100-eks-ubuntu-training-declares-components
       quantity: a100-eks-ubuntu-training-components
       page: a100-eks-ubuntu-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: a100-eks-ubuntu-training-resolves-overlays
       quantity: a100-eks-ubuntu-training-overlays
       page: a100-eks-ubuntu-training.md
@@ -1709,11 +2099,11 @@ spec:
     - id: a100-eks-ubuntu-training-kubeflow-renders-applications
       quantity: a100-eks-ubuntu-training-kubeflow-applications
       page: a100-eks-ubuntu-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: a100-eks-ubuntu-training-kubeflow-declares-components
       quantity: a100-eks-ubuntu-training-kubeflow-components
       page: a100-eks-ubuntu-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: a100-eks-ubuntu-training-kubeflow-resolves-overlays
       quantity: a100-eks-ubuntu-training-kubeflow-overlays
       page: a100-eks-ubuntu-training-kubeflow.md
@@ -1721,11 +2111,11 @@ spec:
     - id: a100-gke-cos-training-renders-applications
       quantity: a100-gke-cos-training-applications
       page: a100-gke-cos-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: a100-gke-cos-training-declares-components
       quantity: a100-gke-cos-training-components
       page: a100-gke-cos-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: a100-gke-cos-training-resolves-overlays
       quantity: a100-gke-cos-training-overlays
       page: a100-gke-cos-training.md
@@ -1733,11 +2123,11 @@ spec:
     - id: a100-gke-cos-training-kubeflow-renders-applications
       quantity: a100-gke-cos-training-kubeflow-applications
       page: a100-gke-cos-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: a100-gke-cos-training-kubeflow-declares-components
       quantity: a100-gke-cos-training-kubeflow-components
       page: a100-gke-cos-training-kubeflow.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: a100-gke-cos-training-kubeflow-resolves-overlays
       quantity: a100-gke-cos-training-kubeflow-overlays
       page: a100-gke-cos-training-kubeflow.md
@@ -1745,11 +2135,11 @@ spec:
     - id: a100-oke-training-renders-applications
       quantity: a100-oke-training-applications
       page: a100-oke-training.md
-      phrases: ["12 Applications"]
+      phrases: ["14 Applications"]
     - id: a100-oke-training-declares-components
       quantity: a100-oke-training-components
       page: a100-oke-training.md
-      phrases: ["12 components"]
+      phrases: ["14 components"]
     - id: a100-oke-training-resolves-overlays
       quantity: a100-oke-training-overlays
       page: a100-oke-training.md
@@ -1757,11 +2147,11 @@ spec:
     - id: a100-oke-ubuntu-training-renders-applications
       quantity: a100-oke-ubuntu-training-applications
       page: a100-oke-ubuntu-training.md
-      phrases: ["12 Applications"]
+      phrases: ["14 Applications"]
     - id: a100-oke-ubuntu-training-declares-components
       quantity: a100-oke-ubuntu-training-components
       page: a100-oke-ubuntu-training.md
-      phrases: ["12 components"]
+      phrases: ["14 components"]
     - id: a100-oke-ubuntu-training-resolves-overlays
       quantity: a100-oke-ubuntu-training-overlays
       page: a100-oke-ubuntu-training.md
@@ -1769,11 +2159,11 @@ spec:
     - id: a100-oke-ubuntu-training-kubeflow-renders-applications
       quantity: a100-oke-ubuntu-training-kubeflow-applications
       page: a100-oke-ubuntu-training-kubeflow.md
-      phrases: ["14 Applications"]
+      phrases: ["16 Applications"]
     - id: a100-oke-ubuntu-training-kubeflow-declares-components
       quantity: a100-oke-ubuntu-training-kubeflow-components
       page: a100-oke-ubuntu-training-kubeflow.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: a100-oke-ubuntu-training-kubeflow-resolves-overlays
       quantity: a100-oke-ubuntu-training-kubeflow-overlays
       page: a100-oke-ubuntu-training-kubeflow.md
@@ -1781,11 +2171,11 @@ spec:
     - id: aks-renders-applications
       quantity: aks-applications
       page: aks.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: aks-declares-components
       quantity: aks-components
       page: aks.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: aks-resolves-overlays
       quantity: aks-overlays
       page: aks.md
@@ -1793,11 +2183,11 @@ spec:
     - id: aks-inference-renders-applications
       quantity: aks-inference-applications
       page: aks-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: aks-inference-declares-components
       quantity: aks-inference-components
       page: aks-inference.md
-      phrases: ["15 components"]
+      phrases: ["17 components"]
     - id: aks-inference-resolves-overlays
       quantity: aks-inference-overlays
       page: aks-inference.md
@@ -1805,11 +2195,11 @@ spec:
     - id: aks-training-renders-applications
       quantity: aks-training-applications
       page: aks-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: aks-training-declares-components
       quantity: aks-training-components
       page: aks-training.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: aks-training-resolves-overlays
       quantity: aks-training-overlays
       page: aks-training.md
@@ -1817,11 +2207,11 @@ spec:
     - id: aks-ubuntu-renders-applications
       quantity: aks-ubuntu-applications
       page: aks-ubuntu.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: aks-ubuntu-declares-components
       quantity: aks-ubuntu-components
       page: aks-ubuntu.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: aks-ubuntu-resolves-overlays
       quantity: aks-ubuntu-overlays
       page: aks-ubuntu.md
@@ -1829,11 +2219,11 @@ spec:
     - id: b200-any-renders-applications
       quantity: b200-any-applications
       page: b200-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: b200-any-declares-components
       quantity: b200-any-components
       page: b200-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: b200-any-resolves-overlays
       quantity: b200-any-overlays
       page: b200-any.md
@@ -1841,11 +2231,11 @@ spec:
     - id: b200-gke-cos-inference-renders-applications
       quantity: b200-gke-cos-inference-applications
       page: b200-gke-cos-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: b200-gke-cos-inference-declares-components
       quantity: b200-gke-cos-inference-components
       page: b200-gke-cos-inference.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: b200-gke-cos-inference-resolves-overlays
       quantity: b200-gke-cos-inference-overlays
       page: b200-gke-cos-inference.md
@@ -1853,11 +2243,11 @@ spec:
     - id: b200-gke-cos-inference-dynamo-renders-applications
       quantity: b200-gke-cos-inference-dynamo-applications
       page: b200-gke-cos-inference-dynamo.md
-      phrases: ["21 Applications"]
+      phrases: ["22 Applications"]
     - id: b200-gke-cos-inference-dynamo-declares-components
       quantity: b200-gke-cos-inference-dynamo-components
       page: b200-gke-cos-inference-dynamo.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: b200-gke-cos-inference-dynamo-resolves-overlays
       quantity: b200-gke-cos-inference-dynamo-overlays
       page: b200-gke-cos-inference-dynamo.md
@@ -1865,11 +2255,11 @@ spec:
     - id: b200-gke-cos-training-renders-applications
       quantity: b200-gke-cos-training-applications
       page: b200-gke-cos-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: b200-gke-cos-training-declares-components
       quantity: b200-gke-cos-training-components
       page: b200-gke-cos-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: b200-gke-cos-training-resolves-overlays
       quantity: b200-gke-cos-training-overlays
       page: b200-gke-cos-training.md
@@ -1877,23 +2267,47 @@ spec:
     - id: b200-gke-cos-training-kubeflow-renders-applications
       quantity: b200-gke-cos-training-kubeflow-applications
       page: b200-gke-cos-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: b200-gke-cos-training-kubeflow-declares-components
       quantity: b200-gke-cos-training-kubeflow-components
       page: b200-gke-cos-training-kubeflow.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: b200-gke-cos-training-kubeflow-resolves-overlays
       quantity: b200-gke-cos-training-kubeflow-overlays
       page: b200-gke-cos-training-kubeflow.md
       phrases: ["seven overlays"]
+    - id: b300-any-renders-applications
+      quantity: b300-any-applications
+      page: b300-any.md
+      phrases: ["13 Applications"]
+    - id: b300-any-declares-components
+      quantity: b300-any-components
+      page: b300-any.md
+      phrases: ["13 components"]
+    - id: b300-any-resolves-overlays
+      quantity: b300-any-overlays
+      page: b300-any.md
+      phrases: ["three overlays"]
+    - id: b300-mk8s-ubuntu-inference-dynamo-renders-applications
+      quantity: b300-mk8s-ubuntu-inference-dynamo-applications
+      page: b300-mk8s-ubuntu-inference-dynamo.md
+      phrases: ["9 Applications"]
+    - id: b300-mk8s-ubuntu-inference-dynamo-declares-components
+      quantity: b300-mk8s-ubuntu-inference-dynamo-components
+      page: b300-mk8s-ubuntu-inference-dynamo.md
+      phrases: ["7 components"]
+    - id: b300-mk8s-ubuntu-inference-dynamo-resolves-overlays
+      quantity: b300-mk8s-ubuntu-inference-dynamo-overlays
+      page: b300-mk8s-ubuntu-inference-dynamo.md
+      phrases: ["six overlays"]
     - id: bcm-renders-applications
       quantity: bcm-applications
       page: bcm.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: bcm-declares-components
       quantity: bcm-components
       page: bcm.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: bcm-resolves-overlays
       quantity: bcm-overlays
       page: bcm.md
@@ -1901,11 +2315,11 @@ spec:
     - id: bcm-inference-renders-applications
       quantity: bcm-inference-applications
       page: bcm-inference.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: bcm-inference-declares-components
       quantity: bcm-inference-components
       page: bcm-inference.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: bcm-inference-resolves-overlays
       quantity: bcm-inference-overlays
       page: bcm-inference.md
@@ -1913,23 +2327,35 @@ spec:
     - id: bcm-training-renders-applications
       quantity: bcm-training-applications
       page: bcm-training.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: bcm-training-declares-components
       quantity: bcm-training-components
       page: bcm-training.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: bcm-training-resolves-overlays
       quantity: bcm-training-overlays
       page: bcm-training.md
       phrases: ["four overlays"]
+    - id: cks-renders-applications
+      quantity: cks-applications
+      page: cks.md
+      phrases: ["8 Applications"]
+    - id: cks-declares-components
+      quantity: cks-components
+      page: cks.md
+      phrases: ["7 components"]
+    - id: cks-resolves-overlays
+      quantity: cks-overlays
+      page: cks.md
+      phrases: ["three overlays"]
     - id: eks-renders-applications
       quantity: eks-applications
       page: eks.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: eks-declares-components
       quantity: eks-components
       page: eks.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: eks-resolves-overlays
       quantity: eks-overlays
       page: eks.md
@@ -1937,11 +2363,11 @@ spec:
     - id: eks-inference-renders-applications
       quantity: eks-inference-applications
       page: eks-inference.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: eks-inference-declares-components
       quantity: eks-inference-components
       page: eks-inference.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: eks-inference-resolves-overlays
       quantity: eks-inference-overlays
       page: eks-inference.md
@@ -1949,11 +2375,11 @@ spec:
     - id: eks-training-renders-applications
       quantity: eks-training-applications
       page: eks-training.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: eks-training-declares-components
       quantity: eks-training-components
       page: eks-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: eks-training-resolves-overlays
       quantity: eks-training-overlays
       page: eks-training.md
@@ -1961,35 +2387,95 @@ spec:
     - id: eks-ubuntu-renders-applications
       quantity: eks-ubuntu-applications
       page: eks-ubuntu.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: eks-ubuntu-declares-components
       quantity: eks-ubuntu-components
       page: eks-ubuntu.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: eks-ubuntu-resolves-overlays
       quantity: eks-ubuntu-overlays
       page: eks-ubuntu.md
       phrases: ["four overlays"]
+    - id: gb10-nvke-ubuntu-inference-renders-applications
+      quantity: gb10-nvke-ubuntu-inference-applications
+      page: gb10-nvke-ubuntu-inference.md
+      phrases: ["17 Applications"]
+    - id: gb10-nvke-ubuntu-inference-declares-components
+      quantity: gb10-nvke-ubuntu-inference-components
+      page: gb10-nvke-ubuntu-inference.md
+      phrases: ["15 components"]
+    - id: gb10-nvke-ubuntu-inference-resolves-overlays
+      quantity: gb10-nvke-ubuntu-inference-overlays
+      page: gb10-nvke-ubuntu-inference.md
+      phrases: ["four overlays"]
+    - id: gb10-nvke-ubuntu-inference-dynamo-renders-applications
+      quantity: gb10-nvke-ubuntu-inference-dynamo-applications
+      page: gb10-nvke-ubuntu-inference-dynamo.md
+      phrases: ["19 Applications"]
+    - id: gb10-nvke-ubuntu-inference-dynamo-declares-components
+      quantity: gb10-nvke-ubuntu-inference-dynamo-components
+      page: gb10-nvke-ubuntu-inference-dynamo.md
+      phrases: ["17 components"]
+    - id: gb10-nvke-ubuntu-inference-dynamo-resolves-overlays
+      quantity: gb10-nvke-ubuntu-inference-dynamo-overlays
+      page: gb10-nvke-ubuntu-inference-dynamo.md
+      phrases: ["five overlays"]
+    - id: gb10-nvke-ubuntu-training-renders-applications
+      quantity: gb10-nvke-ubuntu-training-applications
+      page: gb10-nvke-ubuntu-training.md
+      phrases: ["15 Applications"]
+    - id: gb10-nvke-ubuntu-training-declares-components
+      quantity: gb10-nvke-ubuntu-training-components
+      page: gb10-nvke-ubuntu-training.md
+      phrases: ["14 components"]
+    - id: gb10-nvke-ubuntu-training-resolves-overlays
+      quantity: gb10-nvke-ubuntu-training-overlays
+      page: gb10-nvke-ubuntu-training.md
+      phrases: ["four overlays"]
+    - id: gb10-nvke-ubuntu-training-kubeflow-renders-applications
+      quantity: gb10-nvke-ubuntu-training-kubeflow-applications
+      page: gb10-nvke-ubuntu-training-kubeflow.md
+      phrases: ["17 Applications"]
+    - id: gb10-nvke-ubuntu-training-kubeflow-declares-components
+      quantity: gb10-nvke-ubuntu-training-kubeflow-components
+      page: gb10-nvke-ubuntu-training-kubeflow.md
+      phrases: ["15 components"]
+    - id: gb10-nvke-ubuntu-training-kubeflow-resolves-overlays
+      quantity: gb10-nvke-ubuntu-training-kubeflow-overlays
+      page: gb10-nvke-ubuntu-training-kubeflow.md
+      phrases: ["five overlays"]
     - id: gb200-any-renders-applications
       quantity: gb200-any-applications
       page: gb200-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: gb200-any-declares-components
       quantity: gb200-any-components
       page: gb200-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: gb200-any-resolves-overlays
       quantity: gb200-any-overlays
       page: gb200-any.md
       phrases: ["three overlays"]
+    - id: gb200-eks-amazonlinux-inference-renders-applications
+      quantity: gb200-eks-amazonlinux-inference-applications
+      page: gb200-eks-amazonlinux-inference.md
+      phrases: ["20 Applications"]
+    - id: gb200-eks-amazonlinux-inference-declares-components
+      quantity: gb200-eks-amazonlinux-inference-components
+      page: gb200-eks-amazonlinux-inference.md
+      phrases: ["17 components"]
+    - id: gb200-eks-amazonlinux-inference-resolves-overlays
+      quantity: gb200-eks-amazonlinux-inference-overlays
+      page: gb200-eks-amazonlinux-inference.md
+      phrases: ["seven overlays"]
     - id: gb200-eks-inference-renders-applications
       quantity: gb200-eks-inference-applications
       page: gb200-eks-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb200-eks-inference-declares-components
       quantity: gb200-eks-inference-components
       page: gb200-eks-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: gb200-eks-inference-resolves-overlays
       quantity: gb200-eks-inference-overlays
       page: gb200-eks-inference.md
@@ -1997,11 +2483,11 @@ spec:
     - id: gb200-eks-training-renders-applications
       quantity: gb200-eks-training-applications
       page: gb200-eks-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: gb200-eks-training-declares-components
       quantity: gb200-eks-training-components
       page: gb200-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gb200-eks-training-resolves-overlays
       quantity: gb200-eks-training-overlays
       page: gb200-eks-training.md
@@ -2009,11 +2495,11 @@ spec:
     - id: gb200-eks-ubuntu-inference-renders-applications
       quantity: gb200-eks-ubuntu-inference-applications
       page: gb200-eks-ubuntu-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb200-eks-ubuntu-inference-declares-components
       quantity: gb200-eks-ubuntu-inference-components
       page: gb200-eks-ubuntu-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: gb200-eks-ubuntu-inference-resolves-overlays
       quantity: gb200-eks-ubuntu-inference-overlays
       page: gb200-eks-ubuntu-inference.md
@@ -2021,11 +2507,11 @@ spec:
     - id: gb200-eks-ubuntu-inference-dynamo-renders-applications
       quantity: gb200-eks-ubuntu-inference-dynamo-applications
       page: gb200-eks-ubuntu-inference-dynamo.md
-      phrases: ["22 Applications"]
+      phrases: ["23 Applications"]
     - id: gb200-eks-ubuntu-inference-dynamo-declares-components
       quantity: gb200-eks-ubuntu-inference-dynamo-components
       page: gb200-eks-ubuntu-inference-dynamo.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: gb200-eks-ubuntu-inference-dynamo-resolves-overlays
       quantity: gb200-eks-ubuntu-inference-dynamo-overlays
       page: gb200-eks-ubuntu-inference-dynamo.md
@@ -2033,11 +2519,11 @@ spec:
     - id: gb200-eks-ubuntu-training-renders-applications
       quantity: gb200-eks-ubuntu-training-applications
       page: gb200-eks-ubuntu-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: gb200-eks-ubuntu-training-declares-components
       quantity: gb200-eks-ubuntu-training-components
       page: gb200-eks-ubuntu-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gb200-eks-ubuntu-training-resolves-overlays
       quantity: gb200-eks-ubuntu-training-overlays
       page: gb200-eks-ubuntu-training.md
@@ -2045,11 +2531,11 @@ spec:
     - id: gb200-eks-ubuntu-training-kubeflow-renders-applications
       quantity: gb200-eks-ubuntu-training-kubeflow-applications
       page: gb200-eks-ubuntu-training-kubeflow.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: gb200-eks-ubuntu-training-kubeflow-declares-components
       quantity: gb200-eks-ubuntu-training-kubeflow-components
       page: gb200-eks-ubuntu-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: gb200-eks-ubuntu-training-kubeflow-resolves-overlays
       quantity: gb200-eks-ubuntu-training-kubeflow-overlays
       page: gb200-eks-ubuntu-training-kubeflow.md
@@ -2057,11 +2543,11 @@ spec:
     - id: gb200-eks-ubuntu-training-slurm-renders-applications
       quantity: gb200-eks-ubuntu-training-slurm-applications
       page: gb200-eks-ubuntu-training-slurm.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb200-eks-ubuntu-training-slurm-declares-components
       quantity: gb200-eks-ubuntu-training-slurm-components
       page: gb200-eks-ubuntu-training-slurm.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: gb200-eks-ubuntu-training-slurm-resolves-overlays
       quantity: gb200-eks-ubuntu-training-slurm-overlays
       page: gb200-eks-ubuntu-training-slurm.md
@@ -2069,11 +2555,11 @@ spec:
     - id: gb200-gke-cos-inference-renders-applications
       quantity: gb200-gke-cos-inference-applications
       page: gb200-gke-cos-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb200-gke-cos-inference-declares-components
       quantity: gb200-gke-cos-inference-components
       page: gb200-gke-cos-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: gb200-gke-cos-inference-resolves-overlays
       quantity: gb200-gke-cos-inference-overlays
       page: gb200-gke-cos-inference.md
@@ -2081,11 +2567,11 @@ spec:
     - id: gb200-gke-cos-inference-dynamo-renders-applications
       quantity: gb200-gke-cos-inference-dynamo-applications
       page: gb200-gke-cos-inference-dynamo.md
-      phrases: ["23 Applications"]
+      phrases: ["24 Applications"]
     - id: gb200-gke-cos-inference-dynamo-declares-components
       quantity: gb200-gke-cos-inference-dynamo-components
       page: gb200-gke-cos-inference-dynamo.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: gb200-gke-cos-inference-dynamo-resolves-overlays
       quantity: gb200-gke-cos-inference-dynamo-overlays
       page: gb200-gke-cos-inference-dynamo.md
@@ -2093,11 +2579,11 @@ spec:
     - id: gb200-gke-cos-training-renders-applications
       quantity: gb200-gke-cos-training-applications
       page: gb200-gke-cos-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: gb200-gke-cos-training-declares-components
       quantity: gb200-gke-cos-training-components
       page: gb200-gke-cos-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gb200-gke-cos-training-resolves-overlays
       quantity: gb200-gke-cos-training-overlays
       page: gb200-gke-cos-training.md
@@ -2105,11 +2591,11 @@ spec:
     - id: gb200-gke-cos-training-kubeflow-renders-applications
       quantity: gb200-gke-cos-training-kubeflow-applications
       page: gb200-gke-cos-training-kubeflow.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: gb200-gke-cos-training-kubeflow-declares-components
       quantity: gb200-gke-cos-training-kubeflow-components
       page: gb200-gke-cos-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: gb200-gke-cos-training-kubeflow-resolves-overlays
       quantity: gb200-gke-cos-training-kubeflow-overlays
       page: gb200-gke-cos-training-kubeflow.md
@@ -2117,23 +2603,71 @@ spec:
     - id: gb200-gke-cos-training-slurm-renders-applications
       quantity: gb200-gke-cos-training-slurm-applications
       page: gb200-gke-cos-training-slurm.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb200-gke-cos-training-slurm-declares-components
       quantity: gb200-gke-cos-training-slurm-components
       page: gb200-gke-cos-training-slurm.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: gb200-gke-cos-training-slurm-resolves-overlays
       quantity: gb200-gke-cos-training-slurm-overlays
       page: gb200-gke-cos-training-slurm.md
       phrases: ["seven overlays"]
+    - id: gb200-nvke-ubuntu-inference-renders-applications
+      quantity: gb200-nvke-ubuntu-inference-applications
+      page: gb200-nvke-ubuntu-inference.md
+      phrases: ["17 Applications"]
+    - id: gb200-nvke-ubuntu-inference-declares-components
+      quantity: gb200-nvke-ubuntu-inference-components
+      page: gb200-nvke-ubuntu-inference.md
+      phrases: ["15 components"]
+    - id: gb200-nvke-ubuntu-inference-resolves-overlays
+      quantity: gb200-nvke-ubuntu-inference-overlays
+      page: gb200-nvke-ubuntu-inference.md
+      phrases: ["five overlays"]
+    - id: gb200-nvke-ubuntu-inference-dynamo-renders-applications
+      quantity: gb200-nvke-ubuntu-inference-dynamo-applications
+      page: gb200-nvke-ubuntu-inference-dynamo.md
+      phrases: ["19 Applications"]
+    - id: gb200-nvke-ubuntu-inference-dynamo-declares-components
+      quantity: gb200-nvke-ubuntu-inference-dynamo-components
+      page: gb200-nvke-ubuntu-inference-dynamo.md
+      phrases: ["17 components"]
+    - id: gb200-nvke-ubuntu-inference-dynamo-resolves-overlays
+      quantity: gb200-nvke-ubuntu-inference-dynamo-overlays
+      page: gb200-nvke-ubuntu-inference-dynamo.md
+      phrases: ["six overlays"]
+    - id: gb200-nvke-ubuntu-training-renders-applications
+      quantity: gb200-nvke-ubuntu-training-applications
+      page: gb200-nvke-ubuntu-training.md
+      phrases: ["18 Applications"]
+    - id: gb200-nvke-ubuntu-training-declares-components
+      quantity: gb200-nvke-ubuntu-training-components
+      page: gb200-nvke-ubuntu-training.md
+      phrases: ["16 components"]
+    - id: gb200-nvke-ubuntu-training-resolves-overlays
+      quantity: gb200-nvke-ubuntu-training-overlays
+      page: gb200-nvke-ubuntu-training.md
+      phrases: ["five overlays"]
+    - id: gb200-nvke-ubuntu-training-kubeflow-renders-applications
+      quantity: gb200-nvke-ubuntu-training-kubeflow-applications
+      page: gb200-nvke-ubuntu-training-kubeflow.md
+      phrases: ["20 Applications"]
+    - id: gb200-nvke-ubuntu-training-kubeflow-declares-components
+      quantity: gb200-nvke-ubuntu-training-kubeflow-components
+      page: gb200-nvke-ubuntu-training-kubeflow.md
+      phrases: ["17 components"]
+    - id: gb200-nvke-ubuntu-training-kubeflow-resolves-overlays
+      quantity: gb200-nvke-ubuntu-training-kubeflow-overlays
+      page: gb200-nvke-ubuntu-training-kubeflow.md
+      phrases: ["six overlays"]
     - id: gb200-oke-inference-renders-applications
       quantity: gb200-oke-inference-applications
       page: gb200-oke-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["18 Applications"]
     - id: gb200-oke-inference-declares-components
       quantity: gb200-oke-inference-components
       page: gb200-oke-inference.md
-      phrases: ["14 components"]
+      phrases: ["16 components"]
     - id: gb200-oke-inference-resolves-overlays
       quantity: gb200-oke-inference-overlays
       page: gb200-oke-inference.md
@@ -2141,11 +2675,11 @@ spec:
     - id: gb200-oke-training-renders-applications
       quantity: gb200-oke-training-applications
       page: gb200-oke-training.md
-      phrases: ["15 Applications"]
+      phrases: ["17 Applications"]
     - id: gb200-oke-training-declares-components
       quantity: gb200-oke-training-components
       page: gb200-oke-training.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: gb200-oke-training-resolves-overlays
       quantity: gb200-oke-training-overlays
       page: gb200-oke-training.md
@@ -2153,11 +2687,11 @@ spec:
     - id: gb200-oke-ubuntu-inference-renders-applications
       quantity: gb200-oke-ubuntu-inference-applications
       page: gb200-oke-ubuntu-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["18 Applications"]
     - id: gb200-oke-ubuntu-inference-declares-components
       quantity: gb200-oke-ubuntu-inference-components
       page: gb200-oke-ubuntu-inference.md
-      phrases: ["14 components"]
+      phrases: ["16 components"]
     - id: gb200-oke-ubuntu-inference-resolves-overlays
       quantity: gb200-oke-ubuntu-inference-overlays
       page: gb200-oke-ubuntu-inference.md
@@ -2165,11 +2699,11 @@ spec:
     - id: gb200-oke-ubuntu-inference-dynamo-renders-applications
       quantity: gb200-oke-ubuntu-inference-dynamo-applications
       page: gb200-oke-ubuntu-inference-dynamo.md
-      phrases: ["18 Applications"]
+      phrases: ["20 Applications"]
     - id: gb200-oke-ubuntu-inference-dynamo-declares-components
       quantity: gb200-oke-ubuntu-inference-dynamo-components
       page: gb200-oke-ubuntu-inference-dynamo.md
-      phrases: ["16 components"]
+      phrases: ["18 components"]
     - id: gb200-oke-ubuntu-inference-dynamo-resolves-overlays
       quantity: gb200-oke-ubuntu-inference-dynamo-overlays
       page: gb200-oke-ubuntu-inference-dynamo.md
@@ -2177,11 +2711,11 @@ spec:
     - id: gb200-oke-ubuntu-training-renders-applications
       quantity: gb200-oke-ubuntu-training-applications
       page: gb200-oke-ubuntu-training.md
-      phrases: ["15 Applications"]
+      phrases: ["17 Applications"]
     - id: gb200-oke-ubuntu-training-declares-components
       quantity: gb200-oke-ubuntu-training-components
       page: gb200-oke-ubuntu-training.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: gb200-oke-ubuntu-training-resolves-overlays
       quantity: gb200-oke-ubuntu-training-overlays
       page: gb200-oke-ubuntu-training.md
@@ -2189,11 +2723,11 @@ spec:
     - id: gb200-oke-ubuntu-training-kubeflow-renders-applications
       quantity: gb200-oke-ubuntu-training-kubeflow-applications
       page: gb200-oke-ubuntu-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["19 Applications"]
     - id: gb200-oke-ubuntu-training-kubeflow-declares-components
       quantity: gb200-oke-ubuntu-training-kubeflow-components
       page: gb200-oke-ubuntu-training-kubeflow.md
-      phrases: ["14 components"]
+      phrases: ["16 components"]
     - id: gb200-oke-ubuntu-training-kubeflow-resolves-overlays
       quantity: gb200-oke-ubuntu-training-kubeflow-overlays
       page: gb200-oke-ubuntu-training-kubeflow.md
@@ -2201,23 +2735,35 @@ spec:
     - id: gb300-any-renders-applications
       quantity: gb300-any-applications
       page: gb300-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: gb300-any-declares-components
       quantity: gb300-any-components
       page: gb300-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: gb300-any-resolves-overlays
       quantity: gb300-any-overlays
       page: gb300-any.md
       phrases: ["three overlays"]
+    - id: gb300-eks-amazonlinux-inference-renders-applications
+      quantity: gb300-eks-amazonlinux-inference-applications
+      page: gb300-eks-amazonlinux-inference.md
+      phrases: ["20 Applications"]
+    - id: gb300-eks-amazonlinux-inference-declares-components
+      quantity: gb300-eks-amazonlinux-inference-components
+      page: gb300-eks-amazonlinux-inference.md
+      phrases: ["17 components"]
+    - id: gb300-eks-amazonlinux-inference-resolves-overlays
+      quantity: gb300-eks-amazonlinux-inference-overlays
+      page: gb300-eks-amazonlinux-inference.md
+      phrases: ["seven overlays"]
     - id: gb300-eks-inference-renders-applications
       quantity: gb300-eks-inference-applications
       page: gb300-eks-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb300-eks-inference-declares-components
       quantity: gb300-eks-inference-components
       page: gb300-eks-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: gb300-eks-inference-resolves-overlays
       quantity: gb300-eks-inference-overlays
       page: gb300-eks-inference.md
@@ -2225,11 +2771,11 @@ spec:
     - id: gb300-eks-training-renders-applications
       quantity: gb300-eks-training-applications
       page: gb300-eks-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: gb300-eks-training-declares-components
       quantity: gb300-eks-training-components
       page: gb300-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gb300-eks-training-resolves-overlays
       quantity: gb300-eks-training-overlays
       page: gb300-eks-training.md
@@ -2237,11 +2783,11 @@ spec:
     - id: gb300-eks-ubuntu-inference-renders-applications
       quantity: gb300-eks-ubuntu-inference-applications
       page: gb300-eks-ubuntu-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb300-eks-ubuntu-inference-declares-components
       quantity: gb300-eks-ubuntu-inference-components
       page: gb300-eks-ubuntu-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: gb300-eks-ubuntu-inference-resolves-overlays
       quantity: gb300-eks-ubuntu-inference-overlays
       page: gb300-eks-ubuntu-inference.md
@@ -2249,11 +2795,11 @@ spec:
     - id: gb300-eks-ubuntu-inference-dynamo-renders-applications
       quantity: gb300-eks-ubuntu-inference-dynamo-applications
       page: gb300-eks-ubuntu-inference-dynamo.md
-      phrases: ["22 Applications"]
+      phrases: ["23 Applications"]
     - id: gb300-eks-ubuntu-inference-dynamo-declares-components
       quantity: gb300-eks-ubuntu-inference-dynamo-components
       page: gb300-eks-ubuntu-inference-dynamo.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: gb300-eks-ubuntu-inference-dynamo-resolves-overlays
       quantity: gb300-eks-ubuntu-inference-dynamo-overlays
       page: gb300-eks-ubuntu-inference-dynamo.md
@@ -2261,11 +2807,11 @@ spec:
     - id: gb300-eks-ubuntu-training-renders-applications
       quantity: gb300-eks-ubuntu-training-applications
       page: gb300-eks-ubuntu-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: gb300-eks-ubuntu-training-declares-components
       quantity: gb300-eks-ubuntu-training-components
       page: gb300-eks-ubuntu-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gb300-eks-ubuntu-training-resolves-overlays
       quantity: gb300-eks-ubuntu-training-overlays
       page: gb300-eks-ubuntu-training.md
@@ -2273,11 +2819,11 @@ spec:
     - id: gb300-eks-ubuntu-training-kubeflow-renders-applications
       quantity: gb300-eks-ubuntu-training-kubeflow-applications
       page: gb300-eks-ubuntu-training-kubeflow.md
-      phrases: ["18 Applications"]
+      phrases: ["20 Applications"]
     - id: gb300-eks-ubuntu-training-kubeflow-declares-components
       quantity: gb300-eks-ubuntu-training-kubeflow-components
       page: gb300-eks-ubuntu-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["18 components"]
     - id: gb300-eks-ubuntu-training-kubeflow-resolves-overlays
       quantity: gb300-eks-ubuntu-training-kubeflow-overlays
       page: gb300-eks-ubuntu-training-kubeflow.md
@@ -2285,11 +2831,11 @@ spec:
     - id: gb300-eks-ubuntu-training-slurm-renders-applications
       quantity: gb300-eks-ubuntu-training-slurm-applications
       page: gb300-eks-ubuntu-training-slurm.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: gb300-eks-ubuntu-training-slurm-declares-components
       quantity: gb300-eks-ubuntu-training-slurm-components
       page: gb300-eks-ubuntu-training-slurm.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: gb300-eks-ubuntu-training-slurm-resolves-overlays
       quantity: gb300-eks-ubuntu-training-slurm-overlays
       page: gb300-eks-ubuntu-training-slurm.md
@@ -2297,23 +2843,143 @@ spec:
     - id: gb300-generic-ubuntu-training-renders-applications
       quantity: gb300-generic-ubuntu-training-applications
       page: gb300-generic-ubuntu-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: gb300-generic-ubuntu-training-declares-components
       quantity: gb300-generic-ubuntu-training-components
       page: gb300-generic-ubuntu-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: gb300-generic-ubuntu-training-resolves-overlays
       quantity: gb300-generic-ubuntu-training-overlays
       page: gb300-generic-ubuntu-training.md
       phrases: ["four overlays"]
+    - id: gb300-gke-cos-inference-renders-applications
+      quantity: gb300-gke-cos-inference-applications
+      page: gb300-gke-cos-inference.md
+      phrases: ["20 Applications"]
+    - id: gb300-gke-cos-inference-declares-components
+      quantity: gb300-gke-cos-inference-components
+      page: gb300-gke-cos-inference.md
+      phrases: ["17 components"]
+    - id: gb300-gke-cos-inference-resolves-overlays
+      quantity: gb300-gke-cos-inference-overlays
+      page: gb300-gke-cos-inference.md
+      phrases: ["six overlays"]
+    - id: gb300-gke-cos-inference-dynamo-renders-applications
+      quantity: gb300-gke-cos-inference-dynamo-applications
+      page: gb300-gke-cos-inference-dynamo.md
+      phrases: ["22 Applications"]
+    - id: gb300-gke-cos-inference-dynamo-declares-components
+      quantity: gb300-gke-cos-inference-dynamo-components
+      page: gb300-gke-cos-inference-dynamo.md
+      phrases: ["19 components"]
+    - id: gb300-gke-cos-inference-dynamo-resolves-overlays
+      quantity: gb300-gke-cos-inference-dynamo-overlays
+      page: gb300-gke-cos-inference-dynamo.md
+      phrases: ["seven overlays"]
+    - id: gb300-gke-cos-training-renders-applications
+      quantity: gb300-gke-cos-training-applications
+      page: gb300-gke-cos-training.md
+      phrases: ["16 Applications"]
+    - id: gb300-gke-cos-training-declares-components
+      quantity: gb300-gke-cos-training-components
+      page: gb300-gke-cos-training.md
+      phrases: ["15 components"]
+    - id: gb300-gke-cos-training-resolves-overlays
+      quantity: gb300-gke-cos-training-overlays
+      page: gb300-gke-cos-training.md
+      phrases: ["six overlays"]
+    - id: gb300-gke-cos-training-kubeflow-renders-applications
+      quantity: gb300-gke-cos-training-kubeflow-applications
+      page: gb300-gke-cos-training-kubeflow.md
+      phrases: ["18 Applications"]
+    - id: gb300-gke-cos-training-kubeflow-declares-components
+      quantity: gb300-gke-cos-training-kubeflow-components
+      page: gb300-gke-cos-training-kubeflow.md
+      phrases: ["16 components"]
+    - id: gb300-gke-cos-training-kubeflow-resolves-overlays
+      quantity: gb300-gke-cos-training-kubeflow-overlays
+      page: gb300-gke-cos-training-kubeflow.md
+      phrases: ["seven overlays"]
+    - id: gb300-mistral-ubuntu-training-renders-applications
+      quantity: gb300-mistral-ubuntu-training-applications
+      page: gb300-mistral-ubuntu-training.md
+      phrases: ["11 Applications"]
+    - id: gb300-mistral-ubuntu-training-declares-components
+      quantity: gb300-mistral-ubuntu-training-components
+      page: gb300-mistral-ubuntu-training.md
+      phrases: ["11 components"]
+    - id: gb300-mistral-ubuntu-training-resolves-overlays
+      quantity: gb300-mistral-ubuntu-training-overlays
+      page: gb300-mistral-ubuntu-training.md
+      phrases: ["four overlays"]
+    - id: gb300-nvke-ubuntu-inference-renders-applications
+      quantity: gb300-nvke-ubuntu-inference-applications
+      page: gb300-nvke-ubuntu-inference.md
+      phrases: ["17 Applications"]
+    - id: gb300-nvke-ubuntu-inference-declares-components
+      quantity: gb300-nvke-ubuntu-inference-components
+      page: gb300-nvke-ubuntu-inference.md
+      phrases: ["15 components"]
+    - id: gb300-nvke-ubuntu-inference-resolves-overlays
+      quantity: gb300-nvke-ubuntu-inference-overlays
+      page: gb300-nvke-ubuntu-inference.md
+      phrases: ["five overlays"]
+    - id: gb300-nvke-ubuntu-inference-dynamo-renders-applications
+      quantity: gb300-nvke-ubuntu-inference-dynamo-applications
+      page: gb300-nvke-ubuntu-inference-dynamo.md
+      phrases: ["19 Applications"]
+    - id: gb300-nvke-ubuntu-inference-dynamo-declares-components
+      quantity: gb300-nvke-ubuntu-inference-dynamo-components
+      page: gb300-nvke-ubuntu-inference-dynamo.md
+      phrases: ["17 components"]
+    - id: gb300-nvke-ubuntu-inference-dynamo-resolves-overlays
+      quantity: gb300-nvke-ubuntu-inference-dynamo-overlays
+      page: gb300-nvke-ubuntu-inference-dynamo.md
+      phrases: ["six overlays"]
+    - id: gb300-nvke-ubuntu-training-renders-applications
+      quantity: gb300-nvke-ubuntu-training-applications
+      page: gb300-nvke-ubuntu-training.md
+      phrases: ["13 Applications"]
+    - id: gb300-nvke-ubuntu-training-declares-components
+      quantity: gb300-nvke-ubuntu-training-components
+      page: gb300-nvke-ubuntu-training.md
+      phrases: ["13 components"]
+    - id: gb300-nvke-ubuntu-training-resolves-overlays
+      quantity: gb300-nvke-ubuntu-training-overlays
+      page: gb300-nvke-ubuntu-training.md
+      phrases: ["five overlays"]
+    - id: gb300-nvke-ubuntu-training-kubeflow-renders-applications
+      quantity: gb300-nvke-ubuntu-training-kubeflow-applications
+      page: gb300-nvke-ubuntu-training-kubeflow.md
+      phrases: ["15 Applications"]
+    - id: gb300-nvke-ubuntu-training-kubeflow-declares-components
+      quantity: gb300-nvke-ubuntu-training-kubeflow-components
+      page: gb300-nvke-ubuntu-training-kubeflow.md
+      phrases: ["14 components"]
+    - id: gb300-nvke-ubuntu-training-kubeflow-resolves-overlays
+      quantity: gb300-nvke-ubuntu-training-kubeflow-overlays
+      page: gb300-nvke-ubuntu-training-kubeflow.md
+      phrases: ["six overlays"]
+    - id: gb300-oke-ubuntu-training-renders-applications
+      quantity: gb300-oke-ubuntu-training-applications
+      page: gb300-oke-ubuntu-training.md
+      phrases: ["16 Applications"]
+    - id: gb300-oke-ubuntu-training-declares-components
+      quantity: gb300-oke-ubuntu-training-components
+      page: gb300-oke-ubuntu-training.md
+      phrases: ["15 components"]
+    - id: gb300-oke-ubuntu-training-resolves-overlays
+      quantity: gb300-oke-ubuntu-training-overlays
+      page: gb300-oke-ubuntu-training.md
+      phrases: ["six overlays"]
     - id: gke-cos-renders-applications
       quantity: gke-cos-applications
       page: gke-cos.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: gke-cos-declares-components
       quantity: gke-cos-components
       page: gke-cos.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: gke-cos-resolves-overlays
       quantity: gke-cos-overlays
       page: gke-cos.md
@@ -2321,11 +2987,11 @@ spec:
     - id: gke-cos-inference-renders-applications
       quantity: gke-cos-inference-applications
       page: gke-cos-inference.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: gke-cos-inference-declares-components
       quantity: gke-cos-inference-components
       page: gke-cos-inference.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: gke-cos-inference-resolves-overlays
       quantity: gke-cos-inference-overlays
       page: gke-cos-inference.md
@@ -2333,11 +2999,11 @@ spec:
     - id: gke-cos-training-renders-applications
       quantity: gke-cos-training-applications
       page: gke-cos-training.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: gke-cos-training-declares-components
       quantity: gke-cos-training-components
       page: gke-cos-training.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: gke-cos-training-resolves-overlays
       quantity: gke-cos-training-overlays
       page: gke-cos-training.md
@@ -2349,7 +3015,7 @@ spec:
     - id: h100-aks-inference-declares-components
       quantity: h100-aks-inference-components
       page: h100-aks-inference.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: h100-aks-inference-resolves-overlays
       quantity: h100-aks-inference-overlays
       page: h100-aks-inference.md
@@ -2361,7 +3027,7 @@ spec:
     - id: h100-aks-training-declares-components
       quantity: h100-aks-training-components
       page: h100-aks-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: h100-aks-training-resolves-overlays
       quantity: h100-aks-training-overlays
       page: h100-aks-training.md
@@ -2373,7 +3039,7 @@ spec:
     - id: h100-aks-ubuntu-inference-declares-components
       quantity: h100-aks-ubuntu-inference-components
       page: h100-aks-ubuntu-inference.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: h100-aks-ubuntu-inference-resolves-overlays
       quantity: h100-aks-ubuntu-inference-overlays
       page: h100-aks-ubuntu-inference.md
@@ -2385,7 +3051,7 @@ spec:
     - id: h100-aks-ubuntu-inference-dynamo-declares-components
       quantity: h100-aks-ubuntu-inference-dynamo-components
       page: h100-aks-ubuntu-inference-dynamo.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: h100-aks-ubuntu-inference-dynamo-resolves-overlays
       quantity: h100-aks-ubuntu-inference-dynamo-overlays
       page: h100-aks-ubuntu-inference-dynamo.md
@@ -2397,7 +3063,7 @@ spec:
     - id: h100-aks-ubuntu-training-declares-components
       quantity: h100-aks-ubuntu-training-components
       page: h100-aks-ubuntu-training.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: h100-aks-ubuntu-training-resolves-overlays
       quantity: h100-aks-ubuntu-training-overlays
       page: h100-aks-ubuntu-training.md
@@ -2405,11 +3071,11 @@ spec:
     - id: h100-aks-ubuntu-training-kubeflow-renders-applications
       quantity: h100-aks-ubuntu-training-kubeflow-applications
       page: h100-aks-ubuntu-training-kubeflow.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: h100-aks-ubuntu-training-kubeflow-declares-components
       quantity: h100-aks-ubuntu-training-kubeflow-components
       page: h100-aks-ubuntu-training-kubeflow.md
-      phrases: ["15 components"]
+      phrases: ["17 components"]
     - id: h100-aks-ubuntu-training-kubeflow-resolves-overlays
       quantity: h100-aks-ubuntu-training-kubeflow-overlays
       page: h100-aks-ubuntu-training-kubeflow.md
@@ -2421,7 +3087,7 @@ spec:
     - id: h100-aks-ubuntu-training-slurm-declares-components
       quantity: h100-aks-ubuntu-training-slurm-components
       page: h100-aks-ubuntu-training-slurm.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-aks-ubuntu-training-slurm-resolves-overlays
       quantity: h100-aks-ubuntu-training-slurm-overlays
       page: h100-aks-ubuntu-training-slurm.md
@@ -2429,11 +3095,11 @@ spec:
     - id: h100-any-renders-applications
       quantity: h100-any-applications
       page: h100-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: h100-any-declares-components
       quantity: h100-any-components
       page: h100-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: h100-any-resolves-overlays
       quantity: h100-any-overlays
       page: h100-any.md
@@ -2441,11 +3107,11 @@ spec:
     - id: h100-bcm-training-renders-applications
       quantity: h100-bcm-training-applications
       page: h100-bcm-training.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: h100-bcm-training-declares-components
       quantity: h100-bcm-training-components
       page: h100-bcm-training.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: h100-bcm-training-resolves-overlays
       quantity: h100-bcm-training-overlays
       page: h100-bcm-training.md
@@ -2453,11 +3119,11 @@ spec:
     - id: h100-bcm-ubuntu-training-renders-applications
       quantity: h100-bcm-ubuntu-training-applications
       page: h100-bcm-ubuntu-training.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: h100-bcm-ubuntu-training-declares-components
       quantity: h100-bcm-ubuntu-training-components
       page: h100-bcm-ubuntu-training.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: h100-bcm-ubuntu-training-resolves-overlays
       quantity: h100-bcm-ubuntu-training-overlays
       page: h100-bcm-ubuntu-training.md
@@ -2465,23 +3131,59 @@ spec:
     - id: h100-bcm-ubuntu-training-kubeflow-renders-applications
       quantity: h100-bcm-ubuntu-training-kubeflow-applications
       page: h100-bcm-ubuntu-training-kubeflow.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: h100-bcm-ubuntu-training-kubeflow-declares-components
       quantity: h100-bcm-ubuntu-training-kubeflow-components
       page: h100-bcm-ubuntu-training-kubeflow.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: h100-bcm-ubuntu-training-kubeflow-resolves-overlays
       quantity: h100-bcm-ubuntu-training-kubeflow-overlays
       page: h100-bcm-ubuntu-training-kubeflow.md
       phrases: ["eight overlays"]
+    - id: h100-cks-ubuntu-training-renders-applications
+      quantity: h100-cks-ubuntu-training-applications
+      page: h100-cks-ubuntu-training.md
+      phrases: ["8 Applications"]
+    - id: h100-cks-ubuntu-training-declares-components
+      quantity: h100-cks-ubuntu-training-components
+      page: h100-cks-ubuntu-training.md
+      phrases: ["7 components"]
+    - id: h100-cks-ubuntu-training-resolves-overlays
+      quantity: h100-cks-ubuntu-training-overlays
+      page: h100-cks-ubuntu-training.md
+      phrases: ["five overlays"]
+    - id: h100-eks-amazonlinux-inference-renders-applications
+      quantity: h100-eks-amazonlinux-inference-applications
+      page: h100-eks-amazonlinux-inference.md
+      phrases: ["19 Applications"]
+    - id: h100-eks-amazonlinux-inference-declares-components
+      quantity: h100-eks-amazonlinux-inference-components
+      page: h100-eks-amazonlinux-inference.md
+      phrases: ["17 components"]
+    - id: h100-eks-amazonlinux-inference-resolves-overlays
+      quantity: h100-eks-amazonlinux-inference-overlays
+      page: h100-eks-amazonlinux-inference.md
+      phrases: ["seven overlays"]
+    - id: h100-eks-amazonlinux-inference-dynamo-renders-applications
+      quantity: h100-eks-amazonlinux-inference-dynamo-applications
+      page: h100-eks-amazonlinux-inference-dynamo.md
+      phrases: ["21 Applications"]
+    - id: h100-eks-amazonlinux-inference-dynamo-declares-components
+      quantity: h100-eks-amazonlinux-inference-dynamo-components
+      page: h100-eks-amazonlinux-inference-dynamo.md
+      phrases: ["19 components"]
+    - id: h100-eks-amazonlinux-inference-dynamo-resolves-overlays
+      quantity: h100-eks-amazonlinux-inference-dynamo-overlays
+      page: h100-eks-amazonlinux-inference-dynamo.md
+      phrases: ["eight overlays"]
     - id: h100-eks-inference-renders-applications
       quantity: h100-eks-inference-applications
       page: h100-eks-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: h100-eks-inference-declares-components
       quantity: h100-eks-inference-components
       page: h100-eks-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-eks-inference-resolves-overlays
       quantity: h100-eks-inference-overlays
       page: h100-eks-inference.md
@@ -2489,11 +3191,11 @@ spec:
     - id: h100-eks-training-renders-applications
       quantity: h100-eks-training-applications
       page: h100-eks-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: h100-eks-training-declares-components
       quantity: h100-eks-training-components
       page: h100-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: h100-eks-training-resolves-overlays
       quantity: h100-eks-training-overlays
       page: h100-eks-training.md
@@ -2501,11 +3203,11 @@ spec:
     - id: h100-eks-ubuntu-inference-renders-applications
       quantity: h100-eks-ubuntu-inference-applications
       page: h100-eks-ubuntu-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: h100-eks-ubuntu-inference-declares-components
       quantity: h100-eks-ubuntu-inference-components
       page: h100-eks-ubuntu-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-eks-ubuntu-inference-resolves-overlays
       quantity: h100-eks-ubuntu-inference-overlays
       page: h100-eks-ubuntu-inference.md
@@ -2513,11 +3215,11 @@ spec:
     - id: h100-eks-ubuntu-inference-dynamo-renders-applications
       quantity: h100-eks-ubuntu-inference-dynamo-applications
       page: h100-eks-ubuntu-inference-dynamo.md
-      phrases: ["21 Applications"]
+      phrases: ["22 Applications"]
     - id: h100-eks-ubuntu-inference-dynamo-declares-components
       quantity: h100-eks-ubuntu-inference-dynamo-components
       page: h100-eks-ubuntu-inference-dynamo.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: h100-eks-ubuntu-inference-dynamo-resolves-overlays
       quantity: h100-eks-ubuntu-inference-dynamo-overlays
       page: h100-eks-ubuntu-inference-dynamo.md
@@ -2525,11 +3227,11 @@ spec:
     - id: h100-eks-ubuntu-inference-nim-renders-applications
       quantity: h100-eks-ubuntu-inference-nim-applications
       page: h100-eks-ubuntu-inference-nim.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: h100-eks-ubuntu-inference-nim-declares-components
       quantity: h100-eks-ubuntu-inference-nim-components
       page: h100-eks-ubuntu-inference-nim.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: h100-eks-ubuntu-inference-nim-resolves-overlays
       quantity: h100-eks-ubuntu-inference-nim-overlays
       page: h100-eks-ubuntu-inference-nim.md
@@ -2537,11 +3239,11 @@ spec:
     - id: h100-eks-ubuntu-training-renders-applications
       quantity: h100-eks-ubuntu-training-applications
       page: h100-eks-ubuntu-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: h100-eks-ubuntu-training-declares-components
       quantity: h100-eks-ubuntu-training-components
       page: h100-eks-ubuntu-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: h100-eks-ubuntu-training-resolves-overlays
       quantity: h100-eks-ubuntu-training-overlays
       page: h100-eks-ubuntu-training.md
@@ -2549,23 +3251,35 @@ spec:
     - id: h100-eks-ubuntu-training-kubeflow-renders-applications
       quantity: h100-eks-ubuntu-training-kubeflow-applications
       page: h100-eks-ubuntu-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["19 Applications"]
     - id: h100-eks-ubuntu-training-kubeflow-declares-components
       quantity: h100-eks-ubuntu-training-kubeflow-components
       page: h100-eks-ubuntu-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["18 components"]
     - id: h100-eks-ubuntu-training-kubeflow-resolves-overlays
       quantity: h100-eks-ubuntu-training-kubeflow-overlays
       page: h100-eks-ubuntu-training-kubeflow.md
       phrases: ["nine overlays"]
+    - id: h100-eks-ubuntu-training-kueue-renders-applications
+      quantity: h100-eks-ubuntu-training-kueue-applications
+      page: h100-eks-ubuntu-training-kueue.md
+      phrases: ["19 Applications"]
+    - id: h100-eks-ubuntu-training-kueue-declares-components
+      quantity: h100-eks-ubuntu-training-kueue-components
+      page: h100-eks-ubuntu-training-kueue.md
+      phrases: ["18 components"]
+    - id: h100-eks-ubuntu-training-kueue-resolves-overlays
+      quantity: h100-eks-ubuntu-training-kueue-overlays
+      page: h100-eks-ubuntu-training-kueue.md
+      phrases: ["nine overlays"]
     - id: h100-eks-ubuntu-training-slurm-renders-applications
       quantity: h100-eks-ubuntu-training-slurm-applications
       page: h100-eks-ubuntu-training-slurm.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: h100-eks-ubuntu-training-slurm-declares-components
       quantity: h100-eks-ubuntu-training-slurm-components
       page: h100-eks-ubuntu-training-slurm.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: h100-eks-ubuntu-training-slurm-resolves-overlays
       quantity: h100-eks-ubuntu-training-slurm-overlays
       page: h100-eks-ubuntu-training-slurm.md
@@ -2573,11 +3287,11 @@ spec:
     - id: h100-gke-cos-inference-renders-applications
       quantity: h100-gke-cos-inference-applications
       page: h100-gke-cos-inference.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: h100-gke-cos-inference-declares-components
       quantity: h100-gke-cos-inference-components
       page: h100-gke-cos-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-gke-cos-inference-resolves-overlays
       quantity: h100-gke-cos-inference-overlays
       page: h100-gke-cos-inference.md
@@ -2585,11 +3299,11 @@ spec:
     - id: h100-gke-cos-inference-dynamo-renders-applications
       quantity: h100-gke-cos-inference-dynamo-applications
       page: h100-gke-cos-inference-dynamo.md
-      phrases: ["21 Applications"]
+      phrases: ["23 Applications"]
     - id: h100-gke-cos-inference-dynamo-declares-components
       quantity: h100-gke-cos-inference-dynamo-components
       page: h100-gke-cos-inference-dynamo.md
-      phrases: ["18 components"]
+      phrases: ["20 components"]
     - id: h100-gke-cos-inference-dynamo-resolves-overlays
       quantity: h100-gke-cos-inference-dynamo-overlays
       page: h100-gke-cos-inference-dynamo.md
@@ -2597,23 +3311,35 @@ spec:
     - id: h100-gke-cos-training-renders-applications
       quantity: h100-gke-cos-training-applications
       page: h100-gke-cos-training.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: h100-gke-cos-training-declares-components
       quantity: h100-gke-cos-training-components
       page: h100-gke-cos-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: h100-gke-cos-training-resolves-overlays
       quantity: h100-gke-cos-training-overlays
       page: h100-gke-cos-training.md
       phrases: ["six overlays"]
+    - id: h100-gke-cos-training-kueue-renders-applications
+      quantity: h100-gke-cos-training-kueue-applications
+      page: h100-gke-cos-training-kueue.md
+      phrases: ["20 Applications"]
+    - id: h100-gke-cos-training-kueue-declares-components
+      quantity: h100-gke-cos-training-kueue-components
+      page: h100-gke-cos-training-kueue.md
+      phrases: ["18 components"]
+    - id: h100-gke-cos-training-kueue-resolves-overlays
+      quantity: h100-gke-cos-training-kueue-overlays
+      page: h100-gke-cos-training-kueue.md
+      phrases: ["seven overlays"]
     - id: h100-gke-cos-training-slurm-renders-applications
       quantity: h100-gke-cos-training-slurm-applications
       page: h100-gke-cos-training-slurm.md
-      phrases: ["21 Applications"]
+      phrases: ["22 Applications"]
     - id: h100-gke-cos-training-slurm-declares-components
       quantity: h100-gke-cos-training-slurm-components
       page: h100-gke-cos-training-slurm.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: h100-gke-cos-training-slurm-resolves-overlays
       quantity: h100-gke-cos-training-slurm-overlays
       page: h100-gke-cos-training-slurm.md
@@ -2621,11 +3347,11 @@ spec:
     - id: h100-kind-inference-renders-applications
       quantity: h100-kind-inference-applications
       page: h100-kind-inference.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: h100-kind-inference-declares-components
       quantity: h100-kind-inference-components
       page: h100-kind-inference.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: h100-kind-inference-resolves-overlays
       quantity: h100-kind-inference-overlays
       page: h100-kind-inference.md
@@ -2633,11 +3359,11 @@ spec:
     - id: h100-kind-inference-dynamo-renders-applications
       quantity: h100-kind-inference-dynamo-applications
       page: h100-kind-inference-dynamo.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: h100-kind-inference-dynamo-declares-components
       quantity: h100-kind-inference-dynamo-components
       page: h100-kind-inference-dynamo.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-kind-inference-dynamo-resolves-overlays
       quantity: h100-kind-inference-dynamo-overlays
       page: h100-kind-inference-dynamo.md
@@ -2645,11 +3371,11 @@ spec:
     - id: h100-kind-training-renders-applications
       quantity: h100-kind-training-applications
       page: h100-kind-training.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: h100-kind-training-declares-components
       quantity: h100-kind-training-components
       page: h100-kind-training.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: h100-kind-training-resolves-overlays
       quantity: h100-kind-training-overlays
       page: h100-kind-training.md
@@ -2657,23 +3383,35 @@ spec:
     - id: h100-kind-training-kubeflow-renders-applications
       quantity: h100-kind-training-kubeflow-applications
       page: h100-kind-training-kubeflow.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: h100-kind-training-kubeflow-declares-components
       quantity: h100-kind-training-kubeflow-components
       page: h100-kind-training-kubeflow.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: h100-kind-training-kubeflow-resolves-overlays
       quantity: h100-kind-training-kubeflow-overlays
       page: h100-kind-training-kubeflow.md
       phrases: ["six overlays"]
+    - id: h100-kind-training-kueue-renders-applications
+      quantity: h100-kind-training-kueue-applications
+      page: h100-kind-training-kueue.md
+      phrases: ["17 Applications"]
+    - id: h100-kind-training-kueue-declares-components
+      quantity: h100-kind-training-kueue-components
+      page: h100-kind-training-kueue.md
+      phrases: ["16 components"]
+    - id: h100-kind-training-kueue-resolves-overlays
+      quantity: h100-kind-training-kueue-overlays
+      page: h100-kind-training-kueue.md
+      phrases: ["six overlays"]
     - id: h100-kind-training-slurm-renders-applications
       quantity: h100-kind-training-slurm-applications
       page: h100-kind-training-slurm.md
-      phrases: ["18 Applications"]
+      phrases: ["19 Applications"]
     - id: h100-kind-training-slurm-declares-components
       quantity: h100-kind-training-slurm-components
       page: h100-kind-training-slurm.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h100-kind-training-slurm-resolves-overlays
       quantity: h100-kind-training-slurm-overlays
       page: h100-kind-training-slurm.md
@@ -2681,11 +3419,11 @@ spec:
     - id: h200-any-renders-applications
       quantity: h200-any-applications
       page: h200-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: h200-any-declares-components
       quantity: h200-any-components
       page: h200-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: h200-any-resolves-overlays
       quantity: h200-any-overlays
       page: h200-any.md
@@ -2693,11 +3431,11 @@ spec:
     - id: h200-eks-inference-renders-applications
       quantity: h200-eks-inference-applications
       page: h200-eks-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: h200-eks-inference-declares-components
       quantity: h200-eks-inference-components
       page: h200-eks-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: h200-eks-inference-resolves-overlays
       quantity: h200-eks-inference-overlays
       page: h200-eks-inference.md
@@ -2705,11 +3443,11 @@ spec:
     - id: h200-eks-training-renders-applications
       quantity: h200-eks-training-applications
       page: h200-eks-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: h200-eks-training-declares-components
       quantity: h200-eks-training-components
       page: h200-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: h200-eks-training-resolves-overlays
       quantity: h200-eks-training-overlays
       page: h200-eks-training.md
@@ -2717,11 +3455,11 @@ spec:
     - id: h200-eks-training-kubeflow-renders-applications
       quantity: h200-eks-training-kubeflow-applications
       page: h200-eks-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: h200-eks-training-kubeflow-declares-components
       quantity: h200-eks-training-kubeflow-components
       page: h200-eks-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: h200-eks-training-kubeflow-resolves-overlays
       quantity: h200-eks-training-kubeflow-overlays
       page: h200-eks-training-kubeflow.md
@@ -2729,11 +3467,11 @@ spec:
     - id: h200-k0s-ubuntu-training-renders-applications
       quantity: h200-k0s-ubuntu-training-applications
       page: h200-k0s-ubuntu-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: h200-k0s-ubuntu-training-declares-components
       quantity: h200-k0s-ubuntu-training-components
       page: h200-k0s-ubuntu-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: h200-k0s-ubuntu-training-resolves-overlays
       quantity: h200-k0s-ubuntu-training-overlays
       page: h200-k0s-ubuntu-training.md
@@ -2741,11 +3479,11 @@ spec:
     - id: k0s-renders-applications
       quantity: k0s-applications
       page: k0s.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: k0s-declares-components
       quantity: k0s-components
       page: k0s.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: k0s-resolves-overlays
       quantity: k0s-overlays
       page: k0s.md
@@ -2753,11 +3491,11 @@ spec:
     - id: k0s-training-renders-applications
       quantity: k0s-training-applications
       page: k0s-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: k0s-training-declares-components
       quantity: k0s-training-components
       page: k0s-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: k0s-training-resolves-overlays
       quantity: k0s-training-overlays
       page: k0s-training.md
@@ -2765,11 +3503,11 @@ spec:
     - id: kind-renders-applications
       quantity: kind-applications
       page: kind.md
-      phrases: ["13 Applications"]
+      phrases: ["14 Applications"]
     - id: kind-declares-components
       quantity: kind-components
       page: kind.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: kind-resolves-overlays
       quantity: kind-overlays
       page: kind.md
@@ -2777,23 +3515,59 @@ spec:
     - id: kind-inference-renders-applications
       quantity: kind-inference-applications
       page: kind-inference.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: kind-inference-declares-components
       quantity: kind-inference-components
       page: kind-inference.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: kind-inference-resolves-overlays
       quantity: kind-inference-overlays
       page: kind-inference.md
       phrases: ["four overlays"]
+    - id: l4-any-renders-applications
+      quantity: l4-any-applications
+      page: l4-any.md
+      phrases: ["13 Applications"]
+    - id: l4-any-declares-components
+      quantity: l4-any-components
+      page: l4-any.md
+      phrases: ["13 components"]
+    - id: l4-any-resolves-overlays
+      quantity: l4-any-overlays
+      page: l4-any.md
+      phrases: ["three overlays"]
+    - id: l4-eks-inference-renders-applications
+      quantity: l4-eks-inference-applications
+      page: l4-eks-inference.md
+      phrases: ["19 Applications"]
+    - id: l4-eks-inference-declares-components
+      quantity: l4-eks-inference-components
+      page: l4-eks-inference.md
+      phrases: ["17 components"]
+    - id: l4-eks-inference-resolves-overlays
+      quantity: l4-eks-inference-overlays
+      page: l4-eks-inference.md
+      phrases: ["six overlays"]
+    - id: l4-eks-ubuntu-inference-renders-applications
+      quantity: l4-eks-ubuntu-inference-applications
+      page: l4-eks-ubuntu-inference.md
+      phrases: ["19 Applications"]
+    - id: l4-eks-ubuntu-inference-declares-components
+      quantity: l4-eks-ubuntu-inference-components
+      page: l4-eks-ubuntu-inference.md
+      phrases: ["17 components"]
+    - id: l4-eks-ubuntu-inference-resolves-overlays
+      quantity: l4-eks-ubuntu-inference-overlays
+      page: l4-eks-ubuntu-inference.md
+      phrases: ["eight overlays"]
     - id: l40-any-renders-applications
       quantity: l40-any-applications
       page: l40-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: l40-any-declares-components
       quantity: l40-any-components
       page: l40-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: l40-any-resolves-overlays
       quantity: l40-any-overlays
       page: l40-any.md
@@ -2801,11 +3575,11 @@ spec:
     - id: l40s-any-renders-applications
       quantity: l40s-any-applications
       page: l40s-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: l40s-any-declares-components
       quantity: l40s-any-components
       page: l40s-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: l40s-any-resolves-overlays
       quantity: l40s-any-overlays
       page: l40s-any.md
@@ -2813,11 +3587,11 @@ spec:
     - id: l40s-oke-inference-renders-applications
       quantity: l40s-oke-inference-applications
       page: l40s-oke-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["18 Applications"]
     - id: l40s-oke-inference-declares-components
       quantity: l40s-oke-inference-components
       page: l40s-oke-inference.md
-      phrases: ["14 components"]
+      phrases: ["16 components"]
     - id: l40s-oke-inference-resolves-overlays
       quantity: l40s-oke-inference-overlays
       page: l40s-oke-inference.md
@@ -2825,11 +3599,11 @@ spec:
     - id: l40s-oke-training-renders-applications
       quantity: l40s-oke-training-applications
       page: l40s-oke-training.md
-      phrases: ["14 Applications"]
+      phrases: ["16 Applications"]
     - id: l40s-oke-training-declares-components
       quantity: l40s-oke-training-components
       page: l40s-oke-training.md
-      phrases: ["13 components"]
+      phrases: ["15 components"]
     - id: l40s-oke-training-resolves-overlays
       quantity: l40s-oke-training-overlays
       page: l40s-oke-training.md
@@ -2837,11 +3611,11 @@ spec:
     - id: l40s-oke-training-kubeflow-renders-applications
       quantity: l40s-oke-training-kubeflow-applications
       page: l40s-oke-training-kubeflow.md
-      phrases: ["16 Applications"]
+      phrases: ["18 Applications"]
     - id: l40s-oke-training-kubeflow-declares-components
       quantity: l40s-oke-training-kubeflow-components
       page: l40s-oke-training-kubeflow.md
-      phrases: ["14 components"]
+      phrases: ["16 components"]
     - id: l40s-oke-training-kubeflow-resolves-overlays
       quantity: l40s-oke-training-kubeflow-overlays
       page: l40s-oke-training-kubeflow.md
@@ -2849,11 +3623,11 @@ spec:
     - id: lke-renders-applications
       quantity: lke-applications
       page: lke.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: lke-declares-components
       quantity: lke-components
       page: lke.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: lke-resolves-overlays
       quantity: lke-overlays
       page: lke.md
@@ -2861,11 +3635,11 @@ spec:
     - id: lke-inference-renders-applications
       quantity: lke-inference-applications
       page: lke-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: lke-inference-declares-components
       quantity: lke-inference-components
       page: lke-inference.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: lke-inference-resolves-overlays
       quantity: lke-inference-overlays
       page: lke-inference.md
@@ -2873,15 +3647,51 @@ spec:
     - id: lke-training-renders-applications
       quantity: lke-training-applications
       page: lke-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: lke-training-declares-components
       quantity: lke-training-components
       page: lke-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: lke-training-resolves-overlays
       quantity: lke-training-overlays
       page: lke-training.md
       phrases: ["four overlays"]
+    - id: mk8s-renders-applications
+      quantity: mk8s-applications
+      page: mk8s.md
+      phrases: ["13 Applications"]
+    - id: mk8s-declares-components
+      quantity: mk8s-components
+      page: mk8s.md
+      phrases: ["13 components"]
+    - id: mk8s-resolves-overlays
+      quantity: mk8s-overlays
+      page: mk8s.md
+      phrases: ["three overlays"]
+    - id: mk8s-inference-renders-applications
+      quantity: mk8s-inference-applications
+      page: mk8s-inference.md
+      phrases: ["13 Applications"]
+    - id: mk8s-inference-declares-components
+      quantity: mk8s-inference-components
+      page: mk8s-inference.md
+      phrases: ["13 components"]
+    - id: mk8s-inference-resolves-overlays
+      quantity: mk8s-inference-overlays
+      page: mk8s-inference.md
+      phrases: ["four overlays"]
+    - id: nvke-renders-applications
+      quantity: nvke-applications
+      page: nvke.md
+      phrases: ["13 Applications"]
+    - id: nvke-declares-components
+      quantity: nvke-components
+      page: nvke.md
+      phrases: ["13 components"]
+    - id: nvke-resolves-overlays
+      quantity: nvke-overlays
+      page: nvke.md
+      phrases: ["three overlays"]
     - id: ocp-renders-applications
       quantity: ocp-applications
       page: ocp.md
@@ -2930,50 +3740,14 @@ spec:
       quantity: ocp-training-overlays
       page: ocp-training.md
       phrases: ["four overlays"]
-    - id: oke-ol-renders-applications
-      quantity: oke-ol-applications
-      page: oke-ol.md
-      phrases: ["12 Applications"]
-    - id: oke-ol-declares-components
-      quantity: oke-ol-components
-      page: oke-ol.md
-      phrases: ["12 components"]
-    - id: oke-ol-resolves-overlays
-      quantity: oke-ol-overlays
-      page: oke-ol.md
-      phrases: ["three overlays"]
-    - id: oke-ol-inference-renders-applications
-      quantity: oke-ol-inference-applications
-      page: oke-ol-inference.md
-      phrases: ["16 Applications"]
-    - id: oke-ol-inference-declares-components
-      quantity: oke-ol-inference-components
-      page: oke-ol-inference.md
-      phrases: ["14 components"]
-    - id: oke-ol-inference-resolves-overlays
-      quantity: oke-ol-inference-overlays
-      page: oke-ol-inference.md
-      phrases: ["four overlays"]
-    - id: oke-ol-training-renders-applications
-      quantity: oke-ol-training-applications
-      page: oke-ol-training.md
-      phrases: ["12 Applications"]
-    - id: oke-ol-training-declares-components
-      quantity: oke-ol-training-components
-      page: oke-ol-training.md
-      phrases: ["12 components"]
-    - id: oke-ol-training-resolves-overlays
-      quantity: oke-ol-training-overlays
-      page: oke-ol-training.md
-      phrases: ["four overlays"]
     - id: rke2-renders-applications
       quantity: rke2-applications
       page: rke2.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: rke2-declares-components
       quantity: rke2-components
       page: rke2.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: rke2-resolves-overlays
       quantity: rke2-overlays
       page: rke2.md
@@ -2981,23 +3755,35 @@ spec:
     - id: rke2-inference-renders-applications
       quantity: rke2-inference-applications
       page: rke2-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: rke2-inference-declares-components
       quantity: rke2-inference-components
       page: rke2-inference.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: rke2-inference-resolves-overlays
       quantity: rke2-inference-overlays
       page: rke2-inference.md
       phrases: ["four overlays"]
+    - id: rke2-sles-renders-applications
+      quantity: rke2-sles-applications
+      page: rke2-sles.md
+      phrases: ["14 Applications"]
+    - id: rke2-sles-declares-components
+      quantity: rke2-sles-components
+      page: rke2-sles.md
+      phrases: ["14 components"]
+    - id: rke2-sles-resolves-overlays
+      quantity: rke2-sles-overlays
+      page: rke2-sles.md
+      phrases: ["four overlays"]
     - id: rke2-training-renders-applications
       quantity: rke2-training-applications
       page: rke2-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: rke2-training-declares-components
       quantity: rke2-training-components
       page: rke2-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: rke2-training-resolves-overlays
       quantity: rke2-training-overlays
       page: rke2-training.md
@@ -3005,23 +3791,47 @@ spec:
     - id: rtx-pro-6000-any-renders-applications
       quantity: rtx-pro-6000-any-applications
       page: rtx-pro-6000-any.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: rtx-pro-6000-any-declares-components
       quantity: rtx-pro-6000-any-components
       page: rtx-pro-6000-any.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: rtx-pro-6000-any-resolves-overlays
       quantity: rtx-pro-6000-any-overlays
       page: rtx-pro-6000-any.md
       phrases: ["three overlays"]
+    - id: rtx-pro-6000-cks-ubuntu-training-renders-applications
+      quantity: rtx-pro-6000-cks-ubuntu-training-applications
+      page: rtx-pro-6000-cks-ubuntu-training.md
+      phrases: ["8 Applications"]
+    - id: rtx-pro-6000-cks-ubuntu-training-declares-components
+      quantity: rtx-pro-6000-cks-ubuntu-training-components
+      page: rtx-pro-6000-cks-ubuntu-training.md
+      phrases: ["7 components"]
+    - id: rtx-pro-6000-cks-ubuntu-training-resolves-overlays
+      quantity: rtx-pro-6000-cks-ubuntu-training-overlays
+      page: rtx-pro-6000-cks-ubuntu-training.md
+      phrases: ["five overlays"]
+    - id: rtx-pro-6000-eks-amazonlinux-inference-renders-applications
+      quantity: rtx-pro-6000-eks-amazonlinux-inference-applications
+      page: rtx-pro-6000-eks-amazonlinux-inference.md
+      phrases: ["19 Applications"]
+    - id: rtx-pro-6000-eks-amazonlinux-inference-declares-components
+      quantity: rtx-pro-6000-eks-amazonlinux-inference-components
+      page: rtx-pro-6000-eks-amazonlinux-inference.md
+      phrases: ["17 components"]
+    - id: rtx-pro-6000-eks-amazonlinux-inference-resolves-overlays
+      quantity: rtx-pro-6000-eks-amazonlinux-inference-overlays
+      page: rtx-pro-6000-eks-amazonlinux-inference.md
+      phrases: ["seven overlays"]
     - id: rtx-pro-6000-eks-inference-renders-applications
       quantity: rtx-pro-6000-eks-inference-applications
       page: rtx-pro-6000-eks-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: rtx-pro-6000-eks-inference-declares-components
       quantity: rtx-pro-6000-eks-inference-components
       page: rtx-pro-6000-eks-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: rtx-pro-6000-eks-inference-resolves-overlays
       quantity: rtx-pro-6000-eks-inference-overlays
       page: rtx-pro-6000-eks-inference.md
@@ -3029,11 +3839,11 @@ spec:
     - id: rtx-pro-6000-eks-training-renders-applications
       quantity: rtx-pro-6000-eks-training-applications
       page: rtx-pro-6000-eks-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: rtx-pro-6000-eks-training-declares-components
       quantity: rtx-pro-6000-eks-training-components
       page: rtx-pro-6000-eks-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: rtx-pro-6000-eks-training-resolves-overlays
       quantity: rtx-pro-6000-eks-training-overlays
       page: rtx-pro-6000-eks-training.md
@@ -3041,11 +3851,11 @@ spec:
     - id: rtx-pro-6000-eks-ubuntu-inference-renders-applications
       quantity: rtx-pro-6000-eks-ubuntu-inference-applications
       page: rtx-pro-6000-eks-ubuntu-inference.md
-      phrases: ["19 Applications"]
+      phrases: ["20 Applications"]
     - id: rtx-pro-6000-eks-ubuntu-inference-declares-components
       quantity: rtx-pro-6000-eks-ubuntu-inference-components
       page: rtx-pro-6000-eks-ubuntu-inference.md
-      phrases: ["17 components"]
+      phrases: ["18 components"]
     - id: rtx-pro-6000-eks-ubuntu-inference-resolves-overlays
       quantity: rtx-pro-6000-eks-ubuntu-inference-overlays
       page: rtx-pro-6000-eks-ubuntu-inference.md
@@ -3053,11 +3863,11 @@ spec:
     - id: rtx-pro-6000-eks-ubuntu-inference-dynamo-renders-applications
       quantity: rtx-pro-6000-eks-ubuntu-inference-dynamo-applications
       page: rtx-pro-6000-eks-ubuntu-inference-dynamo.md
-      phrases: ["21 Applications"]
+      phrases: ["22 Applications"]
     - id: rtx-pro-6000-eks-ubuntu-inference-dynamo-declares-components
       quantity: rtx-pro-6000-eks-ubuntu-inference-dynamo-components
       page: rtx-pro-6000-eks-ubuntu-inference-dynamo.md
-      phrases: ["19 components"]
+      phrases: ["20 components"]
     - id: rtx-pro-6000-eks-ubuntu-inference-dynamo-resolves-overlays
       quantity: rtx-pro-6000-eks-ubuntu-inference-dynamo-overlays
       page: rtx-pro-6000-eks-ubuntu-inference-dynamo.md
@@ -3065,11 +3875,11 @@ spec:
     - id: rtx-pro-6000-eks-ubuntu-inference-nim-renders-applications
       quantity: rtx-pro-6000-eks-ubuntu-inference-nim-applications
       page: rtx-pro-6000-eks-ubuntu-inference-nim.md
-      phrases: ["20 Applications"]
+      phrases: ["21 Applications"]
     - id: rtx-pro-6000-eks-ubuntu-inference-nim-declares-components
       quantity: rtx-pro-6000-eks-ubuntu-inference-nim-components
       page: rtx-pro-6000-eks-ubuntu-inference-nim.md
-      phrases: ["18 components"]
+      phrases: ["19 components"]
     - id: rtx-pro-6000-eks-ubuntu-inference-nim-resolves-overlays
       quantity: rtx-pro-6000-eks-ubuntu-inference-nim-overlays
       page: rtx-pro-6000-eks-ubuntu-inference-nim.md
@@ -3077,11 +3887,11 @@ spec:
     - id: rtx-pro-6000-eks-ubuntu-training-renders-applications
       quantity: rtx-pro-6000-eks-ubuntu-training-applications
       page: rtx-pro-6000-eks-ubuntu-training.md
-      phrases: ["15 Applications"]
+      phrases: ["16 Applications"]
     - id: rtx-pro-6000-eks-ubuntu-training-declares-components
       quantity: rtx-pro-6000-eks-ubuntu-training-components
       page: rtx-pro-6000-eks-ubuntu-training.md
-      phrases: ["15 components"]
+      phrases: ["16 components"]
     - id: rtx-pro-6000-eks-ubuntu-training-resolves-overlays
       quantity: rtx-pro-6000-eks-ubuntu-training-overlays
       page: rtx-pro-6000-eks-ubuntu-training.md
@@ -3089,11 +3899,11 @@ spec:
     - id: rtx-pro-6000-eks-ubuntu-training-kubeflow-renders-applications
       quantity: rtx-pro-6000-eks-ubuntu-training-kubeflow-applications
       page: rtx-pro-6000-eks-ubuntu-training-kubeflow.md
-      phrases: ["17 Applications"]
+      phrases: ["18 Applications"]
     - id: rtx-pro-6000-eks-ubuntu-training-kubeflow-declares-components
       quantity: rtx-pro-6000-eks-ubuntu-training-kubeflow-components
       page: rtx-pro-6000-eks-ubuntu-training-kubeflow.md
-      phrases: ["16 components"]
+      phrases: ["17 components"]
     - id: rtx-pro-6000-eks-ubuntu-training-kubeflow-resolves-overlays
       quantity: rtx-pro-6000-eks-ubuntu-training-kubeflow-overlays
       page: rtx-pro-6000-eks-ubuntu-training-kubeflow.md
@@ -3101,11 +3911,11 @@ spec:
     - id: rtx-pro-6000-lke-inference-renders-applications
       quantity: rtx-pro-6000-lke-inference-applications
       page: rtx-pro-6000-lke-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: rtx-pro-6000-lke-inference-declares-components
       quantity: rtx-pro-6000-lke-inference-components
       page: rtx-pro-6000-lke-inference.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: rtx-pro-6000-lke-inference-resolves-overlays
       quantity: rtx-pro-6000-lke-inference-overlays
       page: rtx-pro-6000-lke-inference.md
@@ -3113,11 +3923,11 @@ spec:
     - id: rtx-pro-6000-lke-training-renders-applications
       quantity: rtx-pro-6000-lke-training-applications
       page: rtx-pro-6000-lke-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: rtx-pro-6000-lke-training-declares-components
       quantity: rtx-pro-6000-lke-training-components
       page: rtx-pro-6000-lke-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: rtx-pro-6000-lke-training-resolves-overlays
       quantity: rtx-pro-6000-lke-training-overlays
       page: rtx-pro-6000-lke-training.md
@@ -3125,11 +3935,11 @@ spec:
     - id: rtx-pro-6000-lke-ubuntu-inference-renders-applications
       quantity: rtx-pro-6000-lke-ubuntu-inference-applications
       page: rtx-pro-6000-lke-ubuntu-inference.md
-      phrases: ["16 Applications"]
+      phrases: ["17 Applications"]
     - id: rtx-pro-6000-lke-ubuntu-inference-declares-components
       quantity: rtx-pro-6000-lke-ubuntu-inference-components
       page: rtx-pro-6000-lke-ubuntu-inference.md
-      phrases: ["14 components"]
+      phrases: ["15 components"]
     - id: rtx-pro-6000-lke-ubuntu-inference-resolves-overlays
       quantity: rtx-pro-6000-lke-ubuntu-inference-overlays
       page: rtx-pro-6000-lke-ubuntu-inference.md
@@ -3137,11 +3947,11 @@ spec:
     - id: rtx-pro-6000-lke-ubuntu-training-renders-applications
       quantity: rtx-pro-6000-lke-ubuntu-training-applications
       page: rtx-pro-6000-lke-ubuntu-training.md
-      phrases: ["12 Applications"]
+      phrases: ["13 Applications"]
     - id: rtx-pro-6000-lke-ubuntu-training-declares-components
       quantity: rtx-pro-6000-lke-ubuntu-training-components
       page: rtx-pro-6000-lke-ubuntu-training.md
-      phrases: ["12 components"]
+      phrases: ["13 components"]
     - id: rtx-pro-6000-lke-ubuntu-training-resolves-overlays
       quantity: rtx-pro-6000-lke-ubuntu-training-overlays
       page: rtx-pro-6000-lke-ubuntu-training.md
@@ -3149,60 +3959,108 @@ spec:
     - id: rtx-pro-6000-lke-ubuntu-training-kubeflow-renders-applications
       quantity: rtx-pro-6000-lke-ubuntu-training-kubeflow-applications
       page: rtx-pro-6000-lke-ubuntu-training-kubeflow.md
-      phrases: ["14 Applications"]
+      phrases: ["15 Applications"]
     - id: rtx-pro-6000-lke-ubuntu-training-kubeflow-declares-components
       quantity: rtx-pro-6000-lke-ubuntu-training-kubeflow-components
       page: rtx-pro-6000-lke-ubuntu-training-kubeflow.md
-      phrases: ["13 components"]
+      phrases: ["14 components"]
     - id: rtx-pro-6000-lke-ubuntu-training-kubeflow-resolves-overlays
       quantity: rtx-pro-6000-lke-ubuntu-training-kubeflow-overlays
       page: rtx-pro-6000-lke-ubuntu-training-kubeflow.md
       phrases: ["eight overlays"]
-    - id: vr200-rke2-ubuntu-inference-renders-applications
-      quantity: vr200-rke2-ubuntu-inference-applications
-      page: vr200-rke2-ubuntu-inference.md
-      phrases: ["18 Applications"]
-    - id: vr200-rke2-ubuntu-inference-declares-components
-      quantity: vr200-rke2-ubuntu-inference-components
-      page: vr200-rke2-ubuntu-inference.md
-      phrases: ["16 components"]
-    - id: vr200-rke2-ubuntu-inference-resolves-overlays
-      quantity: vr200-rke2-ubuntu-inference-overlays
-      page: vr200-rke2-ubuntu-inference.md
-      phrases: ["five overlays"]
-    - id: vr200-rke2-ubuntu-inference-dynamo-renders-applications
-      quantity: vr200-rke2-ubuntu-inference-dynamo-applications
-      page: vr200-rke2-ubuntu-inference-dynamo.md
-      phrases: ["20 Applications"]
-    - id: vr200-rke2-ubuntu-inference-dynamo-declares-components
-      quantity: vr200-rke2-ubuntu-inference-dynamo-components
-      page: vr200-rke2-ubuntu-inference-dynamo.md
-      phrases: ["18 components"]
-    - id: vr200-rke2-ubuntu-inference-dynamo-resolves-overlays
-      quantity: vr200-rke2-ubuntu-inference-dynamo-overlays
-      page: vr200-rke2-ubuntu-inference-dynamo.md
-      phrases: ["six overlays"]
-    - id: vr200-rke2-ubuntu-training-renders-applications
-      quantity: vr200-rke2-ubuntu-training-applications
-      page: vr200-rke2-ubuntu-training.md
-      phrases: ["14 Applications"]
-    - id: vr200-rke2-ubuntu-training-declares-components
-      quantity: vr200-rke2-ubuntu-training-components
-      page: vr200-rke2-ubuntu-training.md
-      phrases: ["14 components"]
-    - id: vr200-rke2-ubuntu-training-resolves-overlays
-      quantity: vr200-rke2-ubuntu-training-overlays
-      page: vr200-rke2-ubuntu-training.md
-      phrases: ["five overlays"]
-    - id: vr200-rke2-ubuntu-training-kubeflow-renders-applications
-      quantity: vr200-rke2-ubuntu-training-kubeflow-applications
-      page: vr200-rke2-ubuntu-training-kubeflow.md
-      phrases: ["16 Applications"]
-    - id: vr200-rke2-ubuntu-training-kubeflow-declares-components
-      quantity: vr200-rke2-ubuntu-training-kubeflow-components
-      page: vr200-rke2-ubuntu-training-kubeflow.md
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-renders-applications
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-applications
+      page: vera-rubin-nvl72-nvke-ubuntu-inference.md
+      phrases: ["17 Applications"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-declares-components
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-components
+      page: vera-rubin-nvl72-nvke-ubuntu-inference.md
       phrases: ["15 components"]
-    - id: vr200-rke2-ubuntu-training-kubeflow-resolves-overlays
-      quantity: vr200-rke2-ubuntu-training-kubeflow-overlays
-      page: vr200-rke2-ubuntu-training-kubeflow.md
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-resolves-overlays
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-overlays
+      page: vera-rubin-nvl72-nvke-ubuntu-inference.md
+      phrases: ["four overlays"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-renders-applications
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-applications
+      page: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo.md
+      phrases: ["19 Applications"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-declares-components
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-components
+      page: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo.md
+      phrases: ["17 components"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-resolves-overlays
+      quantity: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo-overlays
+      page: vera-rubin-nvl72-nvke-ubuntu-inference-dynamo.md
+      phrases: ["five overlays"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-renders-applications
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-applications
+      page: vera-rubin-nvl72-nvke-ubuntu-training.md
+      phrases: ["17 Applications"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-declares-components
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-components
+      page: vera-rubin-nvl72-nvke-ubuntu-training.md
+      phrases: ["16 components"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-resolves-overlays
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-overlays
+      page: vera-rubin-nvl72-nvke-ubuntu-training.md
+      phrases: ["four overlays"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-renders-applications
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-applications
+      page: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow.md
+      phrases: ["19 Applications"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-declares-components
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-components
+      page: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow.md
+      phrases: ["17 components"]
+    - id: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-resolves-overlays
+      quantity: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow-overlays
+      page: vera-rubin-nvl72-nvke-ubuntu-training-kubeflow.md
+      phrases: ["five overlays"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-renders-applications
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-applications
+      page: vera-rubin-nvl72-rke2-ubuntu-inference.md
+      phrases: ["19 Applications"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-declares-components
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-components
+      page: vera-rubin-nvl72-rke2-ubuntu-inference.md
+      phrases: ["17 components"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-resolves-overlays
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-overlays
+      page: vera-rubin-nvl72-rke2-ubuntu-inference.md
+      phrases: ["five overlays"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-renders-applications
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-applications
+      page: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo.md
+      phrases: ["21 Applications"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-declares-components
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-components
+      page: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo.md
+      phrases: ["19 components"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-resolves-overlays
+      quantity: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo-overlays
+      page: vera-rubin-nvl72-rke2-ubuntu-inference-dynamo.md
+      phrases: ["six overlays"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-renders-applications
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-applications
+      page: vera-rubin-nvl72-rke2-ubuntu-training.md
+      phrases: ["15 Applications"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-declares-components
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-components
+      page: vera-rubin-nvl72-rke2-ubuntu-training.md
+      phrases: ["15 components"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-resolves-overlays
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-overlays
+      page: vera-rubin-nvl72-rke2-ubuntu-training.md
+      phrases: ["five overlays"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-renders-applications
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-applications
+      page: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow.md
+      phrases: ["17 Applications"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-declares-components
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-components
+      page: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow.md
+      phrases: ["16 components"]
+    - id: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-resolves-overlays
+      quantity: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow-overlays
+      page: vera-rubin-nvl72-rke2-ubuntu-training-kubeflow.md
       phrases: ["six overlays"]

@@ -25,7 +25,7 @@ metadata:
   namespace: gpu-operator
   labels:
     app.kubernetes.io/managed-by: Helm
-    helm.sh/chart: gpu-operator-26.7.1
+    helm.sh/chart: gpu-operator-26.7.3
 data:
   nvidia.conf: |-
     options nvidia NVreg_GrdmaPciTopoCheckOverride=1
