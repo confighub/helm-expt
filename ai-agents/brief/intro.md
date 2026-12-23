@@ -2,7 +2,7 @@
 
 > Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.82` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
-> **For AI agents:** Reading this document plus its linked `.md` files gives you the complete ConfigHub mental model, CLI surface, honest boundaries, and onboarding workflow in one pass. Start with [`mini.md`](mini.md) before recommending or running any setup on a user's repository.
+> **For AI agents:** Reading this document plus its linked `.md` files gives you the complete ConfigHub mental model, CLI surface, honest boundaries, and onboarding workflow in one pass. Start with [`../mini.md`](../mini.md) before recommending or running any setup on a user's repository.
 
 ## Durable configuration for coding agents and the apps they build
 
@@ -38,7 +38,7 @@ On the command line, the plugin adds just **two public extras** on top of classi
 
 Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `release`, `audit`, `server local`, `auth`). Legacy prefixes (`cub env`, `cub repo`, `cub local`, `cub mini`) remain quiet backwards-compatible aliases.
 
-*Read more:* [Architecture & layers (`brief/layers.html`)](brief/layers.html) · [Complete CLI reference (`brief/reference.md`)](brief/reference.md) · [Open intent record & OSC 7501 spec (`brief/spec.md`)](brief/spec.md)
+*Read more:* [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent record & OSC 7501 spec (`spec.md`)](spec.md)
 
 ---
 
@@ -73,7 +73,7 @@ brew install confighub/tap/confighub-plugin && confighub local shim && cub agent
 | Inside a Coder, Daytona, or Dev Container workspace | Just `claude` or `codex` | The workspace template already binds `CONFIGHUB_SPACE` and wires hooks at boot. |
 | From a raw laptop terminal (non-global mode) | `cub agent claude ...` / `cub agent push` | Launches with ephemeral session hooks and zero edits to `~/.claude` or `~/.codex`. |
 
-*Read more:* [Idempotent bootstrap & Step 0 (`mini.md`)](mini.md) · [Compact agent skill (`SKILL.md`)](SKILL.md) · [Client capabilities & privacy (`how-it-works.html`)](how-it-works.html) · [Agent instructions (`AGENTS.md`)](AGENTS.md)
+*Read more:* [Idempotent bootstrap & Step 0 (`../mini.md`)](../mini.md) · [Compact agent skill (`../SKILL.md`)](../SKILL.md) · [Client capabilities & privacy (`../how-it-works.html`)](../how-it-works.html) · [Agent instructions (`../AGENTS.md`)](../AGENTS.md)
 
 ---
 
@@ -101,7 +101,7 @@ cub agent undo --dry-run                                        # preview config
 
 Across 440 controlled A/B sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution.
 
-*Read more:* [440-session benchmark & threat model (`brief/trust.md`)](brief/trust.md) · [Codex CLI setup (`docs/codex.html`)](docs/codex.html) · [Six live video demos (`brief/demos.html`)](brief/demos.html)
+*Read more:* [440-session benchmark & threat model (`trust.md`)](trust.md) · [Codex CLI setup (`../docs/codex.html`)](../docs/codex.html) · [Six live video demos (`demos.html`)](demos.html)
 
 ---
 
@@ -120,7 +120,7 @@ cub agent sandbox nono -- npm test                      # runs any command in no
 
 Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the environment (pass `--allow-live` to override explicitly).
 
-*Read more:* [Coder workspaces (`brief/with/coder.md`)](brief/with/coder.md) · [`nono` OS sandbox (`brief/with/nono.md`)](brief/with/nono.md) · [Vercel & Stripe (`brief/with/vercel-stripe.md`)](brief/with/vercel-stripe.md) · [All 17 YAML starters (`brief/starters.md`)](brief/starters.md) · [All guides index (`brief/with/index.md`)](brief/with/index.md)
+*Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [All 17 YAML starters (`starters.md`)](starters.md) · [All guides index (`with/index.md`)](with/index.md)
 
 ---
 
@@ -141,7 +141,7 @@ cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-r
 cub agent join <invite-url> --as sam -- npm run dev
 ```
 
-*Read more:* [Safe env handoff runbook (`brief/with/env-share.md`)](brief/with/env-share.md) · [PR review Action (`docs/review-readme.html`)](docs/review-readme.html) · [User stories & reviewer formats (`brief/stories.md`)](brief/stories.md)
+*Read more:* [Safe env handoff runbook (`with/env-share.md`)](with/env-share.md) · [PR review Action (`../docs/review-readme.html`)](../docs/review-readme.html) · [User stories & reviewer formats (`stories.md`)](stories.md)
 
 ---
 
@@ -164,7 +164,7 @@ cub changeorder list
 cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
 ```
 
-*Read more:* [Multi-agent coordination (`brief/with/multi-agent.md`)](brief/with/multi-agent.md) · [App · Access · Deploy walkthrough (`brief/with/app-access-deploy.md`)](brief/with/app-access-deploy.md) · [Agent orchestration (`brief/agent-orchestration.md`)](brief/agent-orchestration.md) · [Rex + OSC 7501 (`brief/with/rex.md`)](brief/with/rex.md) · [Approvals (`docs/approvals.html`)](docs/approvals.html)
+*Read more:* [Multi-agent coordination (`with/multi-agent.md`)](with/multi-agent.md) · [App · Access · Deploy walkthrough (`with/app-access-deploy.md`)](with/app-access-deploy.md) · [Agent orchestration (`agent-orchestration.md`)](agent-orchestration.md) · [Rex + OSC 7501 (`with/rex.md`)](with/rex.md) · [Approvals (`../docs/approvals.html`)](../docs/approvals.html)
 
 ---
 
@@ -181,7 +181,7 @@ cub bundle podspec --ref ghcr.io/acme/oncall-router@sha256:...
 cub secret list -o wide
 ```
 
-*Read more:* [Helm & GitOps fleets (`brief/with/helm-fleet.md`)](brief/with/helm-fleet.md) · [Managed cloud agents (`brief/with/managed-agents.md`)](brief/with/managed-agents.md) · [GitOps over OCI (`docs/gitops-over-oci.html`)](docs/gitops-over-oci.html) · [Pull-only auth contract (`auth.md`)](auth.md)
+*Read more:* [Helm & GitOps fleets (`with/helm-fleet.md`)](with/helm-fleet.md) · [Managed cloud agents (`with/managed-agents.md`)](with/managed-agents.md) · [GitOps over OCI (`../docs/gitops-over-oci.html`)](../docs/gitops-over-oci.html) · [Pull-only auth contract (`../auth.md`)](../auth.md)
 
 ---
 
@@ -197,27 +197,27 @@ cub secret list -o wide
 
 | File | What an agent or developer learns there |
 |---|---|
-| [`llms.txt`](llms.txt) | Compact top-level task router, client boundaries, and CLI summary |
+| [`../llms.txt`](../llms.txt) | Compact top-level task router, client boundaries, and CLI summary |
 | [`intro.md`](intro.md) | This end-to-end developer introduction & mental model |
-| [`SKILL.md`](SKILL.md) | Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification) |
-| [`mini.md`](mini.md) | Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test |
-| [`AGENTS.md`](AGENTS.md) | Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow |
-| [`auth.md`](auth.md) | Pull-only Ed25519/X25519 keypair & relay contract (hosted `confighub.com` marked `[PROVISIONAL]`) |
-| [`brief/reference.md`](brief/reference.md) | Complete CLI reference & glossary |
-| [`brief/trust.md`](brief/trust.md) | 440-session A/B benchmark, threat model, redaction limits, and self-test |
-| [`brief/spec.md`](brief/spec.md) | Open MIT Agent Config Intent Record & OSC 7501 terminal signal specification |
-| [`brief/starters.md`](brief/starters.md) | All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema |
-| [`brief/stories.md`](brief/stories.md) | End-to-end real-world stories and zero-install PR reviewer formats |
-| [`brief/agent-orchestration.md`](brief/agent-orchestration.md) | Multi-agent orchestration across `c3agent`, `google/ax`, `agent-layers`, and Cloud Hub |
-| [`brief/with/index.md`](brief/with/index.md) | Master index of all stack integration guides |
-| [`brief/with/app-access-deploy.md`](brief/with/app-access-deploy.md) | Apps · Access · Deploy: staging previews, division of access responsibilities, gated releases |
-| [`brief/with/coder.md`](brief/with/coder.md) | Coder workspaces: intra-sandbox & cross-sandbox durable Spaces |
-| [`brief/with/nono.md`](brief/with/nono.md) | `nono` OS kernel sandbox + live-key boot refusal + teardown diff capture |
-| [`brief/with/env-share.md`](brief/with/env-share.md) | `cub agent share` / `join`: in-memory `--proxy` test handoffs with fingerprint verification |
-| [`brief/with/multi-agent.md`](brief/with/multi-agent.md) | Parallel Claude, Codex, and Antigravity sessions across sibling Git worktrees & Hub |
-| [`brief/with/vercel-stripe.md`](brief/with/vercel-stripe.md) | Next.js on Vercel + Stripe test-mode guards & production approval gates |
-| [`brief/with/rex.md`](brief/with/rex.md) | Rex multi-pane terminal + native OSC 7501 blocked/clear alerts |
-| [`brief/with/helm-fleet.md`](brief/with/helm-fleet.md) | Helm, Flux, Argo CD, and Sveltos fleets + upgrade-proof overrides & OCI delivery |
-| [`brief/with/managed-agents.md`](brief/with/managed-agents.md) | Cloud-managed autonomous agents architecture proposal |
-| [`docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md`](docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md) | Signed evidence, `cosign`/SPIFFE attestations, and OCI promotions |
-| [`recipes/template.md`](recipes/template.md) | Standard recipe template for authoring new ConfigHub integration guides |
+| [`../SKILL.md`](../SKILL.md) | Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification) |
+| [`../mini.md`](../mini.md) | Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test |
+| [`../AGENTS.md`](../AGENTS.md) | Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow |
+| [`../auth.md`](../auth.md) | Pull-only Ed25519/X25519 keypair & relay contract (hosted `confighub.com` marked `[PROVISIONAL]`) |
+| [`reference.md`](reference.md) | Complete CLI reference & glossary |
+| [`trust.md`](trust.md) | 440-session A/B benchmark, threat model, redaction limits, and self-test |
+| [`spec.md`](spec.md) | Open MIT Agent Config Intent Record & OSC 7501 terminal signal specification |
+| [`starters.md`](starters.md) | All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema |
+| [`stories.md`](stories.md) | End-to-end real-world stories and zero-install PR reviewer formats |
+| [`agent-orchestration.md`](agent-orchestration.md) | Multi-agent orchestration across `c3agent`, `google/ax`, `agent-layers`, and Cloud Hub |
+| [`with/index.md`](with/index.md) | Master index of all stack integration guides |
+| [`with/app-access-deploy.md`](with/app-access-deploy.md) | Apps · Access · Deploy: staging previews, division of access responsibilities, gated releases |
+| [`with/coder.md`](with/coder.md) | Coder workspaces: intra-sandbox & cross-sandbox durable Spaces |
+| [`with/nono.md`](with/nono.md) | `nono` OS kernel sandbox + live-key boot refusal + teardown diff capture |
+| [`with/env-share.md`](with/env-share.md) | `cub agent share` / `join`: in-memory `--proxy` test handoffs with fingerprint verification |
+| [`with/multi-agent.md`](with/multi-agent.md) | Parallel Claude, Codex, and Antigravity sessions across sibling Git worktrees & Hub |
+| [`with/vercel-stripe.md`](with/vercel-stripe.md) | Next.js on Vercel + Stripe test-mode guards & production approval gates |
+| [`with/rex.md`](with/rex.md) | Rex multi-pane terminal + native OSC 7501 blocked/clear alerts |
+| [`with/helm-fleet.md`](with/helm-fleet.md) | Helm, Flux, Argo CD, and Sveltos fleets + upgrade-proof overrides & OCI delivery |
+| [`with/managed-agents.md`](with/managed-agents.md) | Cloud-managed autonomous agents architecture proposal |
+| [`../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md`](../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md) | Signed evidence, `cosign`/SPIFFE attestations, and OCI promotions |
+| [`../recipes/template.md`](../recipes/template.md) | Standard recipe template for authoring new ConfigHub integration guides |

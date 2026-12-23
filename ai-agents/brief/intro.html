@@ -11,7 +11,7 @@
 <link rel="alternate" type="text/markdown" href="intro.md" title="Markdown version for developers and AI agents">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="brief/editorial.css?v=vo3">
+<link rel="stylesheet" href="editorial.css?v=vo3">
 <style>
   html, body { max-width: 100%; overflow-x: clip; }
   .sheet {
@@ -57,7 +57,6 @@
     margin: 0 0 1.35rem;
   }
 
-  /* Three Zero-tier wins */
   .wins {
     margin: 1.4rem 0 1.5rem;
     padding: 0;
@@ -88,7 +87,6 @@
     margin: 0 0 1.6rem;
   }
 
-  /* Discreet TOC */
   .toc {
     display: flex;
     flex-wrap: wrap;
@@ -103,7 +101,6 @@
   .toc a { color: var(--ink-muted); }
   .toc a:hover { color: var(--accent); }
 
-  /* Narrative sections */
   .step-sec {
     padding-top: 2.2rem;
     margin-top: 2.2rem;
@@ -141,7 +138,6 @@
   }
   .step-sec li { margin-bottom: 0.45rem; }
 
-  /* Clean code blocks */
   pre {
     background: var(--obsidian);
     color: var(--ink-on-dark);
@@ -172,7 +168,6 @@
     border-left: 3px solid var(--accent);
   }
 
-  /* Compact editorial tables */
   .doc-table-wrap { overflow-x: auto; margin: 1rem 0 1.15rem; }
   .doc-table {
     width: 100%;
@@ -196,7 +191,6 @@
   }
   .doc-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); padding-right: 1rem; }
 
-  /* Discreet small-typeface section links */
   .more-links {
     font-family: var(--mono);
     font-size: 0.76rem;
@@ -218,7 +212,6 @@
   }
   .more-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-  /* Agent index table (discreet mono) */
   .md-index {
     width: 100%;
     border-collapse: collapse;
@@ -270,7 +263,7 @@
 <body>
 <main class="sheet">
   <header class="mast">
-    <a class="mast-brand" href="index.html">
+    <a class="mast-brand" href="../index.html">
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
@@ -278,13 +271,13 @@
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
-    <a href="index.html">Home</a>
+    <a href="../index.html">Home</a>
     <a href="intro.html" aria-current="page">Intro</a>
-    <a href="brief/with/index.html">Guides</a>
-    <a href="brief/starters.html">Starters</a>
-    <a href="brief/stories.html">Stories</a>
-    <a href="brief/trust.html">Trust</a>
-    <a href="brief/reference.html">Reference</a>
+    <a href="with/index.html">Guides</a>
+    <a href="starters.html">Starters</a>
+    <a href="stories.html">Stories</a>
+    <a href="trust.html">Trust</a>
+    <a href="reference.html">Reference</a>
     <a class="md-pill" href="intro.md">intro.md ↗</a>
   </nav>
 
@@ -336,7 +329,7 @@
 
     <p>On the command line, the plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the Free OSS Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Everything else is standard <code>cub</code> (<code>space</code>, <code>unit</code>, <code>variant</code>, <code>changeorder</code>, <code>release</code>, <code>audit</code>); legacy prefixes (<code>cub env</code>, <code>cub repo</code>, <code>cub local</code>, <code>cub mini</code>) remain quiet compatibility aliases.</p>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/layers.html">Architecture &amp; layers</a> · <a href="brief/reference.html">CLI reference</a> (<a href="brief/reference.md">.md</a>) · <a href="brief/spec.html">Open intent &amp; OSC 7501 spec</a> (<a href="brief/spec.md">.md</a>)</p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="layers.html">Architecture &amp; layers</a> · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open intent &amp; OSC 7501 spec</a> (<a href="spec.md">.md</a>)</p>
   </section>
 
   <!-- 02 -->
@@ -371,7 +364,7 @@ brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim &amp
       </table>
     </div>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="mini.md">Bootstrap &amp; Consent Card (mini.md)</a> · <a href="SKILL.md">Agent skill (SKILL.md)</a> · <a href="how-it-works.html">Client capabilities &amp; privacy</a> · <a href="AGENTS.md">AGENTS.md</a></p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="../mini.md">Bootstrap &amp; Consent Card (mini.md)</a> · <a href="../SKILL.md">Agent skill (SKILL.md)</a> · <a href="../how-it-works.html">Client capabilities &amp; privacy</a> · <a href="../AGENTS.md">AGENTS.md</a></p>
   </section>
 
   <!-- 03 -->
@@ -393,7 +386,7 @@ cub agent undo --dry-run                                        # config-only ro
 
     <p>Across 440 controlled A/B sessions, silent reverts dropped from <code>144/190</code> without hooks to <code>0/190</code> with hooks, and <code>40/40</code> autonomous production CLI writes were held before execution.</p>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/trust.html">440-session benchmark &amp; threat model</a> (<a href="brief/trust.md">.md</a>) · <a href="docs/codex.html">Codex CLI setup</a> · <a href="brief/demos.html">Six live video demos</a></p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="trust.html">440-session benchmark &amp; threat model</a> (<a href="trust.md">.md</a>) · <a href="../docs/codex.html">Codex CLI setup</a> · <a href="demos.html">Six live video demos</a></p>
   </section>
 
   <!-- 04 -->
@@ -409,7 +402,7 @@ cub agent sandbox nono -- npm test                      # any non-interactive co
 
     <p>Whenever <code>--in</code> or a payment/API <code>--with</code> stack is active, ConfigHub strips inherited production CLI tokens (<code>CUB_TOKEN</code>, <code>VERCEL_TOKEN</code>, <code>FLY_API_TOKEN</code>, <code>HEROKU_API_KEY</code>) and refuses to boot if live keys (<code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>) are present in the environment (pass <code>--allow-live</code> to override explicitly).</p>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/with/coder.html">Coder workspaces</a> (<a href="brief/with/coder.md">.md</a>) · <a href="brief/with/nono.html">nono OS sandbox</a> (<a href="brief/with/nono.md">.md</a>) · <a href="brief/with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="brief/with/vercel-stripe.md">.md</a>) · <a href="brief/starters.html">All 17 YAML starters</a> (<a href="brief/starters.md">.md</a>)</p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/coder.html">Coder workspaces</a> (<a href="with/coder.md">.md</a>) · <a href="with/nono.html">nono OS sandbox</a> (<a href="with/nono.md">.md</a>) · <a href="with/vercel-stripe.html">Vercel &amp; Stripe</a> (<a href="with/vercel-stripe.md">.md</a>) · <a href="starters.html">All 17 YAML starters</a> (<a href="starters.md">.md</a>)</p>
   </section>
 
   <!-- 05 -->
@@ -429,7 +422,7 @@ cub agent changes --export-md diff.md
 cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
 cub agent join &lt;invite-url&gt; --as sam -- npm run dev</code></pre>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/with/env-share.html">Safe env handoff guide</a> (<a href="brief/with/env-share.md">.md</a>) · <a href="docs/review-readme.html">PR review Action</a> · <a href="brief/stories.html">Stories &amp; reviewer formats</a> (<a href="brief/stories.md">.md</a>)</p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/env-share.html">Safe env handoff guide</a> (<a href="with/env-share.md">.md</a>) · <a href="../docs/review-readme.html">PR review Action</a> · <a href="stories.html">Stories &amp; reviewer formats</a> (<a href="stories.md">.md</a>)</p>
   </section>
 
   <!-- 06 -->
@@ -447,7 +440,7 @@ cub agent push --cloud --space shop-staging \
     <pre><code>cub changeorder list
 cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</code></pre>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/with/multi-agent.html">Multi-agent coordination</a> (<a href="brief/with/multi-agent.md">.md</a>) · <a href="brief/with/app-access-deploy.html">App · Access · Deploy</a> (<a href="brief/with/app-access-deploy.md">.md</a>) · <a href="brief/agent-orchestration.html">Orchestration</a> (<a href="brief/agent-orchestration.md">.md</a>) · <a href="brief/with/rex.html">Rex + OSC 7501</a> (<a href="brief/with/rex.md">.md</a>) · <a href="docs/approvals.html">Approvals</a></p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/multi-agent.html">Multi-agent coordination</a> (<a href="with/multi-agent.md">.md</a>) · <a href="with/app-access-deploy.html">App · Access · Deploy</a> (<a href="with/app-access-deploy.md">.md</a>) · <a href="agent-orchestration.html">Orchestration</a> (<a href="agent-orchestration.md">.md</a>) · <a href="with/rex.html">Rex + OSC 7501</a> (<a href="with/rex.md">.md</a>) · <a href="../docs/approvals.html">Approvals</a></p>
   </section>
 
   <!-- 07 -->
@@ -462,7 +455,7 @@ cub bundle build ./cfg --out dist/bundle.oci
 cub bundle podspec --ref ghcr.io/acme/oncall-router@sha256:...
 cub secret list -o wide</code></pre>
 
-    <p class="more-links"><span class="lbl">Read more:</span> <a href="brief/with/helm-fleet.html">Helm &amp; GitOps fleets</a> (<a href="brief/with/helm-fleet.md">.md</a>) · <a href="brief/with/managed-agents.html">Managed cloud agents</a> (<a href="brief/with/managed-agents.md">.md</a>) · <a href="docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="auth.md">Pull-only auth contract (auth.md)</a></p>
+    <p class="more-links"><span class="lbl">Read more:</span> <a href="with/helm-fleet.html">Helm &amp; GitOps fleets</a> (<a href="with/helm-fleet.md">.md</a>) · <a href="with/managed-agents.html">Managed cloud agents</a> (<a href="with/managed-agents.md">.md</a>) · <a href="../docs/gitops-over-oci.html">GitOps over OCI</a> · <a href="../auth.md">Pull-only auth contract (auth.md)</a></p>
   </section>
 
   <!-- 08 -->
@@ -485,30 +478,30 @@ cub secret list -o wide</code></pre>
     <div class="doc-table-wrap">
       <table class="md-index">
         <tbody>
-          <tr><td><a href="llms.txt">llms.txt</a></td><td>Compact top-level task router, client boundaries, and CLI summary</td></tr>
-          <tr><td><a href="intro.md">intro.md</a></td><td>Exact Markdown twin of this developer introduction</td></tr>
-          <tr><td><a href="SKILL.md">SKILL.md</a></td><td>Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification)</td></tr>
-          <tr><td><a href="mini.md">mini.md</a></td><td>Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test</td></tr>
-          <tr><td><a href="AGENTS.md">AGENTS.md</a></td><td>Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow</td></tr>
-          <tr><td><a href="auth.md">auth.md</a></td><td>Pull-only Ed25519/X25519 keypair &amp; relay contract (hosted endpoint marked <code>[PROVISIONAL]</code>)</td></tr>
-          <tr><td><a href="brief/reference.md">brief/reference.md</a></td><td>Complete CLI reference &amp; glossary</td></tr>
-          <tr><td><a href="brief/trust.md">brief/trust.md</a></td><td>440-session A/B benchmark, threat model, redaction limits, and self-test</td></tr>
-          <tr><td><a href="brief/spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record &amp; OSC 7501 terminal signal specification</td></tr>
-          <tr><td><a href="brief/starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema</td></tr>
-          <tr><td><a href="brief/stories.md">brief/stories.md</a></td><td>Real-world stories and zero-install PR reviewer formats</td></tr>
-          <tr><td><a href="brief/agent-orchestration.md">brief/agent-orchestration.md</a></td><td>Multi-agent orchestration across <code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code>, and Cloud Hub</td></tr>
-          <tr><td><a href="brief/with/index.md">brief/with/index.md</a></td><td>Master index of all stack integration guides</td></tr>
-          <tr><td><a href="brief/with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Apps · Access · Deploy: staging previews, access boundaries, gated releases</td></tr>
-          <tr><td><a href="brief/with/coder.md">brief/with/coder.md</a></td><td>Coder workspaces: intra-sandbox &amp; cross-sandbox durable Spaces</td></tr>
-          <tr><td><a href="brief/with/nono.md">brief/with/nono.md</a></td><td><code>nono</code> OS kernel sandbox + live-key boot refusal + teardown diff capture</td></tr>
-          <tr><td><a href="brief/with/env-share.md">brief/with/env-share.md</a></td><td><code>cub agent share</code> / <code>join</code>: in-memory <code>--proxy</code> test handoffs with fingerprint check</td></tr>
-          <tr><td><a href="brief/with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude, Codex &amp; Antigravity across sibling Git worktrees &amp; Hub</td></tr>
-          <tr><td><a href="brief/with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Next.js on Vercel + Stripe test-mode guards &amp; production approval gates</td></tr>
-          <tr><td><a href="brief/with/rex.md">brief/with/rex.md</a></td><td>Rex multi-pane terminal + native OSC 7501 blocked/clear alerts</td></tr>
-          <tr><td><a href="brief/with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Helm, Flux, Argo CD &amp; Sveltos fleets + upgrade-proof overrides &amp; OCI delivery</td></tr>
-          <tr><td><a href="brief/with/managed-agents.md">brief/with/managed-agents.md</a></td><td>Cloud-managed autonomous agents architecture proposal</td></tr>
-          <tr><td><a href="docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations, and OCI promotions</td></tr>
-          <tr><td><a href="recipes/template.md">recipes/template.md</a></td><td>Standard recipe template for authoring new ConfigHub integration guides</td></tr>
+          <tr><td><a href="../llms.txt">llms.txt</a></td><td>Compact top-level task router, client boundaries, and CLI summary</td></tr>
+          <tr><td><a href="intro.md">brief/intro.md</a></td><td>Exact Markdown twin of this developer introduction</td></tr>
+          <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Lean single-file agent skill (hard rules, Step 0 diagnostic, install, verification)</td></tr>
+          <tr><td><a href="../mini.md">mini.md</a></td><td>Step-by-step bootstrap, Consent Card, marketplace check, and 60-second hold test</td></tr>
+          <tr><td><a href="../AGENTS.md">AGENTS.md</a></td><td>Repository-level agent rules, fit rubric (Zero → Cloud / Local Hub), and verification workflow</td></tr>
+          <tr><td><a href="../auth.md">auth.md</a></td><td>Pull-only Ed25519/X25519 keypair &amp; relay contract (hosted endpoint marked <code>[PROVISIONAL]</code>)</td></tr>
+          <tr><td><a href="reference.md">brief/reference.md</a></td><td>Complete CLI reference &amp; glossary</td></tr>
+          <tr><td><a href="trust.md">brief/trust.md</a></td><td>440-session A/B benchmark, threat model, redaction limits, and self-test</td></tr>
+          <tr><td><a href="spec.md">brief/spec.md</a></td><td>Open MIT Agent Config Intent Record &amp; OSC 7501 terminal signal specification</td></tr>
+          <tr><td><a href="starters.md">brief/starters.md</a></td><td>All 17 shipped YAML starters, 3 GitOps AI starter packs, and minimal custom starter schema</td></tr>
+          <tr><td><a href="stories.md">brief/stories.md</a></td><td>Real-world stories and zero-install PR reviewer formats</td></tr>
+          <tr><td><a href="agent-orchestration.md">brief/agent-orchestration.md</a></td><td>Multi-agent orchestration across <code>c3agent</code>, <code>google/ax</code>, <code>agent-layers</code>, and Cloud Hub</td></tr>
+          <tr><td><a href="with/index.md">brief/with/index.md</a></td><td>Master index of all stack integration guides</td></tr>
+          <tr><td><a href="with/app-access-deploy.md">brief/with/app-access-deploy.md</a></td><td>Apps · Access · Deploy: staging previews, access boundaries, gated releases</td></tr>
+          <tr><td><a href="with/coder.md">brief/with/coder.md</a></td><td>Coder workspaces: intra-sandbox &amp; cross-sandbox durable Spaces</td></tr>
+          <tr><td><a href="with/nono.md">brief/with/nono.md</a></td><td><code>nono</code> OS kernel sandbox + live-key boot refusal + teardown diff capture</td></tr>
+          <tr><td><a href="with/env-share.md">brief/with/env-share.md</a></td><td><code>cub agent share</code> / <code>join</code>: in-memory <code>--proxy</code> test handoffs with fingerprint check</td></tr>
+          <tr><td><a href="with/multi-agent.md">brief/with/multi-agent.md</a></td><td>Parallel Claude, Codex &amp; Antigravity across sibling Git worktrees &amp; Hub</td></tr>
+          <tr><td><a href="with/vercel-stripe.md">brief/with/vercel-stripe.md</a></td><td>Next.js on Vercel + Stripe test-mode guards &amp; production approval gates</td></tr>
+          <tr><td><a href="with/rex.md">brief/with/rex.md</a></td><td>Rex multi-pane terminal + native OSC 7501 blocked/clear alerts</td></tr>
+          <tr><td><a href="with/helm-fleet.md">brief/with/helm-fleet.md</a></td><td>Helm, Flux, Argo CD &amp; Sveltos fleets + upgrade-proof overrides &amp; OCI delivery</td></tr>
+          <tr><td><a href="with/managed-agents.md">brief/with/managed-agents.md</a></td><td>Cloud-managed autonomous agents architecture proposal</td></tr>
+          <tr><td><a href="../docs/examples/walkthroughs/story-36-signed-evidence-and-oci-promotions.md">docs/examples/walkthroughs/story-36-...md</a></td><td>Signed evidence, <code>cosign</code>/SPIFFE attestations, and OCI promotions</td></tr>
+          <tr><td><a href="../recipes/template.md">recipes/template.md</a></td><td>Standard recipe template for authoring new ConfigHub integration guides</td></tr>
         </tbody>
       </table>
     </div>
@@ -516,7 +509,7 @@ cub secret list -o wide</code></pre>
 
   <footer class="foot-quiet">
     <span>© 2026 ConfigHub, Inc. · <a href="https://github.com/confighubai/confighub-mini-plugin">MIT plugin source ↗</a> · <a href="https://confighub.com">confighub.com ↗</a></span>
-    <span><a href="index.html">Standard home</a> · <a href="intro.md">intro.md</a> · <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a></span>
+    <span><a href="../index.html">Standard home</a> · <a href="intro.md">brief/intro.md</a> · <a href="../llms.txt">llms.txt</a> · <a href="../catalog.json">catalog.json</a></span>
   </footer>
 </main>
 </body>
