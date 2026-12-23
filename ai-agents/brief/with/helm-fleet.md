@@ -11,7 +11,7 @@ Stay in `ai-agents/` (`confighubai/confighub-mini-plugin`: `cub agent`, `cub bun
 - **Silent Helm `values.yaml` override bugs or template drift:** `cub config values` and `cub config diff` inspect which values actually took effect vs. were silently ignored.
 - **Bitnami chart deprecation / broken image pulls:** browse vetted OCI alternatives in `site/charts/` (`https://confighub.github.io/helm-expt/site/charts/index.html`) and install via `cub package install`.
 - **Flux or Argo CD cluster drift planning:** `cub flux plan` / `cub argo plan`.
-- **NVIDIA AICR / EKS GPU inference stacks (local laptop sandbox or cluster):** `cub stack sandbox`, `cub eksinf`, `cub package install`.
+- **NVIDIA AICR / EKS GPU inference stacks (local laptop sandbox or cluster):** `cub stack sandbox eks-inference` (runs locally without requiring a real AWS cluster or GPU) and `cub package install`.
 - **Kubara multi-cluster catalogs or local k3d/kind Workshop sandboxes:** `cub kubara`, `site/redis-walkthrough.html`.
 
 ## 1. Core Architectural Rule & One-Line `cub` Plugin Install

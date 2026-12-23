@@ -64,7 +64,7 @@ Automatically strips every detected credential while preserving non-secret setti
 ```markdown
 ## Config safety
 - Non-secret defaults and reasons are exported in `confighub.starter.yaml` (never commit secrets or `.env`).
-- Never reset working `.env` / `.env.local` values from `.env.example` or run direct production secret/deploy commands (`vercel --prod`, `fly secrets set`, `heroku config:set`) without human approval.
+- Never reset working `.env` / `.env.local` values from `.env.example` or run direct production env/secret commands (`vercel env add ... production`, `vercel --prod -e`, `fly secrets set`, `heroku config:set`) without human approval.
 ```
 
 ## 4. Safe Teammate Env Handoff (Zero Raw Key Sharing)

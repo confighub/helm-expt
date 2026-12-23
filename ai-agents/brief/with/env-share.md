@@ -5,7 +5,7 @@ Target: Share non-secret staging config + E2E-sealed test keys or request-capped
 
 ## 0. One-Line Install (`cub` Plugin or Standalone Homebrew)
 
-With `cub` v0.11+ installed (`cub agent share` / `cub agent join`, compatibility alias `cub env share` / `cub env join`):
+With `cub` v0.11+ installed (`cub agent share` / `cub agent join`):
 
 ```bash
 cub plugin install confighubai/confighub-mini-plugin
@@ -21,7 +21,7 @@ cub --version
 ## 1. Security Invariants (Enforced in Go, `v0.99.82`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
-- **Stream isolation (`stdout` vs. `stderr`):** `confighub env share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
+- **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
 - **Recipient label + key-fingerprint verification:** Passing `--for <recipient>` includes `--as <recipient>` in both printed `run` and `1st-run` join commands so copying the exact printed command works even when the recipient's local `$USER` differs. Any join request with a mismatched `--as` label is skipped automatically.
 - **Explicit approve / decline:** Matching a self-reported label does not establish identity. Both sides print the 16-character ephemeral X25519 key fingerprint to `stderr`:
   - Recipient `stderr`: `Waiting for owner approval as "<label>" (key fingerprint: <fp>)...`

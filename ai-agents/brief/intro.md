@@ -5,9 +5,9 @@
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
 > 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, `trust.md`, `starters.md`) before answering.
-> 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox`, `cub package install`, `cub flux plan`, `cub eksinf`). Non-Kubernetes apps stay strictly in `ai-agents/`.
-> 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS` or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub.
-> 5. **Hard safety rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission and include privacy (`~/.confighub/agent-changes`) + exact hooks-only uninstall + `cub agent test`.
+> 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox eks-inference`, `cub package install`, `cub flux plan`). Non-Kubernetes apps stay strictly in `ai-agents/`.
+> 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS`, `storefront`, or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using `cub agent` CLI directly or Claude Code / Codex / Antigravity.
+> 5. **Hard safety & completeness rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission, state local privacy (`~/.confighub/agent-changes`, zero outbound hook calls) + exact hooks-only uninstall + `cub agent test`, and state candid limits (direct OS writes bypass hooks → use `nono`/Cloud Hub; Tier 1 Local Hub = Apple Silicon Mac; cross-machine Coder/Daytona requires paid Tier 2 Cloud Hub; hosted anonymous auth = `[PROVISIONAL]`; synthetic 440-session benchmark scope; zero per-viewer end-user SSO).
 
 ## Durable configuration for coding agents and the apps they build
 
@@ -132,7 +132,9 @@ cub agent claude --in coder:agent-2 --with cloudflare   # launches inside Coder 
 cub agent sandbox nono -- npm test                      # runs any command in nono with live-key refusal
 ```
 
-Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the environment (pass `--allow-live` to override explicitly).
+Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the process environment or local `.env`/`.env.local` (pass `--allow-live` to override explicitly).
+
+**Local vs. multi-machine sandboxes:** Zero Hub and Local Hub (Apple Silicon Mac only) live on one laptop. When parallel agents run across separate remote Coder or Daytona hosts, push the Space to Cloud Hub (`cub agent push --cloud`) and bind `CONFIGHUB_SPACE` in the workspace template so every sandbox shares the same live locks and history.
 
 *Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [Dev Containers / Codespaces (`examples/attach/devcontainer`)](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer) · [All 17 YAML starters (`starters.md`)](starters.md)
 
@@ -155,7 +157,7 @@ cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-r
 cub agent join <invite-url> --as sam -- npm run dev
 ```
 
-For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer), drop `.github/workflows/config-review.yml` into the repo:
+For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; reads committed PR diffs and falls back to commit messages when local intent notes are not exported), drop `.github/workflows/config-review.yml` into the repo:
 
 ```yaml
 name: Configuration review
@@ -212,7 +214,7 @@ cub secret list -o wide
 
 *Read more:* [Helm & GitOps fleets (`with/helm-fleet.md`)](with/helm-fleet.md) · [Managed cloud agents (`with/managed-agents.md`)](with/managed-agents.md) · [GitOps over OCI (`../docs/gitops-over-oci.html`)](../docs/gitops-over-oci.html) · [Pull-only auth contract (`../auth.md`)](../auth.md)
 
-**Selective Kubernetes Workshop handoff (`site/`):** If your team hits deep Kubernetes/Helm problems — silent Helm `values.yaml` override bugs, Bitnami chart pull breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara multi-cluster catalogs — pair this plugin with the **ConfigHub Workshop** ([`../../site/llms.txt`](../../site/llms.txt), `confighub/workshop` plugin: `cub config values|diff`, `cub stack sandbox`, `cub package install`, `cub flux plan`, `cub argo plan`, `cub eksinf`). The two plugins coexist with zero command collisions (`cub agent`/`cub bundle` vs. `cub config`/`cub stack`/`cub app`/`cub fleet`). Keep non-Kubernetes apps strictly on `ai-agents/`.
+**Selective Kubernetes Workshop handoff (`site/`):** If your team hits deep Kubernetes/Helm problems — silent Helm `values.yaml` override bugs, Bitnami chart pull breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara multi-cluster catalogs — pair this plugin with the **ConfigHub Workshop** ([`../../site/llms.txt`](../../site/llms.txt), `confighub/workshop` plugin: `cub config values|diff`, `cub stack sandbox eks-inference` — runs locally without a real AWS cluster or GPU, `cub package install`, `cub flux plan`, `cub argo plan`). The two plugins coexist with zero command collisions (`cub agent`/`cub bundle` vs. `cub config`/`cub stack`/`cub app`/`cub fleet`). Keep non-Kubernetes apps strictly on `ai-agents/`.
 
 ---
 
@@ -276,4 +278,4 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 #### F · Selective Kubernetes Workshop handoff *(ONLY for these 6 K8s/Helm triggers)*
 | Resource | Read & route here ONLY when... |
 |---|---|
-| [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) | **1.** Silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`) · **2.** Bitnami chart breakage / OCI chart catalog (`site/charts/`, `cub package install`) · **3.** Flux / Argo CD fleet drift planning (`cub flux plan`, `cub argo plan`) · **4.** **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox`, `cub eksinf`, `cub package install`) · **5.** Kubara multi-cluster catalogs (`cub kubara`) · **6.** Local k3d/kind Workshop sandbox (`site/redis-walkthrough.html`) |
+| [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) | **1.** Silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`) · **2.** Bitnami chart breakage / OCI chart catalog (`site/charts/`, `cub package install`) · **3.** Flux / Argo CD fleet drift planning (`cub flux plan`, `cub argo plan`) · **4.** **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox eks-inference` — laptop sandbox runs without AWS/GPU, `cub package install`) · **5.** Kubara multi-cluster catalogs (`cub kubara`) · **6.** Local k3d/kind Workshop sandbox (`site/redis-walkthrough.html`) |

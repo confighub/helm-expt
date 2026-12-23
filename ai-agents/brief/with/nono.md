@@ -31,10 +31,6 @@ cub agent connect vercel stripe            # or `cub agent connect cloudflare`
 cub agent claude --in nono                 # or `cub agent codex --in nono` / `cub agent agy --in nono`
 cub agent lock API_MODE --reason "Keep Worker on staging"   # lock a setting KEY name (supported in .env, wrangler.jsonc, YAML, TOML, JSON)
 cub agent sandbox nono -- <agent-or-test-command>
-
-# Or wrap any nono run with explicit --capture:
-cub env exec --mode test --capture -- \
-  nono run --allow-cwd -- <agent-or-test-command>
 ```
 
 Behavior:
@@ -64,7 +60,7 @@ Built-in `--proxy` service presets:
 
 ## 5. Verification Checklist
 
-1. Confirm live-key refusal works: verify a dummy `sk_live_test_refusal` value causes `cub env exec --mode test` to abort before spawning `nono`.
+1. Confirm live-key refusal works: verify a dummy `sk_live_test_refusal` value in process env or `.env` causes `cub agent sandbox nono --dry-run -- <cmd>` (or `cub agent claude --in nono --dry-run`) to refuse before spawning `nono`.
 2. Confirm clean test-mode run exits `0` and `cub agent changes --export-md` lists captured non-secret edits with zero credential values.
 3. Confirm `nono` teardown does not erase recorded config reasons in `~/.confighub/`.
 
