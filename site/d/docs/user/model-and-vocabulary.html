@@ -732,7 +732,7 @@
 <h3 id="every-type-of-config-ends-up-as-objects">Every type of config ends up as objects</h3>
 <p>A <b>generator</b> is the tool that turns a type of config into Kubernetes objects. Some types have no generator, because they are already objects.</p>
 <table><thead><tr><th>Type of config</th><th>Generator</th><th>What you choose</th><th>What the Catalog keeps</th><th>Entries</th></tr></thead><tbody><tr><td>Helm chart</td><td><code>helm template</code></td><td>A version and values</td><td>Plain objects, for each preset</td><td>366</td></tr>
-<tr><td>NVIDIA AICR recipe</td><td><code>aicr</code>, then <code>helm template</code></td><td>Five criteria: service, accelerator, OS, intent and platform</td><td>Argo CD Applications. Most still name a chart that Argo CD renders later.</td><td>138</td></tr>
+<tr><td>NVIDIA AICR recipe</td><td><code>aicr</code>, then <code>helm template</code></td><td>Five criteria: service, accelerator, OS, intent and platform</td><td>Argo CD Applications. Most still name a chart that Argo CD renders later.</td><td>177</td></tr>
 <tr><td>Plain YAML</td><td>None</td><td>Which file</td><td>The objects as they are</td><td>39</td></tr>
 <tr><td>Timoni module</td><td><code>timoni build</code></td><td>A version and values</td><td>Plain objects</td><td>2</td></tr>
 <tr><td>Installer package</td><td><code>cub installer</code></td><td>A preset and inputs</td><td>Plain objects</td><td>1</td></tr>

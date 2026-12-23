@@ -8,7 +8,7 @@ right now": a doc is **review-due** when an evidence source it links to
 changed more recently than the doc itself.
 
 Colored rendering: [freshness.html](freshness.html) (open in a browser).
-Snapshot as of 2026-12-12 (commit `1b69cc7e84`). Refresh with `npm run doc-freshness` - cheap, ride
+Snapshot as of 2026-12-23 (commit `2bc557fbdb`). Refresh with `npm run doc-freshness` - cheap, ride
 it on any docs PR. The verifier gates completeness (every authored doc is in
 the snapshot) without breaking the build as history moves.
 
@@ -23,10 +23,10 @@ cosmetic edit.
 
 | Metric | Count |
 | --- | ---: |
-| Authored docs tracked | 504 |
-| Fresh (no linked source newer than the doc) | 62 |
-| **Review-due** | 104 |
-| No linked evidence sources (cannot auto-trigger) | 338 |
+| Authored docs tracked | 543 |
+| Fresh (no linked source newer than the doc) | 69 |
+| **Review-due** | 97 |
+| No linked evidence sources (cannot auto-trigger) | 377 |
 
 ## Review queue
 
@@ -51,35 +51,41 @@ most recently changed triggers.
 | [docs/reference/master-catalog-matrix.md](../../docs/reference/master-catalog-matrix.md) | reference | 2026-06-18 | 178 | `data/master-catalog-matrix/matrix.csv (2026-12-12)`<br>`data/master-catalog-matrix/matrix.html (2026-12-12)`<br>`data/master-catalog-matrix/summary.md (2026-12-12)` |
 | [docs/user/reading-the-matrix.md](../../docs/user/reading-the-matrix.md) | user | 2026-06-18 | 178 | `data/live-matrix-burndown/summary.md (2026-12-12)`<br>`data/master-catalog-matrix/matrix.html (2026-12-12)`<br>`data/lifecycle-route-actions/summary.md (2026-10-09)` |
 | [docs/planning/current-handover.md](../../docs/planning/current-handover.md) | planning | 2026-06-23 | 173 | `CATALOG.md (2026-12-12)`<br>`data/attack-plan-workdown/summary.md (2026-12-12)`<br>`data/image-digest-workdown/summary.md (2026-12-12)` |
-| [docs/user/hard-questions.md](../../docs/user/hard-questions.md) | user | 2026-07-26 | 140 | `data/chart-use-guide/summary.md (2026-12-12)`<br>`data/secret-lifecycle/summary.md (2026-10-09)`<br>`data/claims-register/summary.md (2026-08-24)` |
 | [docs/demo/apps/rbac-review.md](../../docs/demo/apps/rbac-review.md) | demo | 2026-07-27 | 139 | `data/app-readiness/summary.md (2026-12-12)` |
+| [docs/demo/aicr/claim-integrity.md](../../docs/demo/aicr/claim-integrity.md) | demo | 2026-08-08 | 138 | `data/aicr-claim-integrity/summary.md (2026-12-23)`<br>`data/aicr-entry-naming/summary.md (2026-12-23)` |
+| [docs/demo/aicr/eks-h100-training-kubeflow-v0-18-0.md](../../docs/demo/aicr/eks-h100-training-kubeflow-v0-18-0.md) | demo | 2026-08-08 | 138 | `data/aicr-platform-evidence/summary.md (2026-12-23)`<br>`data/aicr-version-diff/summary.md (2026-10-09)`<br>`data/aicr-ordering-parity/summary.md (2026-08-22)` |
 | [docs/planning/free-path-pitch.md](../../docs/planning/free-path-pitch.md) | planning | 2026-07-14 | 138 | `data/cub-adoption-caveats/summary.md (2026-11-28)` |
 | [docs/planning/agreed-execution-plan.md](../../docs/planning/agreed-execution-plan.md) | planning | 2026-07-29 | 137 | `data/outcome-coverage/summary.md (2026-12-12)`<br>`data/status-dashboard/summary.md (2026-12-12)` |
 | [docs/user/current-proof-status.md](../../docs/user/current-proof-status.md) | user | 2026-07-29 | 137 | `CATALOG.md (2026-12-12)`<br>`data/attack-plan-workdown/summary.md (2026-12-12)`<br>`data/chart-use-guide/summary.md (2026-12-12)` |
 | [docs/user/live-parity.md](../../docs/user/live-parity.md) | user | 2026-07-29 | 137 | `data/live-matrix-burndown/summary.md (2026-12-12)`<br>`data/live-helm-confighub-compare/summary.md (2026-07-29)`<br>`data/live-kind-parity/summary.md (2026-07-29)` |
 | [docs/reference/matrix-completion-audit.md](../../docs/reference/matrix-completion-audit.md) | reference | 2026-08-02 | 133 | `data/disposition-frontier/summary.md (2026-12-12)`<br>`data/live-matrix-burndown/summary.md (2026-12-12)`<br>`data/live-run-blocks/summary.md (2026-12-12)` |
 | [docs/reference/variant-promotion-closeout.md](../../docs/reference/variant-promotion-closeout.md) | reference | 2026-08-02 | 133 | `data/variant-promotion-closeout/summary.md (2026-12-12)`<br>`data/variant-promotion/status.csv (2026-12-12)` |
+| [docs/demo/aicr/index.md](../../docs/demo/aicr/index.md) | demo | 2026-08-25 | 121 | `data/aicr-platform-evidence/summary.md (2026-12-23)`<br>`data/aicr-upstream-watch/summary.md (2026-12-23)`<br>`data/aicr-version-diff/summary.md (2026-10-09)` |
 | [docs/user/generative-gitops-fit.md](../../docs/user/generative-gitops-fit.md) | user | 2026-08-15 | 120 | `data/chart-use-guide/summary.md (2026-12-12)`<br>`data/master-catalog-matrix/matrix.html (2026-12-12)`<br>`data/outcome-evidence-contract/summary.md (2026-12-12)` |
 | [docs/user/nginx-configuration-files.md](../../docs/user/nginx-configuration-files.md) | user | 2026-06-11 | 120 | `data/extension-slots/summary.md (2026-10-09)` |
+| [docs/planning/eks-inf-replica-plan.md](../../docs/planning/eks-inf-replica-plan.md) | planning | 2026-09-03 | 112 | `data/certified-bundles/summary.md (2026-12-23)` |
 | [docs/planning/next-execution-plan-2026-06-helm-proof.md](../../docs/planning/next-execution-plan-2026-06-helm-proof.md) | planning | 2026-08-24 | 111 | `data/outcome-coverage/summary.md (2026-12-12)`<br>`data/status-dashboard/summary.md (2026-12-12)`<br>`data/next-ten-waves/summary.md (2026-10-09)` |
 | [docs/user/product-support-tiers.md](../../docs/user/product-support-tiers.md) | user | 2026-08-25 | 110 | `data/image-digest-workdown/summary.md (2026-12-12)` |
-| [docs/user/README.md](../../docs/user/README.md) | user | 2026-08-26 | 109 | `data/app-readiness/summary.md (2026-12-12)`<br>`data/chart-use-guide/summary.md (2026-12-12)` |
 | [docs/user/target-prerequisites.md](../../docs/user/target-prerequisites.md) | user | 2026-08-26 | 109 | `data/master-catalog-matrix/summary.md (2026-12-12)` |
+| [docs/planning/aicr-nim-track-backlog.md](../../docs/planning/aicr-nim-track-backlog.md) | planning | 2026-09-07 | 108 | `data/aicr-upstream-watch/summary.md (2026-12-23)`<br>`data/receipt-aging/summary.md (2026-12-23)`<br>`data/upstream-provenance/summary.md (2026-12-12)` |
+| [docs/planning/aicr-track-conclusion.md](../../docs/planning/aicr-track-conclusion.md) | planning | 2026-09-07 | 108 | `data/aicr-platform-evidence/summary.md (2026-12-23)` |
 | [docs/planning/chart-claim-integrity-audit-2026-06-22.md](../../docs/planning/chart-claim-integrity-audit-2026-06-22.md) | planning | 2026-06-23 | 108 | `scripts/verify-chart-claim-integrity.mjs (2026-10-08)`<br>`tests/persona-ux-strategy.md (2026-08-21)`<br>`data/chart-claim-integrity-audit-2026-06-22/summary.md (2026-07-02)` |
 | [docs/user/serious-chart-proof.md](../../docs/user/serious-chart-proof.md) | user | 2026-08-24 | 107 | `recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md (2026-12-09)` |
+| [docs/reference/catalog-record-lookup.md](../../docs/reference/catalog-record-lookup.md) | reference | 2026-09-10 | 105 | `data/base-variant-records/records.json (2026-12-23)` |
 | [docs/planning/user-journey-test-pathways-plan.md](../../docs/planning/user-journey-test-pathways-plan.md) | planning | 2026-06-21 | 104 | `tests/README.md (2026-10-02)` |
 | [docs/user/pathway-route-hooks-transparently.md](../../docs/user/pathway-route-hooks-transparently.md) | user | 2026-06-21 | 104 | `tests/README.md (2026-10-02)` |
 | [docs/planning/roadmap.md](../../docs/planning/roadmap.md) | planning | 2026-09-03 | 101 | `data/chart-use-guide/summary.md (2026-12-12)`<br>`data/master-catalog-matrix/matrix.html (2026-12-12)`<br>`data/outcome-evidence-contract/summary.md (2026-12-12)` |
 | [docs/demo/aicr/snapshot-diff.md](../../docs/demo/aicr/snapshot-diff.md) | demo | 2026-09-03 | 97 | `data/aicr-snapshot-review/review.yaml (2026-12-08)` |
-| [docs/planning/aicr-nim-track-backlog.md](../../docs/planning/aicr-nim-track-backlog.md) | planning | 2026-09-07 | 97 | `data/upstream-provenance/summary.md (2026-12-12)`<br>`data/credential-boundary/summary.md (2026-11-12)`<br>`data/receipt-aging/summary.md (2026-10-12)` |
 | [docs/reference/aicr-evidence-and-our-receipts.md](../../docs/reference/aicr-evidence-and-our-receipts.md) | reference | 2026-09-07 | 97 | `data/chart-skills/summary.md (2026-12-12)` |
-| [docs/reference/catalog-record-lookup.md](../../docs/reference/catalog-record-lookup.md) | reference | 2026-09-10 | 94 | `data/base-variant-records/records.json (2026-12-12)` |
 | [docs/planning/pilot-adversarial-testing.md](../../docs/planning/pilot-adversarial-testing.md) | planning | 2026-07-05 | 89 | `tests/README.md (2026-10-02)` |
-| [docs/user/config-catalog-demonstrations.md](../../docs/user/config-catalog-demonstrations.md) | user | 2026-09-26 | 78 | `data/app-readiness/summary.md (2026-12-12)`<br>`data/base-variant-records/summary.md (2026-12-12)`<br>`data/helm-render-intents/summary.md (2026-12-12)` |
+| [docs/user/config-catalog-demonstrations.md](../../docs/user/config-catalog-demonstrations.md) | user | 2026-09-26 | 89 | `data/base-variant-records/summary.md (2026-12-23)`<br>`data/app-readiness/summary.md (2026-12-12)`<br>`data/helm-render-intents/summary.md (2026-12-12)` |
+| [docs/planning/workshop-execution-plan.md](../../docs/planning/workshop-execution-plan.md) | planning | 2026-09-30 | 85 | `data/certified-bundles/summary.md (2026-12-23)` |
 | [docs/user/security-end-to-end.md](../../docs/user/security-end-to-end.md) | user | 2026-07-26 | 78 | `tests/doctrine.md (2026-10-12)`<br>`tests/README.md (2026-10-02)` |
 | [docs/user/helm-presets-and-values.md](../../docs/user/helm-presets-and-values.md) | user | 2026-09-29 | 75 | `data/confighub-example-guides/summary.md (2026-12-12)` |
 | [docs/user/offering.md](../../docs/user/offering.md) | user | 2026-09-29 | 75 | `data/chart-use-guide/summary.md (2026-12-12)` |
 | [docs/planning/where-does-my-hook-go.md](../../docs/planning/where-does-my-hook-go.md) | planning | 2026-06-14 | 73 | `data/lifecycle-routes/routes.json (2026-08-25)`<br>`data/lifecycle-routes/summary.md (2026-08-25)` |
+| [docs/reference/certified-bundle-spec.md](../../docs/reference/certified-bundle-spec.md) | reference | 2026-10-12 | 73 | `data/certified-bundles/summary.md (2026-12-23)` |
+| [docs/reference/config-catalog-doctrine.md](../../docs/reference/config-catalog-doctrine.md) | reference | 2026-10-12 | 73 | `data/operational-class-examples/summary.md (2026-12-23)` |
 | [docs/user/hook-lifecycle-strategy.md](../../docs/user/hook-lifecycle-strategy.md) | user | 2026-07-29 | 72 | `data/lifecycle-boundary/summary.md (2026-10-09)`<br>`data/kps-lifecycle-route-proof/summary.md (2026-08-25)`<br>`data/lifecycle-routes/routes.csv (2026-08-25)` |
 | [docs/user/gitops-adopter-guide.md](../../docs/user/gitops-adopter-guide.md) | user | 2026-08-02 | 71 | `tests/doctrine.md (2026-10-12)` |
 | [docs/planning/robust-sceptic-plan.md](../../docs/planning/robust-sceptic-plan.md) | planning | 2026-06-18 | 68 | `data/claims-register/summary.md (2026-08-24)` |
@@ -87,16 +93,13 @@ most recently changed triggers.
 | [docs/reference/what-hook-support-means.md](../../docs/reference/what-hook-support-means.md) | reference | 2026-08-02 | 68 | `data/hook-lifecycle/summary.md (2026-10-09)` |
 | [docs/user/chart-hooks-what-happens.md](../../docs/user/chart-hooks-what-happens.md) | user | 2026-08-02 | 68 | `data/lifecycle-route-actions/summary.md (2026-10-09)`<br>`data/per-chart-hooks/summary.md (2026-10-09)`<br>`data/kps-lifecycle-route-proof/summary.md (2026-08-25)` |
 | [docs/reference/variant-promotion-model.md](../../docs/reference/variant-promotion-model.md) | reference | 2026-10-08 | 66 | `data/variant-promotion/summary.md (2026-12-12)` |
-| [docs/demo/aicr/claim-integrity.md](../../docs/demo/aicr/claim-integrity.md) | demo | 2026-08-08 | 65 | `data/aicr-claim-integrity/summary.md (2026-10-12)`<br>`data/aicr-entry-naming/summary.md (2026-10-11)` |
 | [docs/planning/certified-bundle-track-conclusion.md](../../docs/planning/certified-bundle-track-conclusion.md) | planning | 2026-08-09 | 65 | `tests/doctrine.md (2026-10-12)` |
 | [docs/planning/nim-ngc-license-read.md](../../docs/planning/nim-ngc-license-read.md) | planning | 2026-08-08 | 65 | `tests/doctrine.md (2026-10-12)`<br>`data/gated-artifacts/summary.md (2026-08-25)` |
 | [docs/reference/deciding-a-flattening-lane.md](../../docs/reference/deciding-a-flattening-lane.md) | reference | 2026-08-09 | 65 | `tests/doctrine.md (2026-10-12)` |
 | [docs/reference/top100-user-readiness.md](../../docs/reference/top100-user-readiness.md) | reference | 2026-10-10 | 64 | `data/catalog-images/images.json (2026-12-12)`<br>`data/chart-facts/chart-facts.csv (2026-12-12)`<br>`data/outcome-coverage/base-outcomes.csv (2026-12-12)` |
 | [docs/user/day2-upgrade-story.md](../../docs/user/day2-upgrade-story.md) | user | 2026-08-07 | 64 | `data/flattening-safety/summary.md (2026-10-09)`<br>`data/redis-upgrade-app-proof/summary.md (2026-08-20)` |
 | [docs/user/workshop-redis-intro-guide.md](../../docs/user/workshop-redis-intro-guide.md) | user | 2026-10-07 | 63 | `data/base-variant-records/records/bitnami-redis-25-5-3-default.yaml (2026-12-09)` |
-| [docs/demo/aicr/eks-h100-training-kubeflow-v0-18-0.md](../../docs/demo/aicr/eks-h100-training-kubeflow-v0-18-0.md) | demo | 2026-08-08 | 62 | `data/aicr-platform-evidence/summary.md (2026-10-09)`<br>`data/aicr-version-diff/summary.md (2026-10-09)`<br>`data/aicr-ordering-parity/summary.md (2026-08-22)` |
 | [docs/planning/aicr-version-refresh-brief.md](../../docs/planning/aicr-version-refresh-brief.md) | planning | 2026-08-08 | 62 | `data/aicr-version-diff/summary.md (2026-10-09)` |
-| [docs/reference/config-catalog-doctrine.md](../../docs/reference/config-catalog-doctrine.md) | reference | 2026-10-12 | 62 | `data/operational-class-examples/summary.md (2026-12-12)` |
 | [docs/user/verification.md](../../docs/user/verification.md) | user | 2026-10-12 | 62 | `data/outcome-coverage/summary.md (2026-12-12)`<br>`data/status-dashboard/summary.md (2026-12-12)` |
 | [docs/planning/dedicated-website-plan.md](../../docs/planning/dedicated-website-plan.md) | planning | 2026-06-22 | 61 | `tests/persona-ux-strategy.md (2026-08-21)` |
 | [docs/planning/persona-ux-rerun-2026-06-22.md](../../docs/planning/persona-ux-rerun-2026-06-22.md) | planning | 2026-06-22 | 61 | `tests/persona-ux-strategy.md (2026-08-21)` |
@@ -106,35 +109,25 @@ most recently changed triggers.
 | [docs/user/serious-charts.md](../../docs/user/serious-charts.md) | user | 2026-06-11 | 47 | `data/hard-chart-production-packets/summary.md (2026-07-28)`<br>`data/production-readiness-packets/cert-manager/packet.md (2026-06-23)`<br>`data/production-readiness-packets/external-secrets/packet.md (2026-06-23)` |
 | [docs/planning/helm-community-persona-plan.md](../../docs/planning/helm-community-persona-plan.md) | planning | 2026-06-13 | 46 | `data/live-helm-confighub-compare/summary.md (2026-07-29)`<br>`data/live-kind-parity/summary.md (2026-07-29)`<br>`data/live-parity-rerun-plan/summary.md (2026-07-29)` |
 | [docs/planning/kubara-git-to-confighub-blog-brief.md](../../docs/planning/kubara-git-to-confighub-blog-brief.md) | planning | 2026-09-11 | 46 | `data/kubara-platform-matrix/matrix.html (2026-10-26)`<br>`data/kubara-release-acceptance/contract.yaml (2026-10-26)` |
-| [docs/demo/aicr/index.md](../../docs/demo/aicr/index.md) | demo | 2026-08-25 | 45 | `data/aicr-platform-evidence/summary.md (2026-10-09)`<br>`data/aicr-upstream-watch/summary.md (2026-10-09)`<br>`data/aicr-version-diff/summary.md (2026-10-09)` |
 | [docs/planning/demand-to-verbs.md](../../docs/planning/demand-to-verbs.md) | planning | 2026-08-29 | 44 | `tests/doctrine.md (2026-10-12)`<br>`scripts/lib/configuration-questions.mjs (2026-09-30)` |
 | [docs/user/target-prerequisites-before-rerun.md](../../docs/user/target-prerequisites-before-rerun.md) | user | 2026-06-16 | 43 | `data/model-gap-workdown/summary.md (2026-07-29)`<br>`data/target-prerequisite-actions/summary.md (2026-07-29)`<br>`data/target-prerequisite-workdown/summary.md (2026-07-29)` |
 | [docs/user/helm-render-intents.md](../../docs/user/helm-render-intents.md) | user | 2026-11-02 | 41 | `data/helm-render-intents/contract-gaps.csv (2026-12-12)`<br>`data/helm-render-intents/contract-gaps.md (2026-12-12)`<br>`data/helm-render-intents/contract.md (2026-12-12)` |
 | [docs/planning/certified-bundle-track-backlog.md](../../docs/planning/certified-bundle-track-backlog.md) | planning | 2026-09-03 | 39 | `tests/doctrine.md (2026-10-12)` |
 | [docs/planning/composition-certification.md](../../docs/planning/composition-certification.md) | planning | 2026-09-03 | 39 | `tests/doctrine.md (2026-10-12)` |
-| [docs/planning/eks-inf-replica-plan.md](../../docs/planning/eks-inf-replica-plan.md) | planning | 2026-09-03 | 39 | `data/certified-bundles/summary.md (2026-10-11)` |
 | [docs/user/prometheus-high-fanout.md](../../docs/user/prometheus-high-fanout.md) | user | 2026-11-02 | 38 | `recipes/prometheus-community/kube-prometheus-stack/85.3.3/CATALOG.md (2026-12-09)` |
 | [docs/reference/installer-package-signing.md](../../docs/reference/installer-package-signing.md) | reference | 2026-09-03 | 36 | `data/installer-package-signatures/summary.md (2026-10-09)` |
-| [docs/planning/aicr-track-conclusion.md](../../docs/planning/aicr-track-conclusion.md) | planning | 2026-09-07 | 32 | `data/aicr-platform-evidence/summary.md (2026-10-09)` |
 | [docs/planning/outside-user-test.md](../../docs/planning/outside-user-test.md) | planning | 2026-09-03 | 29 | `tests/README.md (2026-10-02)` |
+| [docs/user/model-reference.md](../../docs/user/model-reference.md) | user | 2026-11-27 | 27 | `data/base-variant-records/summary.md (2026-12-23)` |
 | [docs/user/serverless-mode.md](../../docs/user/serverless-mode.md) | user | 2026-11-02 | 27 | `data/cub-adoption-caveats/summary.md (2026-11-28)` |
 | [docs/demo/kubara/platform-evidence.md](../../docs/demo/kubara/platform-evidence.md) | demo | 2026-09-30 | 26 | `data/kubara-platform-matrix/matrix.html (2026-10-26)`<br>`data/kubara-platform-matrix/summary.md (2026-10-26)` |
 | [docs/demo/kubara/single-platform.md](../../docs/demo/kubara/single-platform.md) | demo | 2026-09-30 | 26 | `data/kubara-platform-matrix/matrix.html (2026-10-26)`<br>`data/kubara-release-acceptance/contract.yaml (2026-10-26)` |
 | [docs/user/known-gaps-we-surface.md](../../docs/user/known-gaps-we-surface.md) | user | 2026-08-02 | 20 | `data/default-credential-check/summary.md (2026-08-21)` |
-| [docs/user/model-reference.md](../../docs/user/model-reference.md) | user | 2026-11-27 | 16 | `data/base-variant-records/summary.md (2026-12-12)` |
 | [docs/user/variants-after-upload.md](../../docs/user/variants-after-upload.md) | user | 2026-11-27 | 16 | `data/master-catalog-matrix/summary.md (2026-12-12)` |
-| [docs/planning/workshop-execution-plan.md](../../docs/planning/workshop-execution-plan.md) | planning | 2026-09-30 | 12 | `data/certified-bundles/summary.md (2026-10-11)` |
 | [docs/reference/flattening-alignment.md](../../docs/reference/flattening-alignment.md) | reference | 2026-09-28 | 11 | `data/flattening-safety/summary.md (2026-10-09)` |
 | [README.md](../../README.md) | root | 2026-12-09 | 4 | `CATALOG.md (2026-12-12)` |
-| [docs/README.md](../../docs/README.md) | docs | 2026-12-09 | 4 | `CATALOG.md (2026-12-12)`<br>`data/attack-plan-workdown/summary.md (2026-12-12)`<br>`data/catalog-shared-checks/summary.md (2026-12-12)` |
-| [docs/reference/workshop-in-depth.md](../../docs/reference/workshop-in-depth.md) | reference | 2026-12-09 | 4 | `data/status-dashboard/summary.md (2026-12-12)` |
-| [docs/user/choosing-commands.md](../../docs/user/choosing-commands.md) | user | 2026-12-09 | 4 | `data/chart-use-guide/summary.md (2026-12-12)` |
-| [docs/user/installer-oci-packages.md](../../docs/user/installer-oci-packages.md) | user | 2026-12-09 | 4 | `data/installer-oci-packages/packages.csv (2026-12-12)`<br>`data/installer-oci-packages/packages.json (2026-12-12)`<br>`data/installer-oci-packages/summary.md (2026-12-12)` |
-| [docs/reference/package-updates.md](../../docs/reference/package-updates.md) | reference | 2026-12-09 | 3 | `scripts/lib/namespace-step.mjs (2026-12-12)` |
 | [docs/user/inspect-oci-package.md](../../docs/user/inspect-oci-package.md) | user | 2026-07-30 | 3 | `data/literal-config-examples/summary.md (2026-08-02)` |
 | [docs/demo/aicr/cpu-starter.md](../../docs/demo/aicr/cpu-starter.md) | demo | 2026-08-21 | 2 | `data/aicr-ordering-parity/summary.md (2026-08-22)`<br>`data/aicr-platform-variant/summary.md (2026-08-21)` |
 | [docs/demo/hooks-crds/kube-prometheus-stack.md](../../docs/demo/hooks-crds/kube-prometheus-stack.md) | demo | 2026-08-24 | 2 | `data/kps-public-package-proof/summary.md (2026-08-26)`<br>`data/hook-lifecycle/receipts/prometheus-community-kube-prometheus-stack/default/latest.yaml (2026-08-25)`<br>`data/kps-lifecycle-route-proof/summary.md (2026-08-25)` |
-| [docs/user/tutorial-sequence.md](../../docs/user/tutorial-sequence.md) | user | 2026-12-08 | 2 | `recipes/prometheus-community/prometheus/29.8.0/CATALOG.md (2026-12-09)` |
 | [docs/demo/aicr/refusal-corpus.md](../../docs/demo/aicr/refusal-corpus.md) | demo | 2026-08-08 | 1 | `data/aicr-refusal-corpus/summary.md (2026-08-08)` |
 | [docs/planning/aicr-pilot-variants-brief.md](../../docs/planning/aicr-pilot-variants-brief.md) | planning | 2026-08-21 | 1 | `data/aicr-platform-variant/summary.md (2026-08-21)` |
 | [docs/planning/upgrade-story-plan.md](../../docs/planning/upgrade-story-plan.md) | planning | 2026-06-10 | 1 | `data/refresh-survival/kube-prometheus-stack-upgrade-seed.md (2026-06-10)` |
@@ -169,15 +162,23 @@ into this freshness model.
 - [docs/demo/aicr/b200-gke-cos-inference.md](../../docs/demo/aicr/b200-gke-cos-inference.md)
 - [docs/demo/aicr/b200-gke-cos-training-kubeflow.md](../../docs/demo/aicr/b200-gke-cos-training-kubeflow.md)
 - [docs/demo/aicr/b200-gke-cos-training.md](../../docs/demo/aicr/b200-gke-cos-training.md)
+- [docs/demo/aicr/b300-any.md](../../docs/demo/aicr/b300-any.md)
+- [docs/demo/aicr/b300-mk8s-ubuntu-inference-dynamo.md](../../docs/demo/aicr/b300-mk8s-ubuntu-inference-dynamo.md)
 - [docs/demo/aicr/bcm-inference.md](../../docs/demo/aicr/bcm-inference.md)
 - [docs/demo/aicr/bcm-training.md](../../docs/demo/aicr/bcm-training.md)
 - [docs/demo/aicr/bcm.md](../../docs/demo/aicr/bcm.md)
+- [docs/demo/aicr/cks.md](../../docs/demo/aicr/cks.md)
 - [docs/demo/aicr/eks-h100-inference-nim.md](../../docs/demo/aicr/eks-h100-inference-nim.md)
 - [docs/demo/aicr/eks-inference.md](../../docs/demo/aicr/eks-inference.md)
 - [docs/demo/aicr/eks-training.md](../../docs/demo/aicr/eks-training.md)
 - [docs/demo/aicr/eks-ubuntu.md](../../docs/demo/aicr/eks-ubuntu.md)
 - [docs/demo/aicr/eks.md](../../docs/demo/aicr/eks.md)
+- [docs/demo/aicr/gb10-nvke-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb10-nvke-ubuntu-inference-dynamo.md)
+- [docs/demo/aicr/gb10-nvke-ubuntu-inference.md](../../docs/demo/aicr/gb10-nvke-ubuntu-inference.md)
+- [docs/demo/aicr/gb10-nvke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/gb10-nvke-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/gb10-nvke-ubuntu-training.md](../../docs/demo/aicr/gb10-nvke-ubuntu-training.md)
 - [docs/demo/aicr/gb200-any.md](../../docs/demo/aicr/gb200-any.md)
+- [docs/demo/aicr/gb200-eks-amazonlinux-inference.md](../../docs/demo/aicr/gb200-eks-amazonlinux-inference.md)
 - [docs/demo/aicr/gb200-eks-inference.md](../../docs/demo/aicr/gb200-eks-inference.md)
 - [docs/demo/aicr/gb200-eks-training.md](../../docs/demo/aicr/gb200-eks-training.md)
 - [docs/demo/aicr/gb200-eks-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb200-eks-ubuntu-inference-dynamo.md)
@@ -190,6 +191,10 @@ into this freshness model.
 - [docs/demo/aicr/gb200-gke-cos-training-kubeflow.md](../../docs/demo/aicr/gb200-gke-cos-training-kubeflow.md)
 - [docs/demo/aicr/gb200-gke-cos-training-slurm.md](../../docs/demo/aicr/gb200-gke-cos-training-slurm.md)
 - [docs/demo/aicr/gb200-gke-cos-training.md](../../docs/demo/aicr/gb200-gke-cos-training.md)
+- [docs/demo/aicr/gb200-nvke-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb200-nvke-ubuntu-inference-dynamo.md)
+- [docs/demo/aicr/gb200-nvke-ubuntu-inference.md](../../docs/demo/aicr/gb200-nvke-ubuntu-inference.md)
+- [docs/demo/aicr/gb200-nvke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/gb200-nvke-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/gb200-nvke-ubuntu-training.md](../../docs/demo/aicr/gb200-nvke-ubuntu-training.md)
 - [docs/demo/aicr/gb200-oke-inference.md](../../docs/demo/aicr/gb200-oke-inference.md)
 - [docs/demo/aicr/gb200-oke-training.md](../../docs/demo/aicr/gb200-oke-training.md)
 - [docs/demo/aicr/gb200-oke-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb200-oke-ubuntu-inference-dynamo.md)
@@ -197,6 +202,7 @@ into this freshness model.
 - [docs/demo/aicr/gb200-oke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/gb200-oke-ubuntu-training-kubeflow.md)
 - [docs/demo/aicr/gb200-oke-ubuntu-training.md](../../docs/demo/aicr/gb200-oke-ubuntu-training.md)
 - [docs/demo/aicr/gb300-any.md](../../docs/demo/aicr/gb300-any.md)
+- [docs/demo/aicr/gb300-eks-amazonlinux-inference.md](../../docs/demo/aicr/gb300-eks-amazonlinux-inference.md)
 - [docs/demo/aicr/gb300-eks-inference.md](../../docs/demo/aicr/gb300-eks-inference.md)
 - [docs/demo/aicr/gb300-eks-training.md](../../docs/demo/aicr/gb300-eks-training.md)
 - [docs/demo/aicr/gb300-eks-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb300-eks-ubuntu-inference-dynamo.md)
@@ -205,6 +211,16 @@ into this freshness model.
 - [docs/demo/aicr/gb300-eks-ubuntu-training-slurm.md](../../docs/demo/aicr/gb300-eks-ubuntu-training-slurm.md)
 - [docs/demo/aicr/gb300-eks-ubuntu-training.md](../../docs/demo/aicr/gb300-eks-ubuntu-training.md)
 - [docs/demo/aicr/gb300-generic-ubuntu-training.md](../../docs/demo/aicr/gb300-generic-ubuntu-training.md)
+- [docs/demo/aicr/gb300-gke-cos-inference-dynamo.md](../../docs/demo/aicr/gb300-gke-cos-inference-dynamo.md)
+- [docs/demo/aicr/gb300-gke-cos-inference.md](../../docs/demo/aicr/gb300-gke-cos-inference.md)
+- [docs/demo/aicr/gb300-gke-cos-training-kubeflow.md](../../docs/demo/aicr/gb300-gke-cos-training-kubeflow.md)
+- [docs/demo/aicr/gb300-gke-cos-training.md](../../docs/demo/aicr/gb300-gke-cos-training.md)
+- [docs/demo/aicr/gb300-mistral-ubuntu-training.md](../../docs/demo/aicr/gb300-mistral-ubuntu-training.md)
+- [docs/demo/aicr/gb300-nvke-ubuntu-inference-dynamo.md](../../docs/demo/aicr/gb300-nvke-ubuntu-inference-dynamo.md)
+- [docs/demo/aicr/gb300-nvke-ubuntu-inference.md](../../docs/demo/aicr/gb300-nvke-ubuntu-inference.md)
+- [docs/demo/aicr/gb300-nvke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/gb300-nvke-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/gb300-nvke-ubuntu-training.md](../../docs/demo/aicr/gb300-nvke-ubuntu-training.md)
+- [docs/demo/aicr/gb300-oke-ubuntu-training.md](../../docs/demo/aicr/gb300-oke-ubuntu-training.md)
 - [docs/demo/aicr/gke-cos-inference.md](../../docs/demo/aicr/gke-cos-inference.md)
 - [docs/demo/aicr/gke-cos-training.md](../../docs/demo/aicr/gke-cos-training.md)
 - [docs/demo/aicr/gke-cos.md](../../docs/demo/aicr/gke-cos.md)
@@ -219,21 +235,27 @@ into this freshness model.
 - [docs/demo/aicr/h100-bcm-training.md](../../docs/demo/aicr/h100-bcm-training.md)
 - [docs/demo/aicr/h100-bcm-ubuntu-training-kubeflow.md](../../docs/demo/aicr/h100-bcm-ubuntu-training-kubeflow.md)
 - [docs/demo/aicr/h100-bcm-ubuntu-training.md](../../docs/demo/aicr/h100-bcm-ubuntu-training.md)
+- [docs/demo/aicr/h100-cks-ubuntu-training.md](../../docs/demo/aicr/h100-cks-ubuntu-training.md)
+- [docs/demo/aicr/h100-eks-amazonlinux-inference-dynamo.md](../../docs/demo/aicr/h100-eks-amazonlinux-inference-dynamo.md)
+- [docs/demo/aicr/h100-eks-amazonlinux-inference.md](../../docs/demo/aicr/h100-eks-amazonlinux-inference.md)
 - [docs/demo/aicr/h100-eks-inference.md](../../docs/demo/aicr/h100-eks-inference.md)
 - [docs/demo/aicr/h100-eks-training.md](../../docs/demo/aicr/h100-eks-training.md)
 - [docs/demo/aicr/h100-eks-ubuntu-inference-dynamo.md](../../docs/demo/aicr/h100-eks-ubuntu-inference-dynamo.md)
 - [docs/demo/aicr/h100-eks-ubuntu-inference-nim.md](../../docs/demo/aicr/h100-eks-ubuntu-inference-nim.md)
 - [docs/demo/aicr/h100-eks-ubuntu-inference.md](../../docs/demo/aicr/h100-eks-ubuntu-inference.md)
 - [docs/demo/aicr/h100-eks-ubuntu-training-kubeflow.md](../../docs/demo/aicr/h100-eks-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/h100-eks-ubuntu-training-kueue.md](../../docs/demo/aicr/h100-eks-ubuntu-training-kueue.md)
 - [docs/demo/aicr/h100-eks-ubuntu-training-slurm.md](../../docs/demo/aicr/h100-eks-ubuntu-training-slurm.md)
 - [docs/demo/aicr/h100-eks-ubuntu-training.md](../../docs/demo/aicr/h100-eks-ubuntu-training.md)
 - [docs/demo/aicr/h100-gke-cos-inference-dynamo.md](../../docs/demo/aicr/h100-gke-cos-inference-dynamo.md)
 - [docs/demo/aicr/h100-gke-cos-inference.md](../../docs/demo/aicr/h100-gke-cos-inference.md)
+- [docs/demo/aicr/h100-gke-cos-training-kueue.md](../../docs/demo/aicr/h100-gke-cos-training-kueue.md)
 - [docs/demo/aicr/h100-gke-cos-training-slurm.md](../../docs/demo/aicr/h100-gke-cos-training-slurm.md)
 - [docs/demo/aicr/h100-gke-cos-training.md](../../docs/demo/aicr/h100-gke-cos-training.md)
 - [docs/demo/aicr/h100-kind-inference-dynamo.md](../../docs/demo/aicr/h100-kind-inference-dynamo.md)
 - [docs/demo/aicr/h100-kind-inference.md](../../docs/demo/aicr/h100-kind-inference.md)
 - [docs/demo/aicr/h100-kind-training-kubeflow.md](../../docs/demo/aicr/h100-kind-training-kubeflow.md)
+- [docs/demo/aicr/h100-kind-training-kueue.md](../../docs/demo/aicr/h100-kind-training-kueue.md)
 - [docs/demo/aicr/h100-kind-training-slurm.md](../../docs/demo/aicr/h100-kind-training-slurm.md)
 - [docs/demo/aicr/h100-kind-training.md](../../docs/demo/aicr/h100-kind-training.md)
 - [docs/demo/aicr/h200-any.md](../../docs/demo/aicr/h200-any.md)
@@ -245,6 +267,9 @@ into this freshness model.
 - [docs/demo/aicr/k0s.md](../../docs/demo/aicr/k0s.md)
 - [docs/demo/aicr/kind-inference.md](../../docs/demo/aicr/kind-inference.md)
 - [docs/demo/aicr/kind.md](../../docs/demo/aicr/kind.md)
+- [docs/demo/aicr/l4-any.md](../../docs/demo/aicr/l4-any.md)
+- [docs/demo/aicr/l4-eks-inference.md](../../docs/demo/aicr/l4-eks-inference.md)
+- [docs/demo/aicr/l4-eks-ubuntu-inference.md](../../docs/demo/aicr/l4-eks-ubuntu-inference.md)
 - [docs/demo/aicr/l40-any.md](../../docs/demo/aicr/l40-any.md)
 - [docs/demo/aicr/l40s-any.md](../../docs/demo/aicr/l40s-any.md)
 - [docs/demo/aicr/l40s-oke-inference.md](../../docs/demo/aicr/l40s-oke-inference.md)
@@ -253,17 +278,20 @@ into this freshness model.
 - [docs/demo/aicr/lke-inference.md](../../docs/demo/aicr/lke-inference.md)
 - [docs/demo/aicr/lke-training.md](../../docs/demo/aicr/lke-training.md)
 - [docs/demo/aicr/lke.md](../../docs/demo/aicr/lke.md)
+- [docs/demo/aicr/mk8s-inference.md](../../docs/demo/aicr/mk8s-inference.md)
+- [docs/demo/aicr/mk8s.md](../../docs/demo/aicr/mk8s.md)
+- [docs/demo/aicr/nvke.md](../../docs/demo/aicr/nvke.md)
 - [docs/demo/aicr/ocp-inference-nim.md](../../docs/demo/aicr/ocp-inference-nim.md)
 - [docs/demo/aicr/ocp-inference.md](../../docs/demo/aicr/ocp-inference.md)
 - [docs/demo/aicr/ocp-training.md](../../docs/demo/aicr/ocp-training.md)
 - [docs/demo/aicr/ocp.md](../../docs/demo/aicr/ocp.md)
-- [docs/demo/aicr/oke-ol-inference.md](../../docs/demo/aicr/oke-ol-inference.md)
-- [docs/demo/aicr/oke-ol-training.md](../../docs/demo/aicr/oke-ol-training.md)
-- [docs/demo/aicr/oke-ol.md](../../docs/demo/aicr/oke-ol.md)
 - [docs/demo/aicr/rke2-inference.md](../../docs/demo/aicr/rke2-inference.md)
+- [docs/demo/aicr/rke2-sles.md](../../docs/demo/aicr/rke2-sles.md)
 - [docs/demo/aicr/rke2-training.md](../../docs/demo/aicr/rke2-training.md)
 - [docs/demo/aicr/rke2.md](../../docs/demo/aicr/rke2.md)
 - [docs/demo/aicr/rtx-pro-6000-any.md](../../docs/demo/aicr/rtx-pro-6000-any.md)
+- [docs/demo/aicr/rtx-pro-6000-cks-ubuntu-training.md](../../docs/demo/aicr/rtx-pro-6000-cks-ubuntu-training.md)
+- [docs/demo/aicr/rtx-pro-6000-eks-amazonlinux-inference.md](../../docs/demo/aicr/rtx-pro-6000-eks-amazonlinux-inference.md)
 - [docs/demo/aicr/rtx-pro-6000-eks-inference.md](../../docs/demo/aicr/rtx-pro-6000-eks-inference.md)
 - [docs/demo/aicr/rtx-pro-6000-eks-training.md](../../docs/demo/aicr/rtx-pro-6000-eks-training.md)
 - [docs/demo/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo.md](../../docs/demo/aicr/rtx-pro-6000-eks-ubuntu-inference-dynamo.md)
@@ -276,10 +304,14 @@ into this freshness model.
 - [docs/demo/aicr/rtx-pro-6000-lke-ubuntu-inference.md](../../docs/demo/aicr/rtx-pro-6000-lke-ubuntu-inference.md)
 - [docs/demo/aicr/rtx-pro-6000-lke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/rtx-pro-6000-lke-ubuntu-training-kubeflow.md)
 - [docs/demo/aicr/rtx-pro-6000-lke-ubuntu-training.md](../../docs/demo/aicr/rtx-pro-6000-lke-ubuntu-training.md)
-- [docs/demo/aicr/vr200-rke2-ubuntu-inference-dynamo.md](../../docs/demo/aicr/vr200-rke2-ubuntu-inference-dynamo.md)
-- [docs/demo/aicr/vr200-rke2-ubuntu-inference.md](../../docs/demo/aicr/vr200-rke2-ubuntu-inference.md)
-- [docs/demo/aicr/vr200-rke2-ubuntu-training-kubeflow.md](../../docs/demo/aicr/vr200-rke2-ubuntu-training-kubeflow.md)
-- [docs/demo/aicr/vr200-rke2-ubuntu-training.md](../../docs/demo/aicr/vr200-rke2-ubuntu-training.md)
+- [docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-inference-dynamo.md](../../docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-inference-dynamo.md)
+- [docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-inference.md](../../docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-inference.md)
+- [docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-training-kubeflow.md](../../docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-training.md](../../docs/demo/aicr/vera-rubin-nvl72-nvke-ubuntu-training.md)
+- [docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo.md](../../docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-inference-dynamo.md)
+- [docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-inference.md](../../docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-inference.md)
+- [docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-training-kubeflow.md](../../docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-training-kubeflow.md)
+- [docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-training.md](../../docs/demo/aicr/vera-rubin-nvl72-rke2-ubuntu-training.md)
 - [docs/demo/argo-cd/confighub-proof-transcript.md](../../docs/demo/argo-cd/confighub-proof-transcript.md)
 - [docs/demo/argo-cd/confighub-proof.md](../../docs/demo/argo-cd/confighub-proof.md)
 - [docs/demo/cert-manager/confighub-proof-transcript.md](../../docs/demo/cert-manager/confighub-proof-transcript.md)
