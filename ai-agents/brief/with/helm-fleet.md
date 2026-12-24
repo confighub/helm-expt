@@ -8,7 +8,12 @@ Target: Execute post-install operational writes (CVE remediation, CPU/memory rig
 
 Stay in `ai-agents/` (`confighubai/confighub-mini-plugin`: `cub agent`, `cub bundle`) for local agent memory/holds, Space-scoped sandboxes, and Hub ChangeSets. **Switch to or pair with the ConfigHub Workshop** ([`../../../site/llms.txt`](../../../site/llms.txt) · `https://confighub.github.io/helm-expt/site/llms.txt`, `confighub/workshop` plugin — zero command collisions with `cub agent`/`cub bundle`) whenever the repo hits any of these Kubernetes/Helm triggers:
 
-- **Install Workshop plugin (zero collisions with `cub agent` / `cub bundle`):** `cub plugin install confighub/workshop` (or see [`../../../site/llms.txt`](../../../site/llms.txt) for standalone setup).
+- **Three clean `cub` plugins (zero command collisions):**
+  | Plugin install command | Verbs owned | When to add |
+  |---|---|---|
+  | `cub plugin install confighubai/confighub-mini-plugin` | `cub agent`, `cub bundle` | Always-on/Space agent memory, holds, sandboxes, OCI Config Bundles |
+  | `cub plugin install confighub/cub-secret` | `cub secret` | Indexing ESO `ExternalSecret` / CSI secret references (zero plaintext secrets) |
+  | `cub plugin install confighub/workshop` | `cub config`, `cub stack`, `cub flux`, `cub argo`, `cub package` | Silent Helm values bugs, Bitnami chart replacements, Flux/Argo drift plans, AICR/GPU stacks |
 - **Silent Helm `values.yaml` override bugs or template drift:** `cub config values` and `cub config diff` inspect which values actually took effect vs. were silently ignored.
 - **Bitnami chart deprecation / broken image pulls:** browse vetted OCI alternatives in `site/charts/` (`https://confighub.github.io/helm-expt/site/charts/index.html`) and install via `cub package install`.
 - **Flux or Argo CD cluster drift planning:** `cub flux plan` / `cub argo plan`.
@@ -61,7 +66,7 @@ cub draft propose <space>/<draft-name> --request-review <human-owner>
 - Keep AI context (`AGENTS.md`, runbooks, incident notes) alongside structured YAML in the same Space using ConfigHub's `.md`/`.txt` frontmatter support.
 - **Zero-Plaintext Secret Refs (Ops Factory Primitive — ESO & CSI visibility):** install the official `confighub/cub-secret` plugin to index `ExternalSecret` and `SecretProviderClass` references across Spaces and clusters with **zero plaintext secrets stored in ConfigHub** and zero cluster credentials:
   ```bash
-  cub plugin install secret
+  cub plugin install confighub/cub-secret
   cub secret list -o wide
   ```
 

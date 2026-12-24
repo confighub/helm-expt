@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.87` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.88` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -143,7 +143,7 @@ Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatical
 
 ## 05 · Review changes and share a working branch without `.env` in Slack
 
-Bringing a colleague into the loop does not require them to install ConfigHub or create an account:
+Bringing a colleague into the loop requires zero account — zero local install for PR config reviews, and a 1-line `<7 MB` install (no signup) for in-memory test-branch handoffs:
 
 1. **Zero-install PR decision notes:** export a redacted diff card showing *what* changed and *why*, or wire the `review@v0` GitHub Action so every config-touching pull request explains itself to reviewers.
 2. **In-memory test environment handoffs:** when a teammate needs to run your branch against staging or capped test APIs, share a revocable `--proxy` invite instead of pasting `.env` in Slack. Secrets never touch the recipient's disk, both terminals verify the 16-character ephemeral X25519 key fingerprint, and revoking the grant requires zero upstream key rotation.
@@ -189,7 +189,7 @@ cub agent push --cloud --space shop-staging \           # --space = local source
 
 `cub agent push` promotes `.env`, `.properties`, structured `AppConfig/YAML` (including `configHub.configName`/`configSchema`), `.toml`, `.json`/`.jsonc`, `.ini`, Kubernetes YAML, and converts local field locks into server-enforced `cub unit set-guard` rules.
 
-In a Hub, each agent receives its own scoped Ed25519 identity (`cub agent require-approval`) — free to iterate in staging or open drafts, refused with HTTP `403` on production approval while changes queue cleanly for a human:
+In a Hub, each environment (`staging`, `production`) is a **variant**, and each agent receives its own scoped Ed25519 identity (`cub agent require-approval`) — free to iterate in staging or open drafts, refused with HTTP `403` on production approval while changes queue in a **ChangeOrder** for a human owner:
 
 ```sh
 cub changeorder list
