@@ -39,9 +39,14 @@ const prometheusOperatorCRDSource = {
   sourceVariant: "prometheus-community/kube-prometheus-stack@88.6.3/default",
 };
 
+// v1.5.0 has no hand-retained entry. Its bases are bound to the retained copy
+// of the mirrored bundle, which scripts/verify-aicr-retained-bundles.mjs holds
+// to the bytes it was copied with. The mirror entry itself is replaced in place
+// when the mirror moves, so a package is never bound to it.
 const AICR_ENTRIES = {
-  "v0.20.0": { release: "v0.20.0", directory: "eks-h100-training-kubeflow-v0-20-0", nestedRender: true },
-  "v1.0.0": { release: "v1.0.0", directory: "eks-h100-training-kubeflow-v1-0-0", nestedRender: false },
+  "v0.20.0": { release: "v0.20.0", root: "examples/aicr/eks-h100-training-kubeflow-v0-20-0", nestedRender: true },
+  "v1.0.0": { release: "v1.0.0", root: "examples/aicr/eks-h100-training-kubeflow-v1-0-0", nestedRender: false },
+  "v1.5.0": { release: "v1.5.0", root: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0", nestedRender: false },
 };
 
 // One AICR entry's claim on a chart: where its values, checksum list, Application
@@ -49,7 +54,7 @@ const AICR_ENTRIES = {
 // of Helm hook objects the nested render holds; a base holds none of them.
 function aicrBinding(release, component, application, { nestedHookObjects = 0, targetRevision } = {}) {
   const entry = AICR_ENTRIES[release];
-  const root = `examples/aicr/${entry.directory}`;
+  const root = entry.root;
   return {
     release,
     valuesPath: `${root}/argocd-helm-bundle/${component}/values.yaml`,
@@ -765,8 +770,33 @@ const ephemeralStorageMetrics = {
         }),
       ],
     },
+    "1.21.3": {
+      objects: 6,
+      crds: [],
+      dependencies: 0,
+      bases: [
+        aicrBase({
+          name: "aicr-eks-training-v1-5-0",
+          bindings: aicrBinding("v1.5.0", "008-k8s-ephemeral-storage-metrics", "k8s-ephemeral-storage-metrics"),
+          what: "the ServiceMonitor labelled for the kube-prometheus-stack release, seven metrics named, and the pod tolerating every taint, with no node selector",
+          objects: 6,
+          requiredCRDs: serviceMonitorCRD,
+        }),
+      ],
+    },
   },
   extraBases: (version, expected) => expected.bases,
+  // The ServiceMonitor names the release namespace in its namespaceSelector,
+  // and set-namespace rewrites metadata.namespace only. Versions published
+  // before the namespace step keep the package they have and never read this.
+  packageTransformers: [
+    {
+      description: "The ServiceMonitor selects the Service in the install namespace.",
+      invocations: [{ name: "set-yq", args: ['.spec.namespaceSelector.matchNames = ["{{ .Namespace }}"]'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'monitoring.coreos.com/v1/ServiceMonitor' AND ConfigHub.ResourceNameWithoutScope = 'k8s-ephemeral-storage-metrics'",
+    },
+  ],
   describe:
     "k8s-ephemeral-storage-metrics exports each pod's ephemeral storage use as Prometheus metrics, read from the kubelet. The chart is a Deployment, its ServiceAccount, a ClusterRole and binding, a Service and a ServiceMonitor.",
   requiredCRDs: () => serviceMonitorCRD,

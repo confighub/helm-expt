@@ -1,0 +1,79 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1.21.3"
+spec:
+  chart:
+    name: "k8s-ephemeral-storage-metrics"
+    repository: "k8s-ephemeral-storage-metrics"
+    version: "1.21.3"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 -o <tmp>/k8s-ephemeral-storage-metrics-1.21.3.tgz"
+    sha256: "e28326bdeeedce8f82a1905e82248964d8ba436ea73d6b5e7f105d5f2824c996"
+  package:
+    name: "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics"
+    path: "packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "f6b15ba9d9c055764fe1caae45b19d7c30b7b344690fa319eaf34588cbd81c88"
+        bytes: 363
+      -
+        path: "bases/aicr-eks-training-v1-5-0/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training-v1-5-0/upstream.yaml"
+        sha256: "a7e98d57a722aa3de494da7a2c187d80e0d64b481b898835e3e4ee69a6ae4313"
+        bytes: 6786
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "f6f0397097968d625ac8a42f994262eb5c991a828ceaaca4390bfa173a3dcb5d"
+        bytes: 6740
+      -
+        path: "collector/target-facts.sh"
+        sha256: "75159dd25e92d367d6a3960fcf9bb0d17a050a9dd15682b8f81dd169dc992026"
+        bytes: 3686
+      -
+        path: "installer.yaml"
+        sha256: "6294a0a135b830f54cabd66dcc7f540f64f5730acf0920ac86427c4c9786e3dc"
+        bytes: 2077
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-v1-5-0-crds.yaml"
+        sha256: "e242b03616aeec9e0aacb10d63e24461cb4ae900385599409fa81f74c68ea761"
+        bytes: 70118
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "caa558e7085e94c3be2b6d98ec8f77bfcf7321d9aa8d2c8c7525bf1eabe914ab"
+        bytes: 70101
+    version: "v1.21.3"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+      base: "default"
+      command: "cub installer setup --pull packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+      cubInstallObjectCountIncludingSupport: 7
+      helmReleaseObjectCount: 6
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+      base: "aicr-eks-training-v1-5-0"
+      command: "cub installer setup --pull packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0 --work-dir <tmp> --non-interactive --namespace monitoring"
+      cubInstallObjectCountIncludingSupport: 7
+      helmReleaseObjectCount: 6
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training-v1-5-0"

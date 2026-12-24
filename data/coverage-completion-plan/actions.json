@@ -13,20 +13,20 @@
     "data/live-run-blocks",
     "data/variant-promotion-proof-batches"
   ],
-  "nonGreenCellsCovered": 1591,
+  "nonGreenCellsCovered": 1602,
   "familyCount": 21,
   "byActionType": {
-    "stage-prereq": 703,
-    "run-promotion": 658,
+    "stage-prereq": 711,
+    "run-promotion": 661,
     "record-decision": 114,
     "refresh-image": 74,
     "fix-model": 25,
     "lifecycle-observe": 17
   },
   "byOwnerLane": {
-    "Codex-live": 675,
-    "product-decision": 612,
-    "upstream-implementation": 179,
+    "Codex-live": 678,
+    "product-decision": 618,
+    "upstream-implementation": 181,
     "Claude-non-live": 125
   },
   "top10": [
@@ -34,21 +34,21 @@
       "action_id": "CCP-01",
       "action_type": "run-promotion",
       "sub_group": "promotion-rerun-after-server-fix",
-      "affected_cell_count": 658,
+      "affected_cell_count": 661,
       "owner_lane": "Codex-live"
     },
     {
       "action_id": "CCP-02",
       "action_type": "stage-prereq",
       "sub_group": "stage-prereq-other",
-      "affected_cell_count": 471,
+      "affected_cell_count": 477,
       "owner_lane": "product-decision"
     },
     {
       "action_id": "CCP-03",
       "action_type": "stage-prereq",
       "sub_group": "local-kind-apply-harness",
-      "affected_cell_count": 179,
+      "affected_cell_count": 181,
       "owner_lane": "upstream-implementation"
     },
     {
@@ -107,7 +107,7 @@
       "action_type": "run-promotion",
       "sub_group": "promotion-rerun-after-server-fix",
       "owner_lane": "Codex-live",
-      "affected_cell_count": 658,
+      "affected_cell_count": 661,
       "lanes": [
         "promotion"
       ],
@@ -493,6 +493,9 @@
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/aicr-eks-training-v0-20-0 [promotion]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/aicr-eks-training-v1-0-0 [promotion]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/default [promotion]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/(source) [promotion]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/aicr-eks-training-v1-5-0 [promotion]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/default [promotion]",
         "kai-scheduler/kai-scheduler@v0.14.1/(source) [promotion]",
         "kai-scheduler/kai-scheduler@v0.14.1/aicr-eks-training [promotion]",
         "kai-scheduler/kai-scheduler@v0.14.1/default [promotion]",
@@ -783,7 +786,7 @@
       "action_type": "stage-prereq",
       "sub_group": "stage-prereq-other",
       "owner_lane": "product-decision",
-      "affected_cell_count": 471,
+      "affected_cell_count": 477,
       "lanes": [
         "G",
         "K",
@@ -988,6 +991,12 @@
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/default [G]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/default [K]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/default [P]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/aicr-eks-training-v1-5-0 [G]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/aicr-eks-training-v1-5-0 [K]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/aicr-eks-training-v1-5-0 [P]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/default [G]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/default [K]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/default [P]",
         "kai-scheduler/kai-scheduler@v0.14.1/aicr-eks-training [G]",
         "kai-scheduler/kai-scheduler@v0.14.1/aicr-eks-training [K]",
         "kai-scheduler/kai-scheduler@v0.14.1/aicr-eks-training [P]",
@@ -1274,7 +1283,7 @@
       "action_type": "stage-prereq",
       "sub_group": "local-kind-apply-harness",
       "owner_lane": "upstream-implementation",
-      "affected_cell_count": 179,
+      "affected_cell_count": 181,
       "lanes": [
         "L"
       ],
@@ -1365,6 +1374,8 @@
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/aicr-eks-training-v0-20-0 [L]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/aicr-eks-training-v1-0-0 [L]",
         "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2/default [L]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/aicr-eks-training-v1-5-0 [L]",
+        "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3/default [L]",
         "kai-scheduler/kai-scheduler@v0.14.1/aicr-eks-training [L]",
         "kai-scheduler/kai-scheduler@v0.14.1/default [L]",
         "kai-scheduler/kai-scheduler@v0.16.9/aicr-eks-training [L]",

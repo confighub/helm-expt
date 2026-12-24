@@ -8,9 +8,9 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 200
+charts: 201
 charts needing variant work: 129
-charts already variant-complete: 71
+charts already variant-complete: 72
 total variants to build: 158
 ```
 

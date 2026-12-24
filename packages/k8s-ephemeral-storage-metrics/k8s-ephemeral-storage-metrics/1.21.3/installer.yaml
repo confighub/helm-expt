@@ -1,0 +1,52 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics"
+  version: "v1.21.3"
+spec:
+  bases:
+    -
+      default: true
+      description: "k8s-ephemeral-storage-metrics chart defaults variant rendered from k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+      name: "default"
+      path: "bases/default"
+    -
+      description: "k8s-ephemeral-storage-metrics AICR v1.5.0 EKS training values variant rendered from k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-v1-5-0-crds.yaml"
+          applyMode: "server-side"
+      name: "aicr-eks-training-v1-5-0"
+      path: "bases/aicr-eks-training-v1-5-0"
+  collector:
+    command: "/bin/sh"
+    args:
+      - "collector/target-facts.sh"
+    description: "Records target-fact bindings and can live-check cluster-visible requirements."
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "The ServiceMonitor selects the Service in the install namespace."
+      invocations:
+        -
+          args:
+            - ".spec.namespaceSelector.matchNames = [\"{{ .Namespace }}\"]"
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'monitoring.coreos.com/v1/ServiceMonitor' AND ConfigHub.ResourceNameWithoutScope = 'k8s-ephemeral-storage-metrics'"

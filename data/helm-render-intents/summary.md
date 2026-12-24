@@ -10,12 +10,12 @@ The generator emits files only for real base rows in the master matrix. Candidat
 
 | Measure | Count |
 | --- | ---: |
-| Real base rows in the matrix | 378 |
-| Generated HelmRenderIntent objects | 378 |
+| Real base rows in the matrix | 380 |
+| Generated HelmRenderIntent objects | 380 |
 | Candidate/custom-discussion rows skipped | 67 |
 | Intents with lifecycle routes attached | 28 |
 | Intents whose routes name the Argo CD and Flux handling | 28 |
-| Intents with target facts declared by the base variant | 178 |
+| Intents with target facts declared by the base variant | 180 |
 | Intents with action records from observed prerequisite failures | 27 |
 | Lifecycle contract gaps named for follow-up | 17 |
 | Target-prerequisite reviews still missing | 188 |
@@ -28,12 +28,12 @@ Every render intent now states whether its lifecycle and target-prerequisite con
 | --- | ---: |
 | `actionable-gap` | 17 |
 | `attached` | 12 |
-| `no-route-required` | 349 |
+| `no-route-required` | 351 |
 
 | Target-prerequisite state | Intents |
 | --- | ---: |
 | `actionable-gap` | 188 |
-| `attached` | 167 |
+| `attached` | 169 |
 | `attached-with-observed-actions` | 11 |
 | `no-target-facts-required` | 12 |
 
@@ -43,8 +43,8 @@ Open [contract-gaps.md](./contract-gaps.md) for the exact bases that still need 
 
 | Layer | Intents |
 | --- | ---: |
-| F2a | 179 |
-| F2b | 199 |
+| F2a | 180 |
+| F2b | 200 |
 
 ## Model
 

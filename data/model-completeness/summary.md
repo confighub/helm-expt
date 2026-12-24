@@ -14,25 +14,25 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 200
+charts: 201
 supported (Level 2, all 6): 186
-not yet supported: 14
-variant-rich (enhancement, >1 variant): 131
+not yet supported: 15
+variant-rich (enhancement, >1 variant): 132
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 200/200
-- `behaviorally_complete`: 194/200
-- `readable`: 192/200
-- `usable`: 200/200
-- `verifiable`: 200/200
-- `honestly_scoped`: 200/200
-- _enhancement_ `variant_complete`: 131/200  (not a support criterion)
+- `render_equivalent`: 201/201
+- `behaviorally_complete`: 195/201
+- `readable`: 192/201
+- `usable`: 201/201
+- `verifiable`: 201/201
+- `honestly_scoped`: 201/201
+- _enhancement_ `variant_complete`: 132/201  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 8
+- `readable`: 9
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
@@ -53,6 +53,7 @@ variant-rich (enhancement, >1 variant): 131
 | `external-secrets/external-secrets@2.7.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
+| `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
 
 ## Notes
 
