@@ -30,7 +30,7 @@ Schema:
 cub agent status --json
 ```
 
-## 2. Shared Cross-Worktree & Space Locks (`v0.99.84`) & Upgrade to Cloud Hub
+## 2. Shared Cross-Worktree & Space Locks (`v0.99.85`) & Upgrade to Cloud Hub
 
 - **Non-global durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`cub agent claude --space shop-staging --test` and `cub agent codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
 - **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --space shop-staging --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
@@ -81,7 +81,7 @@ cub unit list
 - **Runnable 3-agent offline worktree demo:** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py`)
 - **Coder workspaces (intra- & cross-sandbox durable Spaces):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` · `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
 - **Daytona sandboxes (safe boot, diff capture & durable Spaces):** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
-- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.84` with 30s `SessionStart` timeout)
+- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.85` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
 - Swarm topology overview: `https://confighub.github.io/helm-expt/ai-agents/swarms.html`

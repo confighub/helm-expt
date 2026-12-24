@@ -18,7 +18,7 @@ brew install confighub/tap/confighub-plugin && confighub local shim
 cub --version
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.84`)
+## 1. Security Invariants (Enforced in Go, `v0.99.85`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
