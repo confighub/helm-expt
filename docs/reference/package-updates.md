@@ -111,7 +111,23 @@ A rebuilt base is refused in three cases.
   `default` base gets.
 
 A chart with a base that has no plan is still reported as needing a person. To
-make one updatable, add its inputs to a wave plan. For every family,
+make one updatable, add its inputs to a wave plan.
+
+A plan for a base that already exists is recorded in
+`data/variant-backlog/wave-plans/recorded-bases.json`, with the base named in
+`variant`. It is accepted only when replaying it at the committed version
+writes the committed package again, byte for byte. Two commands check that.
+
+```sh
+node scripts/run-with-pinned-installer.mjs -- \
+  node scripts/generate-variant-proof.mjs <repo>/<chart>/<version> <base> <the plan's inputs>
+git status --short -- packages/<repo>/<chart>/<version>
+```
+
+No output from `git status` means the plan rebuilds the base. The replay also
+rewrites receipts under `recipes/`, which are restored and not committed. A
+base that shares the default base's values, such as `default-reviewed`, has no
+inputs to record and still needs a person. For every family,
 `--verify-update` also refuses a new version that lacks a base the previous
 version has.
 
