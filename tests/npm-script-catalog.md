@@ -10,7 +10,7 @@ generator, a live test, or a user-side tutorial check.
 ## Summary
 
 ```text
-scripts: 1197
+scripts: 1199
 ```
 
 ## By Category
@@ -18,7 +18,7 @@ scripts: 1197
 | Chain role | Scripts |
 | --- | ---: |
 | `not-a-gate` | 633 |
-| `in-verify-chain` | 509 |
+| `in-verify-chain` | 511 |
 | `gate-shaped-outside-chain` | 55 |
 
 A lane whose role is `gate-shaped-outside-chain` is named like a gate and is
@@ -27,7 +27,7 @@ not run by `npm run verify`. Each one needs a recorded reason, which
 
 | Category | Scripts |
 | --- | ---: |
-| `other` | 661 |
+| `other` | 663 |
 | `top20-chart-proof` | 123 |
 | `catalog-data` | 87 |
 | `production-support` | 72 |
@@ -53,10 +53,10 @@ not run by `npm run verify`. Each one needs a recorded reason, which
 
 | Mode | Scripts |
 | --- | ---: |
-| `verify` | 496 |
+| `verify` | 497 |
 | `generate-or-run` | 428 |
 | `run` | 176 |
-| `self-test` | 87 |
+| `self-test` | 88 |
 | `summary` | 9 |
 | `full-corpus-verify` | 1 |
 
@@ -64,7 +64,7 @@ not run by `npm run verify`. Each one needs a recorded reason, which
 
 | External state | Scripts |
 | --- | ---: |
-| `none-for-verify` | 1125 |
+| `none-for-verify` | 1127 |
 | `confighub-or-live-cluster` | 28 |
 | `network-or-helm-repo` | 15 |
 | `local-kubernetes` | 14 |
