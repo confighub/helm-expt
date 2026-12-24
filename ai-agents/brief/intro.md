@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.85` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.86` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -66,7 +66,7 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.
 ```
 
-When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary, wires `<7 ms` hooks + `SKILL.md` + `/cub:*` commands across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command:
+When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires `<7 ms` hooks + `SKILL.md` + 8 `/cub:*` commands (`/cub:help`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
 
 ```sh
 # 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)

@@ -1,10 +1,12 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.85` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.86` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 
-## 6 Slash Commands (`cub@confighub` — installed by `install.sh` or `cub agent setup`)
+## 8 Slash Commands (`cub@confighub` — installed by `install.sh` or `cub agent setup`)
 - `/cub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
+- `/cub:card` — at-a-glance `● ON / ○ OFF / ⛔ HALTED` status, tracked settings, and active locks (`cub agent card`)
+- `/cub:lock KEY --reason "..."` — lock a setting key name against agent overwrites (`cub agent lock`)
 - `/cub:why NAME` — recorded changes & reasons for one setting (`cub agent why NAME`)
 - `/cub:changes` — list recorded config edits & prompts (`cub agent changes`)
 - `/cub:inventory` — read-only map of what the repo deploys (`cub repo inventory`)

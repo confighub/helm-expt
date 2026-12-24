@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.85`)
+# ConfigHub Agent Skill (`v0.99.86`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.85`)
+## Client Capabilities (`v0.99.86`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -48,13 +48,13 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.85`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.86`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **One-command `cub` install (`<7 MB` MIT, always-on hooks + `SKILL.md` + `/cub:*` across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
+- **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `SKILL.md` + 8 `/cub:*` commands across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
   ```sh
   curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
   ```
-  *(Pass `--no-setup` for **This-session-only** `cub agent claude --space <SPACE>` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
+  *(Open a **fresh chat** right after install so hooks load immediately; in Codex, run `/hooks` once to approve. Slash commands installed: `/cub:help`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`. Pass `--no-setup` for **This-session-only** `cub agent claude --space <SPACE>` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
 - **This-session-only Space mode (zero edits to `~/.claude` or `~/.codex`):**
   ```sh
   cub agent connect vercel stripe
