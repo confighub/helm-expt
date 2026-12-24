@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.86` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.87` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -38,7 +38,7 @@ Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes ar
 
 On the command line, the plugin adds just **two public extras** on top of classic `cub`:
 
-- **`cub agent`** — the Free OSS Agents Tier (`claude`, `codex`, `agy`, `connect`, `sandbox`, `why`, `lock`, `share`, `join`, `preview`, `push`, `changes`, `undo`, `card`, `setup`, `test`).
+- **`cub agent`** — the Free OSS Agents Tier (`claude`, `codex`, `agy`, `connect`, `starter`, `sandbox`, `why`, `lock`, `share`, `join`, `preview`, `push`, `changes`, `undo`, `card`, `halt`, `resume`, `setup`, `test`).
 - **`cub bundle`** — deterministic, digest-pinned OCI Config Bundles (`init`, `validate`, `build`, `inspect`, `podspec`) for Kubernetes 1.36+ `volumes[].image`.
 
 Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `release`, `audit`, `server local`, `auth`). Legacy prefixes (`cub env`, `cub repo`, `cub local`, `cub mini`) remain quiet backwards-compatible aliases.
@@ -126,6 +126,7 @@ When you run autonomous agents inside OS or cloud sandboxes (`nono`, Coder, Dayt
 Connect your repository's deploy/API stacks once to the Space (ConfigHub also auto-detects stack filenames and `.env` key names read-only, never reading secret values), then compose your agent with `--in <sandbox>` and optional `--with <stack>`:
 
 ```sh
+cub agent starter vercel --space shop-staging           # apply any of 17 built-in secret-free starters (defaults + locks + stack)
 cub agent connect vercel stripe                         # saved durably in this Space's connections.json
 cub agent claude --in nono                              # wraps Claude in nono + Space memory/locks
 cub agent claude --in coder:agent-2 --with cloudflare   # launches inside Coder workspace (or --in daytona:dev-box)

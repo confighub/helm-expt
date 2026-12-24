@@ -1,7 +1,7 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.86` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.87` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 
 ## 8 Slash Commands (`cub@confighub` — installed by `install.sh` or `cub agent setup`)
 - `/cub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
@@ -15,8 +15,8 @@
 
 ## Canonical `cub <noun> <verb>` Command Groups
 - **`cub agent` (Free OSS Agents Tier — 1st of 2 public plugin extras):**
-  - Launch & sandboxes: `claude|codex|agy [--space SPACE] [--in nono|coder:WS|daytona:SB] [--with STACK] [--dry-run]`, `connect [STACK...]`, `sandbox TARGET -- CMD` (auto-strips prod tokens & refuses `sk_live_*`/`rk_live_*`/`pk_live_*` unless `--allow-live`).
-  - Memory, locks & visibility: `card [--space SPACE]`, `status [--json]` (shows `● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`), `why KEY`, `lock KEY --reason "..." [--unlock] [--list]`, `changes [--card] [--export-md diff.md] [--verify]`, `undo [--dry-run]`.
+  - Launch, starters & sandboxes: `claude|codex|agy [--space SPACE] [--in nono|coder:WS|daytona:SB] [--with STACK] [--dry-run]`, `connect [STACK...]`, `starter [list|inspect <NAME>|<NAME> --dry-run]` (17 built-in secret-free starters: defaults + Space locks + stack), `sandbox TARGET -- CMD` (auto-strips prod tokens & refuses `sk_live_*`/`rk_live_*`/`pk_live_*` unless `--allow-live`).
+  - Memory, locks & visibility: `card [--space SPACE]`, `status [--json]` (shows `● ConfigHub ON · Space: <name> (local durable | Local Hub | Cloud Hub)` · `○ ConfigHub OFF · not recording` · `⛔ ConfigHub HALTED`), `why KEY`, `lock KEY --reason "..." [--unlock] [--list]`, `changes [--card] [--export-md diff.md] [--verify]`, `undo [--dry-run]`.
   - Pause, setup & safety: `setup [--remove]`, `test [--json]`, `halt [--agent NAME]`, `resume`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`.
   - Share, preview & promote: `share APP --for NAME --mode test --proxy ...`, `join URL --as NAME -- CMD`, `preview`, `push [--local | --cloud] [--apply-guards]`.
 - **`cub bundle` (2nd of 2 public plugin extras — K8s 1.36+ `volumes[].image`):** `init`, `validate`, `build`, `inspect`, `podspec`, `push` (local `init`/`validate`/`build` run offline; `push` publishes digest-pinned OCI Config Bundles to a Hub or OCI registry).
