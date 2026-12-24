@@ -34,7 +34,7 @@ Structure your reply in **4 short parts**:
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
-| **Claude Code** | Supported | Supported file edits, shell commands, MCP calls | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall confighub@confighub` |
+| **Claude Code & Claude Desktop (Code tab)** | Supported | Supported file edits, shell commands, MCP calls across worktrees | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall cub@confighub` *(or `cub agent setup --remove`)* |
 | **Codex CLI** *(tested on `0.163.0`, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
 | **Google Antigravity** | Supported | Native `hooks.json` (`confighub mini hook --agy`) | Activates in next session; inspect with `cub agent changes` | `rm -f "$HOME/.gemini/config/plugins/confighub"` |
 | **Gemini CLI** | **Not supported** | Not verified | Not verified (separate from Antigravity; do not suggest the Antigravity symlink) | — |
@@ -45,21 +45,20 @@ Structure your reply in **4 short parts**:
 
 Before installing, show a 4-line summary: MIT open source (`v0.99.84`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **Free OSS Agents Tier (non-global Space mode — zero edits to `~/.claude` or `~/.codex`):**
+- **One-command `cub` install (`<7 MB` MIT, always-on hooks + `SKILL.md` + `/cub:*` across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
   ```sh
-  cub plugin install confighubai/confighub-mini-plugin   # or standalone: brew install confighub/tap/confighub-plugin && confighub local shim
+  curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+  ```
+  *(Pass `--no-setup` for this-session-only `cub agent claude` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Remove anytime: `cub agent setup --remove`.)*
+- **This-session-only Space mode (zero edits to `~/.claude` or `~/.codex`):**
+  ```sh
   cub agent connect vercel stripe
   cub agent claude --space shop-staging --in nono        # or --in coder:WS / --in daytona:SB / --with vercel
   ```
-  Arms ephemeral session-scoped hooks for that process only (cleaned up on exit), auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), keeps local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and YAML decisions & locks durable inside Space `shop-staging` (`cub agent card|lock|why`), and graduates to Local or Cloud Hub via `cub agent push`.
-- **All detected assistants globally (Homebrew — Claude Code, Codex CLI, Antigravity):**
+  Arms ephemeral session-scoped hooks for that process only (cleaned up on exit), auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), echoes `❯ cub ...` in cyan on stdout, keeps local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and YAML decisions & locks durable inside Space `shop-staging` (`cub agent card|lock|why`), and graduates to Local or Cloud Hub via `cub agent push` or `cub server local up`.
+- **Claude Code / Desktop marketplace alternative (person runs after `claude plugin marketplace list` check):**
   ```sh
-  brew install confighub/tap/confighub-plugin && confighub local shim && cub agent setup
-  ```
-  Auto-detects installed assistants, wires local CLI hooks (preserving existing hooks & marketplace plugins), and runs `cub agent test` (2-second offline hold self-test, 0 repo files touched). For Codex CLI, open `codex` and run `/hooks` once to approve. Remove hooks anytime: `cub agent setup --remove`.
-- **Claude Code marketplace alternative (person runs after `claude plugin marketplace list` check):**
-  ```sh
-  claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
+  claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub
   ```
   *(Add `--scope project` for one repo.)*
 - **Google Antigravity symlink alternative:**
@@ -74,7 +73,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.84`, ~7 MB, `S
 ## Step 2: 60-Second Verification (Recall + Actual Hold)
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
-3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Inspect anytime with `/confighub:why` (Claude) or `cub agent changes`.
+3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Inspect anytime with `/cub:why` (Claude) or `cub agent changes`.
 
 ---
 
