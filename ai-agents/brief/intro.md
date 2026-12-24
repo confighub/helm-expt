@@ -66,26 +66,26 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.
 ```
 
-When you are ready to install, pick the path that matches your machine:
+When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary, wires `<7 ms` hooks + `SKILL.md` + `/cub:*` commands across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command:
 
 ```sh
-# 1. Existing cub CLI users (one line — recommended)
-cub plugin install confighubai/confighub-mini-plugin
+# 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 
-# 2. Claude Code marketplace
-claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
+# 2. Existing cub CLI users
+cub plugin install confighubai/confighub-mini-plugin && cub agent setup
 
-# 3. Standalone Homebrew (no cub installed yet; `local shim` safely enables `cub ...` without clobbering real cub)
-brew install confighub/tap/confighub-plugin && confighub local shim && cub agent setup
+# 3. Claude Code / Claude Desktop marketplace (native /cub:* commands)
+claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub
 ```
 
-**Where you type what:** you almost never type `cub agent ...` inside an assistant or managed workspace.
+**Always-on vs. this-session-only (and transparent `❯ cub ...` stdout feedback):** Every `cub` command — whether typed directly in a terminal or executed by an AI in "invisible `cub`" chat mode — echoes `❯ cub ...` in cyan on stdout along with its exact effect.
 
-| Where you are | What you type | Why |
+| Mode / Where you are | What you type | Why |
 |---|---|---|
-| Inside Claude Code, Codex CLI, or Antigravity (CLI or Desktop apps) | Plain English (*"why is `DB_MAX_CONNS` 50?"*) or `/confighub:why` | Hooks fire automatically on every edit — including Claude Desktop (**Code** tab), Codex Desktop worktrees/Automations, and Antigravity Desktop with zero terminal wrapper or MCP server; active sessions signal `● ConfigHub ON` (`cub agent card` / `status` show `● ON` / `○ OFF` / `⛔ HALTED`). |
-| Inside a Coder, Daytona, or Dev Container workspace | Just `claude` or `codex` | The workspace template already binds `CONFIGHUB_SPACE` and wires hooks at boot. |
-| From a raw laptop terminal (non-global mode) | `cub agent claude ...` / `cub agent push` | Launches with ephemeral session hooks and zero edits to `~/.claude` or `~/.codex`. |
+| **Always-on** (Claude Code/Desktop **Code** tab, Codex CLI/Desktop, Antigravity Desktop) | Plain English (*"lock `DB_MAX_CONNS` at 50 because of RDS"*) or `/cub:why` | Hooks + `SKILL.md` + `/cub:*` fire automatically across worktrees & Automations with zero MCP server; active sessions signal `● ConfigHub ON` and echo `❯ cub ...` on stdout. |
+| **Team workspace** (Coder, Daytona, Dev Container) | Just `claude` or `codex` | The workspace template binds `CONFIGHUB_SPACE` and wires hooks at boot. |
+| **This-session-only** (`install.sh --no-setup`) | `cub agent claude ...` / `cub agent push` / `cub server local up` | Zero edits to `~/.claude` or `~/.codex`; arms ephemeral session hooks for that terminal/sandbox only, and progressively downloads full `cub` / `server` when you run Hub commands. |
 
 *Read more:* [Idempotent bootstrap & Step 0 (`../mini.md`)](../mini.md) · [Compact agent skill (`../SKILL.md`)](../SKILL.md) · [Client capabilities & privacy (`../how-it-works.html`)](../how-it-works.html) · [Agent instructions (`../AGENTS.md`)](../AGENTS.md)
 
@@ -224,7 +224,7 @@ cub secret list -o wide
 - **Local hooks vs. hard server walls:** Local hooks run inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity (~6–19 ms). Ordinary OS processes or external editors writing directly to disk bypass client hooks. For a hard production boundary, keep raw production credentials out of agent shells and enforce approvals on Cloud Hub.
 - **Supported clients:** Claude Code, Codex CLI (pre-write `apply_patch` holds after `/hooks` approval), and Google Antigravity (native `hooks.json`). Standalone Gemini CLI is not supported or verified.
 - **Privacy defaults:** Local records live in `~/.confighub/agent-changes` (open JSONL, 30-day retention, pattern-based secret redaction, zero outbound hook calls, earlier chat transcripts off by default). Recalled reasons enter your AI provider's chat context.
-- **Clean uninstall:** `claude plugin uninstall confighub@confighub`, `cub agent setup --remove`, or `rm -f ~/.gemini/config/plugins/confighub` (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+- **Clean uninstall:** `claude plugin uninstall cub@confighub`, `cub agent setup --remove`, or `rm -f ~/.gemini/config/plugins/confighub` (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
 ### Trigger-routed Markdown reading map (100% of `.md` companions under `ai-agents/`)
 

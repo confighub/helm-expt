@@ -457,20 +457,26 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.</code></pre>
     </div>
 
-    <p>Ready to install? Add the plugin in one line (inside Claude/Codex/Antigravity you just speak plain English or use <code>/confighub:why</code>; inside a Coder/Daytona template you just type <code>claude</code>):</p>
+    <p>Ready to install? One command downloads the verified <strong>&lt;7 MB</strong> MIT <code>cub</code> binary, wires <code>&lt;7 ms</code> hooks + <code>SKILL.md</code> + <code>/cub:*</code> commands across Claude, Codex &amp; Antigravity, and progressively downloads full <code>cub</code> / <code>cub server</code> only when you run a Hub command:</p>
 
-    <pre><code>cub plugin install confighubai/confighub-mini-plugin</code></pre>
+    <pre><code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh</code></pre>
 
-    <p><strong>Using Desktop apps?</strong> Claude Desktop (<strong>Code</strong> tab), Codex Desktop, and Antigravity Desktop need no terminal wrapper and no MCP server — run <code>cub agent setup</code> once (or enable in the app's Plugins UI), then keep using your app's native <strong>Worktree / Automation / Subagent</strong> buttons. ConfigHub coordinates sibling worktrees into one Space automatically and signals active sessions with <code>● ConfigHub ON</code> (or <code>○ ConfigHub OFF</code> / <code>⛔ ConfigHub HALTED</code> in <code>cub agent card</code>).</p>
+    <p><strong>Always-on vs. this-session-only:</strong> Default setup turns <code>● ConfigHub ON</code> automatically across CLI and Desktop apps (Claude Desktop <strong>Code</strong> tab, Codex Desktop, Antigravity — coordinating native Worktrees/Automations with zero MCP server). Want zero edits to <code>~/.claude</code> or <code>~/.codex</code>? Pass <code>--no-setup</code> and launch per session with <code>cub agent claude</code>. Every CLI or in-chat command echoes <code>❯ cub ...</code> in cyan so you always see what ran and what changed.</p>
 
     <details class="quiet-drawer">
-      <summary>Other install paths (Claude Code marketplace · Standalone Homebrew)</summary>
+      <summary>Other install paths (existing <code>cub</code> users · Claude Plugins UI · Homebrew · Enterprise <code>--full</code>)</summary>
       <div class="drawer-body">
-        <pre><code># Claude Code marketplace (run `claude plugin marketplace list` first)
-claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub
+        <pre><code># Existing cub CLI users
+cub plugin install confighubai/confighub-mini-plugin &amp;&amp; cub agent setup
 
-# Standalone Homebrew when cub isn't installed yet (`local shim` enables `cub` safely)
-brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim &amp;&amp; cub agent setup</code></pre>
+# Claude Code / Claude Desktop marketplace (native /cub:* commands)
+claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub
+
+# Standalone Homebrew
+brew install confighub/tap/confighub-plugin &amp;&amp; cub agent setup
+
+# Full cub CLI + Zero Hub plugin upfront (or `--no-setup` for this-session-only)
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --full</code></pre>
       </div>
     </details>
 
@@ -577,7 +583,7 @@ cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (
       <li><strong>Hooks vs. hard server walls:</strong> Local hooks guard edits inside Claude Code, Codex CLI (<code>0.163.0</code> tested, after <code>/hooks</code>), and Google Antigravity. Ordinary OS processes writing directly to disk bypass hooks; pair <code>nono</code> or Cloud Hub + separated credentials for hard production enforcement.</li>
       <li><strong>Clients &amp; platforms:</strong> Standalone <strong>Gemini CLI is not supported</strong> (use the <code>cub agent</code> CLI directly or Claude Code / Codex / Antigravity). Local Hub requires Apple Silicon Mac; Linux and Intel Macs use Cloud Hub.</li>
       <li><strong>Privacy &amp; scope:</strong> Local records live in <code>~/.confighub/agent-changes</code> (open JSONL, 30-day retention, pattern redaction, zero outbound hook calls; recalled reasons enter your AI provider's chat context). Hosted anonymous auth on <code>confighub.com</code> is <code>[PROVISIONAL]</code>; per-viewer end-user SSO is not shipped.</li>
-      <li><strong>Clean uninstall:</strong> <code>claude plugin uninstall confighub@confighub</code>, <code>cub agent setup --remove</code>, or <code>rm -f ~/.gemini/config/plugins/confighub</code> (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
+      <li><strong>Clean uninstall:</strong> <code>claude plugin uninstall cub@confighub</code>, <code>cub agent setup --remove</code>, or <code>rm -f ~/.gemini/config/plugins/confighub</code> (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
     </ul>
 
     <details class="quiet-drawer">
