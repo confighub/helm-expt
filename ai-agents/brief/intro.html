@@ -409,7 +409,7 @@
 <span class="t-dim">● Edit(deploy-config.yaml)</span>
 <span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by agent-1 ("RDS connection ceiling")</span>
 <span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># solves the timeout without colliding with agent-1</span></code></pre>
-    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes</span>
+    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --yes</span>
 <span class="t-ok">✓ Promoted deploy-config.yaml + 2 server-enforced guards to Cloud Hub</span>
 <span class="t-dim">  Scoped agent keys: staging = write · production = HTTP 403 (human approval required)</span>
 <span class="t-prompt">$</span> <span class="t-cmd">cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</span>
@@ -461,7 +461,7 @@ and suggest the smallest useful step without changing anything yet.</code></pre>
 
     <pre><code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh</code></pre>
 
-    <p><strong>Always-on vs. this-session-only:</strong> Default setup turns <code>● ConfigHub ON</code> automatically across CLI and Desktop apps (Claude Desktop <strong>Code</strong> tab, Codex Desktop, Antigravity — coordinating native Worktrees/Automations with zero MCP server). Want zero edits to <code>~/.claude</code> or <code>~/.codex</code>? Pass <code>--no-setup</code> and launch per session with <code>cub agent claude</code>. Every CLI or in-chat command echoes <code>❯ cub ...</code> in cyan so you always see what ran and what changed.</p>
+    <p><strong>Always-on vs. this-session-only:</strong> Default setup turns <code>● ConfigHub ON</code> automatically across CLI and Desktop apps (Claude Desktop <strong>Code</strong> tab, Codex Desktop, Antigravity — coordinating native Worktrees/Automations with zero MCP server). Check status anytime via <code>cub agent card</code> (<code>● ConfigHub ON</code> · <code>○ ConfigHub OFF</code> · <code>⛔ ConfigHub HALTED</code>), pause/resume with <code>cub agent halt</code> / <code>cub agent resume</code>, or pass <code>--no-setup</code> for zero edits to <code>~/.claude</code> or <code>~/.codex</code> and launch per session with <code>cub agent claude</code>. Every CLI or in-chat command echoes <code>❯ cub ...</code> in cyan so you always see what ran and what changed.</p>
 
     <details class="quiet-drawer">
       <summary>Other install paths (existing <code>cub</code> users · Claude Plugins UI · Homebrew · Enterprise <code>--full</code>)</summary>
@@ -531,7 +531,7 @@ cub agent join &lt;invite-url&gt; --as &lt;teammate&gt; -- npm run dev</code></p
     <details class="quiet-drawer">
       <summary>Zero-install GitHub PR Action (<code>review@v0</code> YAML)</summary>
       <div class="drawer-body">
-        <p style="font-size:0.9rem;">Reads committed PR diffs (falls back to commit messages when local intent notes are not exported) and posts a redacted config summary card with zero developer install:</p>
+        <p style="font-size:0.9rem;">Zero developer install and zero secrets uploaded: reads committed PR diffs (using PR commit messages for "why" out of the box, and enriching with AI-session intent if devs opt into local hooks with <code>CUB_MINI_RECORD_IN_REPO=1</code> or <code>cub agent changes --export-md diff.md</code>) and posts a redacted config summary card:</p>
         <pre><code>name: Configuration review
 on: pull_request
 permissions: { contents: read, pull-requests: write }
@@ -581,9 +581,9 @@ cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (
 
     <ul class="clean-list">
       <li><strong>Hooks vs. hard server walls:</strong> Local hooks guard edits inside Claude Code, Codex CLI (<code>0.163.0</code> tested, after <code>/hooks</code>), and Google Antigravity. Ordinary OS processes writing directly to disk bypass hooks; pair <code>nono</code> or Cloud Hub + separated credentials for hard production enforcement.</li>
-      <li><strong>Clients &amp; platforms:</strong> Standalone <strong>Gemini CLI is not supported</strong> (use the <code>cub agent</code> CLI directly or Claude Code / Codex / Antigravity). Local Hub requires Apple Silicon Mac; Linux and Intel Macs use Cloud Hub.</li>
+      <li><strong>Clients &amp; platforms:</strong> Standalone <strong>Gemini CLI is not supported</strong> (Google Antigravity's plugin lives under <code>~/.gemini/config/plugins/confighub</code> — separate product; Gemini CLI users should run the <code>cub agent</code> CLI directly or use Claude Code / Codex / Antigravity). Local Hub requires Apple Silicon Mac; Linux and Intel Macs use Cloud Hub.</li>
       <li><strong>Privacy &amp; scope:</strong> Local records live in <code>~/.confighub/agent-changes</code> (open JSONL, 30-day retention, pattern redaction, zero outbound hook calls; recalled reasons enter your AI provider's chat context). Hosted anonymous auth on <code>confighub.com</code> is <code>[PROVISIONAL]</code>; per-viewer end-user SSO is not shipped.</li>
-      <li><strong>Clean uninstall:</strong> <code>claude plugin uninstall cub@confighub</code>, <code>cub agent setup --remove</code>, or <code>rm -f ~/.gemini/config/plugins/confighub</code> (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
+      <li><strong>Pause or clean uninstall:</strong> <code>cub agent halt</code> / <code>cub agent resume</code> to pause/unpause; <code>cub agent setup --remove</code> or <code>claude plugin uninstall cub@confighub</code> to remove hooks (optional history removal: <code>rm -rf ~/.confighub/agent-changes</code>).</li>
     </ul>
 
     <details class="quiet-drawer">

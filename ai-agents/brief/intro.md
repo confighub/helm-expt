@@ -83,7 +83,7 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 
 | Mode / Where you are | What you type | Why |
 |---|---|---|
-| **Always-on** (Claude Code/Desktop **Code** tab, Codex CLI/Desktop, Antigravity Desktop) | Plain English (*"lock `DB_MAX_CONNS` at 50 because of RDS"*) or `/cub:why` | Hooks + `SKILL.md` + `/cub:*` fire automatically across worktrees & Automations with zero MCP server; active sessions signal `● ConfigHub ON` and echo `❯ cub ...` on stdout. |
+| **Always-on** (Claude Code/Desktop **Code** tab, Codex CLI/Desktop, Antigravity Desktop) | Plain English (*"lock `DB_MAX_CONNS` at 50 because of RDS"*) or `/cub:why` | Hooks + `SKILL.md` + `/cub:*` fire automatically across worktrees & Automations with zero MCP server; check `cub agent card` for `● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED` (pause/resume: `cub agent halt` / `cub agent resume`), and every command echoes `❯ cub ...` on stdout. |
 | **Team workspace** (Coder, Daytona, Dev Container) | Just `claude` or `codex` | The workspace template binds `CONFIGHUB_SPACE` and wires hooks at boot. |
 | **This-session-only** (`install.sh --no-setup`) | `cub agent claude ...` / `cub agent push` / `cub server local up` | Zero edits to `~/.claude` or `~/.codex`; arms ephemeral session hooks for that terminal/sandbox only, and progressively downloads full `cub` / `server` when you run Hub commands. |
 
@@ -157,7 +157,7 @@ cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-r
 cub agent join <invite-url> --as sam -- npm run dev
 ```
 
-For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; reads committed PR diffs and falls back to commit messages when local intent notes are not exported), drop `.github/workflows/config-review.yml` into the repo:
+For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; zero secrets uploaded; reads committed PR diffs and pulls "why" from PR commit messages out of the box, enriched with AI-session intent when devs opt into local hooks with `CUB_MINI_RECORD_IN_REPO=1` or `cub agent changes --export-md diff.md`), drop `.github/workflows/config-review.yml` into the repo:
 
 ```yaml
 name: Configuration review
@@ -222,9 +222,9 @@ cub secret list -o wide
 
 ### Honest boundaries
 - **Local hooks vs. hard server walls:** Local hooks run inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity (~6–19 ms). Ordinary OS processes or external editors writing directly to disk bypass client hooks. For a hard production boundary, keep raw production credentials out of agent shells and enforce approvals on Cloud Hub.
-- **Supported clients:** Claude Code, Codex CLI (pre-write `apply_patch` holds after `/hooks` approval), and Google Antigravity (native `hooks.json`). Standalone Gemini CLI is not supported or verified.
+- **Supported clients:** Claude Code & Claude Desktop (Code tab), Codex CLI & Codex Desktop (pre-write `apply_patch` holds after one-time `/hooks` approval), and Google Antigravity (native `hooks.json` at `~/.gemini/config/plugins/confighub`). Standalone **Gemini CLI is not supported** (separate from Antigravity).
 - **Privacy defaults:** Local records live in `~/.confighub/agent-changes` (open JSONL, 30-day retention, pattern-based secret redaction, zero outbound hook calls, earlier chat transcripts off by default). Recalled reasons enter your AI provider's chat context.
-- **Clean uninstall:** `claude plugin uninstall cub@confighub`, `cub agent setup --remove`, or `rm -f ~/.gemini/config/plugins/confighub` (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+- **Pause or clean uninstall:** `cub agent halt` / `cub agent resume` to pause/unpause; `cub agent setup --remove` or `claude plugin uninstall cub@confighub` to remove hooks (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
 ### Trigger-routed Markdown reading map (100% of `.md` companions under `ai-agents/`)
 

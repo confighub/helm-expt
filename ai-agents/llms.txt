@@ -42,7 +42,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 - **Claude Code / Desktop marketplace alternative:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub` (undo: `claude plugin uninstall cub@confighub`; legacy `confighub@confighub` still recognized).
 - **Homebrew alternative:** `brew install confighub/tap/confighub-plugin && cub agent setup` (undo: `cub agent setup --remove`). For Codex CLI, open `codex` and run `/hooks` once to approve.
 - **Google Antigravity symlink alternative:** clone `--branch v0` and symlink `plugins/confighub` to `~/.gemini/config/plugins/confighub`.
-- **Optional Local Hub (offline laptop, Apple Silicon Mac):** `cub plugin install server && cub server local up` (or `/confighub:staging`). Linux & Intel Mac use Cloud Hub (`cub auth login`).
+- **Optional Local Hub (offline laptop, Apple Silicon Mac):** `cub server local up` (progressively installs full `cub` + `cub-server`, or `/cub:staging`). Linux & Intel Mac use Cloud Hub (`cub auth login`).
 - **Optional data removal:** `rm -rf ~/.confighub/agent-changes`.
 
 ## Canonical CLI Surface (2 Plugin Extras on Classic `cub`)

@@ -7,8 +7,8 @@
 ## Stage 1 · Plugin (Zero Hub mode — MIT, offline, 10-second install)
 1. **Story 23 — Theo's first app** (`story-23-theo-first-app.html`): Records prompt + reason on every config edit from file #1 (`cub agent why`).
 2. **Story 27 — Production waits** (`story-27-production-waits.html`): `PreToolUse` prod hold stops agents running `fly`/`vercel`/`heroku` prod commands until approved.
-3. **Tool — GitOps Inventory** (`tool-inventory.html`): Maps Helm/Kustomize/Argo/Flux deployments read-only with no cluster or hub (`/confighub:inventory`).
-4. **Story 29 — Share working env** (`story-29-share-working-env.html`, Vo guide `with/env-share.md`): `cub env share --proxy` / `cub env join` delivers non-secret staging settings + capped proxy/X25519 keys into process memory with zero `.env` on disk or in Slack.
+3. **Tool — GitOps Inventory** (`tool-inventory.html`): Maps Helm/Kustomize/Argo/Flux deployments read-only with no cluster or hub (`/cub:inventory`).
+4. **Story 29 — Share working env** (`story-29-share-working-env.html`, Vo guide `with/env-share.md`): `cub agent share --proxy` / `cub agent join` delivers non-secret staging settings + capped proxy/X25519 keys into process memory with zero `.env` on disk or in Slack.
 5. **Story 35 — Cross-console swarms** (`story-35-cross-console-swarms.html`, Vo guide `with/multi-agent.md`): Antigravity, Claude Code, and Codex share worktree reasons via `--git-common-dir`, block silent undos, and halt together (`cub agent halt`).
 6. **Tool — nono, Daytona & AX sandboxes** (`tool-nono-daytona.html`, Vo guide `with/nono.md`): Blocks live keys before boot (`--mode test`) and captures tuned diffs + reasons on `SIGTERM` (`cub env exec --capture`).
 7. **Story 31 — New 12-Factor + OCI Config Bundles** (`story-31-oci-config-bundles.html`): Validates structured YAML on every edit and packs immutable OCI bundles (`cub bundle build` / `podspec`) for Kubernetes 1.36+ `volumes[].image`.

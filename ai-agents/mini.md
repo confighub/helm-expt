@@ -34,10 +34,15 @@ Structure your reply in **4 short parts**:
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
-| **Claude Code & Claude Desktop (Code tab)** | Supported | Supported file edits, shell commands, MCP calls across worktrees | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall cub@confighub` *(or `cub agent setup --remove`)* |
-| **Codex CLI** *(tested on `0.163.0`, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
-| **Google Antigravity** | Supported | Native `hooks.json` (`confighub mini hook --agy`) | Activates in next session; inspect with `cub agent changes` | `rm -f "$HOME/.gemini/config/plugins/confighub"` |
-| **Gemini CLI** | **Not supported** | Not verified | Not verified (separate from Antigravity; do not suggest the Antigravity symlink) | — |
+| **Claude Code & Claude Desktop (Code tab)** | Supported | Supported file edits, shell commands, MCP calls across sibling worktrees (zero MCP server required) | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall cub@confighub` *(or `cub agent setup --remove`)* |
+| **Codex CLI & Codex Desktop** *(CLI `0.163.0` tested, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after one-time `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
+| **Google Antigravity** | Supported | Native `hooks.json` across sibling worktrees (auto-wired at `~/.gemini/config/plugins/confighub` by `install.sh` / `cub agent setup`) | Activates in next session; inspect with `cub agent changes` or `cub agent card` | `cub agent setup --remove` *(or `rm -f "$HOME/.gemini/config/plugins/confighub"`)* |
+| **Gemini CLI** | **Not supported** | Not verified | Not verified (separate product from Google Antigravity — do NOT suggest the Antigravity `~/.gemini/config/plugins/confighub` path; offer standalone `cub agent` CLI or Claude/Codex/Antigravity) | — |
+
+**At-a-glance status visibility (`cub agent card` / `cub agent status --json` / `SessionStart` banner):**
+- `● ConfigHub ON` — hooks active across CLI & Desktop worktrees; every `cub` command echoes `❯ cub ...` in cyan on stdout.
+- `○ ConfigHub OFF` — hooks not wired globally (run `cub agent setup` for Always-on, or `cub agent claude --space <name>` for This-session-only).
+- `⛔ ConfigHub HALTED` — paused via `cub agent halt`; resume anytime with `cub agent resume`.
 
 ---
 
@@ -49,7 +54,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.85`, ~7 MB, `S
   ```sh
   curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
   ```
-  *(Pass `--no-setup` for this-session-only `cub agent claude` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Remove anytime: `cub agent setup --remove`.)*
+  *(Pass `--no-setup` for **This-session-only** `cub agent claude --space <SPACE>` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
 - **This-session-only Space mode (zero edits to `~/.claude` or `~/.codex`):**
   ```sh
   cub agent connect vercel stripe
@@ -66,7 +71,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.85`, ~7 MB, `S
   [ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
   mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"
   ```
-- **Other editors (Cursor, Windsurf, CI):** `brew install confighub/tap/confighub-plugin && confighub repo attach --write-pr-review --write-agents`.
+- **Other editors (Cursor, Windsurf, CI):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && cub repo attach --write-pr-review --write-agents`.
 
 ---
 
