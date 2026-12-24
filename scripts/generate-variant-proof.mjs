@@ -33,6 +33,7 @@ import {
   writeYaml,
 } from "./lib/proof-common.mjs";
 
+import { adoptSetNamespace, checkNamespaceMove, hasNamespaceStep } from "./lib/namespace-step.mjs";
 import { requiredSecretKeyFacts } from "./lib/required-secret-key-facts.mjs";
 import {
   leadingBlankLinePruneMatches,
@@ -503,7 +504,10 @@ function main() {
   }
 
   // 4. Prove equivalence: cub installer setup --base <variant> ≡ helm output (modulo one Namespace).
-  const check4 = packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, objects.length, variant);
+  // The same chart, with this variant's inputs, rendered into another namespace: what a package with the
+  // set-namespace step is compared against when it is set up into that namespace.
+  const renderInto = (namespace) => normalizeRelease(command("helm", renderArgs.map((arg, index) => (renderArgs[index - 1] === "--namespace" ? namespace : arg))));
+  const check4 = packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, objects.length, variant, { renderInto });
   check(check4.semanticDiffs.length === 0, `${chart.ref} ${variant} semantic diffs: ${check4.semanticDiffs.join(", ")}`);
 
   // 5. Recipe variant + effective-values + digest-bound revision + receipts.
@@ -564,7 +568,7 @@ function main() {
   console.log(`promoted ${chart.ref}@${chart.version} :: ${variant}  (helm ${objects.length} objs == cub ${check4.cubObjectCount} incl Namespace; equivalence pass; release sha ${releaseDigest.slice(0, 12)})`);
 }
 
-function packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, expectedObjectCount, base) {
+function packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, expectedObjectCount, base, { renderInto } = {}) {
   const tempRoot = mkdtempSync(join(tmpdir(), "helm-expt-variant-"));
   try {
     const a = join(tempRoot, "a.tgz");
@@ -577,6 +581,12 @@ function packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, ex
     const cubFiles = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
     const cubYaml = cubFiles.map((f) => f.yaml).join("\n---\n");
     const semantic = canonicalObjectMaps(releaseObjects, cubYaml);
+    // A package with the set-namespace step writes the namespace Helm leaves
+    // off an object whose template does not name one. That is the step's
+    // intended change, so the Helm side takes it before the two sides are
+    // compared, as the generator of the default base does.
+    const namespaceStep = hasNamespaceStep(readYaml(join(packageRoot, "installer.yaml")).spec?.transformers);
+    if (namespaceStep) adoptSetNamespace(semantic, chart.namespace);
     const helmKeys = new Set(Object.keys(semantic.helm));
     const cubKeys = new Set(Object.keys(semantic.cub));
     check(helmKeys.size === expectedObjectCount, `${chart.ref} ${base} Helm object count mismatch`);
@@ -612,6 +622,9 @@ function packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, ex
       }
       semanticDiffs.push(key);
     }
+    // The step moves this base as well as the default one, so this base is held to the same move check:
+    // set up into another namespace, it has to be the chart Helm renders into that namespace.
+    if (namespaceStep) checkNamespaceMove({ ref: chart.ref, namespace: chart.namespace, packageRoot, base, tempRoot, renderInto });
     return {
       bundleSHA256: sha256File(a),
       cubObjectCount: cubKeys.size,

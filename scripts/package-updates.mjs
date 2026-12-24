@@ -95,6 +95,9 @@ const DERIVED_PATHS = [];
 // Where a new version is declared as built here and not yet in the catalog
 // registry (see scripts/lib/installer-oci-publication.mjs).
 const PENDING_REGISTER = "data/package-updates/pending-publication.yaml";
+// Where the inputs of the bases another lane added are recorded, one file per
+// wave, as scripts/run-variant-wave.mjs reads them.
+const WAVE_PLANS = "data/variant-backlog/wave-plans";
 
 // Where the receipts of GHCR publications are committed.
 const RECEIPT_ROOTS = ["runs/ghcr-packages", "runs/catalog-oci"];
@@ -147,8 +150,9 @@ export const FAMILIES = {
   next80: {
     automatic: true,
     builtBy: "scripts/generate-next80-full-proofs.mjs, one corpus row",
-    // The bases the generator builds. A package that also carries bases
-    // another lane added cannot be moved by this generator alone.
+    // The bases the generator builds. A base another lane added is rebuilt
+    // from its recorded plan after the generator runs, and a package with a
+    // base that has no plan cannot be moved unattended.
     basesBuilt: ["default"],
     update: (chart, upstream) => updateCorpus("next80", chart, upstream),
     verify: (chart, version) => verifyCorpus("next80", chart, version),
@@ -577,6 +581,7 @@ function updateCorpus(name, chart, upstream, log) {
     run(["helm", "repo", "update", chart.repository], { log });
   }
   run(["node", found.corpus.script, ...found.corpus.generateArgs(chart.ref)], { pinned: true, log });
+  replayExtraBases(chart, upstream.version, log);
 }
 
 function verifyCorpus(name, chart, version, log) {
@@ -651,11 +656,70 @@ function recordPublicationsMode() {
 export function blockedReason(chart) {
   const family = FAMILIES[chart.family];
   if (!family.automatic) return family.reason;
-  const extra = family.basesBuilt ? packageBases(chart, chart.newest).filter((base) => !family.basesBuilt.includes(base)) : [];
-  if (extra.length) {
-    return `${chart.newest} also has the base(s) ${extra.join(", ")}, which another lane added and ${family.builtBy.split(",")[0]} does not build; the new version would drop them`;
+  const unplanned = extraBases(chart).filter((base) => !extraBasePlan(chart, base));
+  if (unplanned.length) {
+    return `${chart.newest} also has the base(s) ${unplanned.join(", ")}, which another lane added and ${family.builtBy.split(",")[0]} does not build, and ${WAVE_PLANS} records no inputs to rebuild them from; the new version would drop them`;
   }
   return "";
+}
+
+// The bases of the newest package that the family's generator does not build.
+export function extraBases(chart) {
+  const family = FAMILIES[chart.family];
+  return family.basesBuilt ? packageBases(chart, chart.newest).filter((base) => !family.basesBuilt.includes(base)) : [];
+}
+
+// The recorded inputs an extra base was built from: the entry for this chart
+// in data/variant-backlog/wave-plans/<wave>.json whose variant is the base. A
+// plan names the version it was first run at, and the inputs are the chart's
+// own values, so the entry is matched by chart and not by version. A declined
+// entry is not a plan. Null when nothing records how the base was built.
+export function extraBasePlan(chart, base, root = repoRoot) {
+  const dir = join(root, WAVE_PLANS);
+  if (!existsSync(dir)) return null;
+  const found = [];
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".json")).sort()) {
+    const wave = file.replace(/\.json$/, "");
+    for (const entry of JSON.parse(readFileSync(join(dir, file), "utf8"))) {
+      if (String(entry.chart).split("/").slice(0, 2).join("/") !== chart.ref) continue;
+      if ((entry.variant ?? wave) !== base || entry.decline) continue;
+      found.push(entry);
+    }
+  }
+  check(found.length <= 1, `${WAVE_PLANS} has ${found.length} plans for the base ${base} of ${chart.ref}`);
+  return found[0] ?? null;
+}
+
+// The arguments scripts/generate-variant-proof.mjs takes to build one extra
+// base at one version, the same ones scripts/run-variant-wave.mjs passes.
+export function extraBaseArgs(chart, version, base, plan) {
+  const argv = ["scripts/generate-variant-proof.mjs", `${chart.ref}/${version}`, base];
+  for (const value of plan.set ?? []) argv.push("--set", value);
+  if (plan.values) argv.push("--values", plan.values);
+  if (plan.base) argv.push("--base", plan.base);
+  if (plan.noIncludeCrds) argv.push("--no-include-crds");
+  check(argv.length > 3, `the plan for the base ${base} of ${chart.ref} names no inputs`);
+  return argv;
+}
+
+// Rebuild every extra base of the newest package at the new version, from its
+// recorded plan, after the family's generator has built the bases it builds.
+function replayExtraBases(chart, version, log) {
+  for (const base of extraBases(chart)) {
+    const plan = extraBasePlan(chart, base);
+    check(plan, `${WAVE_PLANS} records no inputs for the base ${base} of ${chart.ref}`);
+    run(["node", ...extraBaseArgs(chart, version, base, plan)], { pinned: true, log });
+    check(!sameAsItsBase(chart, version, base, plan), `the base ${base} of ${chart.ref} ${version} renders the same bytes as ${plan.base ?? "default"}, so its recorded inputs no longer change this chart`);
+  }
+}
+
+// A rebuilt base that renders what the base under it renders added nothing:
+// upstream renamed or removed the value the plan sets. The wave runner refuses
+// that when a base is first built, and a new version is held to the same rule.
+export function sameAsItsBase(chart, version, base, plan, root = repoRoot) {
+  const rendered = (name) => join(root, "packages", chart.ref, version, "bases", name, "upstream.yaml");
+  const [built, under] = [rendered(base), rendered(plan.base ?? "default")];
+  return existsSync(built) && existsSync(under) && readFileSync(built, "utf8") === readFileSync(under, "utf8");
 }
 
 export function packageBases(chart, version) {
@@ -1232,6 +1296,52 @@ function selfTest() {
   const byRef = new Map(charts.map((chart) => [chart.ref, chart]));
   check(byRef.get("argo-cd/argo-cd")?.family === "proof-kit" && byRef.get("argo-cd/argo-cd").declaration === "scripts/argo-cd-proof.mjs", "argo-cd is not found as a proof declaration");
   check(byRef.get("kedacore/keda")?.family === "next80", "keda is not found in the next80 lane");
+
+  // An extra base is rebuilt from its recorded plan, matched by chart and base
+  // and not by the version the plan was first run at. A declined entry, an
+  // entry for another chart and an entry for another base are not plans.
+  const planRoot = mkdtempSync(join(tmpdir(), "package-updates-plans-"));
+  try {
+    mkdirSync(join(planRoot, WAVE_PLANS), { recursive: true });
+    writeFileSync(join(planRoot, WAVE_PLANS, "no-crds.json"), JSON.stringify([
+      { chart: "a/b/1.0.0", set: ["installCRDs=false"] },
+      { chart: "a/c/1.0.0", noIncludeCrds: true },
+      { chart: "a/d/1.0.0", decline: "the chart is the CRD set" },
+    ]));
+    writeFileSync(join(planRoot, WAVE_PLANS, "ha.json"), JSON.stringify([{ chart: "a/b/1.0.0", set: ["replicaCount=3"] }, { chart: "a/c/2.0.0", variant: "spread", values: "v.yaml", base: "ha" }]));
+    const plan = (ref, base) => extraBasePlan({ ref }, base, planRoot);
+    check(plan("a/b", "no-crds")?.set?.[0] === "installCRDs=false" && plan("a/b", "ha")?.set?.[0] === "replicaCount=3", "a recorded plan was not found by chart and base");
+    check(plan("a/c", "spread")?.values === "v.yaml" && plan("a/c", "ha") === null, "a plan that names its variant was not matched by that name");
+    check(plan("a/d", "no-crds") === null && plan("a/e", "no-crds") === null && plan("a/b", "other") === null, "a declined or missing plan was read as a plan");
+    check(
+      JSON.stringify(extraBaseArgs({ ref: "a/b" }, "1.1.0", "no-crds", plan("a/b", "no-crds"))) === JSON.stringify(["scripts/generate-variant-proof.mjs", "a/b/1.1.0", "no-crds", "--set", "installCRDs=false"]),
+      "the arguments for a --set plan are wrong",
+    );
+    check(
+      JSON.stringify(extraBaseArgs({ ref: "a/c" }, "2.1.0", "spread", plan("a/c", "spread"))) === JSON.stringify(["scripts/generate-variant-proof.mjs", "a/c/2.1.0", "spread", "--values", "v.yaml", "--base", "ha"]),
+      "the arguments for a --values plan on another base are wrong",
+    );
+    check(extraBaseArgs({ ref: "a/c" }, "1.1.0", "no-crds", plan("a/c", "no-crds")).at(-1) === "--no-include-crds", "the arguments for a --no-include-crds plan are wrong");
+    let refused = false;
+    try { extraBaseArgs({ ref: "a/b" }, "1.1.0", "no-crds", {}); } catch { refused = true; }
+    check(refused, "a plan with no inputs was accepted");
+    // A rebuilt base with the bytes of the base under it is refused.
+    const bases = join(planRoot, "packages", "a/b", "1.1.0", "bases");
+    for (const [name, text] of [["default", "kind: A\n"], ["ha", "kind: A\n"], ["no-crds", "kind: B\n"]]) {
+      mkdirSync(join(bases, name), { recursive: true });
+      writeFileSync(join(bases, name, "upstream.yaml"), text);
+    }
+    check(sameAsItsBase({ ref: "a/b" }, "1.1.0", "ha", {}, planRoot) && !sameAsItsBase({ ref: "a/b" }, "1.1.0", "no-crds", {}, planRoot), "the same-bytes rule is wrong against default");
+    check(!sameAsItsBase({ ref: "a/b" }, "1.1.0", "ha", { base: "no-crds" }, planRoot), "the same-bytes rule ignores the base a plan names");
+  } finally {
+    rmSync(planRoot, { recursive: true, force: true });
+  }
+  // Every chart the nightly holds back for an extra base names a base with no plan, and no chart it updates has one.
+  for (const chart of charts.filter((candidate) => FAMILIES[candidate.family].basesBuilt)) {
+    const unplanned = extraBases(chart).filter((base) => !extraBasePlan(chart, base));
+    check(Boolean(blockedReason(chart)) === unplanned.length > 0, `${chart.ref} is ${blockedReason(chart) ? "held back" : "updated"} and has ${unplanned.length} base(s) with no plan`);
+  }
+  check(!blockedReason(byRef.get("argo-cd/argo-rollouts")) && extraBases(byRef.get("argo-cd/argo-rollouts")).includes("no-crds"), "argo-rollouts, whose no-crds base has a recorded plan, is held back");
 
   // A corpus version bump touches the version, and appVersion when pinned, of one row only.
   const row = '    - rank: 1\n      key: "a/b"\n      version: "1.0.0"\n      appVersion: "2.0"\n      proofFocus: "x"';
