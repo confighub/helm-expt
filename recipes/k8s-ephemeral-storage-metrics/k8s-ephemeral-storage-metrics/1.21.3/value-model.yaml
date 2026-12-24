@@ -24,7 +24,7 @@ spec:
       path: "<aicr-eks-training-v1-5-0 values>"
       variant: "aicr-eks-training-v1-5-0"
       disposition: "variant-axis"
-      reason: "the values the AICR v1.5.0 EKS training entry supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/008-k8s-ephemeral-storage-metrics/values.yaml): the ServiceMonitor labelled for the kube-prometheus-stack release, seven metrics named, and the pod tolerating every taint, with no node selector"
+      reason: "the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/008-k8s-ephemeral-storage-metrics/values.yaml): the ServiceMonitor labelled for the kube-prometheus-stack release, seven metrics named, and the pod tolerating every taint, with no node selector"
       note: "adds no object to the default base and removes none; it differs only at the fields those values reach, and the proof checks the object set"
   unknownValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
   deadValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"

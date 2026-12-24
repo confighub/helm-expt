@@ -46,7 +46,7 @@ const prometheusOperatorCRDSource = {
 const AICR_ENTRIES = {
   "v0.20.0": { release: "v0.20.0", root: "examples/aicr/eks-h100-training-kubeflow-v0-20-0", nestedRender: true },
   "v1.0.0": { release: "v1.0.0", root: "examples/aicr/eks-h100-training-kubeflow-v1-0-0", nestedRender: false },
-  "v1.5.0": { release: "v1.5.0", root: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0", nestedRender: false },
+  "v1.5.0": { release: "v1.5.0", root: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0", nestedRender: false, retainedBundle: true },
 };
 
 // One AICR entry's claim on a chart: where its values, checksum list, Application
@@ -57,6 +57,7 @@ function aicrBinding(release, component, application, { nestedHookObjects = 0, t
   const root = entry.root;
   return {
     release,
+    ...(entry.retainedBundle ? { retainedBundle: true } : {}),
     valuesPath: `${root}/argocd-helm-bundle/${component}/values.yaml`,
     nestedRenderReceiptPath: entry.nestedRender ? `${root}/nested-renders/${application}/receipt.yaml` : null,
     bundleChecksumsPath: `${root}/argocd-helm-bundle/checksums.txt`,
@@ -72,7 +73,7 @@ const valuesOf = (binding) => readFileSync(join(repoRoot, binding.valuesPath), "
 const comparedSentence = (binding) =>
   binding.nestedRenderReceiptPath
     ? `Its objects equal the AICR ${binding.release} nested render of the same archive, object for object${binding.nestedHookObjects ? `, once the ${binding.nestedHookObjects} Helm hook objects that render also holds are set aside` : ""}.`
-    : `The AICR ${binding.release} entry retains these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render.`;
+    : `The AICR ${binding.release} ${binding.retainedBundle ? "bundle holds" : "entry retains"} these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render.`;
 
 // An AICR base. `bindings` is one binding, or two when both entries carry the
 // same bytes. `what` says in a clause what the values do.
@@ -83,11 +84,14 @@ function aicrBase({ name, bindings, what, ...rest }) {
     if (valuesOf(other) !== valuesText) throw new Error(`${name}: ${other.valuesPath} differs from ${list[0].valuesPath}, so they need separate bases`);
   }
   const releases = list.map((binding) => `AICR ${binding.release}`).join(" and ");
+  // A retained bundle is not a Catalog entry, so a base bound to one does not say it is.
+  if (list.length > 1 && list.some((binding) => binding.retainedBundle)) throw new Error(`${name}: a base bound to a retained bundle takes one binding`);
+  const supplier = list[0].retainedBundle ? "bundle supplies" : list.length === 1 ? "entry supplies" : "entries supply";
   return {
     name,
     displayName: `${releases} EKS training values`,
     valuesText,
-    valuesSummary: `the values the ${releases} EKS training ${list.length === 1 ? "entry supplies" : "entries supply"} (${list.map((binding) => binding.valuesPath).join(" and ")}): ${what}`,
+    valuesSummary: `the values the ${releases} EKS training ${supplier} (${list.map((binding) => binding.valuesPath).join(" and ")}): ${what}`,
     removedFromDefault: [],
     addedToDefault: [],
     changesNothingElse: false,
