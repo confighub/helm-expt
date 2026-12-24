@@ -1,0 +1,11 @@
+[
+  { "chart": "kedacore/keda/2.19.0", "variant": "no-crds", "set": ["crds.install=false"] },
+  { "chart": "grafana/rollout-operator/0.49.0", "variant": "no-crds", "noIncludeCrds": true },
+  { "chart": "percona/pg-operator/3.0.0", "variant": "no-crds", "noIncludeCrds": true },
+  { "chart": "percona/pxc-operator/1.19.1", "variant": "no-crds", "noIncludeCrds": true },
+  { "chart": "strimzi/strimzi-kafka-operator/1.0.0", "variant": "no-crds", "noIncludeCrds": true },
+  { "chart": "autoscaler/cluster-autoscaler/9.57.0", "variant": "controller-default-reviewed", "set": ["autoDiscovery.clusterName=kind", "awsRegion=us-east-1"] },
+  { "chart": "prometheus-community/prometheus-node-exporter/4.55.0", "variant": "cluster-metrics-readonly", "set": ["prometheus.monitor.enabled=true", "prometheus.monitor.additionalLabels.release=prometheus"] },
+  { "chart": "cloudpirates/redis/0.34.11", "variant": "reuse-existing-secret", "set": ["architecture=standalone", "auth.existingSecret=redis-existing-secret", "auth.existingSecretPasswordKey=redis-password", "serviceAccount.create=true"] },
+  { "chart": "external-dns/external-dns/1.21.1", "variant": "dry-run-txt-registry", "values": "recipes/external-dns/external-dns/1.21.1/values/dry-run-txt-registry-values.yaml" }
+]
