@@ -12,13 +12,14 @@ Inspect the repository root before proposing changes:
 - Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` (JSONC lock protection supported), `netlify.toml`
 - Managed services in `.env` / `.env.example` / `.env.local` (inspect filenames only during Step 0 — never read secret values): `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
 
-## 1b. Canonical Zero Hub Start (`v0.99.87`)
+## 1b. Canonical Zero Hub Start (`v0.99.88`)
 
 ```bash
-cub agent connect vercel stripe            # persist stack metadata durably in Space
-cub agent claude --in nono                 # or plain `cub agent claude` (auto-refuses sk_live_*/rk_live_*/pk_live_*)
-cub agent test                             # 2-second offline hold self-test
-cub agent lock STRIPE_MODE --reason "Keep staging on Stripe test mode"   # lock a setting KEY name (not a filename)
+cub agent starter vercel --space shop-staging   # or: cub agent connect vercel stripe
+cub agent starter stripe --space shop-staging   # arms STRIPE_MODE=test lock + secret-free defaults
+cub agent claude --space shop-staging --in nono # wraps Claude in nono + refuses sk_live_*/rk_live_*/pk_live_*
+cub agent test                                  # 2-second offline hold self-test
+cub agent lock STRIPE_MODE --space shop-staging --reason "Keep staging on Stripe test mode"
 ```
 
 ## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
@@ -29,11 +30,15 @@ The following direct production mutations are held so a human approves once inst
 - `heroku config:set`
 - Any write placing `sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, or prod secret keys into test-mode commands
 
-Approved staging → production path:
-1. Link host once (`vercel link` or `fly launch`).
-2. Promote local Space & locks into a Hub (`cub agent push`, or `/cub:staging` inside Claude Code).
-3. Human approves once: `cub variant approve --change-order`.
-4. Deliver approved settings (via Hub delivery target or legacy compatibility alias `cub repo deliver`).
+Approved staging → production path (Zero Hub → Hub):
+1. Link your hosting project once (`vercel link` or `fly launch`).
+2. Promote your local Space and locks into a Hub (`cub agent push` for the interactive Local/Cloud Hub bridge, or `cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit app-config --yes`).
+3. In a Hub, each environment (`staging`, `production`) is a **variant**, and proposed promotions wait in a **ChangeOrder** until a human signs off once:
+   ```bash
+   cub changeorder list
+   cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
+   ```
+4. Once approved, the Hub delivers the exact approved settings to your connected target (Vercel, Fly.io, Cloudflare, Heroku, or OCI/GitOps) with an immutable audit trail.
 
 ## 3. Drop-In Repo Artifacts (Optional, Ask User Before Writing)
 
@@ -70,13 +75,14 @@ Automatically strips every detected credential while preserving non-secret setti
 ## 4. Safe Teammate Env Handoff (Zero Raw Key Sharing)
 
 ```bash
-# Owner creates a test-mode invite (live keys structurally refused):
-cub agent share <app> --mode test --ttl 7200 --max-requests 50 \
+# Owner creates a named, test-mode invite (live keys structurally refused; zero raw keys sent):
+cub agent share <app> --for <teammate> --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
-  --proxy stripe=STRIPE_TEST_KEY
+  --proxy stripe=STRIPE_SECRET_KEY \
+  --approve-wait
 
-# Teammate runs in memory (never writes secrets to disk):
-cub agent join <invite-url> -- npm run dev
+# Teammate joins in memory (1-line <7 MB install if they don't have cub yet; zero .env written to disk):
+cub agent join <invite-url> --as <teammate> -- npm run dev
 ```
 
 ## 5. Verification Checklist

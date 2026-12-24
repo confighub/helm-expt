@@ -37,8 +37,8 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/review/README.md">Source on GitHub →</a>
   </div>
 <h1 id="configuration-review">Configuration review</h1>
-<p>This page is for a team that reviews every configuration change as a pull request, more and more of them written by agents. A diff can show <code>replicas: 4 → 1</code> in a Kustomize overlay. It does not show what that becomes in each environment, or that the 4 was set last week for a sale. This GitHub Action adds a comment to each pull request that says what each value becomes where it is deployed, why it was set, and what merging would undo.</p>
-<p>You need no hub (ConfigHub server), no account, and nothing installed in the cluster. Nothing leaves the runner but the comment.</p>
+<p>This page is for a team that reviews every configuration change as a pull request — whether in an application repo (<code>.env.example</code>, <code>app-config.json</code>, <code>wrangler.jsonc</code>, <code>fly.toml</code>, <code>vercel.json</code>, YAML) or a Kubernetes GitOps repo (Helm, Kustomize, Flux, Argo CD). A raw diff can show <code>DB_MAX_CONNS: 50 → 80</code> or <code>replicas: 4 → 1</code>. It does not show what that becomes in each environment, or that the previous value was pinned last week for an RDS ceiling or flash sale. This GitHub Action adds one calm comment to each pull request that says what each value changes to, why it was set, and what merging would undo.</p>
+<p>You need no hub (ConfigHub server), no account, and nothing installed on any developer's or reviewer's laptop. Nothing leaves the GitHub runner except the PR comment.</p>
 <h2 id="add-the-review-to-a-repository">Add the review to a repository</h2>
 <ol class="tight">
 <li>In your repository, add a GitHub Actions workflow, under <code>.github/workflows/</code>, with this content:
@@ -55,10 +55,21 @@ jobs:
         with:
           fetch-depth: 0
       - uses: confighubai/confighub-mini-plugin/review@v0</code></pre></div>
-<p><code>@v0</code> follows every 0.x release. To stay on one release, use a version such as <code>@v0.99.36</code>.</p></li>
-<li>For the &quot;why&quot; of each value, have agents that use the <a href="plugin-readme.html">ConfigHub plugin</a> keep their records in the repository. Turn on <code>CUB_MINI_RECORD_IN_REPO=1</code> in the plugin's <a href="how-it-works.html#settings">settings</a>. Without these records, the review still lists each value changed.</li>
+<p><code>@v0</code> follows every 0.x release. To stay on one release, use a version such as <code>@v0.99.88</code>.</p></li>
+<li><strong>Where the &quot;Why&quot; column comes from:</strong> Out of the box (zero developer install), the review reads your PR's commit messages (either a <code>Reasons:</code> block or the commit subject line). To attach live AI-session intent automatically, developers can install the MIT <code>&lt;7 MB</code> plugin and opt in with <code>CUB_MINI_RECORD_IN_REPO=1</code> (which writes redacted, secret-scrubbed decision lines to <code>.confighub/agent-changes.jsonl</code> in the repo — best for private team repos; for public repos or one-off PRs, run <code>cub agent changes --export-md diff.md</code> and paste the redacted card into the PR body). Whenever any row shows <code>no record</code>, the PR comment includes a discreet one-line hint showing teammates how to attach reasons.</li>
 <li>Open a pull request. The review comments on it.</li>
 </ol>
+<h2 id="an-app-repo-comment">A comment from an app repository (<code>.env.example</code> / JSON / Vercel)</h2>
+<p>You do not need Kubernetes to use <code>review@v0</code>. Here is what a reviewer sees on a web-app pull request that touches <code>app-config.json</code> and <code>.env.example</code>:</p>
+<p><code>app-config.json</code> (JSON)</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Value</th><th>Change</th><th>Why</th><th>What it was, and why</th></tr></thead>
+<tbody>
+<tr><td><code>DB_MAX_CONNS</code></td><td>50 → 80</td><td>Raise pool for checkout retries</td><td>50 since 8b31c2e: RDS db.t3.medium connection ceiling</td></tr>
+<tr><td><code>LATE_ORDER_HOURS</code></td><td>48 → 24</td><td>no record</td><td>48 since 4a19d02: Monday carrier scans lag</td></tr>
+</tbody>
+</table></div>
+<p><em>Some values show <code>no record</code>. To include AI-session reasons automatically in PR reviews, install the MIT <code>&lt;7 MB</code> plugin (<code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh</code>) and opt in with <code>CUB_MINI_RECORD_IN_REPO=1</code>, or attach a redacted diff card via <code>cub agent changes --export-md diff.md</code>.</em></p>
 <h2 id="a-person-approves-and-argo-cd-keeps-reading-git">A person approves, and Argo CD keeps reading Git</h2>
 <p>For a platform team whose clusters Argo CD or Flux deploys from Git. Nothing changes in how they deploy, and nothing is installed on anyone's computer: the review runs on GitHub's runners, may read the repository and write a comment, and needs no secret.</p>
 <ol class="tight">
@@ -87,7 +98,9 @@ jobs:
 </table></div>
 <p>A change to the chart itself, in <code>catalog/ingress</code>, is rendered for each cluster whose values the repository keeps. A cluster that overrides the changed value shows no change.</p>
 <p>When agents make the changes, and you want only named people to be able to approve them, with each approval kept in ConfigHub: <a href="approvals.html#when-a-cluster-deploys-from-git-a-check-on-each-pull-request">a check that only the approved copy merges</a>. Argo CD still reads Git.</p>
-<h2 id="record-each-pull-request-in-a-self-hosted-hub-with-sso">Record each pull request in a self-hosted hub with SSO</h2>
+<h2 id="graduate-to-cloud-hub-or-self-hosted-hub-with-sso">Graduate to Cloud Hub (self-serve) or a self-hosted Hub with SSO</h2>
+<p><strong>Self-serve Cloud Hub (teams):</strong> When you want shared live Spaces, server-enforced field guards, and 1-tap human production approvals across repos and machines without self-hosting, sign in once with <code>cub auth login</code> and promote any Space via <code>cub agent push --cloud --space &lt;space&gt; --apply-guards --yes</code>.</p>
+<h3 id="record-each-pull-request-in-a-self-hosted-hub-with-sso">Record each pull request in a self-hosted hub with SSO</h3>
 <p>If your platform or security team wants an immutable audit trail across GitOps repositories inside your own network — without replacing Git, branch protection, or Argo CD/Flux — run ConfigHub self-hosted in your own cluster behind your company's OIDC or SAML single sign-on (SSO), and pass three optional inputs to the review Action (<code>hub-url</code>, <code>hub-space</code>, and a scoped CI service account <code>hub-token</code>). Each pull request with configuration changes is recorded as an immutable <code>PullRequestReview</code> attestation with its changed values, reasons, reviewers who approved it, and a SHA-256 digest of the redacted review. Credentials never leave the runner. See <a href="examples/walkthroughs/tool-record-pr-hub.html">recording pull requests in a self-hosted hub with SSO</a>.</p>
 <h2 id="what-the-comment-shows">What the comment shows</h2>
 <p>The comment lists every configuration value the pull request changes, from what to what. Where the ConfigHub plugin's record says why a value was set, the comment says why. The record is the plugin's list of what agents changed, with the reason for each change. Where no record explains a value, the reason is the message of the pull request's commit that set it: its line for that value in a section headed <code>Reasons:</code>, or else its first line.</p>
