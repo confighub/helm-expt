@@ -10,7 +10,7 @@ Path: `$HOME/.confighub/agent-changes/<project-key>/<session>/entries.jsonl` (or
 ## 2. Personal Field Locks (`locks.json`)
 Path: `$HOME/.confighub/agent-changes/<project-key>/locks.json`.
 - Map of `key -> { key, reason, locked_at }`.
-- Promoted idempotently to a hub via `cub local to-hub` (and optionally materialized as server guards via `--apply-guards`).
+- Promoted idempotently to a hub via `cub agent push` (and optionally materialized as server guards via `--apply-guards`).
 
 ## 3. OSC 7501 Terminal Signals
 Emitted directly to `/dev/tty` (opt-out: `CUB_MINI_OSC7501=0`):

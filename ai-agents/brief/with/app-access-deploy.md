@@ -1,7 +1,7 @@
 # App · Access · Deploy — Build & Ship an Agentic App in 5 Minutes
 
 **Stacks:** **Vercel + Supabase/Stripe** (primary) and **Fly.io + Postgres** (companion)
-**CLI surface:** Strictly canonical `cub <noun> <verb>` (`cub env preview`, `cub env try`, `cub env share`, `cub env join`, `cub variant approve`, `cub repo deliver`, `cub local push`) — zero new nouns or verbs.
+**CLI surface:** Canonical `cub` surface (`cub agent preview`, `cub agent share`, `cub agent join`, `cub agent push`, `cub variant approve`, `cub repo deliver`) — one `<7 MB` install (`install.sh`).
 **Goal:** Give coding agents and teammates easy preview environments, safe read-only staging data access (zero secrets on disk), approval-gated live data bindings, and a 1-command upgrade to Cloud Hub when your team grows.
 
 ---
@@ -9,7 +9,7 @@
 ## Before vs. After
 
 - **Before:** Fragile `.env.local` files on every laptop, raw keys pasted in Slack to share a preview, agents burning tokens guessing env vars or silently undoing fixes across chats, and all-or-nothing access to production.
-- **After:** Named preview & staging environments (`cub env preview`, `cub env try`), zero-secret teammate sharing (`cub env share --mode test --proxy`), read-only staging data vs. approval-gated live data bindings (`cub variant approve --change-order` -> `cub repo deliver`), and 1-command team graduation (`cub local push`).
+- **After:** Named preview & staging environments (`cub agent preview`), zero-secret teammate sharing (`cub agent share --mode test --proxy`), read-only staging data vs. approval-gated live data bindings (`cub variant approve --change-order` -> `cub repo deliver`), and 1-command team graduation (`cub agent push --cloud`).
 
 ---
 
@@ -17,7 +17,7 @@
 
 Claude Code:
 ```bash
-claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub
+claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub
 ```
 
 Homebrew (Codex / Cursor / Antigravity / standalone `confighub` CLI on `$PATH`):
@@ -25,7 +25,7 @@ Homebrew (Codex / Cursor / Antigravity / standalone `confighub` CLI on `$PATH`):
 brew install confighub/tap/confighub-plugin && confighub repo attach
 ```
 
-*(**CLI & tier note:** Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:staging`, and `/confighub:to-hub` work without `cub` on `$PATH`; for terminal `cub ...` commands, install `cub` CLI v0.11+ from `https://docs.confighub.com` or use `confighub ...` via Homebrew. Local recall/holds work offline in **Zero Hub**; `cub env share --proxy` uses a stateless relay with no Hub required; named previews (`cub env preview` / `cub env try`) and live approvals use **Local Hub** (`cub local staging`) or **Cloud Hub** (`cub auth login`).)*
+*(**CLI & tier note:** Inside Claude Code / Codex / Antigravity, `/cub:why`, `/cub:changes`, `/cub:staging`, and `/cub:to-hub` work alongside `cub agent ...` right after `install.sh`. Local recall/holds work offline in **Zero Hub**; `cub agent share --proxy` uses a stateless relay with no Hub required; named previews (`cub agent preview`) and live approvals use **Local Hub** (`cub server local up`) or **Cloud Hub** (`cub auth login`).)*
 
 ---
 
@@ -39,7 +39,7 @@ vercel link          # Option A: Vercel + Supabase / Stripe
 # or:
 fly launch           # Option B: Fly.io + Postgres
 
-# Initialize staging + live separation (or type /confighub:staging in Claude Code)
+# Initialize staging + live separation (or type /cub:staging in Claude Code)
 cub local staging
 ```
 
@@ -74,12 +74,12 @@ Share that exact working preview environment with a teammate or isolated agent s
 
 ```bash
 # Owner (built-in presets: openai, anthropic, stripe, resend — plus custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL):
-cub env share myapp --mode test --ttl 7200 --max-requests 100 \
+cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy stripe=STRIPE_TEST_KEY \
   --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://<staging-ref>.supabase.co
 
 # Owner (Fly + Postgres / OpenAI example):
-cub env share myapp --mode test --ttl 7200 --max-requests 100 \
+cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy openai=OPENAI_API_KEY
 ```
 
@@ -135,4 +135,4 @@ cub local push
 ## Clean Scope Boundary
 - **App hosting & test DBs:** Vercel, Fly.io, Unikraft, Daytona, Kubernetes.
 - **Runtime end-user data proxy / row-level auth:** Enterprise identity & API gateways.
-- **ConfigHub:** Durable structured config, named preview variants (`cub env preview` / `cub env try`), zero-secret delivery (`cub env share --proxy`), human-approved live data bindings (`ChangeOrder`), 1:1 `cub repo deliver`, and seamless graduation to Cloud Hub for teams.
+- **ConfigHub:** Durable structured config, named preview variants (`cub agent preview`), zero-secret delivery (`cub agent share --proxy`), human-approved live data bindings (`ChangeOrder`), 1:1 `cub repo deliver`, and seamless graduation to Cloud Hub for teams.

@@ -5,8 +5,8 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 ## One Product, One Flow — Sandbox = Compute, Space = Durable Context
 
-- **Global OOTB (Claude / Codex / Antigravity):** `confighub agent setup` (or `claude plugin install confighub@confighub`, or `cub plugin install confighubai/confighub-mini-plugin` for existing `cub` users), then work normally.
-- **Non-Global Space (zero edits to `~/.claude` or `~/.codex`):** `confighub agent run claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions/locks durable in `<SPACE>` (Zero Hub offline, or promoted directly via `cub local to-hub --space <SPACE> --yes`).
+- **Always-on (default — Claude Code/Desktop, Codex CLI/Desktop, Antigravity):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` (or `cub plugin install confighubai/confighub-mini-plugin && cub agent setup` for existing `cub` users), then work normally — signals `● ConfigHub ON` and echoes `❯ cub ...` on stdout.
+- **This-session-only Space (zero edits to `~/.claude` or `~/.codex`):** `cub agent claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions/locks durable in `<SPACE>` (Zero Hub offline, or promoted directly via `cub agent push --cloud --space <SPACE>`).
 - **Sandboxes (`nono`, Coder, Daytona, Codespaces / DevPod):** pair OS/container isolation with a ConfigHub Space (`brief/with/nono.md`, `brief/with/coder.md`, `examples/attach/daytona`, or `examples/attach/devcontainer`) so decisions survive teardown and coordinate across containers.
 
 ## Available Runbooks (9)
@@ -25,15 +25,18 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 ## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.85, MIT)
 
-> **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 2 Consent Card before asking the human to install or running `cub repo attach`. Inside Claude Code, `/confighub:why`, `/confighub:changes`, `/confighub:inventory`, and `/confighub:staging` work without `cub` on `$PATH`; for terminal commands, use Homebrew (`brew install confighub/tap/confighub-plugin` -> `confighub ...`) or `cub` CLI v0.11+ (`https://docs.confighub.com`).
+> **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 1 Consent Card before asking the human to install. Inside Claude Code / Codex / Antigravity, `/cub:why`, `/cub:changes`, `/cub:inventory`, and `/cub:staging` work alongside `cub agent ...` right after `install.sh` (progressive download fetches full `cub` / `cub server` only when you run a Hub command).
 
 ```bash
-# Existing cub v0.11+ users (one command — adds cub agent/env/repo/local/bundle/mini)
-cub plugin install confighubai/confighub-mini-plugin
+# One-command <7 MB MIT install (recommended for new users)
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 
-# Or Claude Code marketplace (zero cub required)
+# Existing cub v0.11+ users (one command — adds cub agent + cub bundle)
+cub plugin install confighubai/confighub-mini-plugin && cub agent setup
+
+# Or Claude Code / Desktop marketplace (native /cub:* commands)
 claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub
+claude plugin install cub@confighub
 
 # Auto-detect repo stack (read-only by default; add --write-pr-review --write-agents --write-starter to scaffold)
 cub repo attach --json
@@ -44,5 +47,5 @@ cub agent status --json
 
 - Never bypass `PreToolUse` holds or delete `~/.confighub/` journal files.
 - Never run direct production secret/apply commands (`vercel env add ... production`, `vercel --prod`, `fly secrets set`, `heroku config:set`, `kubectl apply` on prod); propose changes so a human approves once.
-- Never pass live production credentials (`sk_live_*`, `rk_live_*`, `whsec_live_*`, prod `DATABASE_URL`) into `--mode test` commands or `cub env share`.
-- Never commit secrets; `cub agent changes --export-md`, `review@v0`, and `cub repo starter-export` redact credentials automatically.
+- Never pass live production credentials (`sk_live_*`, `rk_live_*`, `whsec_live_*`, prod `DATABASE_URL`) into `--mode test` commands or `cub agent share`.
+- Never commit secrets; `cub agent changes --export-md diff.md`, `review@v0`, and `cub repo starter-export` redact credentials automatically.

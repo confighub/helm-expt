@@ -7,7 +7,7 @@ Target: Wire ConfigHub Plugin (`v0.99.63+`, Plugin (Zero Hub mode)) with Rex ter
 
 ```bash
 claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub
+claude plugin install cub@confighub
 cub agent status --json
 ```
 

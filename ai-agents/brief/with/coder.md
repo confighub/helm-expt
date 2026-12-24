@@ -1,30 +1,20 @@
-# ConfigHub + Coder Workspaces — Agent Setup Runbook
+# ConfigHub + Coder & Daytona Sandboxes — Agent Setup Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.html`
-Runnable template: `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
+Runnable templates:
+- Coder: `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
+- Daytona: `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
+
 Mental model: **Sandbox (Coder / Daytona / nono / worktree) = disposable compute. ConfigHub Space = durable context** (local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, YAML settings, decision reasons, and field locks that survive fresh chats and container teardown).
 
-## 1. Template Startup Block (Install + Wire Hooks Once at Workspace Boot)
+## 1. Coder Template Startup Block (Install `cub` + Wire Hooks Once at Workspace Boot)
 
 Include this in `coder_agent.main.startup_script` (full Terraform template in `examples/attach/coder/main.tf`):
 
 ```bash
-VERSION="v0.99.85"
-ARCH="$(uname -m)"
-case "$ARCH" in x86_64|amd64) ARCH="amd64" ;; aarch64|arm64) ARCH="arm64" ;; esac
-ASSET="confighub-linux-${ARCH}.gz"
-BASE="https://github.com/confighubai/confighub-mini-plugin/releases/download/${VERSION}"
-mkdir -p "$HOME/.local/bin"
-TMP="$(mktemp -d)" && trap 'rm -rf "$TMP"' EXIT
-curl -fsSL "${BASE}/SHA256SUMS" -o "${TMP}/SHA256SUMS"
-curl -fsSL "${BASE}/${ASSET}" -o "${TMP}/${ASSET}"
-(cd "$TMP" && grep " ${ASSET}\$" SHA256SUMS | sha256sum -c -)
-gzip -dc "${TMP}/${ASSET}" > "$HOME/.local/bin/confighub"
-chmod +x "$HOME/.local/bin/confighub"
+# Installs the verified <7 MB MIT `cub` binary at ~/.local/bin/cub and wires Claude, Codex & Antigravity hooks:
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
-
-# Wire Claude Code, Codex CLI, and Antigravity hooks + run the 2-second offline hold test:
-confighub agent setup --client all
 ```
 
 Export `CONFIGHUB_SPACE` (from a `coder_parameter`) and `CONFIGHUB_AGENT` (from `data.coder_workspace.me.name`) in `coder_agent.main.env`.
@@ -33,13 +23,13 @@ Export `CONFIGHUB_SPACE` (from a `coder_parameter`) and `CONFIGHUB_AGENT` (from 
 
 Inside a single Coder workspace (`coder create agent-1 --template confighub-agent --parameter confighub_space=shop-staging --yes`):
 - Every edit to `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, or YAML is recorded durably in local Space `shop-staging` (secrets scrubbed).
-- Locking a key (`confighub agent lock DB_MAX_CONNS --reason "RDS connection ceiling"`) holds conflicting writes pre-write across fresh chats and sibling Git worktrees inside the workspace.
-- Inspect active Space, tracked local files, and locks anytime with `confighub agent card`.
+- Locking a key (`cub agent lock DB_MAX_CONNS --reason "RDS connection ceiling"`) holds conflicting writes pre-write across fresh chats and sibling Git worktrees inside the workspace.
+- Inspect active Space, `● ConfigHub ON` status, tracked local files, and locks anytime with `cub agent card`.
 
 ## 3. Cross-Sandbox Case (Cloud Hub Space — Survives `coder delete`)
 
-When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space:
-1. Promote local decisions and locks once from `agent-1`:
+Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space across hosts:
+1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply):
    ```bash
    cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
    ```
@@ -48,7 +38,7 @@ When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates 
 
 ## 4. Direct Launch from a Laptop (`--in coder:WORKSPACE` or Local Space)
 
-Run the exact same Space-scoped flow from your laptop terminal without editing global `~/.claude` or `~/.codex`:
+Run the exact same Space-scoped flow from your laptop terminal without editing global `~/.claude` or `~/.codex` (This-session-only mode):
 
 ```bash
 cub agent claude --space shop-staging --in coder:agent-2   # launches inside Coder workspace agent-2
@@ -61,7 +51,30 @@ cub agent lock DB_MAX_CONNS --space shop-staging --reason "RDS connection ceilin
 cub agent why DB_MAX_CONNS --space shop-staging
 ```
 
-Behavior:
+## 5. Ephemeral Daytona Sandboxes (`--in daytona:<sandbox>` + OpenAI / Stripe Key Hygiene)
+
+Destroy Daytona sandboxes freely to cut idle storage cost while keeping `pyproject.toml`, `.env`, and field locks durable in a ConfigHub Space:
+
+```bash
+# 1. Start an agent inside an ephemeral Daytona sandbox attached to a durable Space:
+cub agent claude --space api-staging --in daytona:dev-box
+# Or run any non-interactive test command safely inside Daytona:
+cub agent sandbox daytona:dev-box --space api-staging -- pytest
+
+# 2. Promote Space decisions & locks to Cloud Hub so they survive sandbox deletion across hosts:
+cub agent push --cloud --space api-staging --apply-guards
+```
+
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.85` boot inside Daytona images.
+- **Credential hygiene (important distinction):**
+  - `--in` / `--with` automatically strip inherited production CLI tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
+  - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:
+    ```bash
+    cub agent share api-staging --for dev-box --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
+    cub agent join <invite-url> --as dev-box -- pytest
+    ```
+
+Behavior summary:
 - Arms ephemeral session-scoped hooks (`--settings` for Claude, isolated `CODEX_HOME` for Codex) and cleans them up on exit.
-- Strips owner/prod tokens (`CUB_CONFIG`, `CUB_CONTEXT`, `CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses live keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) under `--test`.
-- Stores `.env`, TOML, YAML, and JSON decisions & locks durably in Space `shop-staging` (Zero Hub locally, or verified against Local/Cloud Hub when `cub` is authenticated).
+- Echoes `❯ cub ...` on stdout so every command is visible in terminal or AI chat logs.
+- Stores `.env`, TOML, YAML, and JSON decisions & locks durably in your Space (Zero Hub locally, or verified against Local/Cloud Hub when `cub` is authenticated).

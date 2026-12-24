@@ -3,19 +3,14 @@
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.html`
 Target: Share non-secret staging config + E2E-sealed test keys or request-capped brokered API proxies (`--proxy`) strictly in process memory — replacing Slack `.env` copy-paste.
 
-## 0. One-Line Install (`cub` Plugin or Standalone Homebrew)
-
-With `cub` v0.11+ installed (`cub agent share` / `cub agent join`):
+## 0. One-Command Install (`cub` — `<7 MB` MIT)
 
 ```bash
+# Recommended one-command install (verifies SHA256SUMS, installs `cub`, wires hooks + /cub:*):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+
+# Or if you already have `cub` CLI v0.11+ installed:
 cub plugin install confighubai/confighub-mini-plugin
-```
-
-Or standalone via Homebrew without `cub` (`confighub local shim` safely enables `cub ...` without clobbering a real `cub`):
-
-```bash
-brew install confighub/tap/confighub-plugin && confighub local shim
-cub --version
 ```
 
 ## 1. Security Invariants (Enforced in Go, `v0.99.85`)
@@ -41,24 +36,25 @@ cub --version
 | `resend` | `RESEND_BASE_URL` | `https://api.resend.com` | `Authorization: Bearer` |
 | custom | `KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` | user-supplied | `Authorization: Bearer` |
 
-## 3. Commands (Clean Homebrew-Only Installation)
+## 3. Canonical Commands (`cub agent share` / `cub agent join`)
 
 ```bash
 # Owner shares non-secret staging env + capped OpenAI & Stripe test proxies for a named colleague
 # (defaults to live stateless relay https://confighub-env-relay.fly.dev; override with --server or CONFIGHUB_ENV_RELAY):
-confighub env share storefront --for reviewer@team --mode test --ttl 7200 --max-requests 50 \
+cub agent share storefront --for reviewer@team --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
   --proxy stripe=STRIPE_TEST_KEY \
   --approve-wait
 
 # Teammate joins using the exact printed command (works even if their local $USER is "reviewer"):
-confighub env join <invite-url> --as reviewer@team -- npm run dev
+cub agent join <invite-url> --as reviewer@team -- npm run dev
 
-# Fresh machine (exact Homebrew 1st-run printed on the invite card):
-brew install confighub/tap/confighub-plugin && confighub env join <invite-url> --as reviewer@team -- npm run dev
+# Fresh machine (one-command install + join, zero .env on disk):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
+  cub agent join <invite-url> --as reviewer@team -- npm run dev
 
 # Or wrap a nono sandbox directly:
-confighub env join <invite-url> --as reviewer@team -- nono run --allow-cwd -- claude -p "Run integration tests"
+cub agent join <invite-url> --as reviewer@team -- nono run --allow-cwd -- claude -p "Run integration tests"
 ```
 
 Compare the 16-char key fingerprint shown on both terminals (`stderr`), then type `y` to approve or `n` to decline immediately.
@@ -81,6 +77,6 @@ fly deploy --config cmd/agentauth-server/fly.toml --dockerfile cmd/agentauth-ser
 
 ## 5. Verification Checklist
 
-1. Verify live key refusal: `confighub env share app --mode test --include-test-key STRIPE_PROD_KEY` exits non-zero when value matches `sk_live_*`.
+1. Verify live key refusal: `cub agent share app --mode test --include-test-key STRIPE_PROD_KEY` exits non-zero when value matches `sk_live_*`.
 2. Verify stream isolation: `stdout` contains only the recipient invite card (no `X-Owner-Token` or `/revoke`); owner controls appear only on `stderr`.
-3. Verify exact printed join command + fingerprint check: run with `--for reviewer@team --approve-wait` while recipient runs the exact printed `confighub env join <url> --as reviewer@team -- env` with a different `$USER`; confirm matching key fingerprints on both `stderr` streams, confirm `n` immediately returns `"was declined"` with zero output, and confirm `y` injects staging settings in memory with zero `.env` files created on disk.
+3. Verify exact printed join command + fingerprint check: run with `--for reviewer@team --approve-wait` while recipient runs the exact printed `cub agent join <url> --as reviewer@team -- env` with a different `$USER`; confirm matching key fingerprints on both `stderr` streams, confirm `n` immediately returns `"was declined"` with zero output, and confirm `y` injects staging settings in memory with zero `.env` files created on disk.

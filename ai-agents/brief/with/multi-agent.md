@@ -32,8 +32,13 @@ cub agent status --json
 
 ## 2. Shared Cross-Worktree & Space Locks (`v0.99.85`) & Upgrade to Cloud Hub
 
-- **Non-global durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`cub agent claude --space shop-staging --test` and `cub agent codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
-- **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`confighub agent lock db.max_connections --space shop-staging --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity `--agy` hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
+- **Always-on Desktop & Worktree visibility (zero wrapper CLI, zero MCP server):** Claude Desktop (**Code** tab), Codex Desktop, and Antigravity Desktop automatically fire the wired `Always-on` hooks across sibling Git worktrees without needing `cub agent claude` or an MCP server. Check status at a glance anywhere via `cub agent card` (or `cub agent status --json`) and `SessionStart` banners:
+  - `● ConfigHub ON` — hooks wired & active (green on color TTYs)
+  - `○ ConfigHub OFF` — hooks not wired yet (run `cub agent setup` or launch via `cub agent claude`)
+  - `⛔ ConfigHub HALTED` — local halt marker active (`cub agent halt` pauses immediately; `cub agent resume` clears it)
+  - Every CLI or in-chat command also echoes `❯ cub ...` in cyan on stdout so you see what ran. *(Codex CLI `0.163.0` requires approving ConfigHub once via `/hooks`; Codex Desktop shares the same `~/.codex` hooks.)*
+- **This-session-only durable Space (zero edits to `~/.claude` or `~/.codex`):** Launch separate harnesses against one named Space (`cub agent claude --space shop-staging --test` and `cub agent codex --space shop-staging --test`) so `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions and locks stay durable across sibling worktrees and containers.
+- **Local 3-worktree autonomous adaptation (zero server, offline):** Field locks set in one Git worktree (`cub agent lock db.max_connections --space shop-staging --reason "..."`) automatically protect sibling worktrees across Claude Code, Codex `apply_patch`, and Antigravity hooks. When a blocked agent reads the lock reason, it can adapt autonomously without human interruption.
 - **Promote local history (`.env`, `.toml`, `AppConfig/YAML` incl. `configHub.configSchema`/`configName`, `.json`/`.jsonc`, `.ini`, K8s YAML) & locks into real server-enforced Hub guards:**
 
 ```bash
@@ -69,8 +74,8 @@ cub local push
 # Confirm harness + session_id resolution
 cub agent status --json
 
-# Confirm current config changes & reasons (redacted)
-cub agent changes --export-md
+# Confirm current config changes & reasons (redacted Markdown PR card)
+cub agent changes --export-md diff.md
 
 # Confirm Cloud Hub connectivity (if linked)
 cub unit list

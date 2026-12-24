@@ -1,26 +1,28 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.85` (MIT) · Bundled CLI: `confighub` / `cub`
+> Plugin version: `v0.99.85` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 
-## 6 Claude Code Slash Commands
-- `/confighub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
-- `/confighub:why NAME` — recorded changes & reasons for one setting (`cub agent why NAME`)
-- `/confighub:changes` — list recorded config edits & prompts (`cub agent changes`)
-- `/confighub:inventory` — read-only map of what the repo deploys (`cub repo inventory`)
-- `/confighub:staging` — step up to staging/live separation and production approvals
-- `/confighub:to-hub` — promote local records/apps to Cloud Hub (`cub local to-hub`)
+## 6 Slash Commands (`cub@confighub` — installed by `install.sh` or `cub agent setup`)
+- `/cub:help` — repo-aware 1-screen menu (`cub agent card --guide`)
+- `/cub:why NAME` — recorded changes & reasons for one setting (`cub agent why NAME`)
+- `/cub:changes` — list recorded config edits & prompts (`cub agent changes`)
+- `/cub:inventory` — read-only map of what the repo deploys (`cub repo inventory`)
+- `/cub:staging` — step up to staging/live separation and production approvals
+- `/cub:to-hub` — promote local Space records/locks to Local or Cloud Hub (`cub agent push`)
 
 ## Canonical `cub <noun> <verb>` Command Groups
-- **`cub repo`:** `attach` (auto-detect stack + guards + AGENTS.md + quiet PR review), `inventory`, `review`, `adopt`, `deliver` (`--compare --card`), `rollback`, `upload` (`--roll-on-configmap`), `set`, `status`, `drift`, `upgrade`, `starter`, `starter-export`, `deploy-from-hub`, `back-to-git`.
-- **`cub env`:** `share` (`--proxy`, `--include-test-key`, `--server`, default relay `https://confighub-env-relay.fly.dev`), `join`, `exec` (`--mode test --capture`), `preview`, `shell`, `try`.
-- **`cub agent`:** `why`, `status`, `changes` (`--verify`, `--export-html`, `--export-md`), `lock` (shared across sibling Git worktrees in `v0.99.85`), `undo`, `halt`, `card`, `setup` (auto-detects Claude Code, Codex CLI, and Antigravity; clean `--remove`), `test` (2-second offline pre-write hold self-test, 0 repo files touched), `permissions`, `checks`, `mcp`, `require-approval`, `run`, `reach`, `revoke`, `auth`.
-- **`cub bundle`:** `init`, `validate`, `build`, `inspect`, `podspec` (deterministic, non-secret OCI Config Bundles for K8s 1.36+ `volumes[].image`).
-- **`cub secret`:** `cub plugin install confighub/cub-secret` (`v0.1.0` preview) -> `cub secret list` (projects ESO `ExternalSecret` / CSI `SecretProviderClass` keys with zero plaintext stored).
-- **`cub variant approve` & `cub changeorder`:** `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`, plus interactive flags on the same command: `--tui` (`[a]/[r]/[g]/[s]/[q]`), `--gui` (ConfigHub Web GUI), and `--web [--bind 127.0.0.1:8787]` (mobile/Tailscale 1-tap Approval Inbox).
-- **`cub agent run`:** `cub agent run claude|codex|agy [--test] [--dry-run]` (strips owner & live cloud tokens, stamps `CONFIGHUB_AGENT` + `CONFIGHUB_SESSION_ID`, refuses `sk_live_*` under `--test`).
-- **`cub local`:** `start`, `stop`, `status`, `open`, `staging`, `push`, `uninstall`, `connect`, `offer`, `copy`, `to-hub` (carries local file history, MCP calls, and field locks idempotently).
-- **Fleet & governance:** `cub unit list --where ...`, `cub unit blame UNIT --space SPACE`, `cub unit set-guard UNIT --space SPACE --guard "..."`, `cub draft create|diff|propose`, `cub changeset create`, `cub variant changeset open|close`, `cub function set`, `cub variant promote --dry-run -o mutations`.
+- **`cub agent` (Free OSS Agents Tier — 1st of 2 public plugin extras):**
+  - Launch & sandboxes: `claude|codex|agy [--space SPACE] [--in nono|coder:WS|daytona:SB] [--with STACK] [--dry-run]`, `connect [STACK...]`, `sandbox TARGET -- CMD` (auto-strips prod tokens & refuses `sk_live_*`/`rk_live_*`/`pk_live_*` unless `--allow-live`).
+  - Memory, locks & visibility: `card [--space SPACE]`, `status [--json]` (shows `● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`), `why KEY`, `lock KEY --reason "..." [--unlock] [--list]`, `changes [--card] [--export-md diff.md] [--verify]`, `undo [--dry-run]`.
+  - Pause, setup & safety: `setup [--remove]`, `test [--json]`, `halt [--agent NAME]`, `resume`, `permissions`, `checks`, `require-approval`, `reach`, `revoke`, `auth`.
+  - Share, preview & promote: `share APP --for NAME --mode test --proxy ...`, `join URL --as NAME -- CMD`, `preview`, `push [--local | --cloud] [--apply-guards]`.
+- **`cub bundle` (2nd of 2 public plugin extras — K8s 1.36+ `volumes[].image`):** `init`, `validate`, `build`, `inspect`, `podspec`, `push` (local `init`/`validate`/`build` run offline; `push` publishes digest-pinned OCI Config Bundles to a Hub or OCI registry).
+- **`cub secret`:** `cub plugin install secret` (`confighub/cub-secret`) -> `cub secret list -o wide` (projects ESO `ExternalSecret` / CSI `SecretProviderClass` keys with zero plaintext stored).
+- **`cub server local` (Local Hub — Apple Silicon Mac, progressively installed on first use):** `cub server local up`, `down`, `status`, `open`.
+- **`cub variant approve` & `cub changeorder`:** `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--note "..."] [--reject]`, plus interactive `--tui`, `--gui`, and `--web [--bind 127.0.0.1:8787]`.
+- **Fleet & governance (classic `cub`):** `cub unit list --where ...`, `cub unit blame UNIT --space SPACE`, `cub unit set-guard UNIT --space SPACE --guard "..."`, `cub draft create|diff|propose`, `cub changeset create`, `cub variant changeset open|close`, `cub function set`, `cub variant promote --dry-run -o mutations`, `cub audit`.
+- **Quiet backwards-compatibility aliases:** `cub repo` (`attach`, `inventory`, `review`, `adopt`, `deliver`, `rollback`, `drift`, `starter-export`), `cub env` (`share`, `join`, `preview`), `cub local`, `cub mini` continue working silently.
 
 ## Core Vocabulary
 - **Hub:** ConfigHub server (Cloud Hub or optional Local Hub on `127.0.0.1`).

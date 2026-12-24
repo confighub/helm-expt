@@ -31,7 +31,7 @@ The following direct production mutations are held so a human approves once inst
 
 Approved staging → production path:
 1. Link host once (`vercel link` or `fly launch`).
-2. Promote local Space & locks into a Hub (`cub agent push`, or `/confighub:staging` inside Claude Code).
+2. Promote local Space & locks into a Hub (`cub agent push`, or `/cub:staging` inside Claude Code).
 3. Human approves once: `cub variant approve --change-order`.
 4. Deliver approved settings (via Hub delivery target or legacy compatibility alias `cub repo deliver`).
 

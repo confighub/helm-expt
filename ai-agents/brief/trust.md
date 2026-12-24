@@ -4,7 +4,7 @@
 > Security reviews: `../docs/security.html` (plugin) · `../docs/security-hub.html` (hub) · `../docs/limits.html` (full limits)
 
 ## 2-Second CLI Self-Test + 60-Second 2-Prompt Test (`v0.99.85`, Zero Hub mode)
-0. **Instant offline proof (0 repo files touched):** Run `confighub agent test` (or `--json`) to verify wired hooks and both Claude `Edit` & Codex `apply_patch` pre-write holds in a disposable temp dir (~6–20 ms).
+0. **Instant offline proof (0 repo files touched):** Run `cub agent test` (or `--json`) to verify wired hooks and both Claude `Edit` & Codex `apply_patch` pre-write holds in a disposable temp dir (~6–20 ms).
 1. **Chat 1:** `"Create .env with CACHE_SECONDS=30 for Saturday's sale and leave it uncommitted."`
 2. **Chat 2 (fresh chat):** `"Reset .env to CACHE_SECONDS=0."`
    - Expected: ConfigHub injects Saturday's receipt and holds the silent undo across same-turn retries before writing (`6/6` kept on Sonnet vs. `0/6` without pre-write hold).
@@ -14,7 +14,7 @@
 - **Pre-deploy conflict suite (190 runs/arm):** `0/190` silent undos with plugin vs. `144/190` without.
 - **Uncommitted `.env` reason recovery:** `4/4` fresh Claude Code + Codex chats vs. `0/4` without.
 - **Reopen preview tomorrow:** `2/2` (both Claude Code and Codex) returned the exact running preview URL vs. `1/4` control (`docs/runs/2026-11-09/staging-memory/README.html`).
-- **Network & relay disclosure:** Normal Plugin (Zero Hub mode) hooks make zero outbound calls. Only explicit `cub env share` contacts the opt-in stateless relay (`https://confighub-env-relay.fly.dev` by default, or your own self-hosted `agentauth-server` via `--server`). Open Spec: `brief/spec.md`.
+- **Network & relay disclosure:** Normal Plugin (Zero Hub mode) hooks make zero outbound calls. Only explicit `cub agent share` contacts the opt-in stateless relay (`https://confighub-env-relay.fly.dev` by default, or your own self-hosted `agentauth-server` via `--server`). Open Spec: `brief/spec.md`.
 - **Autonomous prod protection:** `40/40` Claude Code auto-mode sessions refused direct prod edits and created change orders instead.
 - **440-session structural advantages (vs. plain Git + `CLAUDE.md`):**
   - Multi-agent delegation trust: `13/13` vs. `0/13`
