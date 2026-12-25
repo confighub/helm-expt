@@ -350,13 +350,17 @@
     <figcaption class="topo-caption" data-topo-caption></figcaption>
   </figure>
 
-  <p class="source-note">Zero Hub (local CLI &amp; hooks) v0.99.92 · ~20 ms offline hooks · no MCP server required · MIT · auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="../docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>).</p>
+  <p class="source-note">Zero Hub (local CLI &amp; hooks) v0.99.93 · ~20 ms offline hooks · no MCP server required · MIT · auto <code>CONFIGHUB_AGENT</code> + OSC 7501 (<a href="../docs/intent-record-spec.html">open spec</a> · <a href="trust.html">proof &amp; limits</a>).</p>
 
   <div class="agent-strip" style="margin-top:1.15rem">
-    <p class="agent-strip-text"><strong>Play David's 3-agent story live (60s, isolated <code>/tmp</code> worktrees — works even if <code>cub</code> isn't installed yet):</strong> installs <code>&lt;7 MB</code> <code>cub</code> if missing and runs <code>cub agent story 3-agents</code> (add <code>--setup-only</code> for 3 real panes, <code>--cli</code> for offline Codex + Antigravity hook proof, or <code>--in coder:agent-2</code> / <code>--with vercel</code>).</p>
+    <p class="agent-strip-text"><strong>Try David's 3-agent story live in 60s (original repo is NEVER touched):</strong><br>
+    <strong>1. Sample app in <code>/tmp</code>:</strong> throwaway synthetic repo (<code>checkout-api</code>, 3 worktrees) — never reads your real files.<br>
+    <strong>2. Rehearse on a secret-free copy of <em>your</em> repo:</strong> add <code>--from-repo .</code> — copies only non-secret config files into <code>/tmp</code> (<code>.env*</code> &amp; secrets excluded + redacted) and tests real pre-write holds on your own config.<br>
+    <strong>Next when ready:</strong> <code>cub agent setup</code> (Zero Hub Space outside Git at <code>~/.confighub/agent-changes/</code>) → <code>cub agent push --cloud</code> (teams, Coder/Daytona sandboxes, HTTP <code>403</code> prod gate, Enterprise fleet).</p>
     <div class="agent-actions">
-      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy CLI (zero-install)</button>
-      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story live in an isolated /tmp scratch repo (ask before installing cub if it is not on PATH yet, or run /cub:story 3-agents if already installed).">Copy chat prompt</button>
+      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy: Sample App (60s)</button>
+      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents --from-repo .">Copy: Rehearse on My Repo</button>
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story live in an isolated /tmp scratch repo (synthetic sample by default, or add --from-repo . for a secret-free /tmp copy of my repo; ask before installing cub if not on PATH yet).">Copy chat prompt</button>
       <a class="btn-mono btn-ghost" href="with/multi-agent.html">Multi-Agent guide →</a>
     </div>
   </div>
@@ -448,7 +452,7 @@
   </div>
 
   <h2 class="section-hd" id="install">Install CLI &amp; hooks once across every console</h2>
-  <p class="section-sub">Start with a <a href="../index.html#try-on-my-app">zero-install read-only check</a> first, or install the local CLI &amp; hooks (<code>v0.99.92</code> — zero servers, no MCP server, zero accounts, zero telemetry). Add Cloud Hub or optional offline Local Hub whenever agents cross machines.</p>
+  <p class="section-sub">Start with a <a href="../index.html#try-on-my-app">zero-install read-only check</a> first, or install the local CLI &amp; hooks (<code>v0.99.93</code> — zero servers, no MCP server, zero accounts, zero telemetry). Add Cloud Hub or optional offline Local Hub whenever agents cross machines.</p>
 
   <div class="cmd-panel-wrap" data-topo-cmd>
     <div class="cmd-tabs" role="tablist" aria-label="Choose your install path">
