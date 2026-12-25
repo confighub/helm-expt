@@ -73,7 +73,8 @@ for (const path of files) {
       }
     }
   }
-  if (/(^|\/)crds\//.test(rel)) {
+  // A subchart can itself be named crds; its Chart.yaml and values.yaml are not CRDs.
+  if (/(^|\/)crds\//.test(rel) && !/(^|\/)charts\/crds\/(Chart|values)\.yaml$/.test(rel)) {
     crdFiles += 1;
     crdDocs += (text.match(/^kind:\s*CustomResourceDefinition/gm) ?? []).length || 1;
   } else {

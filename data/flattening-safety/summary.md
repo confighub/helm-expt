@@ -305,6 +305,13 @@ Each audited chart version gets one receipted answer to one question: what happe
 | nvidia/gpu-operator | v26.7.1 | preinstalled-driver-and-toolkit | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.1/publication/flattening-safety-verdict-preinstalled-driver-and-toolkit.yaml |
 | nvidia/gpu-operator | v26.7.1 | external-nfd | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.1/publication/flattening-safety-verdict-external-nfd.yaml |
 | nvidia/gpu-operator | v26.7.1 | aicr-eks-training | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.1/publication/flattening-safety-verdict-aicr-eks-training.yaml |
+| nvidia/gpu-operator | v26.7.3 | default | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict.yaml |
+| nvidia/gpu-operator | v26.7.3 | driver-580.105.08 | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-driver-580.105.08.yaml |
+| nvidia/gpu-operator | v26.7.3 | driver-580.126.20 | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-driver-580.126.20.yaml |
+| nvidia/gpu-operator | v26.7.3 | preinstalled-driver | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-preinstalled-driver.yaml |
+| nvidia/gpu-operator | v26.7.3 | preinstalled-driver-and-toolkit | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-preinstalled-driver-and-toolkit.yaml |
+| nvidia/gpu-operator | v26.7.3 | external-nfd | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-external-nfd.yaml |
+| nvidia/gpu-operator | v26.7.3 | aicr-eks-training | flatten-with-routes | recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-aicr-eks-training.yaml |
 | nvidia/nvsentinel | v1.9.0 | default | safe-to-flatten | recipes/nvidia/nvsentinel/v1.9.0/publication/flattening-safety-verdict.yaml |
 | nvidia/nvsentinel | v1.9.0 | no-pod-monitor | safe-to-flatten | recipes/nvidia/nvsentinel/v1.9.0/publication/flattening-safety-verdict-no-pod-monitor.yaml |
 | nvidia/nvsentinel | v1.9.0 | aicr-eks-training | safe-to-flatten | recipes/nvidia/nvsentinel/v1.9.0/publication/flattening-safety-verdict-aicr-eks-training.yaml |
@@ -316,10 +323,16 @@ Each audited chart version gets one receipted answer to one question: what happe
 | nvidia/nvsentinel | v1.25.0 | aicr-eks-training | safe-to-flatten | recipes/nvidia/nvsentinel/v1.25.0/publication/flattening-safety-verdict-aicr-eks-training.yaml |
 | nvidia/nvsentinel | v1.26.0 | default | safe-to-flatten | recipes/nvidia/nvsentinel/v1.26.0/publication/flattening-safety-verdict.yaml |
 | nvidia/nvsentinel | v1.26.0 | no-pod-monitor | safe-to-flatten | recipes/nvidia/nvsentinel/v1.26.0/publication/flattening-safety-verdict-no-pod-monitor.yaml |
+| nvidia/nvsentinel | v1.36.0 | default | safe-to-flatten | recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict.yaml |
+| nvidia/nvsentinel | v1.36.0 | no-pod-monitor | safe-to-flatten | recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict-no-pod-monitor.yaml |
+| nvidia/nvsentinel | v1.36.0 | aicr-eks-training | safe-to-flatten | recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict-aicr-eks-training.yaml |
 | nvidia/cluster-readiness-engine | v0.6.0 | default | flatten-with-routes | recipes/nvidia/cluster-readiness-engine/v0.6.0/publication/flattening-safety-verdict.yaml |
+| nvidia/cluster-readiness-engine | v0.12.0 | default | flatten-with-routes | recipes/nvidia/cluster-readiness-engine/v0.12.0/publication/flattening-safety-verdict.yaml |
+| nvidia/cluster-readiness-engine | v0.12.0 | aicr-eks-training | flatten-with-routes | recipes/nvidia/cluster-readiness-engine/v0.12.0/publication/flattening-safety-verdict-aicr-eks-training.yaml |
 | nvidia/k8s-nim-operator | 3.1.0 | default | flatten-with-routes | recipes/nvidia/k8s-nim-operator/3.1.0/publication/flattening-safety-verdict.yaml |
 | nvidia/k8s-nim-operator | 3.1.0 | aicr-eks-inference | flatten-with-routes | recipes/nvidia/k8s-nim-operator/3.1.0/publication/flattening-safety-verdict-aicr-eks-inference.yaml |
 | nvidia/k8s-nim-operator | 3.1.2 | default | flatten-with-routes | recipes/nvidia/k8s-nim-operator/3.1.2/publication/flattening-safety-verdict.yaml |
+| nvidia/k8s-nim-operator | 3.1.4 | default | flatten-with-routes | recipes/nvidia/k8s-nim-operator/3.1.4/publication/flattening-safety-verdict.yaml |
 | kai-scheduler/kai-scheduler | v0.14.1 | default | flatten-with-routes | recipes/kai-scheduler/kai-scheduler/v0.14.1/publication/flattening-safety-verdict.yaml |
 | kai-scheduler/kai-scheduler | v0.14.1 | aicr-eks-training | flatten-with-routes | recipes/kai-scheduler/kai-scheduler/v0.14.1/publication/flattening-safety-verdict-aicr-eks-training.yaml |
 | kai-scheduler/kai-scheduler | v0.16.9 | default | flatten-with-routes | recipes/kai-scheduler/kai-scheduler/v0.16.9/publication/flattening-safety-verdict.yaml |
@@ -356,6 +369,6 @@ Each audited chart version gets one receipted answer to one question: what happe
 
 A lane holds for the audited base named in the verdict. The variantScope block records how other values move the finding set; a different base deserves its own verdict, which is why certified bundles key on chart version and recipe variant together.
 
-This lane scans helm.sh/resource-policy at template level, which the catalog's quirk coverage recorded as a missing axis (data/quirk-coverage/coverage.csv). The 121 charts here now have that axis answered from source, across 349 chart-and-base verdicts; the catalog-wide rendered-object scan remains open.
+This lane scans helm.sh/resource-policy at template level, which the catalog's quirk coverage recorded as a missing axis (data/quirk-coverage/coverage.csv). The 121 charts here now have that axis answered from source, across 362 chart-and-base verdicts; the catalog-wide rendered-object scan remains open.
 
 Witnesses are recorded once per pinned package by scripts/scan-flattening-witness.mjs, which needs the chart tarball and so runs outside the verify chain. Every witness hash is checked against the recipe source-lock here. Regenerate with `npm run flattening-safety`. Verify with `npm run flattening-safety:verify`.

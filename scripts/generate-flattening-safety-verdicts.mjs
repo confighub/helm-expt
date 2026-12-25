@@ -6563,7 +6563,7 @@ function nvidiaGpuStackVerdicts() {
   const verdictFile = (base) => (base === "default" ? {} : { verdictFile: `flattening-safety-verdict-${base}.yaml` });
 
   // gpu-operator. `nfd` says whether the bundled node-feature-discovery renders;
-  // `gpuCluster` marks v26.7.1, which adds the GPUCluster CRDs and a pre-delete
+  // `gpuCluster` marks v26.7.1 and later, which add the GPUCluster CRDs and a pre-delete
   // hook. `values` names the base's values in a sentence. `rationale` and
   // `variantScope` are written per kind of base below.
   const gpuOperatorRow = ({ version, base, crds, gpuCluster, nfd, values, nfdOffReason, rationale, variantScope }) => {
@@ -6698,6 +6698,7 @@ function nvidiaGpuStackVerdicts() {
     { version: "v26.3.2", crds: "five", nfdOffCrds: "two", gpuCluster: false, driver: "580.126.20" },
     { version: "v26.3.3", crds: "five", nfdOffCrds: "two", gpuCluster: false, driver: "580.126.20", aicr: "v0.20.0" },
     { version: "v26.7.1", crds: "eight", nfdOffCrds: "five", gpuCluster: true, driver: "595.91.07", aicr: "v1.0.0" },
+    { version: "v26.7.3", crds: "eight", nfdOffCrds: "five", gpuCluster: true, driver: "595.91.07", aicr: "v1.5.0" },
   ];
   const heldDrivers = [...new Set(gpuOperatorVersions.map((row) => row.driver))].sort();
 
@@ -6869,8 +6870,18 @@ function nvidiaGpuStackVerdicts() {
       aicrExtra: ", two syslog health monitor DaemonSets and the syslog health monitor ConfigMap",
     },
     { version: "v1.26.0", lifecycleManager: true, externalMongoHook: false },
+    {
+      version: "v1.36.0",
+      lifecycleManager: true,
+      externalMongoHook: false,
+      aicr: "v1.5.0",
+      aicrCompared: false,
+      aicrDrops: "both NetworkPolicies, metrics-access and nvidia-metadata-collector-metrics-access,",
+      aicrExtra:
+        ", its ClusterRole and ConfigMap, the nvidia-labeler Deployment, two syslog health monitor DaemonSets and the syslog health monitor ConfigMap",
+    },
   ];
-  const nvsentinelRows = nvsentinelVersions.flatMap(({ version, lifecycleManager, externalMongoHook, aicr, aicrCompared, aicrExtra }) => {
+  const nvsentinelRows = nvsentinelVersions.flatMap(({ version, lifecycleManager, externalMongoHook, aicr, aicrCompared, aicrDrops, aicrExtra }) => {
     const shared = { version, lifecycleManager, externalMongoHook };
     return [
       nvsentinelRow({
@@ -6898,7 +6909,7 @@ function nvidiaGpuStackVerdicts() {
               ...shared,
               base: "aicr-eks-training",
               valuesPhrase: theseValues,
-              rationale: `Hand read of the chart against this base's render, which uses the values the AICR ${aicr} EKS training recipe supplies. Those values turn on no subchart that chart defaults leave off. Against the default base the render drops the metrics-access NetworkPolicy and changes the labeler Deployment${aicrExtra ?? ""}; it adds nothing. So every hazard still sits in a subchart or template that stays off, and the render agrees: no hook, no CRD, no Secret, no webhook, no Namespace. ${aicrCompared ? "The objects equal the AICR nested render of the same archive." : `The AICR ${aicr} example retains these values and no render of this component, so this base was not compared with an AICR render.`} Two things stay outside the bundle and are recorded as preconditions, not routes: the Prometheus Operator PodMonitor CRD must exist on the target, and the objects carry no namespace, so they must be applied into nvsentinel.`,
+              rationale: `Hand read of the chart against this base's render, which uses the values the AICR ${aicr} EKS training recipe supplies. Those values turn on no subchart that chart defaults leave off. Against the default base the render drops ${aicrDrops ?? "the metrics-access NetworkPolicy"} and changes the labeler Deployment${aicrExtra ?? ""}; it adds nothing. So every hazard still sits in a subchart or template that stays off, and the render agrees: no hook, no CRD, no Secret, no webhook, no Namespace. ${aicrCompared ? "The objects equal the AICR nested render of the same archive." : `The AICR ${aicr} example retains these values and no render of this component, so this base was not compared with an AICR render.`} Two things stay outside the bundle and are recorded as preconditions, not routes: the Prometheus Operator PodMonitor CRD must exist on the target, and the objects carry no namespace, so they must be applied into nvsentinel.`,
               variantScope: nvsentinelScope(lifecycleManager, podMonitorOff),
             }),
           ]
@@ -6982,7 +6993,7 @@ function nvidiaGpuStackVerdicts() {
     rationale,
     variantScope,
   });
-  const nimScope = (admission) => [
+  const nimScope = (admission, openshiftSwitch = false) => [
     admission
       ? {
           values: "operator.admissionController.enabled false (the default base)",
@@ -7010,16 +7021,57 @@ function nvidiaGpuStackVerdicts() {
       values: "nfd.nodeFeatureRules.deviceID true",
       effect: "adds a NodeFeatureRule and with it a Node Feature Discovery CRD precondition",
     },
+    ...(openshiftSwitch
+      ? [
+          {
+            values: "openshift.enabled true",
+            effect: "adds the OpenShift rules to the operator's ClusterRole, which earlier chart versions always carried, and does not move the finding set",
+          },
+        ]
+      : []),
   ];
-  const nimDefault = (version) =>
+  const nimDefault = (version, { openshiftSwitch = false } = {}) =>
     nimOperatorRow({
       version,
       base: "default",
       admission: false,
       rationale:
         "Hand read of the chart against this base's render. Nothing here is decided at render time: the operator's own templates hold no lookup, no generated value and no capability branch, and everything of that kind in the archive belongs to the Dynamo subcharts, which stay off. What flattening drops is the pre-upgrade hook, and what it needs is the nine CRDs before the operator starts. The hook objects are packaged as a lifecycle action and the CRDs as a bundle, so the lane names companions that exist in the package. Neither has been run on a cluster. Five namespaced objects carry no namespace, so a flattened copy must be applied into nvidia-nim; that is a precondition, not a route.",
-      variantScope: nimScope(false),
+      variantScope: nimScope(false, openshiftSwitch),
     });
+
+  // cluster-readiness-engine v0.12.0 moves its seven CRDs into a subchart of
+  // the same archive, behind crds.enabled, which every base leaves on.
+  const readinessEngineRow = ({ base, rationale, serviceMonitorScope }) => ({
+    repo: "nvidia",
+    chart: "cluster-readiness-engine",
+    version: "v0.12.0",
+    recipe: "recipes/nvidia/cluster-readiness-engine/v0.12.0",
+    auditedBase: base,
+    ...verdictFile(base),
+    overrides: {
+      "crd-ordering": {
+        detail: "seven nvcre.nvidia.com CRDs render in this base, from the crds subchart, beside four LogProfile objects of one of them",
+        disposition:
+          "ordering declaration ships with the bundle: the base's target facts name the CRDs and the package carries them as a CRD bundle",
+      },
+      "subchart-conditions": {
+        disposition: "the flatten step must render with the audited base's condition set; crds.enabled is true, which keeps the CRDs in the render",
+      },
+    },
+    lane: "flatten-with-routes",
+    routes: [
+      "CRD ordering declaration: the seven nvcre.nvidia.com CRDs are established before the four LogProfile objects, from the packaged CRD bundle",
+    ],
+    rationale,
+    variantScope: [
+      serviceMonitorScope,
+      {
+        values: "crds.enabled false",
+        effect: "removes the seven CRDs, which the target must then already have; that base needs its own verdict",
+      },
+    ],
+  });
 
   return [
     ...gpuOperatorRows,
@@ -7050,6 +7102,24 @@ function nvidiaGpuStackVerdicts() {
         },
       ],
     },
+    readinessEngineRow({
+      base: "default",
+      rationale:
+        "Hand read of the chart against this base's render. The packaged chart has no hook, lookup, capability branch, generated value or webhook. Its one subchart holds the seven definitions and nothing else, and chart defaults leave it on. The definitions are the only construct needing a companion: per-file Units can otherwise apply a LogProfile before the definition that gives it meaning. The Prometheus Operator ServiceMonitor CRD is a precondition on the target, recorded as a target fact.",
+      serviceMonitorScope: {
+        values: "metrics.serviceMonitor.enabled false",
+        effect: "removes the ServiceMonitor and with it the Prometheus Operator CRD precondition",
+      },
+    }),
+    readinessEngineRow({
+      base: "aicr-eks-training",
+      rationale:
+        "Hand read of the chart against this base's render, which uses the values the AICR v1.5.0 EKS training recipe supplies. Against the default base the render drops the ServiceMonitor and pins the manager image by digest; it adds nothing. The packaged chart has no hook, lookup, capability branch, generated value or webhook, and its one subchart holds the seven definitions and nothing else. The definitions are the only construct needing a companion: per-file Units can otherwise apply a LogProfile before the definition that gives it meaning. The AICR v1.5.0 example retains these values and no render of this component, so this base was not compared with an AICR render.",
+      serviceMonitorScope: {
+        values: "metrics.serviceMonitor.enabled true (the default base)",
+        effect: "adds the ServiceMonitor and with it the Prometheus Operator CRD precondition",
+      },
+    }),
     nimDefault("3.1.0"),
     nimOperatorRow({
       version: "3.1.0",
@@ -7060,6 +7130,7 @@ function nvidiaGpuStackVerdicts() {
       variantScope: nimScope(true),
     }),
     nimDefault("3.1.2"),
+    nimDefault("3.1.4", { openshiftSwitch: true }),
   ];
 }
 

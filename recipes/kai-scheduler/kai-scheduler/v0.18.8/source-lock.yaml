@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "kai-scheduler-kai-scheduler-v0.18.8"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "kai-scheduler"
+  repositoryURL: "oci://ghcr.io/kai-scheduler/kai-scheduler"
+  chart: "kai-scheduler"
+  version: "v0.18.8"
+  appVersion: "v0.18.8"
+  packageSHA256: "eb51f65b4a81694119c62de204039a9a0cc1f535ce726393105c58025488339c"
+  packageBytes: 135946
+  exactArtifact:
+    url: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler:v0.18.8"
+    sha256: "eb51f65b4a81694119c62de204039a9a0cc1f535ce726393105c58025488339c"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

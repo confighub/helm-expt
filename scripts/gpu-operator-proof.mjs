@@ -195,7 +195,7 @@ npm run nvidia-gpu-stack-coverage:verify -- --only gpu-operator
         note: "turning it on moves the driver settings, including driver.version, into an NVIDIADriver object",
         evidence: "templates/nvidiadriver.yaml",
       },
-      ...(chart.version === "v26.7.1"
+      ...(["v26.7.1", "v26.7.3"].includes(chart.version)
         ? [
             {
               path: "gpuCluster.deployCR",
@@ -220,7 +220,7 @@ npm run nvidia-gpu-stack-coverage:verify -- --only gpu-operator
       status: "handled",
       kubeVersion: chart.kubeVersion,
       note:
-        chart.version === "v26.7.1"
+        ["v26.7.1", "v26.7.3"].includes(chart.version)
           ? "the packaged chart has one .Capabilities check, in templates/validations.yaml, and it runs only when gpuCluster.deployCR is true; no base sets it, so the render does not depend on the pinned Kubernetes version or API list"
           : "the packaged chart has no .Capabilities branch, so the render does not depend on the pinned Kubernetes version",
     },
@@ -261,7 +261,7 @@ npm run nvidia-gpu-stack-coverage:verify -- --only gpu-operator
         ? [
             aicrBase.aicr.nestedRenderReceiptPath
               ? `The aicr-eks-training base renders with the bytes of ${aicrBase.aicr.valuesPath}. Its objects equal the ordinary objects of the AICR nested-render receipt for the same archive, and that receipt's other four objects are the pre-upgrade hook set.`
-              : `The aicr-eks-training base renders with the bytes of ${aicrBase.aicr.valuesPath}, the values the AICR ${aicrBase.aicr.release} recipe supplies to its gpu-operator Application, which pins chart ${aicrBase.aicr.applicationTargetRevision}. The values bytes match the bundle's own checksum list. That example retains no nested render of this component, so this base is not compared with an AICR render.`,
+              : `The aicr-eks-training base renders with the bytes of ${aicrBase.aicr.valuesPath}, the values the AICR ${aicrBase.aicr.release} recipe supplies to its gpu-operator Application, which pins chart ${aicrBase.aicr.applicationTargetRevision}. The values bytes match the bundle's own checksum list. ${aicrBase.aicr.retainedBundle ? "The retained bundle holds" : "That example retains"} no nested render of this component, so this base is not compared with an AICR render.`,
           ]
         : []),
     ],

@@ -1,0 +1,35 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartDossier"
+metadata:
+  name: "kai-scheduler-kai-scheduler-v0.18.8"
+spec:
+  chart: "kai-scheduler/kai-scheduler"
+  version: "v0.18.8"
+  caveats:
+    - "A base alone installs the operator and deploys no scheduler. The Config object that names the services to run is in the packaged lifecycle files, and a person or a delivery workflow has to apply it."
+    - "The operator, not this chart, creates the scheduler, binder, admission and other Deployments at run time, with their webhooks. None of those objects is in any base and none was observed."
+    - "On OpenShift the chart renders different objects. These bases are not the OpenShift render."
+    - "The hook Job images are the tags the chart renders. They are not pinned by digest here."
+  openQuestions:
+    -
+      bases:
+        - "default"
+        - "aicr-eks-training"
+      question: "The kai-config object that tells the operator which scheduler services to run is delivered by a Helm hook by default and no base holds it, but this version can render it as an ordinary object with kaiConfig.render, so should a base turn that on instead of leaving a lifecycle action that nothing runs automatically?"
+  maintainedNotes:
+    - "This package is the exact kai-scheduler@v0.18.8 chart, locked by archive URL and SHA-256."
+    - "With chart defaults kai-scheduler@v0.18.8 renders 37 objects as release kai-scheduler in namespace kai-scheduler: six CRDs, ten ClusterRoles, nine ClusterRoleBindings, four PriorityClasses, the kai-operator Deployment and ServiceAccount, a second Namespace named kai-resource-reservation with a ServiceAccount and RoleBinding in it, two Queue objects and one SchedulingShard. It renders no Secret and no webhook configuration."
+    - "The same values also render Helm hook objects that no base holds: 8 pre-install and pre-upgrade, 5 post-install and post-upgrade, 4 post-delete. By default the kai.scheduler/v1 Config object named kai-config is not a chart object in this version: a post-install and post-upgrade hook Job applies it from a hook ConfigMap. The hook objects are packaged under prerequisites/kai-scheduler-lifecycle with a lifecycle-actions.yaml record. Nothing runs them automatically and none has been run on a cluster."
+    - "The aicr-eks-training base renders 37 objects with the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/011-kai-scheduler/values.yaml): the default queues named, every pod tolerating every taint, GPU sharing disabled in the Config object the post-install hook applies, and the post-delete cleanup hook off. The AICR v1.5.0 bundle holds these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render."
+    - "The installer package adds no Namespace object for the release namespace, because the base already holds one, kai-resource-reservation. The kai-scheduler namespace must exist on the target before the base is applied."
+    - "The Namespace, the two Queue objects and the SchedulingShard carry helm.sh/resource-policy: keep, so helm uninstall leaves them. A flattened copy has no such memory; deleting the delivered objects deletes them."
+    - "The chart uses lookup three ways. It renders the kai-resource-reservation Namespace and ServiceAccount only when the cluster does not already have them, and it adds OpenShift settings when the cluster has the ClusterVersion CRD. The bases are the offline answers: Namespace and ServiceAccount present, no OpenShift settings."
+    - "The packaged Chart.yaml lists one dependency, gpu-fractioning 0.1.9 in Chart.lock, which only global.nvFractions.set turns on. No base holds an object from it. The openshift value forces the OpenShift settings where the lookup cannot answer; no base sets it."
+    - "The retained root proves exact source bytes, deterministic rendering, and deterministic ConfigHub installer packaging. It does not claim publication, live convergence, or production support."
+  knownControlPoints:
+    - "source-lock"
+    - "dependency-lock"
+    - "capability-profile"
+    - "helm-hook-lifecycle-actions"
+    - "target-facts"
+    - "production-readiness-review"

@@ -1,0 +1,32 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  readiness:
+    status: "packaged-with-controls"
+    chart: "nvidia/cluster-readiness-engine"
+    version: "v0.12.0"
+    variants:
+      - "default"
+      - "aicr-eks-training"
+    helmObjectsByVariant:
+      default: 45
+      aicr-eks-training: 44
+    cubInstallObjectsByVariant:
+      default: 46
+      aicr-eks-training: 45
+    helmMatchByVariant:
+      default: "45/45"
+      aicr-eks-training: "44/44"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish and sign the package, then complete target-specific live qualification on a GPU target before production"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/install-gate.yaml"

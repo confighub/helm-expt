@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "cluster-readiness-engine-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+    objectCount: 45
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 46
+    uploadedManifestFiles: 46
+    separatedSecretFiles: 0
+    semanticObjectMatches: "45/45"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||nvcre"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run nvidia-gpu-stack-coverage:compare"

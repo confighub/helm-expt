@@ -57,6 +57,12 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     ...hooks,
     ociManifestDigest: "sha256:7447f89caa98f1ac60829d2e584f3d84c18029ef634b1cb4db017fce1b80ea66",
   }),
+  // AICR v1.5.0 pins v0.18.8. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("kai-scheduler", "kai-scheduler", "v0.18.8", "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler:v0.18.8", "eb51f65b4a81694119c62de204039a9a0cc1f535ce726393105c58025488339c", generic, {
+    candidate: "kai-scheduler",
+    ...hooks,
+    ociManifestDigest: "sha256:f0467bcf28c6f4cc22e93ad18cefb8bfed287eec08977c9db02c6374729e4682",
+  }),
   // nodewright (formerly Skyhook): AICR v0.20.0 pins v0.17.1 and AICR v1.0.0 pins v0.19.0.
   entry("nvidia", "nodewright", "v0.17.1", "oci://ghcr.io/nvidia/nodewright/charts/nodewright:v0.17.1", "a75b0b3183e091e13207cd9b7693e0e612ea178bac8970398e101c7b9f2b4854", generic, {
     candidate: "nodewright",

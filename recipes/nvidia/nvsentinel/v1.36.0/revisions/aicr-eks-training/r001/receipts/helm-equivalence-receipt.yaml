@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "nvsentinel-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6"
+    objectCount: 26
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 27
+    uploadedManifestFiles: 27
+    separatedSecretFiles: 0
+    semanticObjectMatches: "26/26"
+  semanticNormalizations:
+    - "prune-null-fields"
+    - "nvsentinel-configmap-leading-blank-line-pruned-by-kustomize"
+  classifications:
+    -
+      identity: "v1|Namespace||nvsentinel"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run nvidia-gpu-stack-coverage:compare"

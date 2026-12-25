@@ -1,0 +1,13 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "DependencyLock"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  chart: "nvidia/cluster-readiness-engine"
+  version: "v0.12.0"
+  dependencies:
+    -
+      name: "crds"
+      repository: ""
+      version: "0.0.0"
+  chartLockDigest: "sha256:16cbbceffe2a6946ae7cbb20b5a8313267bc77f4669caba20fffb3ff64a773a6"

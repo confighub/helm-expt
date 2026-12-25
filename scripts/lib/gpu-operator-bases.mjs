@@ -120,6 +120,29 @@ const reviewed = {
       driverVersion: "580.173.02",
     },
   },
+  "v26.7.3": {
+    nfdVersion: "0.20.1",
+    objects: 27,
+    nfdObjects: 15,
+    crds: [...nvidiaCRDs, ...nfdCRDs, ...draCRDs],
+    hooks: { "pre-upgrade": 4, "pre-delete": 1, "post-delete": 4 },
+    driverVersion: "595.91.07",
+    // The published recipes of the older versions name the charts that default
+    // to each driver, and a published recipe is not reworded for a later chart.
+    driverFirstHeldBy: "v26.7.1",
+    aicr: {
+      release: "v1.5.0",
+      retainedBundle: true,
+      valuesPath: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/010-gpu-operator/values.yaml",
+      nestedRenderReceiptPath: null,
+      bundleChecksumsPath: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/checksums.txt",
+      bundleChecksumsEntry: "010-gpu-operator/values.yaml",
+      applicationTemplatePath: "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/templates/gpu-operator.yaml",
+      applicationTargetRevision: "26.7.3",
+      objects: 13,
+      driverVersion: "580.173.02",
+    },
+  },
 };
 
 export const gpuOperatorReviewedVersions = Object.freeze(Object.keys(reviewed));
@@ -178,7 +201,7 @@ export function gpuOperatorBases(version) {
       .filter((driverVersion) => driverVersion !== row.driverVersion)
       .map((driverVersion) => {
         const from = Object.entries(reviewed)
-          .filter(([, other]) => other.driverVersion === driverVersion)
+          .filter(([, other]) => other.driverVersion === driverVersion && !other.driverFirstHeldBy)
           .map(([otherVersion]) => otherVersion);
         return {
           name: `driver-${driverVersion}`,

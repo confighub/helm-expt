@@ -14,25 +14,25 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 205
+charts: 210
 supported (Level 2, all 6): 186
-not yet supported: 19
-variant-rich (enhancement, >1 variant): 136
+not yet supported: 24
+variant-rich (enhancement, >1 variant): 140
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 205/205
-- `behaviorally_complete`: 199/205
-- `readable`: 192/205
-- `usable`: 205/205
-- `verifiable`: 205/205
-- `honestly_scoped`: 205/205
-- _enhancement_ `variant_complete`: 136/205  (not a support criterion)
+- `render_equivalent`: 210/210
+- `behaviorally_complete`: 204/210
+- `readable`: 192/210
+- `usable`: 210/210
+- `verifiable`: 210/210
+- `honestly_scoped`: 210/210
+- _enhancement_ `variant_complete`: 140/210  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 13
+- `readable`: 18
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
@@ -55,9 +55,14 @@ variant-rich (enhancement, >1 variant): 136
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
 | `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
+| `kai-scheduler/kai-scheduler@v0.18.8` | 5/6 | readable |
 | `kubeflow/kubeflow-trainer@2.4.0` | 5/6 | readable |
 | `node-feature-discovery/node-feature-discovery@0.20.1` | 5/6 | readable |
+| `nvidia/cluster-readiness-engine@v0.12.0` | 5/6 | readable |
+| `nvidia/gpu-operator@v26.7.3` | 5/6 | readable |
+| `nvidia/k8s-nim-operator@3.1.4` | 5/6 | readable |
 | `nvidia/nodewright@v0.22.0` | 5/6 | readable |
+| `nvidia/nvsentinel@v1.36.0` | 5/6 | readable |
 
 ## Notes
 

@@ -8,16 +8,16 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 205
-charts needing variant work: 133
-charts already variant-complete: 72
-total variants to build: 162
+charts: 210
+charts needing variant work: 137
+charts already variant-complete: 73
+total variants to build: 166
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
 - `existing-secret`: 83 charts
-- `no-crds`: 51 charts
+- `no-crds`: 55 charts
 - `ha`: 24 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
@@ -101,6 +101,7 @@ total variants to build: 162
 | `jetstack/trust-manager@v0.22.1` | 2 | existing-secret |
 | `kai-scheduler/kai-scheduler@v0.14.1` | 2 | no-crds |
 | `kai-scheduler/kai-scheduler@v0.16.9` | 2 | no-crds |
+| `kai-scheduler/kai-scheduler@v0.18.8` | 2 | no-crds |
 | `karpenter/karpenter@1.14.0` | 3 | existing-secret |
 | `kubeflow/kubeflow-trainer@2.2.0` | 3 | no-crds |
 | `kubeflow/kubeflow-trainer@2.4.0` | 2 | no-crds |
@@ -122,13 +123,16 @@ total variants to build: 162
 | `nats/nats@2.14.0` | 2 | existing-secret |
 | `node-feature-discovery/node-feature-discovery@0.19.0` | 3 | no-crds |
 | `node-feature-discovery/node-feature-discovery@0.20.1` | 2 | no-crds |
+| `nvidia/cluster-readiness-engine@v0.12.0` | 2 | no-crds |
 | `nvidia/cluster-readiness-engine@v0.6.0` | 1 | no-crds |
 | `nvidia/gpu-operator@v25.10.1` | 6 | no-crds |
 | `nvidia/gpu-operator@v26.3.2` | 6 | no-crds |
 | `nvidia/gpu-operator@v26.3.3` | 7 | no-crds |
 | `nvidia/gpu-operator@v26.7.1` | 7 | no-crds |
+| `nvidia/gpu-operator@v26.7.3` | 7 | no-crds |
 | `nvidia/k8s-nim-operator@3.1.0` | 2 | no-crds |
 | `nvidia/k8s-nim-operator@3.1.2` | 1 | no-crds |
+| `nvidia/k8s-nim-operator@3.1.4` | 1 | no-crds |
 | `nvidia/nodewright@v0.17.1` | 2 | no-crds |
 | `nvidia/nodewright@v0.19.0` | 2 | no-crds |
 | `nvidia/nodewright@v0.22.0` | 2 | no-crds |

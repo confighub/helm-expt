@@ -18,29 +18,29 @@ proposes; it does not mutate `base-outcomes`. Nearest views:
 ## Headline
 
 ```text
-lane cells:                 2334
-recorded disposition:       1363  (58.4%)
+lane cells:                 2424
+recorded disposition:       1378  (56.8%)
 + derived blocked:          11
 + derived n/a (K covered):  86
-= verified disposition:     1460  (62.6%)
-genuine todo (named next):  191
-un-dispositioned gap:       683
+= verified disposition:     1475  (60.8%)
+genuine todo (named next):  206
+un-dispositioned gap:       743
 ```
 
-**Distance to 99%:** 874 cells are not yet a
-non-todo verified disposition (37.4% of cells).
+**Distance to 99%:** 949 cells are not yet a
+non-todo verified disposition (39.2% of cells).
 Every one carries a named next action below — none is a silent gap.
 
 ## By lane
 
 | Lane | Cells | Verified disposition | Genuine todo | Un-dispositioned |
 | --- | ---: | ---: | ---: | ---: |
-| R render_parity | 389 | 389 | 0 | 0 |
-| C in_confighub | 389 | 198 | 191 | 0 |
-| L local_live | 389 | 199 | 0 | 190 |
-| G gitops_oci_live | 389 | 199 | 0 | 190 |
-| P live_helm_vs_confighub_parity | 389 | 199 | 0 | 190 |
-| K two_cluster_kind_parity | 389 | 276 | 0 | 113 |
+| R render_parity | 404 | 404 | 0 | 0 |
+| C in_confighub | 404 | 198 | 206 | 0 |
+| L local_live | 404 | 199 | 0 | 205 |
+| G gitops_oci_live | 404 | 199 | 0 | 205 |
+| P live_helm_vs_confighub_parity | 404 | 199 | 0 | 205 |
+| K two_cluster_kind_parity | 404 | 276 | 0 | 128 |
 
 ## The work to 99%, by next action
 
@@ -138,6 +138,8 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.14.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.16.9 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.16.9 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.18.8 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.18.8 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for karpenter/karpenter@1.14.0 crds-managed (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for karpenter/karpenter@1.14.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for karpenter/karpenter@1.14.0 eks-inference (loop's bitnami/prometheus-community/elastic candidate pipeline) |
@@ -163,6 +165,8 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for node-feature-discovery/node-feature-discovery@0.19.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for node-feature-discovery/node-feature-discovery@0.20.1 aicr-eks-training-v1-5-0 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for node-feature-discovery/node-feature-discovery@0.20.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/cluster-readiness-engine@v0.12.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/cluster-readiness-engine@v0.12.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/cluster-readiness-engine@v0.6.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v25.10.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v25.10.1 driver-580.126.20 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
@@ -190,9 +194,17 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.1 external-nfd (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.1 preinstalled-driver (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.1 preinstalled-driver-and-toolkit (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 driver-580.105.08 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 driver-580.126.20 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 external-nfd (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 preinstalled-driver (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/gpu-operator@v26.7.3 preinstalled-driver-and-toolkit (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/k8s-nim-operator@3.1.0 aicr-eks-inference (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/k8s-nim-operator@3.1.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/k8s-nim-operator@3.1.2 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/k8s-nim-operator@3.1.4 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.17.1 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.17.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.19.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
@@ -210,6 +222,9 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.25.0 no-pod-monitor (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.26.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.26.0 no-pod-monitor (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.36.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.36.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.36.0 no-pod-monitor (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.9.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.9.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvsentinel@v1.9.0 no-pod-monitor (loop's bitnami/prometheus-community/elastic candidate pipeline) |

@@ -1,0 +1,287 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "nvidia-gpu-operator-v26.7.3"
+spec:
+  chart:
+    name: "gpu-operator"
+    repository: "nvidia"
+    version: "v26.7.3"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/nvidia/gpu-operator/v26.7.3 -o <tmp>/gpu-operator-v26.7.3.tgz"
+    sha256: "159ef5671851acb4a4a3539942468d079dd50d78d07b4dbc39563e9b0276b175"
+  package:
+    name: "nvidia-gpu-operator"
+    path: "packages/nvidia/gpu-operator/v26.7.3"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "11b8638317a796bac3aebb4e9121ce087b92a6c5521f107beebe037a6497c6c7"
+        bytes: 2363
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+        bytes: 303658
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+        bytes: 354325
+      -
+        path: "bases/driver-580.105.08/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/driver-580.105.08/upstream.yaml"
+        sha256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+        bytes: 354326
+      -
+        path: "bases/driver-580.126.20/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/driver-580.126.20/upstream.yaml"
+        sha256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+        bytes: 354326
+      -
+        path: "bases/external-nfd/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/external-nfd/upstream.yaml"
+        sha256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+        bytes: 298427
+      -
+        path: "bases/preinstalled-driver-and-toolkit/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/preinstalled-driver-and-toolkit/upstream.yaml"
+        sha256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+        bytes: 354327
+      -
+        path: "bases/preinstalled-driver/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/preinstalled-driver/upstream.yaml"
+        sha256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+        bytes: 354326
+      -
+        path: "collector/target-facts.sh"
+        sha256: "b513f7f90a9af19d71a5e8ecad7bc690cd45c5e8a1d4f8e1ccc946cb329925c0"
+        bytes: 21114
+      -
+        path: "installer.yaml"
+        sha256: "1fa4f4a73a6d56e6eae2996078bf56ab539306b2241da76df8f99c0929f8f319"
+        bytes: 11789
+      -
+        path: "prerequisites/gpu-operator-lifecycle/README.md"
+        sha256: "201aaf74cea780d84108abf96751c7f6cc399557b68016042d84969ce6d58d7a"
+        bytes: 2211
+      -
+        path: "prerequisites/gpu-operator-lifecycle/aicr-eks-training/pre-delete.yaml"
+        sha256: "5e20d5e1455acd6e73baf52aad41505fb8b72c17bf817cb08977fb668ec6bcf6"
+        bytes: 1868
+      -
+        path: "prerequisites/gpu-operator-lifecycle/aicr-eks-training/pre-upgrade.yaml"
+        sha256: "925879a179b3eafd1d29420d678f70e884c58d2bfaeb4300b6010a6a9ff4976e"
+        bytes: 2918
+      -
+        path: "prerequisites/gpu-operator-lifecycle/default/post-delete.yaml"
+        sha256: "2820fe930310a95afc9573467feaddf9315b676e70da63e6c83b3b01438028b6"
+        bytes: 4102
+      -
+        path: "prerequisites/gpu-operator-lifecycle/default/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/default/pre-upgrade.yaml"
+        sha256: "0fe97fcd3bf4e2d75e434946195b984acf5d03cce6c5fb5979d0c92f7dea8784"
+        bytes: 3080
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.105.08/post-delete.yaml"
+        sha256: "2820fe930310a95afc9573467feaddf9315b676e70da63e6c83b3b01438028b6"
+        bytes: 4102
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.105.08/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.105.08/pre-upgrade.yaml"
+        sha256: "0fe97fcd3bf4e2d75e434946195b984acf5d03cce6c5fb5979d0c92f7dea8784"
+        bytes: 3080
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.126.20/post-delete.yaml"
+        sha256: "2820fe930310a95afc9573467feaddf9315b676e70da63e6c83b3b01438028b6"
+        bytes: 4102
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.126.20/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/driver-580.126.20/pre-upgrade.yaml"
+        sha256: "0fe97fcd3bf4e2d75e434946195b984acf5d03cce6c5fb5979d0c92f7dea8784"
+        bytes: 3080
+      -
+        path: "prerequisites/gpu-operator-lifecycle/external-nfd/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/external-nfd/pre-upgrade.yaml"
+        sha256: "2b941a4e3c1e750dfec2992cf6419b3499eb7b2a5ee22480ebbd20a96055cbb1"
+        bytes: 3019
+      -
+        path: "prerequisites/gpu-operator-lifecycle/generation-receipt.yaml"
+        sha256: "291a08a96d81ba7b1ae5069cc2b7e1c47df5a03e600d4abef16173b708eba9a9"
+        bytes: 11793
+      -
+        path: "prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml"
+        sha256: "b190b07247d415742bf7d02817eac106d22484f8038eb268b65e6511d780f40b"
+        bytes: 18445
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver-and-toolkit/post-delete.yaml"
+        sha256: "2820fe930310a95afc9573467feaddf9315b676e70da63e6c83b3b01438028b6"
+        bytes: 4102
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver-and-toolkit/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver-and-toolkit/pre-upgrade.yaml"
+        sha256: "0fe97fcd3bf4e2d75e434946195b984acf5d03cce6c5fb5979d0c92f7dea8784"
+        bytes: 3080
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver/post-delete.yaml"
+        sha256: "2820fe930310a95afc9573467feaddf9315b676e70da63e6c83b3b01438028b6"
+        bytes: 4102
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver/pre-delete.yaml"
+        sha256: "b32a4e3d066f974a508c7562c7faae9f68d2891ba3c85568e21f085f77d66628"
+        bytes: 1969
+      -
+        path: "prerequisites/gpu-operator-lifecycle/preinstalled-driver/pre-upgrade.yaml"
+        sha256: "0fe97fcd3bf4e2d75e434946195b984acf5d03cce6c5fb5979d0c92f7dea8784"
+        bytes: 3080
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "1a1bb532dea01323ca3823eceb8a17db65a169d4f5f73fe7cba5944787e477e1"
+        bytes: 269266
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "687db407bc91c94ffd5d05ad0ea0a8665ff165fc9b6809ce2d969825044e6017"
+        bytes: 307322
+      -
+        path: "prerequisites/target-facts/driver-580-105-08-crds.yaml"
+        sha256: "5ac3e476d512d46bac4e42f875f1cb06455156fdc179fe685122cd1be7f4f67d"
+        bytes: 307332
+      -
+        path: "prerequisites/target-facts/driver-580-126-20-crds.yaml"
+        sha256: "99ccfeaa2d0b276fc6e39a678b57926ee3bf8f15d6ebdcd86aa5f491d9c5c3b5"
+        bytes: 307332
+      -
+        path: "prerequisites/target-facts/external-nfd-crds.yaml"
+        sha256: "34445eacfcf6462b70a692c43ba54712a447dfcfc89633d72891ca977e249cd8"
+        bytes: 269261
+      -
+        path: "prerequisites/target-facts/preinstalled-driver-and-toolkit-crds.yaml"
+        sha256: "bc1f7901de734007edbc7fca6edc1fbcf29923e2afbeea46885fef2effeaded1"
+        bytes: 307346
+      -
+        path: "prerequisites/target-facts/preinstalled-driver-crds.yaml"
+        sha256: "aa6619ceabddf16c0d279fe3442a1bf3db82c1675bf2f1109bb396c0c7c8e593"
+        bytes: 307334
+    version: "v26.7.3"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "default"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base default --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 28
+      helmReleaseObjectCount: 27
+      semanticObjectMatches: "27/27"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "driver-580.105.08"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base driver-580.105.08 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 28
+      helmReleaseObjectCount: 27
+      semanticObjectMatches: "27/27"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "driver-580.105.08"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "driver-580.126.20"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base driver-580.126.20 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 28
+      helmReleaseObjectCount: 27
+      semanticObjectMatches: "27/27"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "driver-580.126.20"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "preinstalled-driver"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base preinstalled-driver --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 28
+      helmReleaseObjectCount: 27
+      semanticObjectMatches: "27/27"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "preinstalled-driver"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "preinstalled-driver-and-toolkit"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base preinstalled-driver-and-toolkit --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 28
+      helmReleaseObjectCount: 27
+      semanticObjectMatches: "27/27"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "preinstalled-driver-and-toolkit"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "external-nfd"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base external-nfd --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 13
+      helmReleaseObjectCount: 12
+      semanticObjectMatches: "12/12"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "external-nfd"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||gpu-operator"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/nvidia/gpu-operator/v26.7.3 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace gpu-operator"
+      cubInstallObjectCountIncludingSupport: 14
+      helmReleaseObjectCount: 13
+      semanticObjectMatches: "13/13"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

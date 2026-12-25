@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "kai-scheduler-kai-scheduler-v0.18.8-aicr-eks-training"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training.yaml"
+      source: "inline-proof"
+      sha256: "2709590a4642b4776a0b38954a113837cf0490c0b9a75258ff4865b6bec6a997"
+  mergedValuesCaptured: false
+  values:
+    defaultQueue:
+      childName: "default-queue"
+      createDefaultQueue: true
+      parentName: "default-parent-queue"
+    global:
+      gpuSharingMode: "Disabled"
+      tolerations:
+        -
+          operator: "Exists"
+    postCleanup:
+      enabled: false

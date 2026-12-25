@@ -1,0 +1,20 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "kai-scheduler-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df"
+    objectCount: 37
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 37
+    uploadedManifestFiles: 37
+    separatedSecretFiles: 0
+    semanticObjectMatches: "37/37"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    []
+  result: "pass"
+  evidenceCommand: "npm run aicr-nested-charts-coverage:compare"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-24T23:15:25.525Z",
+  "observedAt": "2026-12-25T00:38:34.435Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -1363,6 +1363,16 @@
       "detail": ""
     },
     {
+      "lock": "recipes/kai-scheduler/kai-scheduler/v0.18.8/source-lock.yaml",
+      "repositoryURL": "oci://ghcr.io/kai-scheduler/kai-scheduler",
+      "chart": "kai-scheduler",
+      "version": "v0.18.8",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/karpenter/karpenter/1.14.0/source-lock.yaml",
       "repositoryURL": "oci://public.ecr.aws/karpenter",
       "chart": "karpenter",
@@ -1679,6 +1689,16 @@
       "detail": ""
     },
     {
+      "lock": "recipes/nvidia/cluster-readiness-engine/v0.12.0/source-lock.yaml",
+      "repositoryURL": "oci://ghcr.io/nvidia",
+      "chart": "cluster-readiness-engine",
+      "version": "v0.12.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/nvidia/cluster-readiness-engine/v0.6.0/source-lock.yaml",
       "repositoryURL": "oci://ghcr.io/nvidia",
       "chart": "cluster-readiness-engine",
@@ -1737,6 +1757,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/nvidia/gpu-operator/v26.7.3/source-lock.yaml",
+      "repositoryURL": "https://helm.ngc.nvidia.com/nvidia",
+      "chart": "gpu-operator",
+      "version": "v26.7.3",
+      "sourceType": "HelmChart",
+      "tarball": "https://helm.ngc.nvidia.com/nvidia/\"charts/gpu-operator-v26.7.3.tgz\"",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/nvidia/k8s-nim-operator/3.1.0/source-lock.yaml",
       "repositoryURL": "https://helm.ngc.nvidia.com/nvidia",
       "chart": "k8s-nim-operator",
@@ -1755,6 +1787,18 @@
       "version": "3.1.2",
       "sourceType": "HelmChart",
       "tarball": "https://helm.ngc.nvidia.com/nvidia/\"charts/k8s-nim-operator-3.1.2.tgz\"",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/nvidia/k8s-nim-operator/3.1.4/source-lock.yaml",
+      "repositoryURL": "https://helm.ngc.nvidia.com/nvidia",
+      "chart": "k8s-nim-operator",
+      "version": "3.1.4",
+      "sourceType": "HelmChart",
+      "tarball": "https://helm.ngc.nvidia.com/nvidia/\"charts/k8s-nim-operator-3.1.4.tgz\"",
       "provStatus": 404,
       "provenance": "unsigned",
       "reason": "no-provenance-file",
@@ -1827,6 +1871,16 @@
       "repositoryURL": "oci://ghcr.io/nvidia",
       "chart": "nvsentinel",
       "version": "v1.26.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/nvidia/nvsentinel/v1.36.0/source-lock.yaml",
+      "repositoryURL": "oci://ghcr.io/nvidia",
+      "chart": "nvsentinel",
+      "version": "v1.36.0",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",

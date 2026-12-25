@@ -8,9 +8,9 @@ auto-resolving would be cosmetic).
 ## Headline
 
 ```text
-flagged quirks: 347
-charts affected: 175
-  standard (confirm a catalog-wide home): 145
+flagged quirks: 353
+charts affected: 180
+  standard (confirm a catalog-wide home): 151
   build    (build a variant, then handle):  22
   sme      (genuine per-chart human call):   180
 ```
@@ -23,14 +23,14 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
+| `catalog-coverage` | 43 | 43 |
 | `crds` | 38 | 38 |
-| `catalog-coverage` | 38 | 38 |
 | `crd-policy` | 20 | 20 |
 | `stateful-storage` | 14 | 14 |
 | `replicaset-topology` | 5 | 5 |
 | `edge-ingress-policy` | 5 | 5 |
+| `operator-managed-operands` | 5 | 5 |
 | `apiservice` | 4 | 4 |
-| `operator-managed-operands` | 4 | 4 |
 | `ui-ingress-policy` | 3 | 3 |
 | `storage-retention` | 2 | 2 |
 | `component-selection` | 2 | 2 |

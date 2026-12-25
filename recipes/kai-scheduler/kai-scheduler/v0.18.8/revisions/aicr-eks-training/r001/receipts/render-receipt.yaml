@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "kai-scheduler-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "d357bac3a852e15bd634e47853905594d68c5a154cf13edca2a11563cfec81f8"
+    dependencyLockSHA256: "be7c12ebdec63cc226679b8fc2deaf3694327440b622076ca29ddcad69af5104"
+    effectiveValuesSHA256: "d428467fec970dc1f672965fad524a5861a0c3833de29620064745cb5d1cffa0"
+  outputs:
+    renderedObjectSetSHA256: "5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df"
+    renderedObjectInventorySHA256: "0d94ef14bafbf2b761f9c77d3f994c67ddfc17c1940589f6eebcc363bf1498db"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 37
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

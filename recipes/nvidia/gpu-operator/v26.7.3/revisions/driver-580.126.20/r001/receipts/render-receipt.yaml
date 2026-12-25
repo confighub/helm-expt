@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "gpu-operator-driver-580.126.20-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "2d6fe260a2fc639fbf2ecf087e0b5050e4c58d0362d9803510e69d77cd7b3079"
+    dependencyLockSHA256: "931ec7308432a98bc7cf3049c1bddc82e83bc3db1904e1e50d5acaa33e6fb154"
+    effectiveValuesSHA256: "95cb8b040b703e4d66232f630dc6f778e2481470e2120f1a3a13d466d4d7918c"
+  outputs:
+    renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+    renderedObjectInventorySHA256: "1f10ff257d89e99a0780f0a544a29d19943dbd58b54c7f50cd86a97a98528aa1"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 27
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

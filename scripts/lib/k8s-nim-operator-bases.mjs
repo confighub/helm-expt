@@ -64,6 +64,8 @@ const aicrInference = {
 const reviewed = {
   "3.1.0": { objects: 17, hooks: { "pre-upgrade": 4 }, dependencies: 2, aicr: { ...aicrInference, objects: 21 } },
   "3.1.2": { objects: 17, hooks: { "pre-upgrade": 4 }, dependencies: 2 },
+  // The manager ClusterRole loses its OpenShift rules unless openshift.enabled is true.
+  "3.1.4": { objects: 17, hooks: { "pre-upgrade": 4 }, dependencies: 2, openshiftSwitch: true },
 };
 
 export const nimOperatorReviewedVersions = Object.freeze(Object.keys(reviewed));

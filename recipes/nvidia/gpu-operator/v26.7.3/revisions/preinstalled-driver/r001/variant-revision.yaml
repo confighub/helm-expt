@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "preinstalled-driver-r001"
+spec:
+  variant: "../../../variants/preinstalled-driver/variant.yaml"
+  revision: "r001"
+  digest: "3a7bcd245afdc42ab72f2f98d93f6595177e796cb5a1b80d90259e1fa16782d6"
+  digestInputs:
+    recipeSHA256: "62325af2d08d62345ffa902106b466eb487afeff99d9ca58af6f032057f38866"
+    variantSHA256: "5e29580194cd49f202e27ca1304f0f7b527385aa45ad4c5ad71f38c85bddaaff"
+    effectiveValuesSHA256: "9192ef19140a670400655541ea6bf3957a7565070a46f5b0a563ac6651dfb24d"
+    rendererSHA256: "9bfc45a85aeb59e59bfba0bcd479aba97d9c0bc7080f39e11351071d732ac707"
+    renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 27

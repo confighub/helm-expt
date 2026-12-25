@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartDossier"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  chart: "nvidia/cluster-readiness-engine"
+  version: "v0.12.0"
+  caveats:
+    - "In both bases the controller may write ConfigMaps, volume claims, workloads and resource claims in every namespace. No base sets rbac.scope to namespaced, which narrows that."
+    - "Installing the controller certifies nothing by itself. A certification run needs GPU nodes and the workload APIs the controller drives, which this chart does not install."
+    - "Three of the CRDs are large. Their JSON forms are between 175 and 259 kilobytes, and the largest, workflows.nvcre.nvidia.com, is within 4 kilobytes of the 262144-byte limit that client-side kubectl apply puts on the last-applied annotation, so the target facts ask for server-side apply."
+  maintainedNotes:
+    - "This package is the exact cluster-readiness-engine@v0.12.0 chart, locked by archive URL and SHA-256."
+    - "With chart defaults cluster-readiness-engine@v0.12.0 renders 45 objects as release nvcre in namespace nvcre: 7 CRDs, four cluster-scoped LogProfile objects of one of those CRDs, the manager Deployment, its RBAC, a metrics Service and a ServiceMonitor. It renders no Secrets and no Helm hooks."
+    - "The packaged chart contains no lookup, no .Capabilities branch, no generated credential and no webhook configuration."
+    - "Its one subchart, crds, holds the seven CRDs."
+    - "The nvcre-run-role ClusterRole grants writes to trainer.kubeflow.org, resource.k8s.io and resource.nvidia.com resources. This chart installs none of those APIs."
+    - "The aicr-eks-training base renders 44 objects with the bytes of examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/015-nvcre/values.yaml, the values the AICR v1.5.0 recipe supplies. The values bytes match the bundle's own checksum list and its Application pins this chart version. The retained bundle holds no nested render of this component, so this base is not compared with an AICR render."
+    - "The retained root proves exact source bytes, deterministic rendering, and deterministic ConfigHub installer packaging. It does not claim publication, live convergence, or production support."
+  knownControlPoints:
+    - "source-lock"
+    - "dependency-lock"
+    - "capability-profile"
+    - "target-facts"
+    - "production-readiness-review"

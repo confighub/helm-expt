@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "external-nfd-r001"
+spec:
+  variant: "../../../variants/external-nfd/variant.yaml"
+  revision: "r001"
+  digest: "559066defa936acfce4b0997bcdd9e4b578e811b62c62d381aa3860bd660d122"
+  digestInputs:
+    recipeSHA256: "62325af2d08d62345ffa902106b466eb487afeff99d9ca58af6f032057f38866"
+    variantSHA256: "942517dedb2b5982195f01f946bdce65ef795453e561c17b6a92a71fac4abbf2"
+    effectiveValuesSHA256: "3d0035d092f40c08e7ab2e572cd06067bb6caed69afe2b3c99edfb860d742429"
+    rendererSHA256: "9bfc45a85aeb59e59bfba0bcd479aba97d9c0bc7080f39e11351071d732ac707"
+    renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 12

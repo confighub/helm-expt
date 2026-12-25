@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "nvidia-gpu-operator-v26.7.3"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "nvidia"
+  repositoryURL: "https://helm.ngc.nvidia.com/nvidia"
+  chart: "gpu-operator"
+  version: "v26.7.3"
+  appVersion: "v26.7.3"
+  packageSHA256: "506898724dc23aa55bbc9cbe6f3e28d413c20867e76715e726b6fff6ef13d4c7"
+  packageBytes: 128432
+  exactArtifact:
+    url: "https://helm.ngc.nvidia.com/nvidia/charts/gpu-operator-v26.7.3.tgz"
+    sha256: "506898724dc23aa55bbc9cbe6f3e28d413c20867e76715e726b6fff6ef13d4c7"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

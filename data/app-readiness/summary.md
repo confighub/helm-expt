@@ -4,14 +4,14 @@ This report checks the rendered default configuration for every catalog chart an
 
 Broad permissions are sometimes necessary, especially for operators and platform services. The purpose of this report is to show where those permissions occur so a team can decide whether each one is appropriate for its use.
 
-Scanned **184** default renders; **145** ship RBAC; **106** contain at least one broad/risky rule by these conservative heuristics.
+Scanned **189** default renders; **150** ship RBAC; **109** contain at least one broad/risky rule by these conservative heuristics.
 
 Findings across the catalog:
 
 | Finding | Charts | Meaning |
 | --- | ---: | --- |
 | `full-wildcard` | 15 | a rule grants `*` verbs on `*` resources (admin-like) |
-| `secret-read` | 101 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
+| `secret-read` | 104 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
 | `priv-escalation` | 2 | a rule has `escalate`/`bind`/`impersonate` |
 | `all-resources` | 14 | a rule targets `*` resources (non-wildcard verbs) |
 
@@ -44,7 +44,7 @@ Findings across the catalog:
 | `minio-operator/operator/7.1.1` | 1 | 0 | 3 | `full-wildcard`, `secret-read` |
 | `external-secrets/external-secrets/2.15.0` | 5 | 2 | 3 | `secret-read` |
 | `ingress-nginx/ingress-nginx/4.15.1-r1` | 2 | 2 | 3 | `secret-read` |
-| _… and 81 more_ | | | | |
+| _… and 84 more_ | | | | |
 
 ## What happens after a finding
 

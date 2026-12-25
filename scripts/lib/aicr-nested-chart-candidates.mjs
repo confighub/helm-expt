@@ -145,13 +145,24 @@ const kaiVersions = {
     configDelivery:
       "The kai.scheduler/v1 Config object named kai-config is not a chart object at all in this version: a post-install and post-upgrade hook Job applies it with kubectl from a hook ConfigMap.",
   },
+  // One pre-install hook object fewer: the topology migration is built into the
+  // hook image, so its script ConfigMap is gone.
+  "v0.18.8": {
+    hooks: { "pre-install,pre-upgrade": 8, "post-install,post-upgrade": 5, "post-delete": 4 },
+    aicrHooks: { "pre-install,pre-upgrade": 8, "post-install,post-upgrade": 5 },
+    aicr: aicrBinding("v1.5.0", "011-kai-scheduler", "kai-scheduler"),
+    aicrWhat: "the default queues named, every pod tolerating every taint, GPU sharing disabled in the Config object the post-install hook applies, and the post-delete cleanup hook off",
+    dependencies: 1,
+    configDelivery:
+      "By default the kai.scheduler/v1 Config object named kai-config is not a chart object in this version: a post-install and post-upgrade hook Job applies it from a hook ConfigMap.",
+  },
 };
 function kaiExpectations(version) {
   const row = kaiVersions[version];
   return {
     objects: 37,
     crds: kaiCRDs,
-    dependencies: 0,
+    dependencies: row.dependencies ?? 0,
     hooks: row.hooks,
     openQuestions: reviewedHelmOpenQuestionRows("kai-scheduler/kai-scheduler", version),
     configDelivery: row.configDelivery,
@@ -184,6 +195,35 @@ const kaiScheduler = {
   supportObjects: [],
   versions: Object.fromEntries(Object.keys(kaiVersions).map((version) => [version, kaiExpectations(version)])),
   extraBases: (version, expected) => expected.bases,
+  // What set-namespace gets wrong or does not reach. Versions published before
+  // the namespace step keep the package they have and never read this.
+  packageTransformers: [
+    {
+      // set-namespace renames a Namespace object to the install namespace, and
+      // this one is the chart's second namespace, not the one it installs into.
+      description: "The Namespace object keeps its name, kai-resource-reservation.",
+      invocations: [{ name: "set-yq", args: ['.metadata.name = "kai-resource-reservation"'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'v1/Namespace'",
+    },
+    {
+      // set-namespace moves RBAC subjects to the install namespace, and this
+      // ServiceAccount stays in the chart's second namespace.
+      description: "The kai-resource-reservation RoleBinding keeps its subject in the kai-resource-reservation namespace.",
+      invocations: [{ name: "set-yq", args: ['.subjects[].namespace = "kai-resource-reservation"'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'kai-resource-reservation'",
+    },
+    {
+      description: "The operator is told the install namespace, as an argument and as the namespace to watch.",
+      invocations: [
+        { name: "set-yq", args: ['(.spec.template.spec.containers[] | select(.name == "operator") | .args[] | select(test("^--namespace="))) = "--namespace={{ .Namespace }}"'] },
+        { name: "set-yq", args: ['(.spec.template.spec.containers[] | select(.name == "operator") | .env[] | select(.name == "WATCH_NAMESPACE") | .value) = "{{ .Namespace }}"'] },
+      ],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment'",
+    },
+  ],
   lifecycle: {
     root: "prerequisites/kai-scheduler-lifecycle",
     extras: "config-catalog/package-extras/kai-scheduler/kai-scheduler",
@@ -198,7 +238,7 @@ const kaiScheduler = {
   ),
   targetFactNote:
     "the six CRDs must be established before the two Queue objects, the SchedulingShard and the operator; the kai-scheduler namespace must already exist, because the package creates only kai-resource-reservation; the Config object the operator needs is a packaged lifecycle action and is not part of the base",
-  valueModel: [
+  valueModel: (version) => [
     {
       path: "<Helm hooks>",
       disposition: "left-at-default",
@@ -228,6 +268,31 @@ const kaiScheduler = {
       reason: "False by chart default and in every base, so the scaling-pod Namespace does not render.",
       evidence: "templates/services/scalingpod-namespace.yaml",
     },
+    ...(version === "v0.18.8"
+      ? [
+          {
+            path: "kaiConfig.render",
+            disposition: "left-at-default",
+            reason:
+              "False by chart default and in every base. Set true together with kaiConfigDeployer.enabled false, it renders the kai-config Config object as an ordinary chart object, which is what the chart recommends for GitOps delivery. The two are mutually exclusive and the chart refuses to render with both on.",
+            note: "no base sets it, so the Config stays a packaged lifecycle action",
+            evidence: "templates/kai-config.yaml, values.yaml kaiConfig",
+          },
+          {
+            path: "global.nvFractions.set",
+            disposition: "left-at-default",
+            reason: "False by chart default and in every base, so the gpu-fractioning subchart and its CRD do not render.",
+            evidence: "Chart.yaml dependencies, templates/validate.yaml",
+          },
+          {
+            path: "global.gpuSharingMode",
+            disposition: "variant-axis",
+            reason: "Empty by chart default, which resolves to NonMemoryEnforced. The AICR values set Disabled. The setting reaches the cluster only through the kai-config Config object.",
+            note: "it changes the packaged post-install lifecycle file and no object in the base",
+            evidence: "templates/_helpers.tpl, values.yaml global",
+          },
+        ]
+      : []),
   ],
   notes: (version, expected) => [
     `With chart defaults kai-scheduler@${version} renders ${expected.objects} objects as release kai-scheduler in namespace kai-scheduler: six CRDs, ten ClusterRoles, nine ClusterRoleBindings, four PriorityClasses, the kai-operator Deployment and ServiceAccount, a second Namespace named kai-resource-reservation with a ServiceAccount and RoleBinding in it, two Queue objects and one SchedulingShard. It renders no Secret and no webhook configuration.`,
@@ -236,6 +301,9 @@ const kaiScheduler = {
     "The installer package adds no Namespace object for the release namespace, because the base already holds one, kai-resource-reservation. The kai-scheduler namespace must exist on the target before the base is applied.",
     "The Namespace, the two Queue objects and the SchedulingShard carry helm.sh/resource-policy: keep, so helm uninstall leaves them. A flattened copy has no such memory; deleting the delivered objects deletes them.",
     "The chart uses lookup three ways. It renders the kai-resource-reservation Namespace and ServiceAccount only when the cluster does not already have them, and it adds OpenShift settings when the cluster has the ClusterVersion CRD. The bases are the offline answers: Namespace and ServiceAccount present, no OpenShift settings.",
+    ...(version === "v0.18.8"
+      ? ["The packaged Chart.yaml lists one dependency, gpu-fractioning 0.1.9 in Chart.lock, which only global.nvFractions.set turns on. No base holds an object from it. The openshift value forces the OpenShift settings where the lookup cannot answer; no base sets it."]
+      : []),
   ],
   caveats: [
     "A base alone installs the operator and deploys no scheduler. The Config object that names the services to run is in the packaged lifecycle files, and a person or a delivery workflow has to apply it.",
@@ -1505,7 +1573,7 @@ export const AICR_NESTED_CHART_LIFECYCLE_PROFILES = Object.freeze([
           name: holdsConfig
             ? "Before an install or an upgrade, move the CRDs forward, migrate topologies and apply the Config"
             : "Before an install or an upgrade, move the CRDs forward and migrate topologies",
-          detail: `Helm runs these in hook-weight order before it applies the chart's objects. The crd-upgrader Job applies the CRD files inside its image, with the kai-scheduler-crd-manager ServiceAccount and its ClusterRole and ClusterRoleBinding. The topology-migration Job runs a script from a hook ConfigMap that copies Kueue Topology objects, where a cluster has them, to KAI Topology objects, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. ${
+          detail: `Helm runs these in hook-weight order before it applies the chart's objects. The crd-upgrader Job applies the CRD files inside its image, with the kai-scheduler-crd-manager ServiceAccount and its ClusterRole and ClusterRoleBinding. The topology-migration Job ${version === "v0.18.8" ? "runs a command built into its image" : "runs a script from a hook ConfigMap"} that copies Kueue Topology objects, where a cluster has them, to KAI Topology objects, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. ${
             holdsConfig
               ? "This file also holds the kai.scheduler/v1 Config object named kai-config, which tells the operator which scheduler services to run. It is required on a first install: the operator deploys no scheduler until it exists."
               : "The kai-config Config object is not in this file; the post-install action applies it."
@@ -1516,7 +1584,7 @@ export const AICR_NESTED_CHART_LIFECYCLE_PROFILES = Object.freeze([
         return {
           name: "After an install or an upgrade, apply the Config that tells the operator what to run",
           detail:
-            "In this chart version the kai-config Config object is not a chart object. This Job applies it with kubectl apply --server-side from the kai-config-manifest hook ConfigMap, using the kai-config-deployer ServiceAccount and its ClusterRole and ClusterRoleBinding. It is required on a first install: the operator deploys no scheduler until the Config exists. A workflow may instead apply the Config manifest held in that ConfigMap directly.",
+            `In this chart version the kai-config Config object is not a chart object. This Job applies it ${version === "v0.18.8" ? "with a command built into its image" : "with kubectl apply --server-side"} from the kai-config-manifest hook ConfigMap, using the kai-config-deployer ServiceAccount and its ClusterRole and ClusterRoleBinding. It is required on a first install: the operator deploys no scheduler until the Config exists. A workflow may instead apply the Config manifest held in that ConfigMap directly.`,
         };
       }
       if (phase === "post-delete") {

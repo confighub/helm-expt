@@ -294,6 +294,13 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
         });
       }
       const inCub = cubKey && cubKey in semantic.cub;
+      if (!inCub && objectNamespace === "" && field === "metadata.namespace") {
+        // An object outside any namespace is missing by its name. A chart's own
+        // Namespace object is the usual one: set-namespace renames it to the
+        // install namespace.
+        field = "metadata.name";
+        helm = name;
+      }
       const string = !inCub ? "nothing" : JSON.stringify(field === "metadata.name" ? cubKey.split("|")[3] : cubKey.split("|")[2]);
       if (field || !inCub) unlike.push({ object, field: field ?? "metadata.namespace", string, helm: JSON.stringify(helm) });
       if (!inCub) continue;
