@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.91` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.92` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -35,10 +35,10 @@ Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes ar
 | **Cloud Hub** | **Teams** | Paid team plan | `cub auth login` (hosted or self-hosted) | Shared HTTPS Spaces across machines & sandboxes (survives `coder delete`), scoped Ed25519 keys, server-enforced HTTP `403` prod walls, Web/Slack approvals |
 | **AI Operations Factory** | **Enterprise** | Enterprise annual | Cloud Hub or self-hosted Helm + GitOps | Fleet-wide `ChangeSet` rollouts across Flux/Argo/Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI bundles, full `cub audit` |
 
-On the command line, the plugin adds just **two public extras** on top of classic `cub`:
+On the command line, **`cub agent`** is the single primary Agents Tier noun added on top of classic `cub` (plus `cub bundle` as a narrow K8s 1.36+ Image Volumes preview):
 
-- **`cub agent`** — the Free OSS Agents Tier (`claude`, `codex`, `agy`, `connect`, `starter`, `sandbox`, `why`, `lock`, `share`, `join`, `preview`, `push`, `changes`, `undo`, `card`, `halt`, `resume`, `setup`, `test`).
-- **`cub bundle`** — deterministic, digest-pinned OCI Config Bundles (`init`, `validate`, `build`, `inspect`, `podspec`) for Kubernetes 1.36+ `volumes[].image`.
+- **`cub agent`** — the Free OSS Agents Tier (`story`, `claude`, `codex`, `agy`, `connect`, `starter`, `sandbox`, `why`, `lock`, `share`, `join`, `preview`, `push`, `changes`, `undo`, `card`, `halt`, `resume`, `setup`, `test`).
+- **`cub bundle`** *(preview)* — deterministic OCI Config Bundles (`init`, `validate`, `build`, `inspect`, `podspec`) for Kubernetes 1.36+ `volumes[].image`.
 
 Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `release`, `audit`, `server local`, `auth`). Legacy prefixes (`cub env`, `cub repo`, `cub local`, `cub mini`) remain quiet backwards-compatible aliases.
 
@@ -65,7 +65,7 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.
 ```
 
-When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires `<7 ms` hooks + `SKILL.md` + 8 `/cub:*` commands (`/cub:help`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
+When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires `<7 ms` hooks + `SKILL.md` + 9 `/cub:*` commands (`/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
 
 ```sh
 # 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)
@@ -90,6 +90,7 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 
 | When | Plain-English prompt | What runs under the hood (`❯ cub ...`) |
 |---|---|---|
+| **Day 1** | *"Walk me through David's 3-agent story live in a scratch repo."* | `cub agent story 3-agents` (or `/cub:story 3-agents`) |
 | **Day 1** | *"Lock `DB_MAX_CONNS` at 50 because of our RDS ceiling."* | `cub agent lock DB_MAX_CONNS --reason "RDS ceiling"` |
 | **Day 1** | *"Why is `STRIPE_MODE` set to test here?"* | `cub agent why STRIPE_MODE` |
 | **Day 3** | *"Export a redacted PR note of what config changed and why."* | `cub agent changes --export-md diff.md` |

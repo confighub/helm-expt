@@ -1,8 +1,23 @@
-# ConfigHub Field Stories — Agent Reference (35 Walkthroughs)
+# ConfigHub Field Stories — Agent Reference (36 Walkthroughs + Playable AI-Led Journeys)
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/stories.html
 > Base walkthrough URL: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/`
 > Companion stack guides: `https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md`
+
+## Play Any Story Live (60–90s · Isolated Scratch Space · Zero Repo Impact)
+
+Every field story (`1..36`), tool walkthrough (`tool-*`), built-in starter (`vercel`, `stripe`, `coder`, `kustomize-argocd`…), and service (`--with`) can be played **live** in a disposable `/tmp` Space with real `PreToolUse` hooks — from the CLI **or** in plain English inside Claude, Codex, or Antigravity:
+
+```bash
+cub agent story                                  # list 8 flagship journeys (--all shows all 36 + 5 tools)
+cub agent story 3-agents                         # David's 3-worktree coordination live with your AI
+cub agent story 3-agents --setup-only            # create 3 real worktrees + print 3-pane commands
+cub agent claude --story prod-hold --with vercel --in nono
+cub agent story 28 --cli                         # deterministic real-hook terminal proof (no AI CLI needed)
+```
+
+- **Inside Claude / Codex / Antigravity chat (Terminal or Desktop):** type `/cub:story 3-agents` or plain English — *"Walk me through David's 3-agent story live in a scratch repo"* / *"Play the prod-hold story with Vercel"*.
+- **8 Flagship Slugs:** `3-agents` (David's 3-worktree + Story 28), `rds-lock` (Story 23), `prod-hold` (Story 27), `share-env` (Story 29), `sandbox` (`nono`/Daytona/Coder), `approval-gate` (Stories 13 & 11), `gitops-fleet` (Inventory + Argo/Flux), `app-config` (Structured YAML + OCI preview).
 
 ## Stage 1 · Plugin (Zero Hub mode — MIT, offline, 10-second install)
 1. **Story 23 — Theo's first app** (`story-23-theo-first-app.html`): Records prompt + reason on every config edit from file #1 (`cub agent why`).
