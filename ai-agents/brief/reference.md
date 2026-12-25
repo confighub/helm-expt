@@ -1,7 +1,7 @@
 # ConfigHub CLI, Specs & Machine Index — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.89` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.90` (MIT) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 
 ## 8 Slash Commands (`cub@confighub` — installed by `install.sh` or `cub agent setup`)
 - `/cub:help` — repo-aware 1-screen menu (`cub agent card --guide`)

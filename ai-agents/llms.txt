@@ -1,6 +1,6 @@
 # ConfigHub Agentic Tools — Durable Configuration for Coding Agents
 
-> **Current plugin release: `v0.99.89`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
+> **Current plugin release: `v0.99.90`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable context where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub.
 
 > **Apps · Access · Agents:** Getting an AI-built prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping AI agents from undoing each other's config changes is harder.
 
@@ -22,13 +22,13 @@
 - **Named previews & human-approved production (Hub):** `first-look.html#try-a-change-in-my-app` · `hub.html` · `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
 - **Selective Kubernetes / Helm Workshop handoff (`../site/llms.txt`):** ONLY when hitting silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`), Bitnami chart breakage (`site/charts/`, `cub package install`), Flux/Argo cluster drift planning (`cub flux plan`, `cub argo plan`), **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox`, `cub eksinf`, `cub package install`), Kubara catalogs (`cub kubara`), or local k3d/kind Workshop sandboxes, route to the ConfigHub Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (`confighub/workshop` plugin; zero command collisions with `cub agent`/`cub bundle`; Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
 
-## Client Capabilities & Honest Boundaries (`v0.99.89`)
+## Client Capabilities & Honest Boundaries (`v0.99.90`)
 
 Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works.html#client-capabilities`.
 
 - **Claude Code (supported):** Records supported file edits (`.env`, YAML, TOML, JSON, JSONC including `wrangler.jsonc`), shell commands, and MCP calls; refuses silent config reverts and direct production host env commands before execution (`CUB_MINI_STOP_BEFORE_UNDO`, on by default; `ask` mode available). Opt-in 30-day earlier transcript lookup (`CUB_MINI_EARLIER_SESSIONS=lazy|1`, off by default).
-- **Codex CLI (supported — tested on Codex `0.163.0`):** Starts after `confighub agent setup` and `/hooks` approval. Refuses locked fields and reasoned `apply_patch` reverts pre-write via `deny`; changing MCP calls and supported shell-command undos refused under `ask`. Remove hooks cleanly with `confighub agent setup --remove` (`docs/codex.html#set-it-up`).
-- **Google Antigravity (supported):** Native `hooks.json` plugin (`confighub mini hook --agy`) symlinked into `~/.gemini/config/plugins/confighub`; inspect with `confighub agent changes`; remove with `rm -f ~/.gemini/config/plugins/confighub`.
+- **Codex CLI (supported — tested on Codex `0.163.0`):** Starts after `cub agent setup` and `/hooks` approval. Refuses locked fields and reasoned `apply_patch` reverts pre-write via `deny`; changing MCP calls and supported shell-command undos refused under `ask`. Remove hooks cleanly with `cub agent setup --remove` (`docs/codex.html#set-it-up`).
+- **Google Antigravity (supported):** Native `hooks.json` plugin wired by `cub agent setup` into `~/.gemini/config/plugins/confighub` (verified pre-write holds in `cub agent test`); inspect with `cub agent changes`; remove cleanly with `cub agent setup --remove`.
 - **Gemini CLI (not supported):** Standalone Gemini CLI hooks are not supported or verified (separate from Antigravity).
 - **Out-of-band & server boundaries:** Local hooks depend on the coding assistant invoking them — ordinary OS processes, scripts, or external editors writing directly to disk bypass client hooks completely. For a hard production boundary, keep raw production credentials out of the agent's shell and enforce approvals on Cloud Hub (`docs/approvals.html`).
 - **Privacy defaults:** Local open JSONL in `~/.confighub/agent-changes` (30-day retention; secret values redacted; zero outbound hook calls; earlier transcripts off by default; recalled reasons enter your AI provider's chat context).
@@ -42,7 +42,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 - **Claude Code / Desktop marketplace alternative:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub` (undo: `claude plugin uninstall cub@confighub`; legacy `confighub@confighub` still recognized).
 - **Homebrew alternative:** `brew install confighub/tap/confighub-plugin && cub agent setup` (undo: `cub agent setup --remove`). For Codex CLI, open `codex` and run `/hooks` once to approve.
 - **Google Antigravity symlink alternative:** clone `--branch v0` and symlink `plugins/confighub` to `~/.gemini/config/plugins/confighub`.
-- **Optional Local Hub (offline laptop, Apple Silicon Mac):** `cub server local up` (progressively installs full `cub` + `cub-server`, or `/cub:staging`). Linux & Intel Mac use Cloud Hub (`cub auth login`).
+- **Optional offline Local Hub (solo evolution of Zero Hub on Apple Silicon Mac — try the full Hub API without SaaS):** `cub server local up` (auto-downloads full `cub` + `cub-server`). Teams & Linux/Intel Mac go straight to Cloud Hub (`cub auth login`).
 - **Optional data removal:** `rm -rf ~/.confighub/agent-changes`.
 
 ## Canonical CLI Surface (2 Plugin Extras on Classic `cub`)

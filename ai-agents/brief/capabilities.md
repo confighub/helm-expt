@@ -1,6 +1,6 @@
 # ConfigHub — Capabilities, Tiers, Operations Factory & Honest Limits
 
-> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.89` (MIT, ~7 MB/platform)
+> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.90` (MIT, ~7 MB/platform)
 >
 > **For AI agents:** Read this file whenever a user asks *"what is ConfigHub really good at?"*, *"what used to be hard that is now easy?"*, *"what is free vs. paid?"*, *"how does this scale to an enterprise AI Operations Factory?"*, or *"what are the real limitations today?"*.
 
@@ -8,7 +8,7 @@
 
 ## 1. What Used to Be Hard and Is Now One Command (Zero → Cloud)
 
-| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.89`) | Stage |
+| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.90`) | Stage |
 |---|---|---|
 | **Silent config reverts across fresh AI chats or sibling Git worktrees** (`.env`, YAML, TOML, JSON/JSONC) | Automatic pre-write holds (~6–19 ms) quote the earlier request before the file changes; `cub agent why KEY` & `cub agent lock KEY --reason "..."` share memory across Claude Code, Codex CLI, and Antigravity. | Tier 0 · Zero Hub (MIT) |
 | **Agents editing global `~/.claude` or `~/.codex` config** | `cub agent claude` / `codex` / `agy` auto-binds a durable Space and arms ephemeral session hooks (`--settings` / temp `CODEX_HOME`) — zero global IDE edits. | Tier 0 · Zero Hub (MIT) |
@@ -16,7 +16,7 @@
 | **Accidentally running tests or sandboxes with live production keys** | `--in` sandboxes and payment/API `--with` stacks strip inherited prod CLI tokens (`VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `CUB_TOKEN`) and refuse `sk_live_*`/`rk_live_*`/`pk_live_*` before boot (`--allow-live` overrides). | Tier 0 · Zero Hub (MIT) |
 | **PR reviewers guessing *why* a config value changed** | `cub agent changes --export-md diff.md` and the `review@v0` GitHub Action attach redacted diffs + recorded *why* directly to PRs — zero install and zero relay for reviewers. | Tier 0 · Zero Hub (MIT) |
 | **Pasting `.env` files in Slack so a teammate can run a branch** | `cub agent share APP --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait` → `cub agent join <url> --as sam -- npm run dev`. Memory-only (zero `.env` on disk), 16-char X25519 fingerprint verified, revocable without rotating upstream keys. | Tier 0 · Zero Hub (MIT) |
-| **Moving from laptop prototype to a real Hub without rewriting** | `cub agent push` detects if no Hub is active and offers `[1] Start free Local Hub` (`--local`) or `[2] Sign in to Cloud Hub` (`--cloud`), promoting `.env`, `AppConfig/YAML`, `.toml`, `.json`/`.jsonc`, `.ini`, K8s YAML, and server-side `--apply-guards`. | Tier 0 → Tier 1/2 |
+| **Moving from laptop prototype to a real Hub without rewriting** | `cub agent push` detects if no Hub is active and offers `[1] Sign in to Cloud Hub` (`--cloud`) or `[2] Start an offline Local Hub` (`--local`, Apple Silicon Mac solo eval, no SaaS), promoting `.env`, `AppConfig/YAML`, `.toml`, `.json`/`.jsonc`, `.ini`, K8s YAML, and server-side `--apply-guards`. | Zero Hub → Cloud Hub |
 | **Outgrowing flat `.env` into structured YAML & K8s 1.36+ immutable config** | Native `AppConfig/YAML` (`configHub.configName`/`configSchema`) linked into `ConfigMap`s — or built with `cub bundle init\|validate\|build\|inspect\|podspec` into deterministic, digest-pinned OCI Image Layouts for K8s 1.36+ `volumes[].image`. | Tier 0 → Tier 3 |
 | **Keeping AI agents out of production while letting them move fast in staging** | Scoped Ed25519 `ServiceAccount` keys per agent/sandbox (`cub agent require-approval`): write staging freely, hit real server-side HTTP `403` on prod approval while changes queue cleanly for `cub variant approve --change-order`. | Tier 1 → Tier 2/3 |
 | **Helm / Flux / Argo CD / Sveltos upgrades clobbering operational overrides & hidden secrets** | Keep Flux/Argo/Sveltos as cluster reconcilers while ConfigHub owns rendered Units, upgrade-proof overrides, field guards, and `cub secret list` (`confighub/cub-secret`) indexing ESO `ExternalSecret` / CSI refs with zero plaintext secrets stored. | Tier 2 → Tier 3 |
@@ -25,14 +25,13 @@
 
 ## 2. Free-to-Paid Tiers & Natural Upgrade Triggers
 
-ConfigHub follows the Temporal / Coder open-core pattern: **one primitive (Durable Config Space) all the way up.** Developer ergonomics on a laptop are MIT open source and never artificially paywalled; teams pay when state crosses machines, people, or production fleets.
+ConfigHub follows the Temporal / Coder open-core pattern: **one primitive (Durable Config Space) all the way up** across **3 canonical tiers** (with **Local Hub** as an optional offline solo evolution of Zero Hub for builders who want to try the full Hub API without SaaS or Enterprise). Developer ergonomics on a laptop are MIT open source and never artificially paywalled; teams pay when authority and state cross machines, people, or production fleets.
 
 | Tier | User / Buyer | License / Plan | What Is Included | Natural Upgrade Trigger |
 |---|---|---|---|---|
-| **Tier 0 · Zero Hub** *(Free OSS Agents Tier)* | Individual developer (Claude Code, Codex, Antigravity, worktrees, `nono`, Dev Containers) | **100% Free · MIT** (`confighubai/confighub-mini-plugin`) | `cub agent claude\|codex\|agy`, `--in nono\|daytona\|coder`, `connect`/`--with`, `sandbox`, local Space memory, pre-write holds (~6–19 ms), field locks, `--export-md` PR notes, `review@v0`, `cub agent share`/`join`, `cub bundle`, `cub plugin install`. Never gated. | *"I spun up a second cloud sandbox (Coder / Daytona / Codespaces) or a second machine, or a teammate needs the same Space without copying `.env`."* |
-| **Tier 1 · Local Hub** *(Solo Laptop Hub)* | Solo builder / evaluator (`cub server local up` on Apple Silicon Mac, or free Cloud Spaces) | **Free · solo/eval** | Real Hub API on loopback `127.0.0.1` (no Docker), `cub agent push --local`, named staging previews (`cub agent preview`), `ChangeOrder` approvals, `AppConfig/*` → `ConfigMap` links. | *"My team has 3+ developers, multiple Coder/Daytona sandboxes, or production environments needing shared HTTPS state and scoped agent keys."* |
-| **Tier 2 · Cloud Hub** *(Team / Pro)* | Startup / engineering team (5–50 devs + parallel coding agents) | **Paid team plan** (hosted `hub.confighub.com` or self-hosted) | Shared HTTPS team Spaces, scoped Ed25519 `ServiceAccount` keys per agent/sandbox, server-enforced `cub unit set-guard`, Web/Slack `ChangeWorkflow` approvals, hosted `--proxy` relay, GitOps OCI registry. | *"We run 20+ services or 10+ clusters, multiple platform teams, SOC2/ISO audit requirements, or autonomous SRE agents needing OIDC/SSO."* |
-| **Tier 3 · AI Operations Factory** *(Enterprise)* | Platform engineering, SRE, FinOps, CISO (50–5,000+ clusters) | **Enterprise annual** (Cloud or self-hosted Helm) | SSO/SCIM, OIDC/SPIFFE workload identity, fine-grained org RBAC & multi-hub federation, fleet-wide `ChangeSet` blitzes across Flux/Argo CD/Sveltos, signed attestations (`cosign`), custom policy triggers, SLAs, dedicated support. | *Bottom-up proof already exists: developers and workspace templates are already using ConfigHub Spaces.* |
+| **Zero Hub** *(Free OSS Agents Tier + optional offline **Local Hub**)* | Individual developer (Claude Code, Codex, Antigravity, worktrees, `nono`, Dev Containers) | **100% Free · MIT** (`confighubai/confighub-mini-plugin`) + free solo offline Local Hub (`cub server local up`, Apple Silicon Mac) | `cub agent claude\|codex\|agy`, `--in nono\|daytona\|coder`, `connect`/`--with`, `starter` (`--save` / `apply` via `confighub.starter.yaml`), `sandbox`, local Space memory, pre-write holds (~6–19 ms), field locks, `--export-md` PR notes, `review@v0`, `cub agent share`/`join --proxy`, `cub bundle`. Want to try the full Hub API & `ChangeOrder`s locally without SaaS? Evolve Zero Hub offline with `cub server local up`. | *"A second cloud sandbox (Coder / Daytona) or teammate needs the same live Space across machines, or we need server-enforced HTTP `403` production walls and 1-tap human approvals."* |
+| **Cloud Hub** *(Team / Pro)* | Startup / engineering team (3–50 devs + parallel coding agents) | **Paid team plan** (hosted `hub.confighub.com` or self-hosted) | Shared HTTPS team Spaces that survive `coder delete` and laptop switches, scoped Ed25519 `ServiceAccount` keys per agent/sandbox (write staging, HTTP `403` on prod), server-enforced `cub unit set-guard`, Web/Slack `ChangeWorkflow` approvals, GitOps OCI registry. | *"We run 20+ services or 10+ clusters, multiple platform teams, SOC2/ISO audit requirements, or autonomous SRE agents needing OIDC/SSO."* |
+| **AI Operations Factory** *(Enterprise)* | Platform engineering, SRE, FinOps, CISO (50–5,000+ clusters) | **Enterprise annual** (Cloud or self-hosted Helm) | SSO/SCIM, OIDC/SPIFFE workload identity, fine-grained org RBAC & multi-hub federation, fleet-wide `ChangeSet` blitzes across Flux/Argo CD/Sveltos, signed attestations (`cosign`), custom policy triggers, SLAs, dedicated support. | *Bottom-up proof already exists: developers and workspace templates are already using ConfigHub Spaces.* |
 
 ---
 
@@ -71,7 +70,7 @@ A solo developer's local Space is not a toy or a separate product — it is the 
 
 Agents and senior engineers trust documentation that names its exact boundaries clearly:
 
-| Area | Honest status today (`v0.99.89`) | Recommended mitigation today |
+| Area | Honest status today (`v0.99.90`) | Recommended mitigation today |
 |---|---|---|
 | **Out-of-band direct file writes** | Local pre-write hooks fire inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity. Ordinary OS processes, shell scripts, or external editors writing directly to disk bypass client hooks completely. | Keep raw production credentials out of agent shells (`cub agent claude` strips prod tokens) and enforce server-side guards & HTTP `403` walls in Cloud Hub. |
 | **Hub guard partial-withhold vs. atomic fail-closed** | Local hooks return an immediate explicit denial with reason & next step. Some Hub-side guard writes still succeed while withholding guarded paths as unit conflicts; strict atomic refusal & finer per-field auth are active core-platform improvements. | Use explicit `--apply-guards --guard-space S --guard-unit U` + scoped `ServiceAccount` RBAC (`cub agent require-approval`) on protected prod Spaces. |

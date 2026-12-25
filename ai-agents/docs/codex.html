@@ -64,12 +64,8 @@
 <details>
 <summary><strong>Updating or removing the Codex integration</strong></summary>
 <ul class="tight">
-<li><p><strong>Update to the latest <code>v0</code> release:</strong></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git -C &quot;$HOME/confighub-mini-plugin&quot; fetch origin refs/tags/v0 &amp;&amp;
-  git -C &quot;$HOME/confighub-mini-plugin&quot; switch --detach FETCH_HEAD &amp;&amp;
-  &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div>
-<p>Then review any changed hooks in <code>/hooks</code> and start a fresh session.</p></li>
-<li><strong>Uninstall:</strong> Run <code>&quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup --remove</code> (or <code>mini codex-setup --remove</code>). This removes the hooks, <code>~/.codex/confighub</code> binary copy, and unmodified app workflow (any custom or edited personal skill is preserved).</li>
+<li><p><strong>Update to the latest release:</strong> re-run <code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh</code> (or <code>cub plugin install confighubai/confighub-mini-plugin &amp;&amp; cub agent setup</code>), then review any changed hooks in <code>/hooks</code> and start a fresh session.</p></li>
+<li><strong>Uninstall:</strong> Run <code>cub agent setup --remove</code>. This removes ConfigHub's hooks from <code>~/.codex/hooks.json</code> and its bundled skill while preserving your history and unrelated settings.</li>
 </ul>
 </details>
 <hr>

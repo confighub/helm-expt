@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.89` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.90` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -31,10 +31,9 @@ Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes ar
 
 | Tier | Mode | License / Plan | What runs | What you get |
 |---|---|---|---|---|
-| **Tier 0** | **Zero Hub** *(Agents Tier)* | Free · MIT OSS | Local CLI & hooks (~7 MB, offline) | Durable local Space, pre-write holds, locks, `--in` sandboxes, `connect`/`--with` stacks, PR notes, in-memory test handoffs |
-| **Tier 1** | **Local Hub** *(Solo laptop)* | Free · solo/eval | `cub server local up` (`127.0.0.1`) | Real Hub API on laptop, named staging previews, `AppConfig/*` → `ConfigMap` links, local `ChangeOrder` approvals |
-| **Tier 2** | **Cloud Hub** *(Teams)* | Paid team plan | `cub auth login` (hosted or self-hosted) | Shared HTTPS Spaces across machines & sandboxes, scoped Ed25519 keys, server-enforced guards, Web/Slack approvals |
-| **Tier 3** | **AI Operations Factory** | Enterprise annual | Cloud Hub or self-hosted Helm + GitOps | Fleet-wide `ChangeSet` rollouts across Flux/Argo/Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI bundles, full `cub audit` |
+| **Zero Hub** *(+ optional offline **Local Hub**)* | **Agents Tier** *(solo laptop)* | Free · MIT OSS (+ free solo Local Hub) | Local CLI & hooks (<7 MB, offline) — or evolve locally via `cub server local up` (Apple Silicon Mac, no SaaS) | Durable local Space, pre-write holds, locks, `--in` sandboxes, `starter --save`/`apply`, PR notes, in-memory test handoffs — plus optional offline Hub API/previews/`ChangeOrder`s via Local Hub |
+| **Cloud Hub** | **Teams** | Paid team plan | `cub auth login` (hosted or self-hosted) | Shared HTTPS Spaces across machines & sandboxes (survives `coder delete`), scoped Ed25519 keys, server-enforced HTTP `403` prod walls, Web/Slack approvals |
+| **AI Operations Factory** | **Enterprise** | Enterprise annual | Cloud Hub or self-hosted Helm + GitOps | Fleet-wide `ChangeSet` rollouts across Flux/Argo/Sveltos, OIDC/SPIFFE, SSO/SCIM, signed OCI bundles, full `cub audit` |
 
 On the command line, the plugin adds just **two public extras** on top of classic `cub`:
 
@@ -126,7 +125,7 @@ When you run autonomous agents inside OS or cloud sandboxes (`nono`, Coder, Dayt
 Connect your repository's deploy/API stacks once to the Space (ConfigHub also auto-detects stack filenames and `.env` key names read-only, never reading secret values), then compose your agent with `--in <sandbox>` and optional `--with <stack>`:
 
 ```sh
-cub agent starter vercel --space shop-staging           # apply any of 17 built-in secret-free starters (defaults + locks + stack)
+cub agent starter vercel --space shop-staging --save    # applies starter + saves confighub.starter.yaml for teammates (`cub agent starter apply`)
 cub agent connect vercel stripe                         # saved durably in this Space's connections.json
 cub agent claude --in nono                              # wraps Claude in nono + Space memory/locks
 cub agent claude --in coder:agent-2 --with cloudflare   # launches inside Coder workspace (or --in daytona:dev-box)
@@ -152,10 +151,11 @@ Bringing a colleague into the loop requires zero account — zero local install 
 # 1. Export a redacted PR note (zero install for the reviewer)
 cub agent changes --export-md diff.md
 
-# 2. Share a capped test proxy strictly in process memory
+# 2. Share a capped test proxy strictly in process memory (1st-time recipient uses --no-setup, zero IDE edits)
 cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-# Sam runs the printed join command (zero .env on disk):
-cub agent join <invite-url> --as sam -- npm run dev
+# Sam joins in one paste (zero .env on disk, zero global hook edits):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
+  cub agent join <invite-url> --as sam -- npm run dev
 ```
 
 For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; zero secrets uploaded; reads committed PR diffs and pulls "why" from PR commit messages out of the box, enriched with AI-session intent when devs opt into local hooks with `CUB_MINI_RECORD_IN_REPO=1` or `cub agent changes --export-md diff.md`), drop `.github/workflows/config-review.yml` into the repo:
@@ -179,12 +179,13 @@ jobs:
 
 ## 06 · Graduate the exact same Space to a Hub
 
-When state needs to cross machines, survive `coder delete`, or enforce a server-side HTTP `403` wall around production, promote your local Space in one command. If no Hub is active yet, `cub agent push` walks you through choosing a free Local Hub (`cub server local up`) or signing in to Cloud Hub (`cub auth login`):
+When state needs to cross machines, survive `coder delete`, or enforce a server-side HTTP `403` wall around production, promote your local Space in one command. If no Hub is active yet, `cub agent push` walks you through signing in to **Cloud Hub** (`cub auth login`) or evolving offline on an Apple Silicon Mac with **Local Hub** (`cub server local up`, no SaaS):
 
 ```sh
-cub agent push                                          # interactive bridge: [1] Local Hub or [2] Cloud Hub
-cub agent push --cloud --space shop-staging \           # --space = local source Space
-  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes  # explicit Hub target (never guessed)
+cub agent push                                                                   # interactive Cloud Hub / offline Local Hub bridge
+cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
+# Teammate #2 joins the exact same live Space in 2 lines:
+cub auth login && export CONFIGHUB_SPACE=shop-staging && cub agent card
 ```
 
 `cub agent push` promotes `.env`, `.properties`, structured `AppConfig/YAML` (including `configHub.configName`/`configSchema`), `.toml`, `.json`/`.jsonc`, `.ini`, Kubernetes YAML, and converts local field locks into server-enforced `cub unit set-guard` rules.

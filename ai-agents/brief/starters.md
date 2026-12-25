@@ -2,7 +2,7 @@
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/starters.html
 > Shipped YAML directory: https://github.com/confighubai/confighub-mini-plugin/tree/main/starters
-> Plugin version: `v0.99.89` (MIT, works offline in Plugin Zero Hub mode)
+> Plugin version: `v0.99.90` (MIT, works offline in Plugin Zero Hub mode)
 
 ## What a Starter Is
 A starter is a single versioned YAML file of safe default settings, guardrails, and plain-English reasons — zero application code or copy-once templates. Apps created from a starter stay linked to it so shared fixes propagate while per-app overrides remain untouched.
@@ -14,18 +14,19 @@ All 17 curated YAML starters are embedded directly inside the `<7 MB` `cub` bina
 cub agent starter list
 cub agent starter inspect vercel
 
-# 2. Preview or apply a starter in Stage Zero (connects stack, appends secret-free defaults to .env.example, arms Space locks — never touches .env secrets)
-cub agent starter vercel --dry-run
+# 2. Apply starters & save a shareable confighub.starter.yaml for teammates/forks (never touches .env secrets)
 cub agent starter vercel --space shop-staging
-cub agent starter stripe --space shop-staging     # aliases work too: fly, nextjs, resend, flux, argocd, ssm
+cub agent starter stripe --space shop-staging --save  # writes confighub.starter.yaml with defaults + lock reasons
 
-# 3. Run an agent inside a sandbox with your starter guards + connected stacks
+# 3. Teammate cloning the repo gets the exact same defaults + locks in one command:
+cub agent starter apply
+
+# 4. Run an agent inside a sandbox with your starter guards + connected stacks
 cub agent claude --in nono --space shop-staging
 
-# 4. Promote starter defaults & locks to Local or Cloud Hub anytime
-cub agent push                                          # interactive Local/Cloud Hub bridge
-# Or non-interactive Cloud Hub promotion with explicit target Space + Unit:
-cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit app-config --yes
+# 5. Promote starter defaults & locks to Cloud Hub (or optional offline Local Hub) anytime
+cub agent push                                                                # interactive Cloud / Local Hub bridge
+cub agent push --cloud --space shop-staging --apply-guards --guard-unit app-config --yes
 
 # Or export an existing working app into a secret-free starter YAML for teammates/forks
 cub repo starter-export . --out confighub.starter.yaml
