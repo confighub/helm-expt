@@ -366,7 +366,7 @@
       <svg width="19" height="19" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">MIT v0.99.89 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">MIT v0.99.90 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -415,7 +415,7 @@
 <span class="t-dim">● Edit(deploy-config.yaml)</span>
 <span class="t-hold">  ⏸ ConfigHub held DB_MAX_CONNS=50 — locked by agent-1 ("RDS connection ceiling")</span>
 <span class="t-ok">● Edit(pgbouncer.yaml)</span>  <span class="t-dim"># solves the timeout without colliding with agent-1</span></code></pre>
-    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes</span>
+    <pre data-pane="hub" hidden><code><span class="t-prompt">$</span> <span class="t-cmd">cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes</span>
 <span class="t-ok">✓ Promoted deploy-config.yaml + 2 server-enforced guards to Cloud Hub</span>
 <span class="t-dim">  Scoped agent keys: staging = write · production = HTTP 403 (human approval required)</span>
 <span class="t-prompt">$</span> <span class="t-cmd">cub variant approve --change-order shop-base/order-1 --note "Verified in staging"</span>
@@ -439,10 +439,9 @@
     <p>Worktrees, containers, <code>nono</code>, Coder workspaces, and Daytona sandboxes are meant to be destroyed freely. A <strong>ConfigHub Space</strong> outlives them — holding your structured settings, decision reasons, field locks, and connected stack metadata from laptop to fleet.</p>
 
     <ul class="tier-list">
-      <li><span class="tier-tag">Tier 0 · Zero Hub</span>Free MIT CLI &amp; hooks offline — local Space, holds, locks, <code>--in</code> sandboxes, PR notes, memory-only sharing.</li>
-      <li><span class="tier-tag">Tier 1 · Local Hub</span>Free solo loopback Hub (<code>cub server local up</code>, Apple Silicon Mac) — named previews &amp; local approvals.</li>
-      <li><span class="tier-tag">Tier 2 · Cloud Hub</span>Paid team plan (<code>cub auth login</code>) — shared HTTPS Spaces across machines, scoped Ed25519 keys, server guards.</li>
-      <li><span class="tier-tag">Tier 3 · Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
+      <li><span class="tier-tag">Zero Hub (MIT)</span>Free offline CLI &amp; hooks — local Space, holds, locks, <code>--in</code> sandboxes, <code>starter --save</code>/<code>apply</code>, PR notes, memory-only sharing. Want to try the full Hub API &amp; <code>ChangeOrder</code>s locally without SaaS? Evolve Zero Hub offline via optional <strong>Local Hub</strong> (<code>cub server local up</code>, Apple Silicon Mac).</li>
+      <li><span class="tier-tag">Cloud Hub (Teams)</span>Paid team plan (<code>cub auth login</code>) — shared HTTPS Spaces across machines &amp; sandboxes (survives <code>coder delete</code>), scoped Ed25519 agent keys, server-enforced HTTP <code>403</code> prod walls, 1-tap Web/Slack approvals.</li>
+      <li><span class="tier-tag">Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
     </ul>
 
     <p>The plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the free Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Keep Git, <code>CLAUDE.md</code>, Vault/Doppler/ESO, and your sandbox tool — ConfigHub adds the durable config layer underneath.</p>
@@ -515,7 +514,7 @@ cub agent why DB_MAX_CONNS</code></pre>
     <h2>Run agents inside <code>nono</code>, Coder, or Daytona without losing state.</h2>
     <p>Connect stacks once to your Space, then launch any agent or command with <code>--in</code>. Inherited production CLI tokens are stripped automatically, and live keys (<code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>) in your shell or <code>.env</code> are refused before boot unless you pass <code>--allow-live</code>.</p>
 
-    <pre><code>cub agent starter vercel --space shop-staging           # 17 built-in starters (defaults + locks + stack)
+    <pre><code>cub agent starter vercel --space shop-staging --save    # 17 built-in starters + confighub.starter.yaml for teammates (`cub agent starter apply`)
 cub agent connect vercel stripe
 cub agent claude --in nono
 cub agent claude --in coder:agent-2 --with cloudflare   # or --in daytona:dev-box</code></pre>
@@ -533,7 +532,9 @@ cub agent claude --in coder:agent-2 --with cloudflare   # or --in daytona:dev-bo
 
     <pre><code>cub agent changes --export-md diff.md
 cub agent share &lt;app&gt; --for &lt;teammate&gt; --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-cub agent join &lt;invite-url&gt; --as &lt;teammate&gt; -- npm run dev</code></pre>
+# Teammate joins in one paste (--no-setup keeps their global IDE hooks untouched):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup &amp;&amp; \
+  cub agent join &lt;invite-url&gt; --as &lt;teammate&gt; -- npm run dev</code></pre>
 
     <details class="quiet-drawer">
       <summary>Zero-install GitHub PR Action (<code>review@v0</code> YAML)</summary>
@@ -558,13 +559,14 @@ jobs:
   <!-- 06 -->
   <section class="step-sec" id="hub">
     <p class="sec-num">06 · Graduate to a Hub</p>
-    <h2>Promote the exact same Space to Local or Cloud Hub.</h2>
-    <p>One command promotes <code>.env</code>, structured <code>AppConfig/YAML</code> (into ConfigHub Units &amp; Kubernetes <code>ConfigMap</code>s), TOML, JSON/JSONC, and converts local locks into server-enforced guards. If no Hub is active yet, it offers a 1-choice bridge between free Local Hub and Cloud Hub — and once in a Hub, each environment is a <strong>variant</strong> whose production changes wait in a <strong>ChangeOrder</strong> for a human sign-off:</p>
+    <h2>Promote the exact same Space to Cloud Hub (or optional offline Local Hub).</h2>
+    <p>One command promotes <code>.env</code>, structured <code>AppConfig/YAML</code> (into ConfigHub Units &amp; Kubernetes <code>ConfigMap</code>s), TOML, JSON/JSONC, and converts local locks into server-enforced guards. If no Hub is active yet, it offers a 1-choice bridge to <strong>Cloud Hub</strong> (for teams &amp; multi-host sandboxes) or optional offline <strong>Local Hub</strong> (Apple Silicon Mac solo eval, no SaaS). Once in a Hub, each environment is a <strong>variant</strong> whose production changes wait in a <strong>ChangeOrder</strong> for a human sign-off:</p>
 
-    <pre><code>cub agent push                                          # interactive Local/Cloud Hub bridge
-cub agent push --cloud --space shop-staging \           # non-interactive CI/sandbox promotion
-  --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
-cub variant approve --change-order &lt;space&gt;/order-1 --note "Verified in staging"</code></pre>
+    <pre><code>cub agent push                                                                   # interactive Cloud Hub / Local Hub bridge
+cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
+cub variant approve --change-order &lt;space&gt;/order-1 --note "Verified in staging"
+# Teammate #2 joins the exact same live Space:
+cub auth login &amp;&amp; export CONFIGHUB_SPACE=shop-staging &amp;&amp; cub agent card</code></pre>
 
     <p class="more-links">Read more: <a href="with/multi-agent.html">Multi-agent coordination</a> (<a href="with/multi-agent.md">.md</a>) · <a href="with/app-access-deploy.html">App · Access · Deploy</a> (<a href="with/app-access-deploy.md">.md</a>) · <a href="agent-orchestration.html">Orchestration</a> (<a href="agent-orchestration.md">.md</a>) · <a href="../docs/approvals.html">Approvals</a></p>
   </section>
