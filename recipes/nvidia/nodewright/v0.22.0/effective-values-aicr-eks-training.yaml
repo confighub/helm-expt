@@ -1,0 +1,32 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "nvidia-nodewright-v0.22.0-aicr-eks-training"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training.yaml"
+      source: "inline-proof"
+      sha256: "a8e56395fcf9d820ae3a0a80b2e57833a4b38124c5a19a7ce37cd9475aa798b3"
+  mergedValuesCaptured: false
+  values:
+    controllerManager:
+      manager:
+        resources:
+          limits:
+            cpu: "1000m"
+            memory: "12Gi"
+          requests:
+            cpu: "1000m"
+            memory: "2000Mi"
+      tolerations:
+        -
+          operator: "Exists"
+    fullnameOverride: "skyhook-operator"
+    limitRange:
+      default:
+        cpu: "1"
+        memory: "1Gi"
+      defaultRequest:
+        cpu: "500m"
+        memory: "512Mi"

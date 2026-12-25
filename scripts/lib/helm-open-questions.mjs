@@ -41,7 +41,7 @@ const aicrPair = ["aicr-eks-training-v0-20-0", "aicr-eks-training-v1-0-0"];
 // component ("<repository>/<chart>") -> version -> rows of { bases, question }.
 export const HELM_OPEN_QUESTIONS = Object.freeze({
   "kai-scheduler/kai-scheduler": { "v0.14.1": kaiRows, "v0.16.9": kaiRows },
-  "dra-driver-nvidia/dra-driver-nvidia-gpu": { "0.4.1": draRows, "0.5.0": draRows },
+  "dra-driver-nvidia/dra-driver-nvidia-gpu": { "0.4.1": draRows, "0.5.0": draRows, "0.5.1": draRows },
   "kubeflow/kubeflow-trainer": { "2.2.0": [{ bases: ["default", ...aicrPair], question: trainerSecrets }] },
   "prometheus-community/kube-prometheus-stack": {
     "84.4.0": [
@@ -54,6 +54,18 @@ export const HELM_OPEN_QUESTIONS = Object.freeze({
 // The rows of one chart version, for the recipe's chart dossier.
 export function helmOpenQuestionRows(component, version) {
   return HELM_OPEN_QUESTIONS[component]?.[version] ?? [];
+}
+
+// The same rows for a proof that builds a chart version. A chart with recorded
+// questions must have a row for each version it builds, so a new version cannot
+// drop a question by leaving it out. A version whose questions were reviewed
+// and settled has an empty list.
+export function reviewedHelmOpenQuestionRows(component, version) {
+  const versions = HELM_OPEN_QUESTIONS[component];
+  if (versions && !versions[version]) {
+    throw new Error(`${component}@${version} has no row in scripts/lib/helm-open-questions.mjs, and other versions of the chart carry open questions: review them for this version`);
+  }
+  return helmOpenQuestionRows(component, version);
 }
 
 // The questions one base carries, in order. An unflagged base returns none.
@@ -78,6 +90,14 @@ export function testHelmOpenQuestions() {
     metadata: { labels: { component, sourceVersion, base } },
     spec: { source: { type } },
   });
+  let refusal = "";
+  try {
+    reviewedHelmOpenQuestionRows("dra-driver-nvidia/dra-driver-nvidia-gpu", "0.0.0");
+  } catch (error) {
+    refusal = error.message;
+  }
+  check(refusal.includes("review them for this version"), "a new version of a chart with open questions is refused until they are reviewed");
+  check(reviewedHelmOpenQuestionRows("nvidia/nodewright", "0.0.0").length === 0, "a chart with no open questions needs no row");
   check(helmOpenQuestionFor(record("kai-scheduler/kai-scheduler", "v0.16.9", "default")) === kaiConfig, "a flagged base returns its question");
   check(
     helmOpenQuestionFor(record("dra-driver-nvidia/dra-driver-nvidia-gpu", "0.5.0", "default")) === `${draDefault} ${draApiVersion}`,

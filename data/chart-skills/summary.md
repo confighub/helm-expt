@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-127 of 201 charts have at least one applicable skill. A chart
+127 of 203 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -105,6 +105,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | dex/dex@0.24.0 | 0 | none | — |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | 0 | none | — |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | 0 | none | — |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | 0 | none | — |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | 0 | none | — |
 | elastic/eck-operator@3.4.0 | 3 | hook-and-secret-lifecycle | webhooks; stateful-storage; live |
 | elastic/filebeat@8.5.1 | 0 | none | — |
@@ -190,6 +191,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | nvidia/k8s-nim-operator@3.1.2 | 0 | none | — |
 | nvidia/nodewright@v0.17.1 | 0 | none | — |
 | nvidia/nodewright@v0.19.0 | 0 | none | — |
+| nvidia/nodewright@v0.22.0 | 0 | none | — |
 | nvidia/nvidia-device-plugin@0.19.3 | 0 | none | — |
 | nvidia/nvsentinel@v1.20.0 | 0 | none | — |
 | nvidia/nvsentinel@v1.25.0 | 0 | none | — |

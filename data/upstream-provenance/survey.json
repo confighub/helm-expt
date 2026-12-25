@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-24T12:26:00.918Z",
+  "observedAt": "2026-12-24T22:11:39.033Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -745,6 +745,16 @@
       "repositoryURL": "oci://registry.k8s.io/dra-driver-nvidia/charts",
       "chart": "dra-driver-nvidia-gpu",
       "version": "0.5.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/source-lock.yaml",
+      "repositoryURL": "oci://registry.k8s.io/dra-driver-nvidia/charts",
+      "chart": "dra-driver-nvidia-gpu",
+      "version": "0.5.1",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",
@@ -1743,6 +1753,16 @@
       "repositoryURL": "oci://ghcr.io/nvidia/nodewright/charts",
       "chart": "nodewright",
       "version": "v0.19.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/nvidia/nodewright/v0.22.0/source-lock.yaml",
+      "repositoryURL": "oci://ghcr.io/nvidia/nodewright/charts",
+      "chart": "nodewright",
+      "version": "v0.22.0",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",

@@ -26,7 +26,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { repoRoot } from "./proof-common.mjs";
-import { helmOpenQuestionRows } from "./helm-open-questions.mjs";
+import { reviewedHelmOpenQuestionRows } from "./helm-open-questions.mjs";
 
 const deliveryLanes = ["regularHelm", "cubInstallerApply", "configHubKubectlApply", "configHubOciArgo"];
 const scriptPrefix = "aicr-nested-charts-coverage";
@@ -143,7 +143,7 @@ function kaiExpectations(version) {
     crds: kaiCRDs,
     dependencies: 0,
     hooks: row.hooks,
-    openQuestions: helmOpenQuestionRows("kai-scheduler/kai-scheduler", version),
+    openQuestions: reviewedHelmOpenQuestionRows("kai-scheduler/kai-scheduler", version),
     configDelivery: row.configDelivery,
     bases: [
       aicrBase({
@@ -264,6 +264,23 @@ const nodewrightVersions = {
     keepNote:
       "The two nodewright.nvidia.com CRDs carry helm.sh/resource-policy: keep, so helm uninstall leaves them and the custom resources they hold. A flattened copy has no such memory; deleting the delivered objects deletes those CRDs and every Nodewright object with them.",
   },
+  "v0.22.0": {
+    namespace: "nodewright",
+    objects: 20,
+    crds: [
+      "deploymentpolicies.nodewright.nvidia.com",
+      "deploymentpolicies.skyhook.nvidia.com",
+      "nodewrights.nodewright.nvidia.com",
+      "skyhooks.skyhook.nvidia.com",
+    ],
+    aicr: aicrBinding("v1.5.0", "002-nodewright-operator", "nodewright-operator"),
+    aicrWhat:
+      "the full name overridden to skyhook-operator, the manager given CPU and memory requests and limits and tolerating every taint, and the namespace LimitRange defaults set",
+    // Read from the v0.22.0 archive. Earlier versions keep the sentences they were reviewed with.
+    packagePolicy: true,
+    keepNote:
+      "The two nodewright.nvidia.com CRDs carry helm.sh/resource-policy: keep, so helm uninstall leaves them and the custom resources they hold. A flattened copy has no such memory; deleting the delivered objects deletes those CRDs and every Nodewright object with them.",
+  },
 };
 const nodewrightHooks = { "pre-upgrade": 4, "pre-delete": 2 };
 function nodewrightExpectations(version) {
@@ -301,6 +318,23 @@ const nodewright = {
   nextAction,
   versions: Object.fromEntries(Object.keys(nodewrightVersions).map((version) => [version, nodewrightExpectations(version)])),
   extraBases: (version, expected) => expected.bases,
+  // The manager reads the namespace it runs in from an environment variable,
+  // which set-namespace does not rewrite. The step selects by kind, so it holds
+  // for the base that renames the Deployment. Versions published before the
+  // namespace step keep the package they have and never read this.
+  packageTransformers: [
+    {
+      description: "The manager is told the install namespace.",
+      invocations: [
+        {
+          name: "set-yq",
+          args: ['(.spec.template.spec.containers[] | select(.name == "manager") | .env[] | select(.name == "NAMESPACE") | .value) = "{{ .Namespace }}"'],
+        },
+      ],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment'",
+    },
+  ],
   lifecycle: {
     root: "prerequisites/nodewright-lifecycle",
     extras: "config-catalog/package-extras/nvidia/nodewright",
@@ -313,7 +347,7 @@ const nodewright = {
     ownCRDs(nodewrightVersions[version].crds, "CRD included in this base and applied before the operator that reconciles it")(baseName),
   targetFactNote:
     "the CRDs must be established before the operator starts; the operator mints its own webhook certificate at run time, and until it has, the webhook configurations reject writes to its custom resources; the pre-upgrade and pre-delete hook objects are packaged lifecycle actions, not part of the base",
-  valueModel: [
+  valueModel: (version) => [
     {
       path: "webhook.enable",
       disposition: "left-at-default",
@@ -335,23 +369,39 @@ const nodewright = {
       reason:
         "Every base's values render a pre-upgrade Job that deletes the operator Deployment when its immutable selector would change, with a ServiceAccount, Role and RoleBinding, and two pre-delete Jobs: one deletes every custom resource of the operator's kinds and one removes the webhook configurations and the certificate Secret.",
       note: "packaged as recorded lifecycle actions, none automatic and none run",
-      evidence: "templates/selector-migration-job.yaml, templates/cleanup-skyhooks-job.yaml, templates/cleanup-webhook-job.yaml",
+      evidence: `templates/selector-migration-job.yaml, templates/${nodewrightVersions[version].packagePolicy ? "cleanup-nodewrights-job.yaml" : "cleanup-skyhooks-job.yaml"}, templates/cleanup-webhook-job.yaml`,
     },
+    ...(nodewrightVersions[version].packagePolicy
+      ? [
+          {
+            path: "packagePolicy.enabled",
+            disposition: "left-at-default",
+            reason:
+              "False by chart default and in every base, so the ValidatingAdmissionPolicy that allows or denies NodeWright package changes does not render. When it is true the chart refuses to render for a Kubernetes version below 1.30.",
+            note: "no base holds the policy or its binding; the chart creates no Roles for it",
+            evidence: "templates/package-policy.yaml, templates/_package-policy.tpl, values.yaml packagePolicy",
+          },
+        ]
+      : []),
   ],
   notes: (version, expected) => [
-    `With chart defaults nodewright@${version} renders ${expected.objects} objects as release nodewright-operator in namespace ${expected.namespace}, the release name and namespace the AICR entry that pins this version uses: ${expected.crds.length} CRDs from the chart's templates directory, the controller-manager Deployment, its ServiceAccount and RBAC, a metrics Service and a webhook Service, a MutatingWebhookConfiguration and a ValidatingWebhookConfiguration, a NetworkPolicy, a LimitRange and a PodDisruptionBudget. It renders no Secret.`,
+    `With chart defaults nodewright@${version} renders ${expected.objects} objects as release nodewright-operator in namespace ${expected.namespace}, the release name and namespace the AICR ${nodewrightVersions[version].aicr.retainedBundle ? "bundle" : "entry"} that pins this version uses: ${expected.crds.length} CRDs from the chart's templates directory, the controller-manager Deployment, its ServiceAccount and RBAC, a metrics Service and a webhook Service, a MutatingWebhookConfiguration and a ValidatingWebhookConfiguration, a NetworkPolicy, a LimitRange and a PodDisruptionBudget. It renders no Secret.`,
     "The same values also render six Helm hook objects that no base holds: four pre-upgrade (the selector-migration Job with its ServiceAccount, Role and RoleBinding) and two pre-delete Jobs. They are packaged under prerequisites/nodewright-lifecycle with a lifecycle-actions.yaml record. Nothing runs them automatically and none has been run on a cluster.",
     ...expected.bases.map(baseNote),
     "The webhook configurations carry no CA bundle. The operator mints a self-signed serving certificate at run time, stores it in a Secret named webhook-cert and writes the CA into both configurations. That Secret is not in any base.",
     expected.keepNote,
     "The PodDisruptionBudget carries no metadata.namespace, because the chart template leaves it to Helm. A flattened copy must be applied into the release namespace.",
-    "The chart contains no lookup, no .Capabilities branch, no generated credential and no subchart.",
+    nodewrightVersions[version].packagePolicy
+      ? "The chart contains no lookup, no generated credential and no subchart. Its one capability check reads the Kubernetes version, and only when packagePolicy.enabled is true, which no base sets. The chart also refuses to render into the default namespace."
+      : "The chart contains no lookup, no .Capabilities branch, no generated credential and no subchart.",
   ],
-  caveats: [
+  caveats: (version) => [
     "Installing the operator changes no node. A node is changed only when a Skyhook or Nodewright custom resource names packages for it, and none is part of this entry.",
     "The webhooks have failurePolicy Fail. Until the operator is running and has written its CA bundle, the API server rejects writes to the operator's custom resources.",
     "The pre-delete hook that deletes every custom resource of the operator's kinds exists so finalizers are released while the operator still runs. A flattened delete that skips it can leave custom resources stuck on their finalizers.",
-    "The hook Jobs use a public kubectl image by tag. It is not pinned by digest here.",
+    nodewrightVersions[version].packagePolicy
+      ? "The hook Jobs use a public kubectl image that the chart names by tag and digest."
+      : "The hook Jobs use a public kubectl image by tag. It is not pinned by digest here.",
     "The AICR entries install a second component, nodewright-customizations, that creates the custom resources. It is AICR's own chart and is not part of this entry.",
   ],
 };
@@ -370,6 +420,10 @@ const draVersions = {
     aicr: aicrBinding("v1.0.0", "014-nvidia-dra-driver-gpu", "nvidia-dra-driver-gpu"),
     gpuOperator: "v26.7.1",
   },
+  "0.5.1": {
+    aicr: aicrBinding("v1.5.0", "016-nvidia-dra-driver-gpu", "nvidia-dra-driver-gpu"),
+    gpuOperator: "v26.7.3",
+  },
 };
 function draExpectations(version) {
   const row = draVersions[version];
@@ -383,7 +437,7 @@ function draExpectations(version) {
       valuesSummary:
         "chart defaults with resources.gpus.enabled false; the chart's own defaults do not render, because the chart refuses resources.gpus.enabled true unless gpuResourcesEnabledOverride is also set",
     },
-    openQuestions: helmOpenQuestionRows("dra-driver-nvidia/dra-driver-nvidia-gpu", version),
+    openQuestions: reviewedHelmOpenQuestionRows("dra-driver-nvidia/dra-driver-nvidia-gpu", version),
     bases: [
       {
         name: "gpu-resources",
@@ -425,6 +479,47 @@ const draDriver = {
   nextAction: "publish and sign the package, then complete target-specific live qualification on a GPU target that serves resource.k8s.io/v1 before production",
   versions: Object.fromEntries(Object.keys(draVersions).map((version) => [version, draExpectations(version)])),
   extraBases: (version, expected) => expected.bases,
+  // Three places hold the install namespace where set-namespace does not
+  // reach: the name of the controller's ClusterRoleBinding, the namespace of
+  // the controller's leader election lease, and the kubelet plugin's
+  // ServiceAccount user name in the ResourceSlice admission policy. Each step
+  // selects by kind and rewrites only the namespace part, so it holds for the
+  // bases that rename the objects. Versions published before the namespace
+  // step keep the package they have and never read this.
+  packageTransformers: [
+    {
+      description: "The controller's ClusterRoleBinding is named after the install namespace.",
+      invocations: [
+        { name: "set-yq", args: ['.metadata.name |= sub("-clusterrole-binding-controller-.*$"; "-clusterrole-binding-controller-{{ .Namespace }}")'] },
+      ],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/ClusterRoleBinding'",
+    },
+    {
+      description: "The controller keeps its leader election lease in the install namespace.",
+      invocations: [
+        {
+          name: "set-yq",
+          args: ['(.spec.template.spec.containers[].env[] | select(.name == "LEADER_ELECTION_LEASE_LOCK_NAMESPACE") | .value) = "{{ .Namespace }}"'],
+        },
+      ],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment'",
+    },
+    {
+      description: "The ResourceSlice admission policy names the kubelet plugin's ServiceAccount in the install namespace.",
+      invocations: [
+        {
+          name: "set-yq",
+          args: [
+            '(.spec.matchConditions[] | select(.name == "isRestrictedUser") | .expression) |= sub("system:serviceaccount:[^:]+:"; "system:serviceaccount:{{ .Namespace }}:")',
+          ],
+        },
+      ],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'admissionregistration.k8s.io/v1/ValidatingAdmissionPolicy'",
+    },
+  ],
   describe:
     "The DRA Driver for NVIDIA GPUs lets workloads claim NVIDIA devices through Kubernetes Dynamic Resource Allocation. The chart installs a controller Deployment, a kubelet plugin DaemonSet, their RBAC, two CRDs, DeviceClass objects and a ValidatingAdmissionPolicy with its binding.",
   requiredCRDs: ownCRDs(draCRDs, "CRD included in this base and applied before the controller that reconciles it"),
@@ -496,7 +591,7 @@ const kubeflowTrainer = {
       crds: trainerCRDs,
       secrets: 2,
       dependencies: 2,
-      openQuestions: helmOpenQuestionRows("kubeflow/kubeflow-trainer", "2.2.0"),
+      openQuestions: reviewedHelmOpenQuestionRows("kubeflow/kubeflow-trainer", "2.2.0"),
       bases: [
         aicrBase({
           name: "aicr-eks-training-v0-20-0",
@@ -1089,7 +1184,7 @@ const kubePrometheusStack = {
         valuesSummary:
           "chart defaults with the Grafana admin password bound to a placeholder, as in the other Catalog versions of this chart; with no password set the chart generates a random one on every render",
       },
-      openQuestions: helmOpenQuestionRows("prometheus-community/kube-prometheus-stack", "84.4.0"),
+      openQuestions: reviewedHelmOpenQuestionRows("prometheus-community/kube-prometheus-stack", "84.4.0"),
       bases: [
         kpsAicr(
           "aicr-eks-training-v0-20-0",

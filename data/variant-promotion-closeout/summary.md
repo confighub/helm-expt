@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 201 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 206 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 182 |
+| `blocked-needs-confighub-proof` | 187 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 182 |
+| `todo` | 187 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,7 +74,7 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (182)
+## Blocked — needs the ConfigHub proof first (187)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
@@ -134,6 +134,9 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | run the ConfigHub proof lane first |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | run the ConfigHub proof lane first |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | default | run the ConfigHub proof lane first |
 | external-secrets/external-secrets@2.10.0 | default | run the ConfigHub proof lane first |
@@ -222,6 +225,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | nvidia/nodewright@v0.17.1 | default | run the ConfigHub proof lane first |
 | nvidia/nodewright@v0.19.0 | aicr-eks-training | run the ConfigHub proof lane first |
 | nvidia/nodewright@v0.19.0 | default | run the ConfigHub proof lane first |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | run the ConfigHub proof lane first |
+| nvidia/nodewright@v0.22.0 | default | run the ConfigHub proof lane first |
 | nvidia/nvidia-device-plugin@0.19.3 | default | run the ConfigHub proof lane first |
 | nvidia/nvidia-device-plugin@0.19.3 | eks-inference | run the ConfigHub proof lane first |
 | nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | run the ConfigHub proof lane first |

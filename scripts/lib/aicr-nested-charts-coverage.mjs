@@ -68,6 +68,12 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     ...hooks,
     ociManifestDigest: "sha256:ee6fc840dbe22d0db7e4e080ef411c4f3dbf54257ae6ff523f938335103c26bd",
   }),
+  // AICR v1.5.0 pins v0.22.0. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("nvidia", "nodewright", "v0.22.0", "oci://ghcr.io/nvidia/nodewright/charts/nodewright:v0.22.0", "188787dfb31d827651f8d3698650862e36c107ca55a18081914fa32eca4cd0a1", generic, {
+    candidate: "nodewright",
+    ...hooks,
+    ociManifestDigest: "sha256:85abd09cabdaeb83c7e3915d56e1c5ba287f3a7a5bf997ab62ba8ba80c727282",
+  }),
   // dra-driver-nvidia-gpu: AICR v0.20.0 pins 0.4.1 and AICR v1.0.0 pins 0.5.0.
   entry("dra-driver-nvidia", "dra-driver-nvidia-gpu", "0.4.1", "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu:0.4.1", "c1c316f6bdcfe5fed3ff649cff1b43be50d27d0cb1aaf9d29e7bdca1eaa331ce", generic, {
     candidate: "dra-driver-nvidia-gpu",
@@ -78,6 +84,12 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     candidate: "dra-driver-nvidia-gpu",
     targetFacts: true,
     ociManifestDigest: "sha256:47e43e3fbcaf525accef5b5ad14d87e80e19ef1549839495dcb0eabd06ff3bbe",
+  }),
+  // AICR v1.5.0 pins 0.5.1. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("dra-driver-nvidia", "dra-driver-nvidia-gpu", "0.5.1", "oci://registry.k8s.io/dra-driver-nvidia/charts/dra-driver-nvidia-gpu:0.5.1", "287520a2f8c8c1a33038d4d8638cfb83c56919a76f2bc701cd598a1c6f56fab2", generic, {
+    candidate: "dra-driver-nvidia-gpu",
+    targetFacts: true,
+    ociManifestDigest: "sha256:43a177ebd628565fff5c78a2e489e455161cbfd3e3ecdd3e80e50318c7d40ff1",
   }),
   // Both AICR entries pin the versions below.
   entry("kubeflow", "kubeflow-trainer", "2.2.0", "oci://ghcr.io/kubeflow/charts/kubeflow-trainer:2.2.0", "34191da2886a91d9effb0543087ef0ad19b870b094c336c2ca34f474cba0030e", generic, {

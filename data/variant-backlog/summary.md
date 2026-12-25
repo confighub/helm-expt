@@ -8,16 +8,16 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 201
-charts needing variant work: 129
+charts: 203
+charts needing variant work: 131
 charts already variant-complete: 72
-total variants to build: 158
+total variants to build: 160
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
 - `existing-secret`: 83 charts
-- `no-crds`: 47 charts
+- `no-crds`: 49 charts
 - `ha`: 24 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
@@ -75,6 +75,7 @@ total variants to build: 158
 | `dex/dex@0.24.0` | 1 | existing-secret |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1` | 3 | no-crds |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0` | 3 | no-crds |
+| `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1` | 3 | no-crds |
 | `elastic/eck-operator@3.4.0` | 3 | existing-secret |
 | `external-dns/external-dns@1.21.1` | 3 | existing-secret |
 | `external-secrets/external-secrets@2.10.0` | 2 | existing-secret |
@@ -128,6 +129,7 @@ total variants to build: 158
 | `nvidia/k8s-nim-operator@3.1.2` | 1 | no-crds |
 | `nvidia/nodewright@v0.17.1` | 2 | no-crds |
 | `nvidia/nodewright@v0.19.0` | 2 | no-crds |
+| `nvidia/nodewright@v0.22.0` | 2 | no-crds |
 | `nvidia/nvidia-device-plugin@0.19.3` | 3 | existing-secret, no-crds |
 | `oauth2-proxy/oauth2-proxy@10.7.0` | 1 | existing-secret |
 | `open-telemetry/opentelemetry-operator@0.114.0` | 2 | existing-secret |

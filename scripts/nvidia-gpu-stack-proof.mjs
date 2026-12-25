@@ -470,6 +470,10 @@ const scanPolicy = {
   ],
 };
 
+// A candidate whose reviewed sentences differ between chart versions gives a
+// function of the version in place of a list.
+const byVersion = (value) => (typeof value === "function" ? value(chart.version) : value);
+
 runProofCli({
   chart,
   variants,
@@ -510,7 +514,7 @@ runProofCli({
         disposition: "default-render-captured",
         reason: "the exact chart-default render of the locked archive is captured",
       },
-      ...selected.valueModel,
+      ...byVersion(selected.valueModel),
       ...variants
         .filter((item) => item.name !== "default")
         .map((item) => ({
@@ -569,7 +573,7 @@ runProofCli({
     ],
     // An entry in doubt names its open questions here, per base, so the question
     // travels with the recipe before any record of it exists.
-    extra: { caveats: selected.caveats, ...(expected.openQuestions?.length ? { openQuestions: expected.openQuestions } : {}) },
+    extra: { caveats: byVersion(selected.caveats), ...(expected.openQuestions?.length ? { openQuestions: expected.openQuestions } : {}) },
   },
   plan: {
     status: "packaged-with-controls",

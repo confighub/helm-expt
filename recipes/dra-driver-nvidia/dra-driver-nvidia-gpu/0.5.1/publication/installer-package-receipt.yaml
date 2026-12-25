@@ -1,0 +1,103 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "dra-driver-nvidia-dra-driver-nvidia-gpu-0.5.1"
+spec:
+  chart:
+    name: "dra-driver-nvidia-gpu"
+    repository: "dra-driver-nvidia"
+    version: "0.5.1"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 -o <tmp>/dra-driver-nvidia-gpu-0.5.1.tgz"
+    sha256: "f3512f336d11bba84ec577f5e31afc0f875100f1711c9c2151a797beebaa5122"
+  package:
+    name: "dra-driver-nvidia-dra-driver-nvidia-gpu"
+    path: "packages/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "3ef46ba3b0e3743e6aceee2007419294d3ff5b6c3cc2159093cd99a0304328cf"
+        bytes: 316
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "ab4e6a7a70fffeb9cc77464044d9ed162cfef1445e5270c8c645d8d877c28244"
+        bytes: 33397
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14"
+        bytes: 33542
+      -
+        path: "bases/gpu-resources/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/gpu-resources/upstream.yaml"
+        sha256: "b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3"
+        bytes: 37697
+      -
+        path: "collector/target-facts.sh"
+        sha256: "74bd0ae74e45a65a88cb45d3f97e255c429262d918185e6bc2362a750fe184b9"
+        bytes: 5083
+      -
+        path: "installer.yaml"
+        sha256: "c357f323824fd17fe49d6d2fee6fae95b13ca262667b5034d3951129d0c84c16"
+        bytes: 4174
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "8fa737eeec31235a746b45254f35fe53823b534a33dbece6b780e379fbdb3c72"
+        bytes: 10694
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "8543c8d622cc9ed08204ab670a0fad1f0c8e386d6b3619c0cb1e249664af031b"
+        bytes: 10684
+      -
+        path: "prerequisites/target-facts/gpu-resources-crds.yaml"
+        sha256: "1e0d07ba3255a3e10458f069f99e6b2ac7aa5b60f7679a15ce0a0d32bd1560a1"
+        bytes: 10690
+    version: "v0.5.1"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nvidia-dra-driver"
+      base: "default"
+      command: "cub installer setup --pull packages/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default --work-dir <tmp> --non-interactive --namespace nvidia-dra-driver"
+      cubInstallObjectCountIncludingSupport: 22
+      helmReleaseObjectCount: 21
+      semanticObjectMatches: "21/21"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nvidia-dra-driver"
+      base: "gpu-resources"
+      command: "cub installer setup --pull packages/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources --work-dir <tmp> --non-interactive --namespace nvidia-dra-driver"
+      cubInstallObjectCountIncludingSupport: 25
+      helmReleaseObjectCount: 24
+      semanticObjectMatches: "24/24"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "gpu-resources"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nvidia-dra-driver"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace nvidia-dra-driver"
+      cubInstallObjectCountIncludingSupport: 22
+      helmReleaseObjectCount: 21
+      semanticObjectMatches: "21/21"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

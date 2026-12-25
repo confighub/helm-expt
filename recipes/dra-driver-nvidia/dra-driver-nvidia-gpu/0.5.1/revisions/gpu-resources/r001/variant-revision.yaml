@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "gpu-resources-r001"
+spec:
+  variant: "../../../variants/gpu-resources/variant.yaml"
+  revision: "r001"
+  digest: "1b7ce322b9b7c6d5097283e53129a1c8dc343ad50826d7711467824e2a9cb0e9"
+  digestInputs:
+    recipeSHA256: "c2ba7976e34d99c1ad613c79f327b89fc4e3afce6fe25502bbffc2d9b7811a85"
+    variantSHA256: "a1bd274c0768a89d4f6dce8188c2509c884ee3029e9f0e6385b2287a9ae85510"
+    effectiveValuesSHA256: "57ff9396417b17e8c4eda4e29cb56989515f633efa617bc813f84fc91e1ee066"
+    rendererSHA256: "ef9c36e43b56cb98411c1f8d6c280791f61948a3b385f86ad1e9e904e7a6694c"
+    renderedObjectSetSHA256: "b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 24

@@ -18,29 +18,29 @@ proposes; it does not mutate `base-outcomes`. Nearest views:
 ## Headline
 
 ```text
-lane cells:                 2280
-recorded disposition:       1354  (59.4%)
+lane cells:                 2310
+recorded disposition:       1359  (58.8%)
 + derived blocked:          11
 + derived n/a (K covered):  86
-= verified disposition:     1451  (63.6%)
-genuine todo (named next):  182
-un-dispositioned gap:       647
+= verified disposition:     1456  (63.0%)
+genuine todo (named next):  187
+un-dispositioned gap:       667
 ```
 
-**Distance to 99%:** 829 cells are not yet a
-non-todo verified disposition (36.4% of cells).
+**Distance to 99%:** 854 cells are not yet a
+non-todo verified disposition (37.0% of cells).
 Every one carries a named next action below — none is a silent gap.
 
 ## By lane
 
 | Lane | Cells | Verified disposition | Genuine todo | Un-dispositioned |
 | --- | ---: | ---: | ---: | ---: |
-| R render_parity | 380 | 380 | 0 | 0 |
-| C in_confighub | 380 | 198 | 182 | 0 |
-| L local_live | 380 | 199 | 0 | 181 |
-| G gitops_oci_live | 380 | 199 | 0 | 181 |
-| P live_helm_vs_confighub_parity | 380 | 199 | 0 | 181 |
-| K two_cluster_kind_parity | 380 | 276 | 0 | 104 |
+| R render_parity | 385 | 385 | 0 | 0 |
+| C in_confighub | 385 | 198 | 187 | 0 |
+| L local_live | 385 | 199 | 0 | 186 |
+| G gitops_oci_live | 385 | 199 | 0 | 186 |
+| P live_helm_vs_confighub_parity | 385 | 199 | 0 | 186 |
+| K two_cluster_kind_parity | 385 | 276 | 0 | 109 |
 
 ## The work to 99%, by next action
 
@@ -102,6 +102,9 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 gpu-resources (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 gpu-resources (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for eks/aws-efa-k8s-device-plugin@v0.5.29 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for eks/aws-efa-k8s-device-plugin@v0.5.29 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for external-secrets/external-secrets@2.10.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
@@ -190,6 +193,8 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.17.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.19.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.19.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.22.0 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nodewright@v0.22.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvidia-device-plugin@0.19.3 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvidia-device-plugin@0.19.3 eks-inference (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for nvidia/nvidia-device-plugin@0.19.3 nfd-enabled (loop's bitnami/prometheus-community/elastic candidate pipeline) |

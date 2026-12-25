@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "dra-driver-nvidia-gpu-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.34.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "41739b1ac47f44e286addd7f4fe806df66b545ed03974aee1c5ac3f095e65e4e"
+    dependencyLockSHA256: "00fe8bab24423e7d990f931db707a526a20cb5b3ac3f65dab46358e814a968e2"
+    effectiveValuesSHA256: "ac1227e19855175e39cb7326f309710cb2197e58d835c74a670d8803e0334b3d"
+  outputs:
+    renderedObjectSetSHA256: "575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14"
+    renderedObjectInventorySHA256: "4cbffc691433e4e55cbf70df08feb166f2fcbe95607327a6d4818577f9831ead"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 21
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

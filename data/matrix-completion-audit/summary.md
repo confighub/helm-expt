@@ -18,29 +18,29 @@ columns). It changes no status and runs nothing.
 
 ## Completion classes
 
-1602 non-green cells:
+1629 non-green cells:
 
 | Class | Cells | Meaning |
 | --- | ---: | --- |
-| `needs-target-or-prereq-fix` | 1370 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
+| `needs-target-or-prereq-fix` | 1397 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
 | `already-decided` | 124 | A watch row with a recorded product decision: evidence plus a named residue. Usable today with the caveat. |
 | `needs-run` | 63 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
 | `needs-modeling` | 45 | The catalog/model has to change before this can pass. |
 
 | Lane | Cells |
 | --- | ---: |
-| `promotion` | 661 |
-| `G` | 241 |
-| `P` | 241 |
-| `L` | 232 |
-| `K` | 164 |
+| `promotion` | 668 |
+| `G` | 246 |
+| `P` | 246 |
+| `L` | 237 |
+| `K` | 169 |
 | `lifecycle` | 63 |
 
 | State | Cells |
 | --- | ---: |
-| `missing` | 647 |
-| `blocked` | 290 |
-| `not-applicable-source` | 201 |
+| `missing` | 667 |
+| `blocked` | 295 |
+| `not-applicable-source` | 203 |
 | `proven` | 179 |
 | `watch` | 124 |
 | `not-applicable-candidate` | 67 |
@@ -118,7 +118,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | strimzi/strimzi-kafka-operator@1.0.0 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | traefik/traefik@41.4.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 
-## needs-target-or-prereq-fix (1370)
+## needs-target-or-prereq-fix (1397)
 
 Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change.
 
@@ -514,6 +514,22 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -1170,6 +1186,17 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | nvidia/nodewright@v0.19.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | nvidia/nodewright@v0.19.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | nvidia/nodewright@v0.19.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| nvidia/nodewright@v0.22.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| nvidia/nodewright@v0.22.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| nvidia/nodewright@v0.22.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | nvidia/nvidia-device-plugin@0.19.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | nvidia/nvidia-device-plugin@0.19.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | nvidia/nvidia-device-plugin@0.19.3 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |

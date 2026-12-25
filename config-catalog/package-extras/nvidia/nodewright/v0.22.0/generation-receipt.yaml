@@ -1,0 +1,73 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "PackagedLifecycleGenerationReceipt"
+metadata:
+  name: "nvidia-nodewright-v0-22-0"
+spec:
+  chart: "nvidia/nodewright"
+  version: "v0.22.0"
+  sourceLock: "recipes/nvidia/nodewright/v0.22.0/source-lock.yaml"
+  chartArtifactURL: "oci://ghcr.io/nvidia/nodewright/charts/nodewright:v0.22.0"
+  chartPackageSha256: "188787dfb31d827651f8d3698650862e36c107ca55a18081914fa32eca4cd0a1"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+  evidenceState: "rendered-not-run"
+  bases:
+    -
+      name: "default"
+      valuesSHA256: null
+      totalChartObjects: 26
+      ordinaryObjects: 20
+      hookObjects: 6
+      hookJobs: 3
+      jobImages:
+        - "docker.io/alpine/kubectl:1.36.2@sha256:01d138ce994b684abc62d9cfdff44de42a4c8996dcc12626dd0193afc3fb5a95"
+      jobImagesPinnedByDigest: false
+      files:
+        -
+          phase: "pre-upgrade"
+          path: "default/pre-upgrade.yaml"
+          sha256: "2605394ca352d10012925323b18ea6565d06d507f099c0cc62a44d42df737ef6"
+          objects:
+            - "batch/v1|Job|nodewright|nodewright-selector-migration"
+            - "rbac.authorization.k8s.io/v1|RoleBinding|nodewright|nodewright-selector-migration"
+            - "rbac.authorization.k8s.io/v1|Role|nodewright|nodewright-selector-migration"
+            - "v1|ServiceAccount|nodewright|nodewright-selector-migration"
+        -
+          phase: "pre-delete"
+          path: "default/pre-delete.yaml"
+          sha256: "13d194e5c4e48cb0f484da6979943c19b8ae2778ad3bab256a0344202ba5ea85"
+          objects:
+            - "batch/v1|Job|nodewright|nodewright-skyhook-cleanup"
+            - "batch/v1|Job|nodewright|nodewright-webhook-cleanup"
+    -
+      name: "aicr-eks-training"
+      valuesSHA256: "a8e56395fcf9d820ae3a0a80b2e57833a4b38124c5a19a7ce37cd9475aa798b3"
+      totalChartObjects: 26
+      ordinaryObjects: 20
+      hookObjects: 6
+      hookJobs: 3
+      jobImages:
+        - "docker.io/alpine/kubectl:1.36.2@sha256:01d138ce994b684abc62d9cfdff44de42a4c8996dcc12626dd0193afc3fb5a95"
+      jobImagesPinnedByDigest: false
+      files:
+        -
+          phase: "pre-upgrade"
+          path: "aicr-eks-training/pre-upgrade.yaml"
+          sha256: "a916a79c4af8fe17a490a5ebd196dd51293a80bbe6abf6080f15fc92c411ed33"
+          objects:
+            - "batch/v1|Job|nodewright|skyhook-operator-selector-migration"
+            - "rbac.authorization.k8s.io/v1|RoleBinding|nodewright|skyhook-operator-selector-migration"
+            - "rbac.authorization.k8s.io/v1|Role|nodewright|skyhook-operator-selector-migration"
+            - "v1|ServiceAccount|nodewright|skyhook-operator-selector-migration"
+        -
+          phase: "pre-delete"
+          path: "aicr-eks-training/pre-delete.yaml"
+          sha256: "adf1ef508f39a000655cf53b50be54519ccfcac13cb20498ad86e095c5fae06d"
+          objects:
+            - "batch/v1|Job|nodewright|skyhook-operator-skyhook-cleanup"
+            - "batch/v1|Job|nodewright|skyhook-operator-webhook-cleanup"
