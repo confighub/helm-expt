@@ -67,7 +67,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>/confighub:staging</code>
+    <code>/cub:staging</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -86,15 +86,15 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder, in Claude Code</p>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /cub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/cub:staging in the app&#x27;s folder, in Claude Code</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>You type it yourself.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Connect your app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder, in Claude Code", "agent": "You type it yourself."}, {"label": "Run it in your sandbox", "lines": ["cub env preview --staging --daytona SANDBOX", "confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD"], "cmd": "cub env preview --staging --daytona SANDBOX\nconfighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD", "note": "", "agent": "\"Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.\""}, {"label": "Try a change", "lines": ["cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\""], "cmd": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\"", "note": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\", then run it again", "agent": "\"Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.\""}, {"label": "Approve or refuse", "lines": ["cub variant approve --change-order APP", "cub variant approve --change-order APP --reject --note \"Why\""], "cmd": "cub variant approve --change-order APP\ncub variant approve --change-order APP --reject --note \"Why\"", "note": "cub variant approve --change-order APP or cub variant approve --change-order APP --reject --note \"Why\"", "agent": "You decide yourself."}, {"label": "Reach from cloud sandboxes (shared hub)", "lines": ["cub context create shared --server https://hub.confighub.com && cub --context shared auth login", "cub local copy"], "cmd": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login\ncub local copy", "note": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login (or your self-hosted hub URL), then copy the app up with cub…", "agent": "\"Copy this app to my shared hub context so cloud Daytona sandboxes can reach staging without my laptop.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect your app", "lines": ["/cub:staging"], "cmd": "/cub:staging", "note": "/cub:staging in the app's folder, in Claude Code", "agent": "You type it yourself."}, {"label": "Run it in your sandbox", "lines": ["cub agent preview --staging --daytona SANDBOX", "confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD"], "cmd": "cub agent preview --staging --daytona SANDBOX\nconfighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD", "note": "", "agent": "\"Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.\""}, {"label": "Try a change", "lines": ["cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\""], "cmd": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\"", "note": "cub repo set APP KEY=VALUE --variant staging --change-desc \"Why\", then run it again", "agent": "\"Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.\""}, {"label": "Approve or refuse", "lines": ["cub variant approve --change-order APP", "cub variant approve --change-order APP --reject --note \"Why\""], "cmd": "cub variant approve --change-order APP\ncub variant approve --change-order APP --reject --note \"Why\"", "note": "cub variant approve --change-order APP or cub variant approve --change-order APP --reject --note \"Why\"", "agent": "You decide yourself."}, {"label": "Reach from cloud sandboxes (shared hub)", "lines": ["cub context create shared --server https://hub.confighub.com && cub --context shared auth login", "cub local copy"], "cmd": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login\ncub local copy", "note": "cub context create shared --server https://hub.confighub.com && cub --context shared auth login (or your self-hosted hub URL), then copy the app up with cub…", "agent": "\"Copy this app to my shared hub context so cloud Daytona sandboxes can reach staging without my laptop.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -122,8 +122,8 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect your app</td><td><code>/confighub:staging</code> in the app's folder, in Claude Code</td><td>You type it yourself.</td></tr>
-<tr><td>Run it in your sandbox</td><td><code>cub env preview --staging --daytona SANDBOX</code> or <code>confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD</code></td><td>&quot;Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.&quot;</td></tr>
+<tr><td>Connect your app</td><td><code>/cub:staging</code> in the app's folder, in Claude Code</td><td>You type it yourself.</td></tr>
+<tr><td>Run it in your sandbox</td><td><code>cub agent preview --staging --daytona SANDBOX</code> or <code>confighub mini exec --app APP --mode test --conn stripe=test:env://STRIPE_TEST_KEY --capture -- daytona exec -- CMD</code></td><td>&quot;Run this app in my Daytona sandbox dev-box in test mode, block live keys, and save tuned settings.&quot;</td></tr>
 <tr><td>Try a change</td><td><code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;Why&quot;</code>, then run it again</td><td>&quot;Try a batch limit of 240 in staging because the queue spiked, run it in the sandbox again, and propose it for production.&quot;</td></tr>
 <tr><td>Approve or refuse</td><td><code>cub variant approve --change-order APP</code> or <code>cub variant approve --change-order APP --reject --note &quot;Why&quot;</code></td><td>You decide yourself.</td></tr>
 <tr><td>Reach from cloud sandboxes (shared hub)</td><td><code>cub context create shared --server https://hub.confighub.com &amp;&amp; cub --context shared auth login</code> (or your self-hosted hub URL), then copy the app up with <code>cub local copy</code></td><td>&quot;Copy this app to my <code>shared</code> hub context so cloud Daytona sandboxes can reach staging without my laptop.&quot;</td></tr>
@@ -132,18 +132,18 @@
 </details>
 <p>The first step downloads the local hub if it is not there. The sandbox gets staging's settings as environment variables, never a credential and no ConfigHub key.</p>
 <p>Without ConfigHub: your agent edits the <code>.env</code> in the sandbox or passes <code>-e</code> to <code>daytona create</code>, production's values included, and the reasons go when the sandbox goes.</p>
-<p><code>cub</code> is ConfigHub's command-line tool. <code>/confighub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
+<p><code>cub</code> is ConfigHub's command-line tool. <code>/cub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: what the run in the sandbox does and leaves alone, the batch-job rehearsal of an agent that proposes from inside a sandbox, the move to a shared hub for review, what an agent leaves to the owner, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="your-own-app">Your own app</h3>
 <ul class="tight">
-<li><code>cub env preview --staging --daytona SANDBOX</code> asks Daytona to describe the sandbox, which must be the one named and started. It runs your app's own command, from <code>package.json</code> or the <code>Procfile</code>'s <code>web:</code> line, or the one you give after <code>--</code>, in the sandbox's copy of the app with staging's settings as environment variables. The copy is the folder of the same name in the sandbox's home; name another with <code>--sandbox-dir DIR</code>. The app listens on staging's <code>PORT</code>, or 3000, or the one you give with <code>--port</code>.</li>
-<li>Credentials and secret references in staging never reach the sandbox, and nothing is written to the hub. <code>daytona preview-url SANDBOX --port PORT</code> opens the app. <code>cub env preview --staging --daytona SANDBOX --stop</code> stops it and leaves the sandbox as it is.</li>
+<li><code>cub agent preview --staging --daytona SANDBOX</code> asks Daytona to describe the sandbox, which must be the one named and started. It runs your app's own command, from <code>package.json</code> or the <code>Procfile</code>'s <code>web:</code> line, or the one you give after <code>--</code>, in the sandbox's copy of the app with staging's settings as environment variables. The copy is the folder of the same name in the sandbox's home; name another with <code>--sandbox-dir DIR</code>. The app listens on staging's <code>PORT</code>, or 3000, or the one you give with <code>--port</code>.</li>
+<li>Credentials and secret references in staging never reach the sandbox, and nothing is written to the hub. <code>daytona preview-url SANDBOX --port PORT</code> opens the app. <code>cub agent preview --staging --daytona SANDBOX --stop</code> stops it and leaves the sandbox as it is.</li>
 <li>Only staging runs in a sandbox. Your agent proposes production changes from your machine, where they wait for you, so the sandbox can be deleted at any time.</li>
 </ul>
 <h3 id="the-batch-job-rehearsal">The batch-job rehearsal</h3>
@@ -194,7 +194,7 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx
 <p>For cleanup, remove only the app named by <code>TEAM_APP</code> from the shared hub, then its workflow, with <code>cub --context shared component delete --recursive --detach &quot;$TEAM_APP&quot;</code> and <code>cub --context shared changeworkflow delete --space workflows &quot;$TEAM_APP-live-approval&quot;</code>. Stop the local rehearsal hub with <code>cub local stop --name batch-sandbox</code>. For the v0 Daytona CLI, the owner runs <code>daytona delete YOUR_TEST_SANDBOX</code> and checks <code>daytona list</code>. With another CLI version, check its delete command first.</p>
 <h2 id="agent">Agent</h2>
 <p>For an unattached local app, use the app plugin you already have. In Claude Code run <code>&quot;$CONFIGHUB_PLUGIN_PROGRAM&quot; mini get</code> and use the local launcher it prints. Plain <code>cub</code> on the shell path may have no <code>mini</code> command. Its hosted context can be expired and the local setup will still work. For an attached app, use its existing connection.</p>
-<p>If the person wants their app running in a sandbox, ask which sandbox if none is named, then run <code>cub env preview --staging --daytona SANDBOX</code> in the app's folder, after <code>/confighub:staging</code> has connected it. If the sandbox has no copy of the app, say so and let the person put it there. Read what it serves through <code>daytona preview-url SANDBOX --port PORT</code>. Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc WHY</code> and run it again; propose production changes with <code>--variant live</code> and give the person the approve line. The 120-to-240 exercise below is a separate job.</p>
+<p>If the person wants their app running in a sandbox, ask which sandbox if none is named, then run <code>cub agent preview --staging --daytona SANDBOX</code> in the app's folder, after <code>/cub:staging</code> has connected it. If the sandbox has no copy of the app, say so and let the person put it there. Read what it serves through <code>daytona preview-url SANDBOX --port PORT</code>. Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc WHY</code> and run it again; propose production changes with <code>--variant live</code> and give the person the approve line. The 120-to-240 exercise below is a separate job.</p>
 <p>Ask: “Try a batch size of 240 because the queue spiked. Leave production at 120 and bring me back a proposal I can review.” Use only the supplied proposer context. Report what changed in staging, what live still holds, the reason, and where the owner can review it.</p>
 <ul class="tight">
 <li><strong>Deploy:</strong> run step 2's <code>cub repo adopt batch</code>. The starter approval, the proposer key and the baseline export are the owner's, so end with step 2's last three commands for them to run.</li>
@@ -275,7 +275,7 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
   <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
-  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
+  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub agent push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="starter-argocd-ai.html">← Starter · argocd ai</a>
@@ -328,7 +328,7 @@ cub --context shared unit data app --space &quot;$TEAM_APP-live&quot; | grep -Fx
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

@@ -40,8 +40,8 @@
 <p>Use this skill when working in a Kubernetes GitOps repository deployed by Flux.</p>
 <h2 id="1-check-both-sides-before-changing-anything">1. Check both sides before changing anything</h2>
 <ul class="tight">
-<li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/confighub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Kustomization</code>, <code>HelmRelease</code>, <code>GitRepository</code>/<code>OCIRepository</code>, and <code>flux-system</code> path.</li>
-<li><strong>Change history:</strong> Run <code>/confighub:why KEY</code> or <code>cub agent changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
+<li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/cub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Kustomization</code>, <code>HelmRelease</code>, <code>GitRepository</code>/<code>OCIRepository</code>, and <code>flux-system</code> path.</li>
+<li><strong>Change history:</strong> Run <code>/cub:why KEY</code> or <code>cub agent changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
 <li><strong>Cluster state (if connected):</strong> Use the Flux MCP server (<code>flux-operator-mcp</code>) or <code>flux get kustomizations,helmreleases -A</code> to inspect live reconciliation and errors. Never guess cluster health from Git alone.</li>
 </ul>
 <h2 id="2-choose-the-right-path-for-this-repo">2. Choose the right path for this repo</h2>

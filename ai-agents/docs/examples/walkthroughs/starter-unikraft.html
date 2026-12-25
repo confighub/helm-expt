@@ -67,7 +67,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>/confighub:staging --unikraft SERVICE</code>
+    <code>/cub:staging --unikraft SERVICE</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -85,15 +85,15 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging --unikraft SERVICE</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging --unikraft SERVICE in the app&#x27;s folder, in Claude Code</p>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /cub:staging --unikraft SERVICE</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/cub:staging --unikraft SERVICE in the app&#x27;s folder, in Claude Code</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>You type it yourself: naming the service is your step.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Connect your service", "lines": ["/confighub:staging --unikraft SERVICE"], "cmd": "/confighub:staging --unikraft SERVICE", "note": "/confighub:staging --unikraft SERVICE in the app's folder, in Claude Code", "agent": "You type it yourself: naming the service is your step."}, {"label": "Change a setting", "lines": ["cub repo set APP KEY=VALUE --variant live --change-desc \"Why\""], "cmd": "cub repo set APP KEY=VALUE --variant live --change-desc \"Why\"", "note": "", "agent": "\"Turn on the incident banner in production. I'll approve it.\""}, {"label": "Approve it", "lines": ["cub variant approve --change-order APP"], "cmd": "cub variant approve --change-order APP", "note": "cub variant approve --change-order APP; the first time, it also asks once whether production goes to the service", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback APP --reason \"Why\"", "cub variant approve --change-order APP"], "cmd": "cub repo rollback APP --reason \"Why\"\ncub variant approve --change-order APP", "note": "", "agent": "\"Propose turning the banner off again. I'll approve it.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect your service", "lines": ["/cub:staging --unikraft SERVICE"], "cmd": "/cub:staging --unikraft SERVICE", "note": "/cub:staging --unikraft SERVICE in the app's folder, in Claude Code", "agent": "You type it yourself: naming the service is your step."}, {"label": "Change a setting", "lines": ["cub repo set APP KEY=VALUE --variant live --change-desc \"Why\""], "cmd": "cub repo set APP KEY=VALUE --variant live --change-desc \"Why\"", "note": "", "agent": "\"Turn on the incident banner in production. I'll approve it.\""}, {"label": "Approve it", "lines": ["cub variant approve --change-order APP"], "cmd": "cub variant approve --change-order APP", "note": "cub variant approve --change-order APP; the first time, it also asks once whether production goes to the service", "agent": "You approve it yourself."}, {"label": "Undo", "lines": ["cub repo rollback APP --reason \"Why\"", "cub variant approve --change-order APP"], "cmd": "cub repo rollback APP --reason \"Why\"\ncub variant approve --change-order APP", "note": "", "agent": "\"Propose turning the banner off again. I'll approve it.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -121,7 +121,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect your service</td><td><code>/confighub:staging --unikraft SERVICE</code> in the app's folder, in Claude Code</td><td>You type it yourself: naming the service is your step.</td></tr>
+<tr><td>Connect your service</td><td><code>/cub:staging --unikraft SERVICE</code> in the app's folder, in Claude Code</td><td>You type it yourself: naming the service is your step.</td></tr>
 <tr><td>Change a setting</td><td><code>cub repo set APP KEY=VALUE --variant live --change-desc &quot;Why&quot;</code></td><td>&quot;Turn on the incident banner in production. I'll approve it.&quot;</td></tr>
 <tr><td>Approve it</td><td><code>cub variant approve --change-order APP</code>; the first time, it also asks once whether production goes to the service</td><td>You approve it yourself.</td></tr>
 <tr><td>Undo</td><td><code>cub repo rollback APP --reason &quot;Why&quot;</code>, then <code>cub variant approve --change-order APP</code></td><td>&quot;Propose turning the banner off again. I'll approve it.&quot;</td></tr>
@@ -130,17 +130,17 @@
 </details>
 <p>The first step downloads the local hub if it is not there, and reads only. Credentials stay in the instance and never enter the hub; each approval hands them to the new instance as they are.</p>
 <p>Without ConfigHub: your agent starts a new instance with <code>unikraft instances run -e ...</code> itself, production included, and the next session has no record of why.</p>
-<p><code>cub</code> is ConfigHub's command-line tool. <code>/confighub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
+<p><code>cub</code> is ConfigHub's command-line tool. <code>/cub:staging</code> downloads it with the hub, and the commands it prints give the full path to <code>cub</code>, so you can paste them as they are.</p>
 <h2 id="deeper-dive">Deeper dive</h2>
 <p>The rest of this page is the full version: what the first step reads and leaves on Unikraft, the banner demo with its own image and a scoped delivery reader, the move to a shared hub, what an agent leaves to you, and how this was tested.</p>
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="your-own-service">Your own service</h3>
 <ul class="tight">
-<li><code>/confighub:staging --unikraft SERVICE</code> asks the <code>unikraft</code> command for the service, which must be listed under that name with one or more running (or standby, when there are several) instances that agree on their settings. Name it as <code>METRO/SERVICE</code> when two metros have a service of that name. Production starts from the environment the instances run with. If they run with no environment of their own, production starts from the <code>Kraftfile</code>'s <code>env:</code>, which <code>unikraft build</code> puts in the image. Staging starts with the same settings. The step writes nothing to Unikraft and no settings file. A folder with a <code>Kraftfile</code> and no service named is told the command to type.</li>
+<li><code>/cub:staging --unikraft SERVICE</code> asks the <code>unikraft</code> command for the service, which must be listed under that name with one or more running (or standby, when there are several) instances that agree on their settings. Name it as <code>METRO/SERVICE</code> when two metros have a service of that name. Production starts from the environment the instances run with. If they run with no environment of their own, production starts from the <code>Kraftfile</code>'s <code>env:</code>, which <code>unikraft build</code> puts in the image. Staging starts with the same settings. The step writes nothing to Unikraft and no settings file. A folder with a <code>Kraftfile</code> and no service named is told the command to type.</li>
 <li>Each approval starts new instances matching the service's instance count (using <code>--replicas N-1</code> when there are several), of the same digest-pinned image the running instances use, with the approved settings and the rest of what the old instances ran with, and rolls the service over to them. A service whose instances disagree on their image or on non-managed settings is refused before anything starts. When every instance already holds what was approved, nothing starts. <code>cub repo deliver APP --compare</code> names any setting that differs (and which instance, when there are several), without its value.</li>
 <li>Unikraft keeps an instance's settings with the instance, credentials included. Approving hands each credential the old instances run with to the new ones as it is. It goes from what Unikraft reports to the <code>unikraft</code> command's own environment, so it never appears in a command line, in what is printed, or in the hub. Every new instance is checked to hold it. A credential whose name the <code>unikraft</code> command reads for itself, such as <code>HTTPS_PROXY</code>, cannot be handed over that way: approving stops before starting anything and says to rename it.</li>
 <li>Staging changes stay in the hub. To see them running, ask your agent to run the app with staging's settings.</li>
@@ -171,7 +171,7 @@ cub repo receipts banner --setup</code></pre></div></li>
   --space &quot;$LIVE&quot; --order &quot;$ORDER&quot; --revision &quot;$REV&quot; apply
 curl -fsS &quot;$(jq -r .endpoint app/.confighub-unikraft.json)&quot;</code></pre></div>
 <h2 id="agent">Agent</h2>
-<p>For the person's own service, the person types <code>/confighub:staging --unikraft SERVICE</code> and approves; do neither for them. Propose production changes with <code>cub repo set APP KEY=VALUE --variant live --change-desc WHY</code> and give the person the approve line. Credentials in the instance carry over to each new instance by themselves; never read, copy or set them. If approving stops on a credential whose name the <code>unikraft</code> command reads for itself, such as <code>HTTPS_PROXY</code>, tell the person which setting to rename.</p>
+<p>For the person's own service, the person types <code>/cub:staging --unikraft SERVICE</code> and approves; do neither for them. Propose production changes with <code>cub repo set APP KEY=VALUE --variant live --change-desc WHY</code> and give the person the approve line. Credentials in the instance carry over to each new instance by themselves; never read, copy or set them. If approving stops on a credential whose name the <code>unikraft</code> command reads for itself, such as <code>HTTPS_PROXY</code>, tell the person which setting to rename.</p>
 <p>For the banner demo, keep the provider sign-in with the person or delivery service. Give the owner the order and wait for their approval. Before and after delivery, read the endpoint and report the banner, revision and pinned image.</p>
 <h2 id="testing">Testing</h2>
 <p>The own-service path was run on a real local hub with a stand-in for the <code>unikraft</code> command and no Unikraft account. The stand-in answers in the forms the delivery program was run against on a real service. The run covered a service that Unikraft does not confirm, the first step reading only, credentials left out of the hub and the output, a change that waits and is not sent, the first yes refused in a Claude Code session, approval starting one new instance of the same image, a second delivery that starts nothing, a setting changed on Unikraft by hand, a credential in the instance carried to each new instance unseen, a service with three instances (two running, one on standby) rolling over to three new instances with its credential carried unseen and drift naming the differing instance, and an instance with no environment of its own starting from the <code>Kraftfile</code>.</p>
@@ -221,7 +221,7 @@ curl -fsS &quot;$(jq -r .endpoint app/.confighub-unikraft.json)&quot;</code></pr
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
   <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
-  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
+  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub agent push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="starter-temporal-worker.html">← Starter · temporal worker</a>
@@ -274,7 +274,7 @@ curl -fsS &quot;$(jq -r .endpoint app/.confighub-unikraft.json)&quot;</code></pr
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

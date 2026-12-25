@@ -42,7 +42,7 @@
 <h2 id="connect-and-approve-with-two-commands">Connect and approve with two commands</h2>
 <p>You need Claude Code or Codex CLI with the <a href="plugin-readme.html#install">ConfigHub plugin</a>, <code>heroku login</code>, and a folder with a Heroku Git remote (<code>heroku git:remote -a APP</code>).</p>
 <ol class="tight">
-<li><p><strong>Connect:</strong> Run <code>/confighub:staging</code> in Claude Code (or <code>/confighub:staging --heroku APP</code> if there is no Git remote).</p>
+<li><p><strong>Connect:</strong> Run <code>/cub:staging</code> in Claude Code (or <code>/cub:staging --heroku APP</code> if there is no Git remote).</p>
 <ul class="tight">
 <li>First run downloads and starts the local hub (~60 MB, two processes on <code>127.0.0.1</code>; remove anytime with <code>cub local uninstall --delete-data</code>).</li>
 <li>Reads production (and pipeline staging, if present) config vars into the hub. Writes nothing to Heroku.</li>
@@ -76,7 +76,7 @@ cub repo deliver --compare --heroku HEROKU_APP --fly FLY_APP
 cub repo deliver --compare --heroku HEROKU_APP --vercel PROJECT</code></pre></div>
 <p>Writes nothing, never prints credential values, and prints missing/differing non-secret vars plus a safe credential copy command.</p>
 <h3 id="moving-staging-off-heroku-too">Moving staging off Heroku too</h3>
-<p>Once production is live on Fly or Vercel, connect a separate staging app on the new host (e.g., <code>FLY_STAGING_APP</code> or Vercel Preview environment) and run <code>/confighub:staging</code> in that folder—or copy the same staging vars via <code>cub repo deliver --compare --heroku HEROKU_STAGING_APP --fly FLY_STAGING_APP</code> before retiring your Heroku pipeline.</p>
+<p>Once production is live on Fly or Vercel, connect a separate staging app on the new host (e.g., <code>FLY_STAGING_APP</code> or Vercel Preview environment) and run <code>/cub:staging</code> in that folder—or copy the same staging vars via <code>cub repo deliver --compare --heroku HEROKU_STAGING_APP --fly FLY_STAGING_APP</code> before retiring your Heroku pipeline.</p>
 <h3 id="managed-move-with-approvals-with-the-hub">Managed move with approvals (with the hub)</h3>
 <p>From a connected app (<code>APP</code>), preview the move plan first (writes nothing):</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo deliver APP --fly FLYAPP --compare

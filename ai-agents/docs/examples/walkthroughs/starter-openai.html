@@ -86,7 +86,7 @@
         <span data-wt-agent>&quot;Attach ConfigHub guards and check whether any live API key sits in .env.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Attach & check keys", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub guards and check whether any live API key sits in .env.\""}, {"label": "Lock staging model", "lines": ["cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\""], "cmd": "cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\"", "note": "", "agent": "\"Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.\""}, {"label": "Share capped proxy", "lines": ["cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY"], "cmd": "cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY", "note": "", "agent": "\"Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.\""}, {"label": "Approve live upgrade", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list", "note": "Run line 1 first to inspect waiting ORDER IDs, then approve the exact ID.", "agent": "You approve the production model upgrade yourself (CLI or Web GUI)."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Attach & check keys", "lines": ["cub repo attach"], "cmd": "cub repo attach", "note": "", "agent": "\"Attach ConfigHub guards and check whether any live API key sits in .env.\""}, {"label": "Lock staging model", "lines": ["cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\""], "cmd": "cub agent lock OPENAI_MODEL --reason \"Keep staging on gpt-4o-mini to cap test spend\"", "note": "", "agent": "\"Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.\""}, {"label": "Share capped proxy", "lines": ["cub agent share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY"], "cmd": "cub agent share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY", "note": "", "agent": "\"Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.\""}, {"label": "Approve live upgrade", "lines": ["cub changeorder list", "cub variant approve --change-order ORDER"], "cmd": "cub changeorder list", "note": "Run line 1 first to inspect waiting ORDER IDs, then approve the exact ID.", "agent": "You approve the production model upgrade yourself (CLI or Web GUI)."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -116,7 +116,7 @@
 <tbody>
 <tr><td>Attach &amp; check keys</td><td><code>cub repo attach</code></td><td>&quot;Attach ConfigHub guards and check whether any live API key sits in .env.&quot;</td></tr>
 <tr><td>Lock staging model</td><td><code>cub agent lock OPENAI_MODEL --reason &quot;Keep staging on gpt-4o-mini to cap test spend&quot;</code></td><td>&quot;Lock OPENAI_MODEL in staging so later sessions don't silently upgrade it.&quot;</td></tr>
-<tr><td>Share capped proxy</td><td><code>cub env share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY</code></td><td>&quot;Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.&quot;</td></tr>
+<tr><td>Share capped proxy</td><td><code>cub agent share app --mode test --max-requests 50 --proxy openai=OPENAI_API_KEY</code></td><td>&quot;Share a 50-request, 2-hour OpenAI test proxy with my teammate without sending my key.&quot;</td></tr>
 <tr><td>Approve live upgrade</td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order ORDER</code></td><td>You approve the production model upgrade yourself (CLI or Web GUI).</td></tr>
 </tbody>
 </table></div>
@@ -155,7 +155,7 @@ wires:
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Persistent team staging</p>
   <h3>Outgrowing 2-hour invites?</h3>
-  <p>Move from expiring <code>cub env share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub local push</code>.</p>
+  <p>Move from expiring <code>cub agent share --proxy</code> invites to persistent team staging, RBAC, and audited production approvals in one command: <code>cub agent push</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="starter-kustomize-flux.html">← Starter · kustomize flux</a>
@@ -208,7 +208,7 @@ wires:
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

@@ -52,7 +52,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">CAPABILITIES &amp; TIERS · MIT v0.99.93 · <a href="intro.html">← Developer Intro</a></span>
+    <span class="mast-right">CAPABILITIES &amp; TIERS · MIT v0.99.94 · <a href="intro.html">← Developer Intro</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -83,7 +83,7 @@
     <h2>Ten configuration problems ConfigHub eliminates from Zero Hub to Cloud.</h2>
     <div class="doc-table-wrap">
       <table class="doc-table">
-        <thead><tr><th>Problem that used to be painful</th><th>How ConfigHub solves it today (<code>v0.99.93</code>)</th><th>Stage</th></tr></thead>
+        <thead><tr><th>Problem that used to be painful</th><th>How ConfigHub solves it today (<code>v0.99.94</code>)</th><th>Stage</th></tr></thead>
         <tbody>
           <tr><td>Silent config reverts across fresh AI chats or sibling Git worktrees</td><td>~6–19 ms pre-write holds quote the earlier request before the edit lands; <code>cub agent why</code> &amp; <code>cub agent lock</code> share memory across Claude, Codex &amp; Antigravity.</td><td>Tier 0 (MIT)</td></tr>
           <tr><td>Tools mutating global <code>~/.claude</code> or <code>~/.codex</code></td><td><code>cub agent claude|codex|agy</code> auto-binds a durable Space and arms ephemeral session hooks — zero global IDE edits.</td><td>Tier 0 (MIT)</td></tr>
@@ -133,12 +133,32 @@
       </table>
     </div>
     <div class="loop-box">
-      <strong>Two compounding loops start on Day 1:</strong>
+      <strong>Two compounding loops — Inner Loop (doing the work) &amp; Outer Loop (improving the factory):</strong>
       <ul>
-        <li><strong>Outer Improvement Loop (Tier 0 → Tier 3):</strong> Every caught revert or <code>cub agent lock</code> turns fuzzy prompt intent into a deterministic rule; <code>cub agent push --apply-guards</code> compounds those rules into the org's Operations Factory.</li>
-        <li><strong>Inner OODA Loop (Tier 2 → Tier 3):</strong> Parallel coding &amp; SRE agents observe governed state, propose typed changes in drafts/<code>ChangeSet</code>s, hit server guards &amp; human gates, and ship immutable OCI artifacts.</li>
+        <li><strong>Inner Loop:</strong> Temporal/Hatchet remember <em>where execution stopped</em>; Git/sandboxes hold <em>what the agent tried</em>; <strong>ConfigHub owns whether the change is still permissible</strong> (locks, constraints, revision-specific approvals) and connects it to live outcomes.</li>
+        <li><strong>Outer Loop:</strong> Every caught revert, exception, or incident hardens into a deterministic lock, starter, or <code>vet-cel</code> rule whose <strong>reach</strong> is verified across existing Spaces (<code>cub space update --refresh-triggers</code> — verified across 100 apps / 300 Spaces in 0.6s).</li>
       </ul>
     </div>
+  </section>
+
+  <section class="cap-sec" id="authority">
+    <p class="sec-num">03b · Coordinated, not co-located</p>
+    <h2>Six kinds of AI context — and why ConfigHub owns operational memory.</h2>
+    <p>Code, AI session/workspace context, and operational state have different lifetimes and <strong>authority</strong> (<em>what can an agent believe, and what is it entitled to act upon?</em>). ConfigHub pairs cleanly with existing tools instead of trying to be a general-purpose AI transcript store:</p>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Context</th><th>Question it answers</th><th>Natural home</th><th>How ConfigHub coordinates (real proof)</th></tr></thead>
+        <tbody>
+          <tr><td>Session</td><td>What was I asked to do?</td><td>Claude, Codex, Antigravity, Entire</td><td>Joined on <code>session_id</code> with zero co-location (<a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-10-26/entire-coexistence/README.md" target="_blank" rel="noopener">Entire coexistence ↗</a>).</td></tr>
+          <tr><td>Workspace</td><td>What am I trying?</td><td>Git, worktrees, Coder, Daytona, <code>nono</code>, Cloudflare Artifacts, Telnyx</td><td>Zero-copy Git forks solve <em>isolation</em>; ConfigHub Spaces enforce <em>authority</em> across every disposable fork.</td></tr>
+          <tr><td>Work</td><td>What is outstanding?</td><td>Linear, Jira, Beads</td><td>Linked by ID / ChangeOrder — no duplicate task tracker.</td></tr>
+          <tr><td>Execution</td><td>Where did the rollout stop?</td><td>Temporal, Hatchet</td><td>Temporal resumes killed workers; ConfigHub refuses stale approvals when head moves (<a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-14/story-05-temporal/README.md" target="_blank" rel="noopener">Temporal 17/17 checks ↗</a>).</td></tr>
+          <tr><td><strong>Operational Memory</strong></td><td>What runs, where, why &amp; under what rules?</td><td><strong>ConfigHub</strong> + live systems</td><td><strong>ConfigHub's core job</strong> — delivery-neutral across K8s/Argo/Flux, Temporal, Vercel/Fly/Cloudflare &amp; Terraform.</td></tr>
+          <tr><td>Collective Knowledge</td><td>What did we learn for next time?</td><td>Starters, skills &amp; ConfigHub rules</td><td>Outer-loop rules with verified fleet reach (<a href="https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-03/rule-later/README.md" target="_blank" rel="noopener">100-app rule-later ↗</a>: 10 affected stopped, 90 untouched).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.85rem"><strong>Play the decisive Operations Factory demo live (60s):</strong> <code>cub agent story cold-handoff</code> — kill Agent A mid-fleet-upgrade, mutate prod (<code>rev-2 → rev-3</code>), and watch cold Agent B (zero chat history) preserve local exceptions, catch the invalidated approval, and promote the lesson into an Outer-Loop rule.</p>
   </section>
 
   <section class="cap-sec" id="workflows">
@@ -161,7 +181,7 @@
 
   <section class="cap-sec" id="limits">
     <p class="sec-num">05 · Honest limits</p>
-    <h2>What is still genuinely hard today (<code>v0.99.93</code>).</h2>
+    <h2>What is still genuinely hard today (<code>v0.99.94</code>).</h2>
     <div class="doc-table-wrap">
       <table class="doc-table">
         <thead><tr><th>Area</th><th>Honest status today</th><th>Recommended mitigation</th></tr></thead>

@@ -87,7 +87,7 @@
         <span data-wt-agent>Your agent can run the same command.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Give the hub your settings", "lines": ["cub repo adopt . --name api"], "cmd": "cub repo adopt . --name api", "note": "", "agent": "Your agent can run the same command."}, {"label": "Put production behind approval", "lines": ["cub agent require-approval api --variant live --agent bot"], "cmd": "cub agent require-approval api --variant live --agent bot", "note": "", "agent": "\"Make sure an agent cannot change this app's production settings without my say. Staging can change freely.\""}, {"label": "An agent proposes a change", "lines": ["cub --context bot mini upload . --component api --change-desc \"Cache on for next week's sale\""], "cmd": "cub --context bot mini upload . --component api --change-desc \"Cache on for next week's sale\"", "note": "", "agent": "Your agent can run the same command."}, {"label": "Approve production", "lines": ["cub variant approve --change-order api"], "cmd": "cub variant approve --change-order api", "note": "", "agent": "You approve it yourself."}, {"label": "Read the record", "lines": ["/confighub:changes"], "cmd": "/confighub:changes", "note": "/confighub:changes in Claude Code (step 9)", "agent": "Your agent can run the same command."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Give the hub your settings", "lines": ["cub repo adopt . --name api"], "cmd": "cub repo adopt . --name api", "note": "", "agent": "Your agent can run the same command."}, {"label": "Put production behind approval", "lines": ["cub agent require-approval api --variant live --agent bot"], "cmd": "cub agent require-approval api --variant live --agent bot", "note": "", "agent": "\"Make sure an agent cannot change this app's production settings without my say. Staging can change freely.\""}, {"label": "An agent proposes a change", "lines": ["cub --context bot mini upload . --component api --change-desc \"Cache on for next week's sale\""], "cmd": "cub --context bot mini upload . --component api --change-desc \"Cache on for next week's sale\"", "note": "", "agent": "Your agent can run the same command."}, {"label": "Approve production", "lines": ["cub variant approve --change-order api"], "cmd": "cub variant approve --change-order api", "note": "", "agent": "You approve it yourself."}, {"label": "Read the record", "lines": ["/cub:changes"], "cmd": "/cub:changes", "note": "/cub:changes in Claude Code (step 9)", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -119,7 +119,7 @@
 <tr><td>Put production behind approval</td><td><code>cub agent require-approval api --variant live --agent bot</code></td><td>&quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</td></tr>
 <tr><td>An agent proposes a change</td><td><code>cub --context bot mini upload . --component api --change-desc &quot;Cache on for next week's sale&quot;</code> (step 7)</td><td>Your agent can run the same command.</td></tr>
 <tr><td>Approve production</td><td><code>cub variant approve --change-order api</code></td><td>You approve it yourself.</td></tr>
-<tr><td>Read the record</td><td><code>/confighub:changes</code> in Claude Code (step 9)</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Read the record</td><td><code>/cub:changes</code> in Claude Code (step 9)</td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
 </details>
@@ -129,16 +129,16 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal. Steps 1 and 9 are in Claude Code; the rest run in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
-<p>Claude Code, and an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account. In Claude Code, <code>/confighub:staging</code>, typed in the app's folder, downloads and starts the same hub, and gives the app, under the folder's name, a staging and a production copy and the agent a key of its own, as steps 4 and 6 do.</p>
+<p>Claude Code, and an unpacked confighub mini package (from the <a href="https://github.com/confighubai/confighub-mini-plugin/releases">releases page</a>) on macOS or Linux. The local hub is a hub, a small ConfigHub server that keeps each setting with who changed it and why, running on your computer only. No Docker, no account. In Claude Code, <code>/cub:staging</code>, typed in the app's folder, downloads and starts the same hub, and gives the app, under the folder's name, a staging and a production copy and the agent a key of its own, as steps 4 and 6 do.</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
 <li><p>Install the Claude plugin. From the next session on, it keeps a record of what agents change in configuration, and why; nothing else in a session changes:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub</code></pre></div></li>
+claude plugin install cub@confighub</code></pre></div></li>
 <li>Set up a terminal and start a hub. <code>MINI</code> is the unpacked package; <code>CUB_CONFIG</code> is a new folder for this walkthrough's <code>cub</code> settings, so nothing of yours is touched:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>export MINI=/absolute/path/to/unpacked-confighub-mini
 export PATH=&quot;$MINI/bin:$PATH&quot;
@@ -173,10 +173,10 @@ cub mini: ConfigHub did not take your approval: only a person named as an approv
 <div class="snip snip-output"><pre><code>orders=$(cub changeorder list | sed -nE 's|^[[:space:]]*cub variant approve --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p; s|^[[:space:]]*cub variant approve [^[:space:]]+ --change-order (api-base/upload-[A-Za-z0-9-]+)([[:space:]].*)?$|\1|p'); count=$(printf '%s\n' &quot;$orders&quot; | awk 'NF {n++} END {print n+0}'); test &quot;$count&quot; -eq 1 &amp;&amp; cub variant approve --change-order &quot;$orders&quot; --yes --note &quot;The sale needs it&quot; &gt;/dev/null
 cub unit data --space api-live app | grep CACHE</code></pre></div>
 <div class="snip snip-output"><pre><code>CACHE=on</code></pre></div></li>
-<li>The record. Start Claude Code in <code>~/walkthrough/api</code>, ask it to change a setting with a reason, then type <code>/confighub:changes</code> to see what the agent changed and why. In a second session, an agent about to undo that change is told about it first, with the request behind it (<a href="../../try-the-plugin.html">try the Claude plugin on its own</a>).</li>
+<li>The record. Start Claude Code in <code>~/walkthrough/api</code>, ask it to change a setting with a reason, then type <code>/cub:changes</code> to see what the agent changed and why. In a second session, an agent about to undo that change is told about it first, with the request behind it (<a href="../../try-the-plugin.html">try the Claude plugin on its own</a>).</li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>claude plugin uninstall confighub@confighub</code> removes the Claude plugin.</p>
+<p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>. <code>claude plugin uninstall cub@confighub</code> removes the Claude plugin.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>A hub on your laptop with your project's settings, production behind your approval, agents on a key that can propose and not approve, and, with the Claude plugin, a record of what each agent changed and why.</p>
 <p>The full story adds the page Sam starts from, a signed download, the hub's data kept through the package's next version, and where to report a problem. <a href="../../journeys/existing-app.html">An app you already have</a> does steps 4 to 6 by asking the agent.</p>
@@ -184,7 +184,7 @@ cub unit data --space api-live app | grep CACHE</code></pre></div>
 <p>For an AI agent asked to set this up in the person's project.</p>
 <ul class="tight">
 <li>The request: &quot;Make sure an agent cannot change this app's production settings without my say. Staging can change freely.&quot;</li>
-<li>If no hub answers, ask the person to type <code>/confighub:staging</code> in the app's folder, which starts one and connects the app under the folder's name, and stop there. Otherwise, run <code>cub repo adopt . --name api --dry-run</code>, then without <code>--dry-run</code>, then <code>cub agent require-approval api --variant live --agent bot</code>.</li>
+<li>If no hub answers, ask the person to type <code>/cub:staging</code> in the app's folder, which starts one and connects the app under the folder's name, and stop there. Otherwise, run <code>cub repo adopt . --name api --dry-run</code>, then without <code>--dry-run</code>, then <code>cub agent require-approval api --variant live --agent bot</code>.</li>
 <li>End with one sentence on what the person now has. Tell them to run <code>cub changeorder list</code>, review the exact change, and approve it with <code>cub variant approve --change-order BASE/ORDER</code>, using the order ID shown there. Never approve a later change to production or use the no-order shorthand.</li>
 <li>Done when <code>require-approval</code> has said that <code>api-live</code> waits for the person's approval and that the agent has a key of its own.</li>
 </ul>
@@ -258,7 +258,7 @@ find ~/walkthrough/api -name .git -prune -o -print | grep -qiE 'prod|live'</code
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
   <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub agent push</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-12-laptop-connects-out.html">← Story 12</a>
@@ -311,7 +311,7 @@ find ~/walkthrough/api -name .git -prune -o -print | grep -qiE 'prod|live'</code
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

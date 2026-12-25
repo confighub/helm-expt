@@ -80,7 +80,7 @@
 <h2 id="what-it-takes">What it takes</h2>
 <ul class="tight">
 <li><strong>Cloud Hub (universal next step):</strong> Sign in to <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> or a <a href="../self-hosted-helm.html">self-hosted Helm hub</a> via <code>cub auth login</code> — works identically across <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong> with zero local database.</li>
-<li><strong>Local Hub (optional offline laptop mode, Apple Silicon Macs):</strong> Installed via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install server &amp;&amp; cub server local up</code> or <code>/confighub:staging</code> / <code>cub local start</code>), OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster (<code>cub server install -i</code>).</li>
+<li><strong>Local Hub (optional offline laptop mode, Apple Silicon Macs):</strong> Installed via official <strong><code>confighub/cub-server</code></strong> (<code>cub plugin install server &amp;&amp; cub server local up</code> or <code>/cub:staging</code> / <code>cub local start</code>), OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>, stored in <code>~/.confighub/local</code> (<strong>~125 MB download; ~490 MB on disk after first start including download cache</strong>; <a href="../install-mini.html#the-current-release">details</a>). Linux and Intel Mac users use <strong>Cloud Hub</strong> (<code>cub auth login</code>) or a local <code>kind</code> cluster (<code>cub server install -i</code>).</li>
 <li><strong>Repository footprint:</strong> Your existing config files are <strong>not modified</strong>. Only <code>.confighub-app</code> is tracked in Git; <code>.claude/settings.local.json</code> (which scopes Claude sessions to the agent key) is added to <code>.git/info/exclude</code>.</li>
 <li><strong>Kustomize requirement:</strong> Needs <code>kubectl</code> or <code>kustomize</code> on <code>PATH</code> to render overlays.</li>
 </ul>
@@ -96,7 +96,7 @@
 <p>Try next in the same repo:</p>
 <ol class="tight">
 <li>Ask the agent to raise a limit for production → run <code>cub changeorder list</code> in your terminal to approve or refuse it.</li>
-<li>Type <code>/confighub:why SETTING_NAME</code> in Claude Code to see every change and prompt behind it.</li>
+<li>Type <code>/cub:why SETTING_NAME</code> in Claude Code to see every change and prompt behind it.</li>
 <li>Run <code>cub repo status APP</code> (or <code>cub agent card</code>) to inspect copies, keys, rules, and overrides.</li>
 </ol>
 <p>More walkthroughs: <a href="../examples/walkthroughs/story-13-first-hour.html">Your first hour</a> · <a href="../examples/walkthroughs/story-20-noors-staging.html">Staging-only memory bump</a> · <a href="../examples/walkthroughs/starter-web.html">Web starter</a> · <a href="../examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> · <a href="../examples/walkthroughs/starter-kustomize-flux.html">Flux</a> · <a href="going-back.html">Going back / uninstall</a> · <a href="../README.html#words">Glossary</a>.</p>

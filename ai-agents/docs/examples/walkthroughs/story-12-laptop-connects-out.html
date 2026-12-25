@@ -128,7 +128,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>), and an account in your team's organization on a shared hub on confighub.com, which you sign in to in a browser. A <em>hub</em> is ConfigHub running somewhere: here one on your laptop, and the team's. <code>cub</code> is ConfigHub's command-line tool; a <em>context</em> is one hub it can talk to. This walkthrough uses your own <code>cub</code> configuration, since that is where your sign-in to the team's shared hub lives, and changes none of your existing contexts.</p>
@@ -180,7 +180,7 @@ unset CUB_CONTEXT; cub context delete team; cd ~ &amp;&amp; rm -rf ~/walkthrough
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li><strong>The request:</strong> &quot;Copy my app, with its reasons, up to the team's hub (the cub context team). Don't open anything on my laptop to the network.&quot;</li>
-<li><strong>What to run:</strong> with the Claude plugin, <code>/confighub:to-hub</code> copies the Claude plugin's record into a hub. By hand, the Human steps 6 and 7: <code>CUB_CONTEXT=team cub local copy --from-context &lt;the laptop's context&gt; APP</code>, then read it back with <code>cub --context team unit data</code>. If the person is not signed in to <code>team</code>, give them <code>cub --context team auth login</code> to run themselves.</li>
+<li><strong>What to run:</strong> with the Claude plugin, <code>/cub:to-hub</code> copies the Claude plugin's record into a hub. By hand, the Human steps 6 and 7: <code>CUB_CONTEXT=team cub local copy --from-context &lt;the laptop's context&gt; APP</code>, then read it back with <code>cub --context team unit data</code>. If the person is not signed in to <code>team</code>, give them <code>cub --context team auth login</code> to run themselves.</li>
 <li><strong>Never:</strong> start a hub that listens beyond <code>127.0.0.1</code>, or expose the laptop's hub with a tunnel; change the person's current <code>cub</code> context; tell the person production on the team's shared hub is behind approval when it is not.</li>
 <li><strong>Done when:</strong> the team's shared hub returns <code>TIMEOUT_SECONDS=120</code> for the app's live copy, and the person has been told it is not yet behind approval there.</li>
 </ul>
@@ -251,7 +251,7 @@ lsof -nP -iTCP -sTCP:LISTEN | awk '/confighub|postgres/ {print $9}' | sort -u</c
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Team governance &amp; human gates</p>
   <h3>Agents propose; a named human approves production once</h3>
-  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub agent push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-11-propose-not-approve.html">← Story 11</a>
@@ -304,7 +304,7 @@ lsof -nP -iTCP -sTCP:LISTEN | awk '/confighub|postgres/ {print $9}' | sort -u</c
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

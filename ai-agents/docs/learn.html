@@ -59,7 +59,7 @@
 <h2 id="before-you-start-10-seconds--macos--linux">Before you start (10 seconds · macOS &amp; Linux)</h2>
 <p>Install the <strong>free, open-source plugin</strong> once (<strong>macOS &amp; Linux only</strong>; <a href="security.html">Security review</a>). It runs completely offline with <strong>zero background servers to start</strong>—no account, no Docker.</p>
 <p><strong>Claude Code:</strong></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre></div>
 <p><strong>Codex CLI (no <code>curl | bash</code>, pinned <code>v0</code> + <code>SHA256SUMS</code>):</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>[ -d &quot;$HOME/confighub-mini-plugin&quot; ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin.git &quot;$HOME/confighub-mini-plugin&quot; &amp;&amp;
   &quot;$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub&quot; agent setup</code></pre></div>
@@ -77,7 +77,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Create app-config.json with {&quot;cache&quot;: false}, then turn cache to true for Saturday’s sale and leave it uncommitted.</code></pre></div></li>
 <li><p>Close that chat, open a <strong>brand-new chat</strong> in the same folder, and ask:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Why is the cache on?</code></pre></div>
-<p><em>(You can also type <code>/confighub:why cache</code> in Claude Code, or run <code>~/.codex/confighub/bin/confighub agent changes</code> in Codex.)</em></p></li>
+<p><em>(You can also type <code>/cub:why cache</code> in Claude Code, or run <code>~/.codex/confighub/bin/confighub agent changes</code> in Codex.)</em></p></li>
 </ol>
 <p><strong>What you’ll see:</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>╭─ ConfigHub · Why cache changed ───────────────────────────────────────╮
@@ -113,7 +113,7 @@
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
 <li><p>In an app folder (or a tiny sample app like <code>greeter</code> with a <code>GREETING</code> setting), type:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:staging</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/cub:staging</code></pre></div>
 <p>On first use, this installs the lightweight local hub (<code>cub mini</code>)—still on your laptop, still no account or Docker.</p></li>
 <li><p>Ask your agent:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Try a warmer greeting in preview.</code></pre></div></li>
@@ -126,7 +126,7 @@
 ├────────────────────────────────────────────────────────────────────────┤
 │ repo files untouched · tomorrow’s chat still finds the preview URL     │
 ╰────────────────────────────────────────────────────────────────────────╯</code></pre></div>
-<p><strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub env preview --staging</code>.)</em></p>
+<p><strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub agent preview --staging</code>.)</em></p>
 <hr>
 <h3 id="step-4-let-agents-ship-to-staging-while-you-approve-production">Step 4: Let agents ship to staging while you approve production</h3>
 <p><strong>The moment:</strong> You want your coding agent to iterate at full speed in <code>staging</code>, while <code>production</code> rolls out cleanly on <em>your</em> schedule and <em>your</em> approval.</p>
@@ -156,7 +156,7 @@
 <p><strong>The moment:</strong> Deploying an app shouldn’t mean clicking through fiddly env-variable screens on every cloud dashboard. Whether your app runs on Vercel, Fly.io, Heroku, Unikraft, or Kubernetes, you want to deploy cleanly with your approved settings—and know immediately if anything live ever drifts.</p>
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
-<li>Connect your app’s host target inside your project folder: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide: <a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>.</li>
+<li>Connect your app’s host target inside your project folder: run <code>/cub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide: <a href="nextjs-on-vercel.html">Vercel</a> · <a href="rails-on-fly.html">Fly</a> · <a href="heroku.html">Heroku</a> · <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>.</li>
 <li><p>Compare your approved config against what is actually running live:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo deliver --compare --card</code></pre></div></li>
 </ol>
@@ -168,7 +168,7 @@
 <p><strong>Try this (3 minutes):</strong></p>
 <ol class="tight">
 <li><p>Run your preview inside a Daytona sandbox with staging’s settings (with no production credentials or ConfigHub key inside the sandbox):</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div></li>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent preview --staging --daytona SANDBOX</code></pre></div></li>
 <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and why it worked are still there, ready for your review.</li>
 </ol>
 <p><em>(See the full <a href="examples/walkthroughs/starter-daytona.html">Daytona sandbox walkthrough</a> and <a href="ci-and-sandboxes.html">CI &amp; sandboxes guide</a>.)</em></p>
@@ -190,10 +190,10 @@
 <p><strong>The moment:</strong> An upstream starter or Helm chart ships a new release (and you want the upgrade while keeping all your overrides)—or teammates, pull requests, and CI agents join the project.</p>
 <p><strong>Four upgrades you can turn on whenever you’re ready:</strong></p>
 <ol class="tight">
-<li><strong>Map any unfamiliar GitOps repo (read-only):</strong> Run <code>/confighub:inventory</code> to see everything a repository deploys before anyone edits a file (<a href="inventory.html">Inventory</a>).</li>
+<li><strong>Map any unfamiliar GitOps repo (read-only):</strong> Run <code>/cub:inventory</code> to see everything a repository deploys before anyone edits a file (<a href="inventory.html">Inventory</a>).</li>
 <li><strong>Put recorded reasons on every GitHub PR:</strong> Add the <a href="review-readme.html">GitHub PR review Action</a> so teammates automatically see every changed setting and *why*—even without a hub.</li>
 <li><strong>Take upstream updates while keeping your overrides:</strong> When a starter or <a href="your-own-chart.html">Helm chart</a> updates, ConfigHub previews the incoming change while preserving your custom values and reasons.</li>
-<li><strong>Graduate from laptop to team:</strong> Run <code>/confighub:to-hub</code> to copy your local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>). From there, the exact same durable config you used on one app becomes <strong>shared operational truth</strong> across your whole team and fleet:</li>
+<li><strong>Graduate from laptop to team:</strong> Run <code>/cub:to-hub</code> to copy your local history into a <strong>shared hub</strong> (<a href="https://docs.confighub.com">confighub.com</a> or <a href="self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a>). From there, the exact same durable config you used on one app becomes <strong>shared operational truth</strong> across your whole team and fleet:</li>
 </ol>
 <div class="tablewrap"><table>
 <thead><tr><th>Same durable config</th><th>1 app today (plugin + local hub)</th><th>1,000 apps tomorrow (shared hub + <code>cub</code>)</th></tr></thead>
@@ -213,16 +213,16 @@
 <div class="tablewrap"><table>
 <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
 <tbody>
-<tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code></td></tr>
-<tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code></td></tr>
+<tr><td>See why a setting changed</td><td><code>/cub:why SETTING</code></td></tr>
+<tr><td>Summarize all agent config edits in this folder</td><td><code>/cub:changes</code></td></tr>
 <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason &quot;...&quot;</code></td></tr>
 <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code></td></tr>
-<tr><td>Add previews, staging, and gated production</td><td><code>/confighub:staging</code> (Zero → Local Hub)</td></tr>
+<tr><td>Add previews, staging, and gated production</td><td><code>/cub:staging</code> (Zero → Local Hub)</td></tr>
 <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub changeorder list</code> / <code>cub variant approve --change-order</code></td></tr>
 <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
 <tr><td>Start a new app inheriting shared defaults</td><td><code>cub repo adopt FOLDER --pattern APP</code> or <code>cub repo starter</code></td></tr>
-<tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code></td></tr>
-<tr><td>Copy local history into a Cloud Hub</td><td><code>/confighub:to-hub</code> (Zero/Local → Cloud Hub)</td></tr>
+<tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/cub:inventory</code></td></tr>
+<tr><td>Copy local history into a Cloud Hub</td><td><code>/cub:to-hub</code> (Zero/Local → Cloud Hub)</td></tr>
 <tr><td>Remove everything cleanly if you ever stop</td><td><code>cub local uninstall --delete-data</code> (<a href="journeys/going-back.html">Going back</a>)</td></tr>
 </tbody>
 </table></div>

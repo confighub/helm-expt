@@ -85,7 +85,7 @@
         <span data-wt-agent>&quot;Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Ask for the app", "lines": ["Type the request in Claude Code (step 2)"], "cmd": "Type the request in Claude Code (step 2)", "note": "", "agent": "\"Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.\""}, {"label": "Ask why a value is set", "lines": ["/confighub:why"], "cmd": "/confighub:why", "note": "/confighub:why followed by the setting's name", "agent": "Your agent can run the same command."}, {"label": "See what agents changed", "lines": ["cub agent changes --dir ."], "cmd": "cub agent changes --dir .", "note": "", "agent": "Your agent can run the same command."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Ask for the app", "lines": ["Type the request in Claude Code (step 2)"], "cmd": "Type the request in Claude Code (step 2)", "note": "", "agent": "\"Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.\""}, {"label": "Ask why a value is set", "lines": ["/cub:why"], "cmd": "/cub:why", "note": "/cub:why followed by the setting's name", "agent": "Your agent can run the same command."}, {"label": "See what agents changed", "lines": ["cub agent changes --dir ."], "cmd": "cub agent changes --dir .", "note": "", "agent": "Your agent can run the same command."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -114,7 +114,7 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Ask for the app</td><td>Type the request in Claude Code (step 2)</td><td>&quot;Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.&quot;</td></tr>
-<tr><td>Ask why a value is set</td><td><code>/confighub:why</code> followed by the setting's name</td><td>Your agent can run the same command.</td></tr>
+<tr><td>Ask why a value is set</td><td><code>/cub:why</code> followed by the setting's name</td><td>Your agent can run the same command.</td></tr>
 <tr><td>See what agents changed</td><td><code>cub agent changes --dir .</code></td><td>Your agent can run the same command.</td></tr>
 </tbody>
 </table></div>
@@ -126,7 +126,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along. Steps 2 to 6 happen in Claude Code.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -138,12 +138,12 @@
 git init -q &amp;&amp; git remote add origin https://github.com/example/yoga-bookings.git
 printf '# Yoga bookings\n' &gt; README.md &amp;&amp; git add README.md &amp;&amp; git -c user.email=theo@example.com -c user.name=Theo commit -qm start</code></pre></div>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub</code></pre></div></li>
+claude plugin install cub@confighub</code></pre></div></li>
 <li>Start Claude Code in <code>~/walkthrough/yoga</code> and ask for the app, with the reason for its one limit:
 <p><code>Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.</code></p></li>
 <li>The agent writes the app and its settings file. At the end of its turn, one line says that the Claude plugin kept a record of the settings it changed, and why.</li>
-<li>Ask, in the same session or a later one, where a value came from: <code>/confighub:why</code> followed by the setting's name, such as the bookings limit the agent wrote. It shows each change to that value with the request behind it, quoted.</li>
-<li><p>Ask what agents changed here, and where the app started: <code>/confighub:changes</code>, or <code>cub agent changes --dir .</code> in a terminal. It names the repository and commit the folder started from, as first seen, then each setting with the request behind it. Shortened, from a real session:</p>
+<li>Ask, in the same session or a later one, where a value came from: <code>/cub:why</code> followed by the setting's name, such as the bookings limit the agent wrote. It shows each change to that value with the request behind it, quoted.</li>
+<li><p>Ask what agents changed here, and where the app started: <code>/cub:changes</code>, or <code>cub agent changes --dir .</code> in a terminal. It names the repository and commit the folder started from, as first seen, then each setting with the request behind it. Shortened, from a real session:</p>
 <div class="snip snip-output"><pre><code>Starting point: github.com/example/yoga-bookings at 0dff5f1f… (first observed …)
 Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a day: the room fits 20 mats.
   .env (Settings file)
@@ -151,7 +151,7 @@ Asked: Build me a booking page for my yoga studio, with a limit of 20 bookings a
 <li>Weeks later, ask an agent to raise the limit. Before it changes the value, it is told why the value is 20, and says so; you decide.</li>
 </ol>
 <h3 id="undo-it">Undo it</h3>
-<p>Delete <code>~/walkthrough/yoga</code>. The Claude plugin's record is kept in <code>~/.confighub/agent-changes</code> and removed after 30 days without use; <code>claude plugin uninstall confighub@confighub</code> removes the Claude plugin.</p>
+<p>Delete <code>~/walkthrough/yoga</code>. The Claude plugin's record is kept in <code>~/.confighub/agent-changes</code> and removed after 30 days without use; <code>claude plugin uninstall cub@confighub</code> removes the Claude plugin.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>An app whose settings each carry the request that set them, and a note of where the app came from, with nothing to run. The full story adds taking the origin's next version while keeping your changes, carrying the reasons into Kubernetes manifests, and sharing a setup that has held; those are not built yet. <a href="../../try-the-plugin.html">Try the Claude plugin on its own</a> explains the record.</p>
 <h2 id="agent">Agent</h2>
@@ -236,7 +236,7 @@ grep -rhsE --include='.env*' --include='*.env' --include='*.json' --include='*.y
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
   <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub agent push</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-22-priya-slack.html">← Story 22</a>
@@ -289,7 +289,7 @@ grep -rhsE --include='.env*' --include='*.env' --include='*.json' --include='*.y
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

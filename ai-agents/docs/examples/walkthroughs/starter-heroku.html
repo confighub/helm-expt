@@ -60,7 +60,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>/confighub:staging</code>
+    <code>/cub:staging</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -78,15 +78,15 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /cub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/cub:staging in the app&#x27;s folder</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>You type it yourself.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Send staging to the staging app", "lines": ["cub repo deliver api --staging"], "cmd": "cub repo deliver api --staging", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order api"], "cmd": "cub variant approve --change-order api", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.\" Then you approve it."}, {"label": "Undo", "lines": ["cub repo rollback api --reason \"The load test is over\"", "cub variant approve --change-order api"], "cmd": "cub repo rollback api --reason \"The load test is over\"\ncub variant approve --change-order api", "note": "", "agent": "\"Propose putting WEB_CONCURRENCY back. I'll approve it.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/cub:staging"], "cmd": "/cub:staging", "note": "/cub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Send staging to the staging app", "lines": ["cub repo deliver api --staging"], "cmd": "cub repo deliver api --staging", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.\""}, {"label": "Approve production", "lines": ["cub variant approve --change-order api"], "cmd": "cub variant approve --change-order api", "note": "", "agent": "\"Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.\" Then you approve it."}, {"label": "Undo", "lines": ["cub repo rollback api --reason \"The load test is over\"", "cub variant approve --change-order api"], "cmd": "cub repo rollback api --reason \"The load test is over\"\ncub variant approve --change-order api", "note": "", "agent": "\"Propose putting WEB_CONCURRENCY back. I'll approve it.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -114,7 +114,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
+<tr><td>Connect the app</td><td><code>/cub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
 <tr><td>Send staging to the staging app</td><td><code>cub repo deliver api --staging</code>, once</td><td>&quot;Raise WEB_CONCURRENCY to 8 in staging for the checkout load test.&quot;</td></tr>
 <tr><td>Approve production</td><td><code>cub variant approve --change-order api</code></td><td>&quot;Raise WEB_CONCURRENCY to 8 in production too. Checkout times out under load.&quot; Then you approve it.</td></tr>
 <tr><td>Undo</td><td><code>cub repo rollback api --reason &quot;The load test is over&quot;</code>, then <code>cub variant approve --change-order api</code></td><td>&quot;Propose putting WEB_CONCURRENCY back. I'll approve it.&quot;</td></tr>
@@ -128,7 +128,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>Claude Code with the ConfigHub plugin, an unpacked <a href="../../install-mini.html">confighub mini package</a>, and Python 3. Step 9 needs a sign-in to your organization's shared hub. Sending staging to the staging app (steps 4 and 5) needs confighub mini 0.11.1-mini.32 or later.</p>
@@ -161,8 +161,8 @@ echo '{&quot;stage&quot;: &quot;production&quot;, &quot;release&quot;: 41, &quot
 echo '{&quot;stage&quot;: &quot;staging&quot;, &quot;release&quot;: 12, &quot;config&quot;: {&quot;APP_BANNER&quot;: &quot;staging-teal&quot;, &quot;WEB_CONCURRENCY&quot;: &quot;2&quot;, &quot;LOG_LEVEL&quot;: &quot;debug&quot;, &quot;DATABASE_URL&quot;: &quot;postgres://u:p@db/stg&quot;}}' &gt; heroku/apps/shop-api-staging.json
 cd api &amp;&amp; printf 'web: bundle exec puma -C config/puma.rb\n' &gt; Procfile
 git init -q &amp;&amp; git remote add heroku https://git.heroku.com/shop-api.git</code></pre></div></li>
-<li>Deploy it: connect the app. <code>/confighub:staging</code> reads the config vars into a hub on this computer. Production starts from the production app's and staging from the staging app's. Credentials, the add-on's <code>DATABASE_URL</code> and Heroku's own settings stay on Heroku and are only counted. Nothing on Heroku changes, and no settings file is written.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<li>Deploy it: connect the app. <code>/cub:staging</code> reads the config vars into a hub on this computer. Production starts from the production app's and staging from the staging app's. Credentials, the add-on's <code>DATABASE_URL</code> and Heroku's own settings stay on Heroku and are only counted. Nothing on Heroku changes, and no settings file is written.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/cub:staging&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>api now has a staging and a production copy of its settings, in a hub on this machine. Production starts from the 3 settings Heroku app shop-api holds for production, and staging from the 3 settings Heroku app shop-api-staging holds. Nothing on Heroku was changed, and no settings file was written in this folder.
 …
 Staging changes can reach Heroku app shop-api-staging, the staging app, and never production. To send them there from now on, say yes once, in a terminal of your own: cub repo deliver api --staging</code></pre></div></li>
@@ -203,7 +203,7 @@ cub --context shared mini copy --from-context &quot;$(cub context get -o jq=.nam
 cub repo deliver api --vercel PROJECT --compare</code></pre></div>
 <p>Run the line the plan gives to copy the credentials from Heroku, then the same command without <code>--compare</code>. Staging stays on the Heroku staging app. <a href="../../heroku.html#moving-production-to-fly-or-vercel">Moving production to Fly or Vercel</a> has the details.</p>
 <h2 id="agent">Agent</h2>
-<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/confighub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub repo set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub repo deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub variant approve --change-order api</code>. <strong>Undo</strong> with <code>cub repo rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
+<p>For trials, use the stand-in. <strong>Deploy</strong>: ask the person to type <code>/cub:staging</code> in the app's folder; you cannot type it. <strong>Update</strong>: change staging with <code>cub repo set api KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>. Once the person has said yes to the staging app, the change goes there in the same command. Before that, tell them the one command, <code>cub repo deliver api --staging</code>, for their own terminal. Propose production changes with <code>--variant live</code> and hand the person <code>cub variant approve --change-order api</code>. <strong>Undo</strong> with <code>cub repo rollback api --reason &quot;WHY&quot;</code> and hand over the approval. <strong>Move</strong> with step 9, and <strong>delete</strong> with step 10 only after the copy is confirmed. Never approve production, never move it with <code>--fly</code> or <code>--vercel</code>, never give the first yes for either app, never run <code>heroku config:set</code> yourself, and never put a credential in a setting.</p>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
 <p>My Rails API runs on Heroku as shop-api, with shop-api-staging as its staging app. Set it up so staging takes your changes and production waits for me.</p>
@@ -232,7 +232,7 @@ cub repo deliver api --vercel PROJECT --compare</code></pre></div>
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Staging vs. approval-gated production</p>
   <h3>Separate fast agent staging from live production deploys</h3>
-  <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub local push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Start offline in Plugin (Zero Hub mode) with <code>cub repo attach</code>. When you want staging/prod separation and one-tap approvals, run <code>cub local staging</code> or <code>cub agent push</code> to Cloud Hub, then approve production via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="starter-flux-ai.html">← Starter · flux ai</a>
@@ -285,7 +285,7 @@ cub repo deliver api --vercel PROJECT --compare</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="What a repository deploys: /confighub:inventory — ConfigHub for coding agents documentation (docs/inventory.md).">
-<title>What a repository deploys: /confighub:inventory · ConfigHub for coding agents</title>
+<meta name="description" content="What a repository deploys: /cub:inventory — ConfigHub for coding agents documentation (docs/inventory.md).">
+<title>What a repository deploys: /cub:inventory · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -36,11 +36,11 @@
     <span class="small muted"><a href="../brief/reference.html">Docs</a> / <code>docs/inventory.md</code></span>
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/inventory.md">Source on GitHub →</a>
   </div>
-<h1 id="what-a-repository-deploys-confighubinventory">What a repository deploys: <code>/confighub:inventory</code></h1>
+<h1 id="what-a-repository-deploys-confighubinventory">What a repository deploys: <code>/cub:inventory</code></h1>
 <p>This page is for anyone who opens a GitOps repository they did not write, or have not looked at in a while, and needs to know what it deploys before they or an agent change it.</p>
-<p>The walkthrough <a href="examples/walkthroughs/tool-inventory.html">what your GitOps repository deploys</a> runs <code>/confighub:inventory</code> on a repository shaped like a platform team's, with charts deployed by Argo CD ApplicationSets, and shows how to check that it reads files only. <a href="examples/walkthroughs/tool-plugin.html">The Claude plugin</a> runs it with the Claude plugin's other commands.</p>
+<p>The walkthrough <a href="examples/walkthroughs/tool-inventory.html">what your GitOps repository deploys</a> runs <code>/cub:inventory</code> on a repository shaped like a platform team's, with charts deployed by Argo CD ApplicationSets, and shows how to check that it reads files only. <a href="examples/walkthroughs/tool-plugin.html">The Claude plugin</a> runs it with the Claude plugin's other commands.</p>
 <p>A GitOps repository is a Git repository that a tool such as Flux or Argo CD reads to decide what runs on your clusters. Its folders do not say which of them reach a cluster. A folder can look deployed and be deployed by nothing. Two environments can differ in values nobody wrote down. And an agent's change to production can sit in a file nobody opens.</p>
-<p><code>/confighub:inventory</code> reads the repository's files and tells you:</p>
+<p><code>/cub:inventory</code> reads the repository's files and tells you:</p>
 <ul class="tight">
 <li>each app and chart, what in the repository deploys it, and for which clusters;</li>
 <li>the value files kept for each cluster, and what reads them (both multi-source <code>$values/...</code> refs and single-source <code>helm.valueFiles: [values-prod.yaml]</code> layouts for remote or in-repo charts);</li>
@@ -51,7 +51,7 @@
 <p>It needs no cluster, no account and no hub, it changes nothing, and it sends nothing anywhere. <a href="#what-it-reads-and-what-it-writes">What it reads and what it writes</a> has the details a security reviewer asks for.</p>
 <h2 id="a-story-amaras-first-day">A story: Amara's first day</h2>
 <p>Amara joins a platform team and is given the shop's GitOps repository. Her first task is to raise the api's memory in production. Before she asks an agent to do it, she opens Claude Code in the repository and types:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/confighub:inventory</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>/cub:inventory</code></pre></div>
 <p>She reads:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>What shop-gitops deploys, read from its files
 
@@ -91,7 +91,7 @@ Values agents changed, latest first (from the record)
 </ol>
 <h2 id="how-to-run-it">How to run it</h2>
 <ul class="tight">
-<li>In Claude Code, with the Claude plugin installed: type <code>/confighub:inventory</code> in the repository.</li>
+<li>In Claude Code, with the Claude plugin installed: type <code>/cub:inventory</code> in the repository.</li>
 <li>In a terminal: run <code>cub repo inventory DIR</code> (or <code>bin/confighub repo inventory DIR</code> from the Claude plugin's folder), where <code>DIR</code> is the repository. Without <code>DIR</code>, it reads the current folder.</li>
 <li>Without installing the plugin: see the next section.</li>
 </ul>
@@ -122,13 +122,13 @@ CUB_MINI_COUNT=0 ./$p mini inventory ~/code/your-gitops-repository</code></pre><
 <p>Where an ApplicationSet's path is filled in from what only Argo CD knows, such as a cluster's labels, a folder that matches it is &quot;perhaps deployed by&quot; that ApplicationSet. When the whole path comes from Argo CD, a folder nothing else deploys is &quot;not known&quot;, never &quot;nothing&quot;.</p>
 <p>When nothing in the repository deploys a folder, it says so. That is not always a mistake. An Argo CD Application kept in another repository, a CI job or a person with <code>kubectl</code> may deploy it. It is something to ask about before you rely on it.</p>
 <p><strong>Values that differ between environments.</strong> For each base with more than one overlay, the overlays are built and compared value by value. Only values that differ are shown, up to twelve for each base. Values that look like passwords, keys or tokens are shown as <code>(not shown)</code>.</p>
-<p><strong>Values agents changed.</strong> The latest changes from the Claude plugin's record in this repository: the value, from what to what, when, and the request or reason behind it. <code>/confighub:why VALUE</code> shows every recorded change to one value.</p>
+<p><strong>Values agents changed.</strong> The latest changes from the Claude plugin's record in this repository: the value, from what to what, when, and the request or reason behind it. <code>/cub:why VALUE</code> shows every recorded change to one value.</p>
 <h2 id="for-helm--argo-cd--flux-platform-teams-the-pr-is-the-gate">For Helm + Argo CD / Flux platform teams: the PR is the gate</h2>
 <p>If your team manages 40+ Helm releases with <code>values.yaml</code> + <code>values-dev.yaml</code> / <code>values-staging.yaml</code> / <code>values-prod.yaml</code> via Argo CD or Flux, <strong>you do not need a hub or a pipeline replacement to get production safety today</strong>:</p>
 <ol class="tight">
 <li><strong>No 12-chart local-hub limit:</strong> Inventory reads every <code>Application</code>, <code>ApplicationSet</code>, <code>HelmRelease</code>, and values file in the repo with <strong>no local-hub chart cap</strong> (the ~12-chart note applies only to rendering charts inside a local laptop hub; note that <code>review@v0</code> renders up to 12 Applications per single <code>ApplicationSet</code> and counts the rest).</li>
 <li><strong>Zero-local-install CI trial:</strong> Add <a href="review-readme.html"><code>confighubai/confighub-mini-plugin/review@v0</code></a> on a branch + <code>.github/CODEOWNERS</code> on your <code>values-prod.yaml</code> paths, open a PR, and see every layered value diff and reason in the PR comment—nothing installed on anyone's laptop and zero cluster credentials.</li>
-<li><strong>Layered <code>helm.valueFiles</code> example (Argo CD multi-source <code>$values/...</code> or umbrella chart):</strong> For an Argo CD multi-source <code>Application</code> pointing at a remote chart (<code>kube-prometheus-stack</code>) with <code>helm.valueFiles: [$values/charts/monitoring/values.yaml, $values/charts/monitoring/values-prod.yaml]</code> (or an in-repo umbrella chart), <code>/confighub:inventory</code> lists the chart, version, and exact layered value files per environment:
+<li><strong>Layered <code>helm.valueFiles</code> example (Argo CD multi-source <code>$values/...</code> or umbrella chart):</strong> For an Argo CD multi-source <code>Application</code> pointing at a remote chart (<code>kube-prometheus-stack</code>) with <code>helm.valueFiles: [$values/charts/monitoring/values.yaml, $values/charts/monitoring/values-prod.yaml]</code> (or an in-repo umbrella chart), <code>/cub:inventory</code> lists the chart, version, and exact layered value files per environment:
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>Argo CD
   Application argocd/kube-prometheus-staging: chart kube-prometheus-stack 65.1.0
       valueFiles: $values/charts/monitoring/values.yaml, $values/charts/monitoring/values-staging.yaml
@@ -166,7 +166,7 @@ Values that differ between environments (charts/monitoring)
 <p>The inventory tells you what the repository deploys today. It does not keep anything.</p>
 <ul class="tight">
 <li><strong>For each pull request to show what it changes on each cluster, and wait for a person on your team to approve it</strong>, add <a href="review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">the review</a>: one workflow file, and GitHub's own code owners. Argo CD or Flux keeps reading Git, and nothing is installed on anyone's computer.</li>
-<li><strong>To keep each environment's values with the reason for each change</strong>, add the local hub, which is ConfigHub made small enough to run on your laptop. In Claude Code, type <code>/confighub:staging</code> in the app's folder: it starts the hub and gives the app a staging and a production copy of its settings (<a href="install-mini.html">install the local hub</a>).</li>
+<li><strong>To keep each environment's values with the reason for each change</strong>, add the local hub, which is ConfigHub made small enough to run on your laptop. In Claude Code, type <code>/cub:staging</code> in the app's folder: it starts the hub and gives the app a staging and a production copy of its settings (<a href="install-mini.html">install the local hub</a>).</li>
 <li><strong>For the whole team to see the same inventory, and for agents to propose changes that a person approves</strong>, use your organization's shared hub. <a href="from-plugin-to-confighub.html">From the Claude plugin to ConfigHub</a> walks through each step.</li>
 </ul>
 <p>The last line of the inventory names the next step: the review, in a repository Argo CD or Flux reads, and otherwise the local hub. <code>CUB_MINI_TIPS=0</code> turns that line off.</p>

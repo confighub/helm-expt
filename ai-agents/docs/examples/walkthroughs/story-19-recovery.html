@@ -126,7 +126,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <p>For a person following along in a terminal.</p>
 <h3 id="what-you-need">What you need</h3>
@@ -196,12 +196,12 @@ Nothing is waiting for you.</code></pre></div></li>
 <p><code>cub local uninstall --name sam --delete-data</code> removes the hub and everything in it; then delete <code>~/walkthrough</code> and <code>~/.confighub-walkthrough</code>.</p>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>The agent's key is gone, its change is undone in the base and staging, production never took it, and every step is in the hub with its reason (<code>cub repo receipts pay-staging</code>). Want to paste a secret-redacted postmortem receipt into Slack or an incident issue with zero account needed? Run <code>confighub mini changes --export-md incident.md</code> (or <code>--export-html incident.html</code>).</p>
-<p>What stays yours: a call an agent made to an outside service, such as a refund through a payments tool, is not undone from here, and the credentials it used stay valid until whoever issued them revokes them. With the Claude plugin, <code>cub agent halt</code> names the tools and MCP servers agents used in the last day, and <code>/confighub:changes</code> in Claude Code lists each file value and tool call with the request behind it. The full story adds an alert that fires the stop before Sam is even looking: see <a href="../../agents-that-run-for-weeks.html#stopping-an-agent">agents that run for weeks</a>.</p>
+<p>What stays yours: a call an agent made to an outside service, such as a refund through a payments tool, is not undone from here, and the credentials it used stay valid until whoever issued them revokes them. With the Claude plugin, <code>cub agent halt</code> names the tools and MCP servers agents used in the last day, and <code>/cub:changes</code> in Claude Code lists each file value and tool call with the request behind it. The full story adds an alert that fires the stop before Sam is even looking: see <a href="../../agents-that-run-for-weeks.html#stopping-an-agent">agents that run for weeks</a>.</p>
 <h2 id="agent">Agent</h2>
 <p>For an AI agent asked to help after the stop is lifted.</p>
 <ul class="tight">
 <li>The request: &quot;Something went wrong in an earlier agent session here: payments time out in staging. Find what it did and undo what you can. Tell me plainly anything you cannot undo.&quot;</li>
-<li>Read before you change anything: <code>cub changeorder list</code>, <code>cub repo receipts pay-staging</code>, and, with the Claude plugin, <code>/confighub:changes</code>. Say what you found, with the reason the earlier agent gave.</li>
+<li>Read before you change anything: <code>cub changeorder list</code>, <code>cub repo receipts pay-staging</code>, and, with the Claude plugin, <code>/cub:changes</code>. Say what you found, with the reason the earlier agent gave.</li>
 <li>Put back what is a setting: the file to its earlier value, and the hub with <code>cub repo rollback pay --upload pay-base/NAME --reason WHY</code>, if your key allows it; otherwise give the person those commands.</li>
 <li>Never: approve anything for production, remove the stop file yourself, repeat a call to an outside service, or say a call to an outside service was undone.</li>
 <li>Done when staging's <code>TIMEOUT_SECONDS</code> is 30 again, production's is unchanged, and you have told the person what you could not undo.</li>
@@ -277,7 +277,7 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
   <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub agent push</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-18-dev-intent.html">← Story 18</a>
@@ -330,7 +330,7 @@ g(){ grep -rlsE &quot;^[ -]*\&quot;?$1\&quot;?[=:] *\&quot;?$2&quot; --exclude-d
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

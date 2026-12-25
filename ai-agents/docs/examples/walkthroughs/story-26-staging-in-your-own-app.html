@@ -60,7 +60,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>/confighub:staging</code>
+    <code>/cub:staging</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -78,22 +78,22 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /confighub:staging</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/confighub:staging in the app&#x27;s folder</p>
+        <pre data-wt-pre><span class="wt-prompt">claude&gt;</span> /cub:staging</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>/cub:staging in the app&#x27;s folder</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>You type it yourself.</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/confighub:staging"], "cmd": "/confighub:staging", "note": "/confighub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Change staging and see it", "lines": ["cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"", "cub env preview --staging"], "cmd": "cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"\ncub env preview --staging", "note": "", "agent": "\"Try the autumn banner in staging, and show me the app running with it.\""}, {"label": "See production before you approve", "lines": ["cub env preview --production"], "cmd": "cub env preview --production", "note": "", "agent": "\"Make the banner say winter in production. I'll approve it.\""}, {"label": "Approve, and see it again", "lines": ["cub variant approve --change-order shop", "cub env preview --production"], "cmd": "cub variant approve --change-order shop\ncub env preview --production", "note": "", "agent": "You approve it yourself."}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Connect the app", "lines": ["/cub:staging"], "cmd": "/cub:staging", "note": "/cub:staging in the app's folder", "agent": "You type it yourself."}, {"label": "Change staging and see it", "lines": ["cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"", "cub agent preview --staging"], "cmd": "cub repo set shop BANNER=autumn --variant staging --change-desc \"WHY\"\ncub agent preview --staging", "note": "", "agent": "\"Try the autumn banner in staging, and show me the app running with it.\""}, {"label": "See production before you approve", "lines": ["cub agent preview --production"], "cmd": "cub agent preview --production", "note": "", "agent": "\"Make the banner say winter in production. I'll approve it.\""}, {"label": "Approve, and see it again", "lines": ["cub variant approve --change-order shop", "cub agent preview --production"], "cmd": "cub variant approve --change-order shop\ncub agent preview --production", "note": "", "agent": "You approve it yourself."}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
       <h2>Walkthrough recording (16s)</h2>
       <span class="demo-tag">Dedicated walkthrough clip · Local staging vs. gated prod</span>
     </div>
-    <p class="demo-caption">Walkthrough recording: connect with /confighub:staging, test BANNER=autumn in staging preview, hold prod BANNER=winter until owner approves once.</p>
+    <p class="demo-caption">Walkthrough recording: connect with /cub:staging, test BANNER=autumn in staging preview, hold prod BANNER=winter until owner approves once.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../../assets/story-26-staging-poster.png?v=1">
       <source src="../../../assets/story-26-staging-demo.mp4?v=1" type="video/mp4">
     </video>
@@ -114,10 +114,10 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Connect the app</td><td><code>/confighub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
-<tr><td>Change staging and see it</td><td><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;WHY&quot;</code>, then <code>cub env preview --staging</code></td><td>&quot;Try the autumn banner in staging, and show me the app running with it.&quot;</td></tr>
-<tr><td>See production before you approve</td><td><code>cub env preview --production</code></td><td>&quot;Make the banner say winter in production. I'll approve it.&quot;</td></tr>
-<tr><td>Approve, and see it again</td><td><code>cub variant approve --change-order shop</code>, then <code>cub env preview --production</code></td><td>You approve it yourself.</td></tr>
+<tr><td>Connect the app</td><td><code>/cub:staging</code> in the app's folder</td><td>You type it yourself.</td></tr>
+<tr><td>Change staging and see it</td><td><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;WHY&quot;</code>, then <code>cub agent preview --staging</code></td><td>&quot;Try the autumn banner in staging, and show me the app running with it.&quot;</td></tr>
+<tr><td>See production before you approve</td><td><code>cub agent preview --production</code></td><td>&quot;Make the banner say winter in production. I'll approve it.&quot;</td></tr>
+<tr><td>Approve, and see it again</td><td><code>cub variant approve --change-order shop</code>, then <code>cub agent preview --production</code></td><td>You approve it yourself.</td></tr>
 </tbody>
 </table></div>
 </details>
@@ -128,7 +128,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>Claude Code with the ConfigHub plugin, an unpacked <a href="../../install-mini.html">confighub mini package</a> 0.11.1-mini.31 or later, Python 3 and <code>curl</code>, on macOS or Linux. No account. A <em>hub</em> is ConfigHub running on your computer. It keeps a staging and a production copy of the app's settings, each change with its reason.</p>
@@ -152,24 +152,24 @@ class Page(http.server.BaseHTTPRequestHandler):
         self.send_response(200); self.end_headers(); self.wfile.write(f&quot;banner={banner}\n&quot;.encode())
 http.server.HTTPServer((&quot;127.0.0.1&quot;, int(os.environ.get(&quot;PORT&quot;, &quot;8000&quot;))), Page).serve_forever()
 EOF</code></pre></div></li>
-<li>Connect it. <code>/confighub:staging</code> gives the app a staging and a production copy of its settings in a hub on this computer. The secret stays in <code>.env</code>. The last line says how to see each copy in the running app.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:staging&quot;</code></pre></div>
+<li>Connect it. <code>/cub:staging</code> gives the app a staging and a production copy of its settings in a hub on this computer. The secret stays in <code>.env</code>. The last line says how to see each copy in the running app.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/cub:staging&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>shop now has a staging and a production copy of its settings, in a hub on this machine. Your files are unchanged.
 Staging takes your agent's changes at once. Your agent can only propose changes to production; they wait for you.
 …</code></pre></div></li>
 <li>Change staging. Your agent changes it on its own key at once; here you make the same change.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=autumn --variant staging --change-desc &quot;Try the autumn banner&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>Saved in shop-staging, with the reason: Try the autumn banner. A later version of what shop-staging is made from will not overwrite this value.</code></pre></div></li>
-<li>See staging in the running app. <code>cub env preview --staging</code> names the command before it runs it, here the <code>web:</code> line of the <code>Procfile</code>, and passes staging's settings as environment variables. It prints the address. Open it, or read it with <code>curl</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging | tee staging.txt
+<li>See staging in the running app. <code>cub agent preview --staging</code> names the command before it runs it, here the <code>web:</code> line of the <code>Procfile</code>, and passes staging's settings as environment variables. It prints the address. Open it, or read it with <code>curl</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent preview --staging | tee staging.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Staging is running at ([^,]+),.*/\1/p' staging.txt)&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>Running python3 app.py, the web line of the Procfile, with staging's 2 settings as environment variables; your files are not changed.
 banner=autumn</code></pre></div></li>
 <li>Propose a production change. Your agent can only propose it; it waits for you, and production keeps its value.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub repo set shop BANNER=winter --variant live --change-desc &quot;Winter banner&quot;
 cub changeorder list</code></pre></div></li>
-<li>See production before you approve. <code>cub env preview --production</code> runs the app on this computer with what was approved for production. A change that still waits is not in it. Production itself is unchanged.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production -- python3 app.py | tee production.txt
+<li>See production before you approve. <code>cub agent preview --production</code> runs the app on this computer with what was approved for production. A change that still waits is not in it. Production itself is unchanged.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent preview --production -- python3 app.py | tee production.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>banner=summer</code></pre></div></li>
 <li>Approve it. <code>cub variant approve --change-order shop</code> shows the change and asks; answer <code>y</code>.
@@ -177,13 +177,13 @@ sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this ma
 <div class="snip snip-output"><pre><code>    BANNER: summer → winter
 Applied the reviewed change to shop-live.</code></pre></div></li>
 <li>See production again. Run it the same way, and the page shows what you approved.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --production --stop
-cub env preview --production -- python3 app.py | tee production.txt
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent preview --production --stop
+cub agent preview --production -- python3 app.py | tee production.txt
 sleep 2; curl -fsS &quot;$(sed -nE 's/^Your app is running at ([^ ]+) on this machine.*/\1/p' production.txt)&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>banner=winter</code></pre></div></li>
-<li>Stop both runs. Your agent finds them too, in a fresh chat, with <code>cub env preview --status</code>.
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub env preview --staging --stop
-cub env preview --production --stop
+<li>Stop both runs. Your agent finds them too, in a fresh chat, with <code>cub agent preview --status</code>.
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cub agent preview --staging --stop
+cub agent preview --production --stop
 rm staging.txt production.txt</code></pre></div>
 <div class="snip snip-output"><pre><code>The app run with staging's settings is stopped.
 Your app run on this machine with production's settings is stopped. Production itself is unchanged.</code></pre></div></li>
@@ -195,11 +195,11 @@ Your app run on this machine with production's settings is stopped. Production i
 <h2 id="agent">Agent</h2>
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
-<li>The person types <code>/confighub:staging</code>; you cannot. After it, work in a fresh session, on the key it gives you.</li>
-<li>Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>, then run <code>cub env preview --staging</code> and give the person the address it prints.</li>
-<li>Propose a production change with <code>--variant live</code>, and hand the person <code>cub variant approve --change-order APP</code> for their own terminal. They can run <code>cub env preview --production</code> before and after.</li>
+<li>The person types <code>/cub:staging</code>; you cannot. After it, work in a fresh session, on the key it gives you.</li>
+<li>Change staging with <code>cub repo set APP KEY=VALUE --variant staging --change-desc &quot;WHY&quot;</code>, then run <code>cub agent preview --staging</code> and give the person the address it prints.</li>
+<li>Propose a production change with <code>--variant live</code>, and hand the person <code>cub variant approve --change-order APP</code> for their own terminal. They can run <code>cub agent preview --production</code> before and after.</li>
 <li>Never approve production, never edit <code>.env</code> to make a change, and never print a secret's value.</li>
-<li>When the person is done, stop what you started with <code>cub env preview --staging --stop</code>.</li>
+<li>When the person is done, stop what you started with <code>cub agent preview --staging --stop</code>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <blockquote class="callout">
@@ -217,7 +217,7 @@ Your app run on this machine with production's settings is stopped. Production i
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Plugin (Zero Hub mode) → Local Hub → Cloud Hub</p>
   <h3>Start offline in 10 seconds, connect a hub whenever you want staging &amp; prod gates</h3>
-  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub local push</code>.</p>
+  <p>Begin offline with <code>cub repo attach</code>, <code>cub agent why</code>, and <code>cub agent lock</code>. When you want isolated previews and approval-gated production, run <code>cub local staging</code> or push to Cloud Hub with <code>cub agent push</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-25-alice-bob-hardened.html">← Story 25</a>
@@ -270,7 +270,7 @@ Your app run on this machine with production's settings is stopped. Production i
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {
