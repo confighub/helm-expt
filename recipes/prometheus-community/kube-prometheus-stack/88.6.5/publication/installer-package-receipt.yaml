@@ -14,8 +14,8 @@ spec:
     sourceFiles:
       -
         path: "README.md"
-        sha256: "cdd21d15236a619d635345ced14d72d141000eff39399dc2ca0d2a719dd73ffa"
-        bytes: 1118
+        sha256: "22718461d36d414b2bf2dc3259a914f14c114fa35a4c05c01d4f94532feebf72"
+        bytes: 1255
       -
         path: "bases/aicr-eks-training/kustomization.yaml"
         sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
@@ -86,15 +86,15 @@ spec:
         bytes: 4633
       -
         path: "prerequisites/kube-prometheus-stack-lifecycle/lifecycle-actions.yaml"
-        sha256: "6349193aebb463ce593fc8e8ed05328b0511a46d8ddf58cc300ffd38395e8f04"
-        bytes: 2605
+        sha256: "972a60d04c7f17a454e9b30448bcc6ba2842ee075ea9a1d695ab50682a160359"
+        bytes: 2915
       -
         path: "prerequisites/kube-prometheus-stack-lifecycle/prepare.sh"
         sha256: "077463aa641c68d10a688b63f183d3c64922091455ad985b38ef3fdffe34e2fb"
         bytes: 1663
   deterministicBundle:
     command: "cub installer package packages/prometheus-community/kube-prometheus-stack/88.6.5 -o <tmp>/kube-prometheus-stack-88.6.5.tgz"
-    sha256: "9e335655a35a05d45757918ea9a7194afc11ca8d9376560a73a49e654b470fd3"
+    sha256: "738d45bc98cba3a002fcf03f95558452c0d9f41f571fbf9846396acc67d12fed"
     byteIdenticalAcrossTwoLocalBundles: true
   setupChecks:
     -

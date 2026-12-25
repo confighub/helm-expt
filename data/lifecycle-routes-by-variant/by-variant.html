@@ -1054,26 +1054,6 @@
           <thead><tr><th>Hook (route)</th><th>After deploy, who runs it?</th><th>Per-base change</th></tr></thead>
           <tbody>
         <tr>
-          <td>hook-delete-policy <span class="rt">preserve-cleanup-policy</span></td>
-          <td><span class="chip green">Your cluster — at uninstall, automatically</span></td>
-          <td><span class="muted">—</span></td>
-        </tr>
-        <tr>
-          <td>hook-phase <span class="rt">postsync-check-or-observation</span></td>
-          <td><span class="chip green">Your delivery — a post-apply check (receipted)</span></td>
-          <td><span class="muted">—</span></td>
-        </tr>
-        <tr>
-          <td>hook-phase <span class="rt">preflight-or-presync</span></td>
-          <td><span class="chip green">Your delivery — a preflight step before apply (receipted)</span></td>
-          <td><span class="muted">—</span></td>
-        </tr>
-        <tr>
-          <td>hook-phase <span class="rt">upgrade-action-with-receipt</span></td>
-          <td><span class="chip green">Your delivery — a GitOps PreSync/PostSync or cub action (receipted)</span></td>
-          <td><span class="muted">—</span></td>
-        </tr>
-        <tr>
           <td>hook-weight-ordering <span class="rt">preserve-ordering</span></td>
           <td><span class="chip green">Your applier — must apply CRDs before dependent objects</span></td>
           <td><span class="muted">—</span></td>
@@ -1081,11 +1061,6 @@
         <tr>
           <td>target-facts <span class="rt">target-facts-or-preflight</span></td>
           <td><span class="chip amber">Prerequisite — supply once (Secret / CRD / storage), like values</span></td>
-          <td><span class="muted">—</span></td>
-        </tr>
-        <tr>
-          <td>webhook-readiness <span class="rt">webhook-readiness-observation</span></td>
-          <td><span class="chip green">Your delivery waits for the controller-created or operator-supplied certificate, then checks webhook readiness</span></td>
           <td><span class="muted">—</span></td>
         </tr>
           </tbody>

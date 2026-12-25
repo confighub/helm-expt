@@ -534,7 +534,7 @@ ${minimalCandidate
     ? "- `minimal` is an offline-candidate Prometheus Operator platform base with no bundled sample application.\n"
     : `- \`default\` includes the ten Prometheus Operator CRDs.
 - \`no-crds\` leaves CRD ownership with the platform.
-${hasExistingSecretBase ? "- `existing-secret` includes CRDs and references target-owned Grafana admin credentials.\n" : ""}${aicr ? `- \`aicr-eks-training\` is the operator and one Prometheus with the AICR ${aicr.release} EKS training values. It holds no CRDs and needs no admission-webhook setup.\n` : ""}`}
+${hasExistingSecretBase ? "- `existing-secret` includes CRDs and references target-owned Grafana admin credentials.\n" : ""}${aicr ? `- \`aicr-eks-training\` is the operator and one Prometheus with the AICR ${aicr.release} EKS training values. It holds no CRDs and needs no admission-webhook setup. The cluster must have the ten CRDs first; the package carries them in \`${packagedLifecycleRoot}/default-crds.yaml\`.\n` : ""}`}
 
 ${variants.length === 1 ? "The preset carries" : variants.length === 2 ? "Both presets carry" : aicr ? "The first three presets carry" : "All three presets carry"} the chart's real admission-webhook setup work. The package
 includes the CRDs, the certificate creation and webhook patch Jobs, their

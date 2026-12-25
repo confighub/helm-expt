@@ -67,6 +67,15 @@ spec:
           phase: "post-apply"
           script: "prerequisites/kube-prometheus-stack-lifecycle/finish.sh"
       name: "existing-secret"
+    -
+      actions:
+        -
+          automatic: false
+          invokedBy: "packaged-requirement"
+          name: "Check or install the ten platform-owned CRDs"
+          phase: "pre-apply"
+          source: "prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      name: "aicr-eks-training"
   chart: "prometheus-community/kube-prometheus-stack"
   namespace: "monitoring"
   version: "88.6.5"

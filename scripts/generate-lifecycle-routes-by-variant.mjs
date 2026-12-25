@@ -12,6 +12,9 @@
 //   - recipes/<chart>/<ver>/variants/<base>/variant.yaml — proves the per-base
 //     delta: a no-crds base lists its requiredCRDs (delegated to the default
 //     base), so it drops the CRD route and turns CRDs into a before-deploy fact.
+//   - packages/<chart>/<ver>/prerequisites/*/lifecycle-actions.yaml — the
+//     package's own record of the lifecycle work each base has. A base it lists
+//     with no hook work drops the chart's hook routes.
 //   - data/master-catalog-matrix/matrix.csv — per-base hook_disposition (e.g.
 //     argo-workflows: minimal-crds=observed vs default=candidate-route).
 // Nothing is hand-asserted; nothing runs automatically (automatic:false).
@@ -164,6 +167,37 @@ function packagedCrds(yaml) {
   ).length;
 }
 
+// Hook work is an action that runs a packaged script or stands for a Helm hook.
+// Applying a CRD bundle is not. Returns false only when the package has a record
+// that lists this base and names no such action.
+function mayHaveHookWork(chart, variant) {
+  const prerequisites = join(repoRoot, "packages", chart, variant.version, "prerequisites");
+  if (!existsSync(prerequisites)) return true;
+  const listed = readdirSync(prerequisites, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join(prerequisites, entry.name, "lifecycle-actions.yaml"))
+    .filter((path) => existsSync(path))
+    .flatMap((path) => readYaml(path)?.spec?.bases ?? [])
+    .filter((base) => base.name === variant.base && Array.isArray(base.actions) && base.actions.length > 0);
+  if (listed.length === 0) return true;
+  return listed.some((base) => base.actions.some((action) => action.script || action.helmHook));
+}
+
+function rendersWebhookConfiguration(chart, variant) {
+  const path = join(repoRoot, "recipes", chart, variant.version, "revisions", variant.base, "r001", "rendered", "release-objects.yaml");
+  if (!existsSync(path)) return true;
+  return /^kind: ["']?(?:Mutating|Validating)WebhookConfiguration\b/m.test(readFileSync(path, "utf8"));
+}
+
+const HOOK_ACTION_KINDS = new Set(["run-preflight", "run-check", "run-job", "gitops-sync-hook", "accept-target-policy"]);
+
+function applicableRoutes(chart, variant, routes) {
+  if (mayHaveHookWork(chart, variant)) return routes;
+  const webhook = rendersWebhookConfiguration(chart, variant);
+  return routes.filter((route) =>
+    !HOOK_ACTION_KINDS.has(route.action_kind) && (webhook || route.action_kind !== "observe-webhook"));
+}
+
 // --- Per-base route derivation ------------------------------------------------
 function selectRoutesForBase(chartRoutes, base) {
   const exact = chartRoutes.filter((route) => route.base === base);
@@ -292,7 +326,7 @@ function build() {
         entry.variants.push(emit(
           chart,
           v,
-          selectRoutesForBase(chartRoutes, v.base),
+          applicableRoutes(chart, v, selectRoutesForBase(chartRoutes, v.base)),
           md,
           csvRows,
           requiredCrds(v.yaml),
