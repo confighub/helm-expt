@@ -5,7 +5,7 @@ Runnable templates:
 - Coder: `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
 - Daytona: `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
 
-Mental model: **Sandbox (Coder / Daytona / nono / worktree) = disposable compute. ConfigHub Space = durable context** (local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, YAML settings, decision reasons, and field locks that survive fresh chats and container teardown).
+Mental model: **Sandbox (Coder / Daytona / nono / worktree) = disposable compute. ConfigHub Space = operational memory** (local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, YAML settings, decision reasons, and field locks that survive fresh chats and container teardown).
 
 ## 1. Coder Template Startup Block (Install `cub` + Wire Hooks Once at Workspace Boot)
 

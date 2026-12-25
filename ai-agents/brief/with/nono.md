@@ -4,10 +4,10 @@ Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.ht
 Starter manifest: `https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/nono.yaml`
 Target: Combine `nono` (OS kernel filesystem/process/network confinement) with ConfigHub (boot-time live-key refusal, brokered test API proxies, and scrubbed teardown config capture).
 
-## 1. Division of Responsibilities (`Sandbox = compute · Space = context`)
+## 1. Division of Responsibilities (`Sandbox = compute · Space = operational memory`)
 
 - **`nono` (disposable compute):** Kernel-level sandboxing (allowed directories, process isolation, network egress policy). Closes the OS-level gap where ordinary scripts or non-hooked processes could write directly to disk.
-- **ConfigHub Space (durable context):** Configuration & credential boundary that outlives every `nono` run — refuses live keys at boot (`sk_live_*`/`rk_live_*`/`pk_live_*`), protects `.env`, `wrangler.jsonc` (JSONC), YAML, TOML, and JSON keys via field locks (`cub agent lock <KEY_NAME> --reason "..."` — always pass a **setting key name** such as `API_MODE`, NOT a filename like `wrangler.jsonc`), injects brokered test proxies strictly in memory, and captures scrubbed non-secret diffs + reasons on teardown.
+- **ConfigHub Space (durable operational memory):** Configuration & credential boundary that outlives every `nono` run — refuses live keys at boot (`sk_live_*`/`rk_live_*`/`pk_live_*`), protects `.env`, `wrangler.jsonc` (JSONC), YAML, TOML, and JSON keys via field locks (`cub agent lock <KEY_NAME> --reason "..."` — always pass a **setting key name** such as `API_MODE`, NOT a filename like `wrangler.jsonc`), injects brokered test proxies strictly in memory, and captures scrubbed non-secret diffs + reasons on teardown.
 
 ## 2. Standard `nono` Starter Keys (`NONO_*`)
 
