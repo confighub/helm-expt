@@ -3,7 +3,7 @@
 Machine-readable setup runbooks for AI coding agents (Claude Code, Codex CLI, Google Antigravity).
 Every runbook is paired with a clean human walkthrough page (`.html`) and 15-second demo clip at the same path.
 
-## One Product, One Flow — Sandbox = Compute, Space = Durable Context
+## One Product, One Flow — Sandbox = Compute, Space = Operational Memory
 
 - **Always-on (default — Claude Code/Desktop, Codex CLI/Desktop, Antigravity):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` (or `cub plugin install confighubai/confighub-mini-plugin && cub agent setup` for existing `cub` users), then work normally — signals `● ConfigHub ON` and echoes `❯ cub ...` on stdout.
 - **This-session-only Space (zero edits to `~/.claude` or `~/.codex`):** `cub agent claude --space <SPACE> --test` — scopes ephemeral session hooks and makes local `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, and `AppConfig/YAML` decisions/locks durable in `<SPACE>` (Zero Hub offline, or promoted directly via `cub agent push --cloud --space <SPACE>`).

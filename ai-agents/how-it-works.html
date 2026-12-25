@@ -277,7 +277,7 @@
       <li><strong>Earlier chat transcripts stay off by default:</strong> ConfigHub does not scan older local chat logs unless you explicitly opt in.</li>
       <li><strong>Model context note:</strong> when ConfigHub recalls a past reason into a fresh chat, that recalled text enters your AI provider’s chat context.</li>
     </ul>
-    <p style="margin-top:1rem"><strong>Prefer not to install hooks globally into <code>~/.claude</code> or <code>~/.codex</code>?</strong> Use a <strong>non-global ConfigHub Space</strong> — a sandbox (<code>nono</code>, Coder, Daytona, worktree) is disposable compute, while a <strong>Space</strong> is the durable context where your local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML decisions and locks live from Zero Hub to Cloud Hub:</p>
+    <p style="margin-top:1rem"><strong>Prefer not to install hooks globally into <code>~/.claude</code> or <code>~/.codex</code>?</strong> Use a <strong>non-global ConfigHub Space</strong> — a sandbox (<code>nono</code>, Coder, Daytona, worktree) is disposable compute, while a <strong>Space</strong> is the durable operational memory where your local <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, <code>wrangler.jsonc</code>, and YAML decisions and locks live from Zero Hub to Cloud Hub:</p>
     <div class="cmd-list"><pre><code># Install on classic cub (adds just 2 extras: cub agent &amp; cub bundle):
 cub plugin install confighubai/confighub-mini-plugin   # standalone Homebrew: brew install confighub/tap/confighub-plugin &amp;&amp; confighub local shim
 
