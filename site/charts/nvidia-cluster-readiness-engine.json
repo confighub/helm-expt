@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/nvidia-cluster-readiness-engine.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-cluster-readiness-engine.html",
   "counts": {
-    "versions": 1,
-    "bases": 1
+    "versions": 2,
+    "bases": 3
   },
   "versions": [
+    {
+      "version": "v0.12.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-cluster-readiness-engine-v0-12-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "nvidia-cluster-readiness-engine-v0-12-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-cluster-readiness-engine-v0-12-0-default.json"
+          },
+          "objectCount": 45,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3",
+            "objectSetDigest": "sha256:226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "nvidia-cluster-readiness-engine-v0-12-0-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-cluster-readiness-engine-v0-12-0-aicr-eks-training.json"
+          },
+          "objectCount": 44,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc",
+            "objectSetDigest": "sha256:8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+          }
+        }
+      ]
+    },
     {
       "version": "v0.6.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-cluster-readiness-engine-v0-6-0.html",
@@ -44,7 +93,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "v0.6.0",
+        "base": "default",
+        "listing": "nvidia-cluster-readiness-engine-v0-6-0-default"
+      },
+      "to": {
+        "version": "v0.12.0",
+        "base": "default",
+        "listing": "nvidia-cluster-readiness-engine-v0-12-0-default"
+      },
+      "added": 2,
+      "removed": 0,
+      "changed": 42,
+      "unchanged": 1,
+      "line": "From v0.6.0 to v0.12.0 on the default base, 42 of 43 objects change and 2 are added."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

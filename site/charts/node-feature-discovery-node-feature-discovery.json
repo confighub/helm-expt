@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/node-feature-discovery-node-feature-discovery.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/node-feature-discovery-node-feature-discovery.html",
   "counts": {
-    "versions": 1,
-    "bases": 3
+    "versions": 2,
+    "bases": 5
   },
   "versions": [
+    {
+      "version": "0.20.1",
+      "page": "https://confighub.github.io/helm-expt/site/charts/node-feature-discovery-node-feature-discovery-0-20-1.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.20.1@sha256:4ddcfd1521fa1aa264f61c3095ade0cf5d254b67e6b5ec63b293394f27a7ab1f",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.20.1 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "node-feature-discovery-node-feature-discovery-0-20-1-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/node-feature-discovery-node-feature-discovery-0-20-1-default.json"
+          },
+          "objectCount": 17,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:443e02724c69191fefc37ceb4d4e79d4cc7a90bd12c101a1f575c29fb9647376",
+            "objectSetDigest": "sha256:443e02724c69191fefc37ceb4d4e79d4cc7a90bd12c101a1f575c29fb9647376"
+          }
+        },
+        {
+          "base": "aicr-eks-training-v1-5-0",
+          "default": false,
+          "listing": {
+            "id": "node-feature-discovery-node-feature-discovery-0-20-1-aicr-eks-training-v1-5-0",
+            "url": "https://confighub.github.io/helm-expt/site/listings/node-feature-discovery-node-feature-discovery-0-20-1-aicr-eks-training-v1-5-0.json"
+          },
+          "objectCount": 24,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:c09d564521290ededbac1c092090407e84d1cd6ce5af03f1d9c4cd1aa6ac0b96",
+            "objectSetDigest": "sha256:c09d564521290ededbac1c092090407e84d1cd6ce5af03f1d9c4cd1aa6ac0b96"
+          }
+        }
+      ]
+    },
     {
       "version": "0.19.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/node-feature-discovery-node-feature-discovery-0-19-0.html",
@@ -80,7 +129,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "0.19.0",
+        "base": "default",
+        "listing": "node-feature-discovery-node-feature-discovery-0-19-0-default"
+      },
+      "to": {
+        "version": "0.20.1",
+        "base": "default",
+        "listing": "node-feature-discovery-node-feature-discovery-0-20-1-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 17,
+      "unchanged": 0,
+      "line": "From 0.19.0 to 0.20.1 on the default base, 17 of 17 objects change."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

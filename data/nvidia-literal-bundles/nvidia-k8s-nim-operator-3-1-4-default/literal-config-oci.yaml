@@ -1,0 +1,71 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogLiteralBundlePlan"
+metadata:
+  name: "nvidia-k8s-nim-operator-3-1-4-default"
+spec:
+  catalogEntry: "nvidia-k8s-nim-operator-3-1-4-default"
+  source:
+    kind: "helm-chart"
+    charts:
+      -
+        repository: "nvidia"
+        name: "k8s-nim-operator"
+        version: "3.1.4"
+    base: "default"
+    revision: "r001"
+    installerPackage: "oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.4@sha256:7215a65441bc0ea9c87f2279fa4d9362c6fdc2d1d7770989773539ebc523769f"
+  verdict:
+    lane: "flatten-with-routes"
+    status: "decided"
+    record: "recipes/nvidia/k8s-nim-operator/3.1.4/publication/flattening-safety-verdict.yaml"
+  bundle:
+    contentsKind: "rendered-config"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nvidia-k8s-nim-operator-3-1-4-default:r001"
+    manifestDigest: "sha256:e87a8eb839cdc9bc3da4d1e2ae4d9c249c19e663e23aa0c8217d22cdf072a3c2"
+    layerDigest: "sha256:9fcc140ff8407c1e87910d5186d23c10beb7f8041c866a26128e8ae8f7da5bb9"
+    layerBytes: 2123959
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 17
+    objectSetSha256: "sha256:cffb052f3ac7f343981a72484573ebf7d64dfa44bdaa7fd79cc25206f7dda92e"
+    files:
+      -
+        path: "packages/nvidia/k8s-nim-operator/3.1.4/bases/default/upstream.yaml"
+        stagedAs: "upstream.yaml"
+        role: "rendered object set"
+        sha256: "cffb052f3ac7f343981a72484573ebf7d64dfa44bdaa7fd79cc25206f7dda92e"
+        bytes: 2109257
+      -
+        path: "data/nvidia-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/routes/crd-ordering.yaml"
+        stagedAs: "routes/crd-ordering.yaml"
+        role: "route: crd-ordering"
+        sha256: "1580c246c17aa90fef93cc803bcd815f9c57326acf5d003773e2b3a414f5d8ec"
+        bytes: 2948
+      -
+        path: "data/nvidia-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/routes/lifecycle-actions.yaml"
+        stagedAs: "routes/lifecycle-actions.yaml"
+        role: "route: lifecycle-actions"
+        sha256: "6fad63a71a9f986010955405220e6810a857c86ea7c385fc9b996c7fcad02018"
+        bytes: 2701
+      -
+        path: "data/nvidia-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "71b50f82b24ba1b674656b3aba97586e7a6f01d75c9a45591437d62df9404407"
+        bytes: 2345
+      -
+        path: "data/nvidia-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "eecb6d2be88ce1d35ec2555ccec54a009577abdb7fedd9dae9ba031dcfa298ca"
+        bytes: 1551
+    reproducible: true
+  contents:
+    statement: "The artifact holds the retained render of one base, its route files, its requirements file and its guide. It holds no container image, no Helm hook object and no Secret."
+    containerImages: false
+    helmHookObjects: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/catalog-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/publication-receipt.yaml"
+    rule: "The base is published only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-nvidia-literal-bundles.mjs"

@@ -1,0 +1,1003 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "nvidia-gpu-operator-v26.7.3"
+  chart: "nvidia/gpu-operator"
+  version: "v26.7.3"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "nvidia/gpu-operator"
+    version: "v26.7.3"
+    appVersion: "v26.7.3"
+    sourceLock: "recipes/nvidia/gpu-operator/v26.7.3/source-lock.yaml"
+    dependencyLock: "recipes/nvidia/gpu-operator/v26.7.3/dependency-lock.yaml"
+    repository: "https://helm.ngc.nvidia.com/nvidia"
+    packageSHA256: "506898724dc23aa55bbc9cbe6f3e28d413c20867e76715e726b6fff6ef13d4c7"
+  recipe:
+    path: "recipes/nvidia/gpu-operator/v26.7.3/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/nvidia/gpu-operator/v26.7.3/helm-plan.yaml"
+    chartDossier: "recipes/nvidia/gpu-operator/v26.7.3/chart-dossier.yaml"
+    controlPoints: "recipes/nvidia/gpu-operator/v26.7.3/control-points.yaml"
+    valueModel: "recipes/nvidia/gpu-operator/v26.7.3/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/nvidia/gpu-operator/v26.7.3/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "catalog-coverage"
+      - "crd-lifecycle"
+      - "dependency-lock"
+      - "installer-support-object"
+      - "lifecycle-policy"
+      - "operator-managed-operands"
+      - "source-lock"
+  catalogStatus:
+    path: "recipes/nvidia/gpu-operator/v26.7.3/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "driver-580.105.08"
+      - "driver-580.126.20"
+      - "preinstalled-driver"
+      - "preinstalled-driver-and-toolkit"
+      - "external-nfd"
+      - "aicr-eks-training"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "7/7"
+      inConfigHub: "0/7"
+      localLive: "0/7"
+      gitopsLive: "0/7"
+      liveParity: "0/7"
+    featureSummary: "none-recorded"
+    hardGap: "-"
+    nextAction: "review chart analysis and create a recipe candidate"
+  installerPackage:
+    path: "packages/nvidia/gpu-operator/v26.7.3"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3"
+    manifestDigest: "sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+    layerDigest: "sha256:2e818d128f2074231b2c02fb9668ad566c8b9acc3b33fbf429d1696eebec803d"
+    publicationReceipt: "runs/ghcr-packages/gpu-operator/v26.7.3.yaml"
+    name: "gpu-operator"
+    tag: "v26.7.3"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/gpu-operator@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+    installer: "packages/nvidia/gpu-operator/v26.7.3/installer.yaml"
+    receipt: "recipes/nvidia/gpu-operator/v26.7.3/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "159ef5671851acb4a4a3539942468d079dd50d78d07b4dbc39563e9b0276b175"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/default"
+        default: true
+        description: "gpu-operator chart defaults variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "driver-580.105.08"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/driver-580.105.08"
+        default: false
+        description: "gpu-operator driver 580.105.08 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "driver-580.126.20"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/driver-580.126.20"
+        default: false
+        description: "gpu-operator driver 580.126.20 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "preinstalled-driver"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/preinstalled-driver"
+        default: false
+        description: "gpu-operator pre-installed NVIDIA driver variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "preinstalled-driver-and-toolkit"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/preinstalled-driver-and-toolkit"
+        default: false
+        description: "gpu-operator pre-installed NVIDIA driver and container toolkit variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "external-nfd"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/external-nfd"
+        default: false
+        description: "gpu-operator Node Feature Discovery already in the cluster variant rendered from nvidia/gpu-operator@v26.7.3"
+      -
+        name: "aicr-eks-training"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/aicr-eks-training"
+        default: false
+        description: "gpu-operator AICR EKS training values variant rendered from nvidia/gpu-operator@v26.7.3"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/default/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturegroups.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturerules.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeatures.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "default"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nodefeaturegroups.nfd.k8s-sigs.io; required CRD nodefeaturerules.nfd.k8s-sigs.io; required CRD nodefeatures.nfd.k8s-sigs.io; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "default"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/default"
+        default: true
+        description: "gpu-operator chart defaults variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base default --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 27
+        cubInstallObjectCountIncludingSupport: 28
+        semanticObjectMatches: "27/27"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml"
+          digest: "f119a1cdd73c20728257fe8ec35b72b939471be9871a7b5169d481706ee5308c"
+          renderedObjectSetSHA256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 27
+          helmObjectCount: 27
+          cubInstallObjectCountIncludingSupport: 28
+          semanticObjectMatches: "27/27"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+    -
+      name: "driver-580.105.08"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/driver-580.105.08/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-driver-580.105.08.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturegroups.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturerules.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeatures.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.105.08"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nodefeaturegroups.nfd.k8s-sigs.io; required CRD nodefeaturerules.nfd.k8s-sigs.io; required CRD nodefeatures.nfd.k8s-sigs.io; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "driver-580.105.08"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/driver-580.105.08"
+        default: false
+        description: "gpu-operator driver 580.105.08 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base driver-580.105.08 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 27
+        cubInstallObjectCountIncludingSupport: 28
+        semanticObjectMatches: "27/27"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "driver-580.105.08-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/variant-revision.yaml"
+          digest: "9909986d34e1c55fc5fa9e60032ff23e9d6eed1c612973b205da26e56b5e08a6"
+          renderedObjectSetSHA256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/rendered/object-inventory.yaml"
+          objectCount: 27
+          helmObjectCount: 27
+          cubInstallObjectCountIncludingSupport: 28
+          semanticObjectMatches: "27/27"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+    -
+      name: "driver-580.126.20"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/driver-580.126.20/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-driver-580.126.20.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturegroups.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturerules.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeatures.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "driver-580.126.20"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nodefeaturegroups.nfd.k8s-sigs.io; required CRD nodefeaturerules.nfd.k8s-sigs.io; required CRD nodefeatures.nfd.k8s-sigs.io; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "driver-580.126.20"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/driver-580.126.20"
+        default: false
+        description: "gpu-operator driver 580.126.20 (driver support for this chart version and for any operating system was not checked) variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base driver-580.126.20 --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 27
+        cubInstallObjectCountIncludingSupport: 28
+        semanticObjectMatches: "27/27"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "driver-580.126.20-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/variant-revision.yaml"
+          digest: "b60922be526acbfe2d1b642cd1e91c12c1de0b49b6b8f373206171ddddca4ed3"
+          renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/rendered/object-inventory.yaml"
+          objectCount: 27
+          helmObjectCount: 27
+          cubInstallObjectCountIncludingSupport: 28
+          semanticObjectMatches: "27/27"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+    -
+      name: "preinstalled-driver"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/preinstalled-driver/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-preinstalled-driver.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturegroups.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturerules.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeatures.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nodefeaturegroups.nfd.k8s-sigs.io; required CRD nodefeaturerules.nfd.k8s-sigs.io; required CRD nodefeatures.nfd.k8s-sigs.io; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "preinstalled-driver"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/preinstalled-driver"
+        default: false
+        description: "gpu-operator pre-installed NVIDIA driver variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base preinstalled-driver --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 27
+        cubInstallObjectCountIncludingSupport: 28
+        semanticObjectMatches: "27/27"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "preinstalled-driver-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/variant-revision.yaml"
+          digest: "3a7bcd245afdc42ab72f2f98d93f6595177e796cb5a1b80d90259e1fa16782d6"
+          renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/rendered/object-inventory.yaml"
+          objectCount: 27
+          helmObjectCount: 27
+          cubInstallObjectCountIncludingSupport: 28
+          semanticObjectMatches: "27/27"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+    -
+      name: "preinstalled-driver-and-toolkit"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/preinstalled-driver-and-toolkit/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-preinstalled-driver-and-toolkit.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturegroups.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeaturerules.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nodefeatures.nfd.k8s-sigs.io"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "preinstalled-driver-and-toolkit"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nodefeaturegroups.nfd.k8s-sigs.io; required CRD nodefeaturerules.nfd.k8s-sigs.io; required CRD nodefeatures.nfd.k8s-sigs.io; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "preinstalled-driver-and-toolkit"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/preinstalled-driver-and-toolkit"
+        default: false
+        description: "gpu-operator pre-installed NVIDIA driver and container toolkit variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base preinstalled-driver-and-toolkit --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 27
+        cubInstallObjectCountIncludingSupport: 28
+        semanticObjectMatches: "27/27"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "preinstalled-driver-and-toolkit-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/variant-revision.yaml"
+          digest: "b787468142dd6b8678140558b531d19ddf854693f55d5453ffdb0c9154bc1e1c"
+          renderedObjectSetSHA256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/object-inventory.yaml"
+          objectCount: 27
+          helmObjectCount: 27
+          cubInstallObjectCountIncludingSupport: 28
+          semanticObjectMatches: "27/27"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+    -
+      name: "external-nfd"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/external-nfd/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-external-nfd.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "external-nfd"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "external-nfd"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "external-nfd"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "external-nfd"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "external-nfd"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "external-nfd"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/external-nfd"
+        default: false
+        description: "gpu-operator Node Feature Discovery already in the cluster variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base external-nfd --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 12
+        cubInstallObjectCountIncludingSupport: 13
+        semanticObjectMatches: "12/12"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "external-nfd-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/variant-revision.yaml"
+          digest: "559066defa936acfce4b0997bcdd9e4b578e811b62c62d381aa3860bd660d122"
+          renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/rendered/object-inventory.yaml"
+          objectCount: 12
+          helmObjectCount: 12
+          cubInstallObjectCountIncludingSupport: 13
+          semanticObjectMatches: "12/12"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+    -
+      name: "aicr-eks-training"
+      variant: "recipes/nvidia/gpu-operator/v26.7.3/variants/aicr-eks-training/variant.yaml"
+      namespace: "gpu-operator"
+      releaseName: "gpu-operator"
+      valuesProfile: "recipes/nvidia/gpu-operator/v26.7.3/effective-values-aicr-eks-training.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "clusterpolicies.nvidia.com"
+            purpose: "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+            sourceVariant: "aicr-eks-training"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomaincliques.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "aicr-eks-training"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "computedomains.resource.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "aicr-eks-training"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "gpuclusters.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "aicr-eks-training"
+          -
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "nvidiadrivers.nvidia.com"
+            purpose: "CRD included in this base and applied before the workloads that use it"
+            sourceVariant: "aicr-eks-training"
+      targetFactSummary: "required CRD clusterpolicies.nvidia.com; required CRD computedomaincliques.resource.nvidia.com; required CRD computedomains.resource.nvidia.com; required CRD gpuclusters.nvidia.com; required CRD nvidiadrivers.nvidia.com"
+      packageBase:
+        name: "aicr-eks-training"
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/aicr-eks-training"
+        default: false
+        description: "gpu-operator AICR EKS training values variant rendered from nvidia/gpu-operator@v26.7.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace gpu-operator"
+        helmReleaseObjectCount: 13
+        cubInstallObjectCountIncludingSupport: 14
+        semanticObjectMatches: "13/13"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||gpu-operator"
+      revisions:
+        -
+          name: "aicr-eks-training-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/variant-revision.yaml"
+          digest: "29f3455eef8d6bcee62b67be8730103b6d0bc12490cf922432a61b3ea237ae50"
+          renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+          renderedObjects: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+          objectCount: 13
+          helmObjectCount: 13
+          cubInstallObjectCountIncludingSupport: 14
+          semanticObjectMatches: "13/13"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"

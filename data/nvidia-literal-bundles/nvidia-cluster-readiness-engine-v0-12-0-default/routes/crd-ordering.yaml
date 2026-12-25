@@ -1,0 +1,66 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleRoute"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0-12-0-default-crd-ordering"
+spec:
+  quirkClass: "crd-ordering"
+  routeKind: "apply-ordering"
+  discharges: "Without an ordering declaration, per-file Units apply in no guaranteed order, so a custom resource can reach the cluster before the definition that gives it meaning."
+  declaration:
+    stages:
+      -
+        order: 1
+        name: "custom-resource-definitions"
+        selector:
+          kinds:
+            - "CustomResourceDefinition"
+          names:
+            - "bandwidthmeasurements.nvcre.nvidia.com"
+            - "certifications.nvcre.nvidia.com"
+            - "goodputmeasurements.nvcre.nvidia.com"
+            - "jobs.nvcre.nvidia.com"
+            - "logprofiles.nvcre.nvidia.com"
+            - "workflows.nvcre.nvidia.com"
+            - "workloadruns.nvcre.nvidia.com"
+        waitFor: "every named definition reports the Established condition"
+        applyMode: "server-side"
+        objectCount: 7
+      -
+        order: 2
+        name: "everything-else"
+        selector:
+          kinds:
+            - "*"
+        objectCount: 38
+    packagedCopy:
+      installerPackage: "oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+      path: "prerequisites/target-facts/default-crds.yaml"
+      repositoryPath: "packages/nvidia/cluster-readiness-engine/v0.12.0/prerequisites/target-facts/default-crds.yaml"
+      sha256: "sha256:94451cc030b2c7a422241065ec2a23858fa18420cfed643472843ad3ab381142"
+      bytes: 1659550
+  executedBy:
+    runtimes:
+      -
+        name: "Argo CD"
+        mechanism: "sync waves, the earlier stage at the lower wave number"
+        proven: false
+      -
+        name: "Flux"
+        mechanism: "dependsOn between the definitions Kustomization and the rest"
+        proven: false
+      -
+        name: "cub-direct applier"
+        mechanism: "apply stage one and wait for establishment before stage two"
+        proven: false
+    automatic: false
+    evidenceState: "not-run"
+  boundedness:
+    - "the route orders what the bundle contains; a definition this bundle does not ship must already exist on the target, and requirements/target-requirements.yaml names each one"
+    - "establishment is observed by the delivery runtime, so this route declares the wait and does not prove it happened"
+    - "no runtime has run this ordering for this base"
+  provenance:
+    emittedBy: "scripts/generate-nvidia-literal-bundles.mjs"
+    generatedFrom:
+      - "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/object-inventory.yaml"
+      - "data/helm-render-intents/intents/nvidia-cluster-readiness-engine-v0-12-0-default.yaml"
+    verdictRef: "recipes/nvidia/cluster-readiness-engine/v0.12.0/publication/flattening-safety-verdict.yaml"

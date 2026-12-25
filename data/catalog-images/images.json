@@ -5,13 +5,13 @@
   "method": "Read from each entry's committed rendered objects: every image key whose value is a registry reference, under containers, initContainers, ephemeralContainers or a custom resource.",
   "boundary": "What the objects name, not what a registry holds. A tag can answer to different bytes later, and this index resolves nothing; cub config check --images asks the registry.",
   "summary": {
-    "entries": 588,
-    "entriesRead": 410,
+    "entries": 641,
+    "entriesRead": 463,
     "entriesWithoutRetainedObjects": 178,
-    "imageReferences": 773,
-    "distinctImages": 326,
-    "pinnedByDigest": 62,
-    "namedByTag": 711
+    "imageReferences": 885,
+    "distinctImages": 350,
+    "pinnedByDigest": 71,
+    "namedByTag": 814
   },
   "entries": [
     {
@@ -1213,6 +1213,44 @@
       ]
     },
     {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "objects": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/dexidp/dex:v2.46.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/argoproj/argocd:v3.6.6",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "objects": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/dexidp/dex:v2.46.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/argoproj/argocd:v3.6.6",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "argo-cd-argo-cd-10-7-0-default",
       "objects": "recipes/argo-cd/argo-cd/10.7.0/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1438,6 +1476,17 @@
       ]
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "objects": "recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/argoprojlabs/argocd-image-updater:v1.5.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "objects": "recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1532,6 +1581,28 @@
       "images": [
         {
           "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.16.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.29.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/aws-controllers-k8s/eks-controller:1.29.0",
           "pinned": false
         }
       ]
@@ -1714,6 +1785,37 @@
       ]
     },
     {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "objects": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "public.ecr.aws/csi-components/csi-attacher:v4.13.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-node-driver-registrar:v2.18.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-provisioner:v6.4.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/csi-resizer:v2.3.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/csi-components/livenessprobe:v2.20.0-eksbuild.6",
+          "pinned": false
+        },
+        {
+          "reference": "public.ecr.aws/ebs-csi-driver/aws-ebs-csi-driver:v1.69.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-apache-11-4-29-default",
       "objects": "recipes/bitnami/apache/11.4.29/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1837,6 +1939,17 @@
       ]
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "objects": "recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/memcached:latest",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "bitnami-memcached-8-8-8-default",
       "objects": "recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -1927,6 +2040,28 @@
     {
       "id": "bitnami-mongodb-20-0-23-static-passwords",
       "objects": "recipes/bitnami/mongodb/20.0.23/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "objects": "recipes/bitnami/mongodb/20.0.26/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/mongodb@sha256:594309a857f5254bc2ee6b5e538f680696f9c7e2bf20279ca3fec49f682de44e",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "objects": "recipes/bitnami/mongodb/20.0.26/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "read": true,
       "images": [
         {
@@ -2046,6 +2181,28 @@
       ]
     },
     {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "objects": "recipes/bitnami/nginx/25.2.22/revisions/existing-tls-ingress/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "objects": "recipes/bitnami/nginx/25.2.22/revisions/http-clusterip/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/nginx@sha256:805bcc863fc3f602589fc75cae91eeedebad234d5ce5a476c96b03a747821e7f",
+          "pinned": true
+        }
+      ]
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "objects": "recipes/bitnami/opensearch/2.0.10/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -2126,6 +2283,28 @@
     {
       "id": "bitnami-postgresql-18-12-28-static-passwords",
       "objects": "recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "objects": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry-1.docker.io/bitnami/postgresql@sha256:2d3c068e58f89e0e29c6d41ffa3d00ff253e87a9426662c3ef11d2a0942ee653",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "objects": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
       "read": true,
       "images": [
         {
@@ -2578,6 +2757,39 @@
       "images": [
         {
           "reference": "registry.k8s.io/dra-driver-nvidia/dra-driver-nvidia-gpu:v0.5.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training",
+      "objects": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/dra-driver-nvidia/dra-driver-nvidia-gpu:v0.5.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default",
+      "objects": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/dra-driver-nvidia/dra-driver-nvidia-gpu:v0.5.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources",
+      "objects": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/gpu-resources/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/dra-driver-nvidia/dra-driver-nvidia-gpu:v0.5.1",
           "pinned": false
         }
       ]
@@ -3610,6 +3822,82 @@
       ]
     },
     {
+      "id": "jetstack-cert-manager-v1-20-5-aicr-eks-training",
+      "objects": "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.20.5",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-crds-enabled",
+      "objects": "recipes/jetstack/cert-manager/v1.20.5/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.20.5",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-default",
+      "objects": "recipes/jetstack/cert-manager/v1.20.5/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.20.5",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-no-crds",
+      "objects": "recipes/jetstack/cert-manager/v1.20.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/jetstack/cert-manager-cainjector:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/jetstack/cert-manager-webhook:v1.20.5",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "jetstack-cert-manager-v1-21-0-crds-enabled",
       "objects": "recipes/jetstack/cert-manager/v1.21.0/revisions/crds-enabled/r001/rendered/release-objects.yaml",
       "read": true,
@@ -3806,6 +4094,28 @@
       ]
     },
     {
+      "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0",
+      "objects": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/jmcgrath207/k8s-ephemeral-storage-metrics:1.21.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default",
+      "objects": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/jmcgrath207/k8s-ephemeral-storage-metrics:1.21.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "kai-scheduler-kai-scheduler-v0-14-1-aicr-eks-training",
       "objects": "recipes/kai-scheduler/kai-scheduler/v0.14.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
       "read": true,
@@ -3845,6 +4155,28 @@
       "images": [
         {
           "reference": "ghcr.io/kai-scheduler/kai-scheduler/operator:v0.16.9",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "kai-scheduler-kai-scheduler-v0-18-8-aicr-eks-training",
+      "objects": "recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/kai-scheduler/kai-scheduler/operator:v0.18.8",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "kai-scheduler-kai-scheduler-v0-18-8-default",
+      "objects": "recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/kai-scheduler/kai-scheduler/operator:v0.18.8",
           "pinned": false
         }
       ]
@@ -3980,6 +4312,36 @@
         },
         {
           "reference": "registry.k8s.io/jobset/jobset:v0.11.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0",
+      "objects": "recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/kubeflow/trainer/trainer-controller-manager:v2.4.0",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/jobset/jobset:v0.13.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "kubeflow-kubeflow-trainer-2-4-0-default",
+      "objects": "recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/kubeflow/trainer/trainer-controller-manager:v2.4.0",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/jobset/jobset:v0.13.0",
           "pinned": false
         }
       ]
@@ -4868,6 +5230,50 @@
       ]
     },
     {
+      "id": "node-feature-discovery-node-feature-discovery-0-20-1-aicr-eks-training-v1-5-0",
+      "objects": "recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "node-feature-discovery-node-feature-discovery-0-20-1-default",
+      "objects": "recipes/node-feature-discovery/node-feature-discovery/0.20.1/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-cluster-readiness-engine-v0-12-0-aicr-eks-training",
+      "objects": "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/cluster-readiness-engine/manager:v0.12.0@sha256:50eb3e1e022bacdbf103ea4694d2a939a766596b9f13d66005457482c9370eaa",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia-cluster-readiness-engine-v0-12-0-default",
+      "objects": "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/cluster-readiness-engine/manager:v0.12.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "nvidia-cluster-readiness-engine-v0-6-0-default",
       "objects": "recipes/nvidia/cluster-readiness-engine/v0.6.0/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
@@ -5245,6 +5651,103 @@
       ]
     },
     {
+      "id": "nvidia-gpu-operator-v26-7-3-aicr-eks-training",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-default",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-driver-580-105-08",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-driver-580-126-20",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-external-nfd",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit",
+      "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "nvidia-k8s-nim-operator-3-1-0-aicr-eks-inference",
       "objects": "recipes/nvidia/k8s-nim-operator/3.1.0/revisions/aicr-eks-inference/r001/rendered/release-objects.yaml",
       "read": true,
@@ -5273,6 +5776,17 @@
       "images": [
         {
           "reference": "nvcr.io/nvidia/cloud-native/k8s-nim-operator:v3.1.2",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-k8s-nim-operator-3-1-4-default",
+      "objects": "recipes/nvidia/k8s-nim-operator/3.1.4/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "nvcr.io/nvidia/cloud-native/k8s-nim-operator:v3.1.4",
           "pinned": false
         }
       ]
@@ -5325,6 +5839,28 @@
       "images": [
         {
           "reference": "ghcr.io/nvidia/nodewright/operator:v0.19.0@sha256:38e9a79125633aa633f8e499306b2219c582c6f62a7bfe4083928212e70f74a7",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nodewright-v0-22-0-aicr-eks-training",
+      "objects": "recipes/nvidia/nodewright/v0.22.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/nodewright/operator:v0.22.0@sha256:cd2a5f4c4240b81de9bf150c643696af8e03bea2eab416c7839ef2c8751d1e66",
+          "pinned": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nodewright-v0-22-0-default",
+      "objects": "recipes/nvidia/nodewright/v0.22.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/nodewright/operator:v0.22.0@sha256:cd2a5f4c4240b81de9bf150c643696af8e03bea2eab416c7839ef2c8751d1e66",
           "pinned": true
         }
       ]
@@ -5610,6 +6146,111 @@
         },
         {
           "reference": "ghcr.io/nvidia/nvsentinel/syslog-health-monitor:v1.26.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-aicr-eks-training",
+      "objects": "recipes/nvidia/nvsentinel/v1.36.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/gpu-health-monitor:v1.36.0-dcgm-4.x",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/metadata-collector:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/nvidia-labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/platform-connectors:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/pod-device-mapper:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/syslog-health-monitor:v1.36.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-default",
+      "objects": "recipes/nvidia/nvsentinel/v1.36.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/gpu-health-monitor:v1.36.0-dcgm-4.x",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/metadata-collector:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/nvidia-labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/platform-connectors:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/pod-device-mapper:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/syslog-health-monitor:v1.36.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-no-pod-monitor",
+      "objects": "recipes/nvidia/nvsentinel/v1.36.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/gpu-health-monitor:v1.36.0-dcgm-4.x",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/metadata-collector:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/nvidia-labeler:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/platform-connectors:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/pod-device-mapper:v1.36.0",
+          "pinned": false
+        },
+        {
+          "reference": "ghcr.io/nvidia/nvsentinel/syslog-health-monitor:v1.36.0",
           "pinned": false
         }
       ]
@@ -6463,6 +7104,126 @@
       ]
     },
     {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-aicr-eks-training",
+      "objects": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "quay.io/prometheus-operator/prometheus-operator:v0.93.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/prometheus:v3.14.0-distroless",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-default",
+      "objects": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "docker.io/grafana/grafana:13.2.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/kiwigrid/k8s-sidecar:2.10.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus-operator/prometheus-operator:v0.93.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/alertmanager:v0.34.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/node-exporter:v1.12.1-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/prometheus:v3.14.0-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-existing-secret",
+      "objects": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/existing-secret/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "docker.io/grafana/grafana:13.2.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/kiwigrid/k8s-sidecar:2.10.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus-operator/prometheus-operator:v0.93.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/alertmanager:v0.34.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/node-exporter:v1.12.1-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/prometheus:v3.14.0-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-no-crds",
+      "objects": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "docker.io/grafana/grafana:13.2.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/kiwigrid/k8s-sidecar:2.10.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus-operator/prometheus-operator:v0.93.1",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/alertmanager:v0.34.0",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/node-exporter:v1.12.1-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "quay.io/prometheus/prometheus:v3.14.0-distroless",
+          "pinned": false
+        },
+        {
+          "reference": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly",
       "objects": "recipes/prometheus-community/kube-state-metrics/7.4.0/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml",
       "read": true,
@@ -6610,6 +7371,50 @@
       ]
     },
     {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training",
+      "objects": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability",
+      "objects": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly",
+      "objects": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-default",
+      "objects": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": [
+        {
+          "reference": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+          "pinned": false
+        }
+      ]
+    },
+    {
       "id": "prometheus-community-prometheus-blackbox-exporter-11-10-0-cluster-metrics-readonly",
       "objects": "recipes/prometheus-community/prometheus-blackbox-exporter/11.10.0/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml",
       "read": true,
@@ -6690,6 +7495,18 @@
     {
       "id": "prometheus-community-prometheus-operator-crds-29-0-0-default",
       "objects": "recipes/prometheus-community/prometheus-operator-crds/29.0.0/revisions/default/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": []
+    },
+    {
+      "id": "prometheus-community-prometheus-operator-crds-31-0-1-aicr-eks-training",
+      "objects": "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+      "read": true,
+      "images": []
+    },
+    {
+      "id": "prometheus-community-prometheus-operator-crds-31-0-1-default",
+      "objects": "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml",
       "read": true,
       "images": []
     },

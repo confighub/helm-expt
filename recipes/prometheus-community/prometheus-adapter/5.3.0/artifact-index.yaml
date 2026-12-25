@@ -51,18 +51,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "not-ready"
-    userStatus: "proof-grade-compatible-base-needs-standard-lanes"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "3/3"
       inConfigHub: "3/3"
       localLive: "1/3"
       gitopsLive: "1/3"
       liveParity: "1/3"
-    featureSummary: "extension-slots"
-    hardGap: "-"
-    nextAction: "Run ConfigHub proof, local live, live Helm-vs-ConfigHub parity, and the APIService runtime contract for the maintained apiservice-v1-capability base before catalog promotion."
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/prometheus-community/prometheus-adapter/5.3.0"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.3.0@sha256:57fa9714a15a2ccc5e68e04e9aac0d05828fc77e325be9b6116640ac90a359cd"

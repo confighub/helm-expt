@@ -60,9 +60,9 @@ bytes: the GitHub build writes the published name and tag into its
 
 | Count | Value |
 | --- | ---: |
-| Installer packages | 192 |
+| Installer packages | 214 |
 | Public catalog packages | 122 |
-| Published and signed on GitHub's registry | 191 |
+| Published and signed on GitHub's registry | 213 |
 | Not yet published on GitHub's registry | 1 |
 | Also in the earlier Google registry | 180 |
 | Earlier copies with signature receipts | 180 |
@@ -76,13 +76,13 @@ bytes: the GitHub build writes the published name and tag into its
 | argo-cd/argo-events@2.4.21 | `cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:v2.4.21 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/argo-events:v2.4.21@sha256:0450f33d53d534b19a08e3ef98a28132b3dc45a8682c18ad8e84885783f005db` |
 | argo-cd/argo-rollouts@2.40.9 | `cub package install oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7` |
 | argo-cd/argo-workflows@1.0.14 | `cub package install oci://ghcr.io/confighub/workshop-packages/argo-workflows:v1.0.14 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/argo-workflows:v1.0.14@sha256:f6a22eb8cc16af1f13603058f5d55e5f4c798b1b1107e20550b3761facb5e8e4` |
-| argo-cd/argocd-image-updater@1.5.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.0@sha256:e3db14250e2f592714a74972622400201a11a6d31bbf277864699c0d2d46f3c2` |
+| argo-cd/argocd-image-updater@1.5.1 | `cub package install oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.1@sha256:6d7787dd6e08c8e5fe50fc22b13a0c409d12690955e07cdfe3da2e295e325884` |
 | autoscaler/cluster-autoscaler@9.57.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa` |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454` |
 | aws-controllers-k8s/ec2-chart@1.18.4 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.18.4 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.18.4@sha256:d1a98ef10b928570c75431a89a256abb0eb553dfbb646a877254660d77a708c3` |
-| aws-controllers-k8s/eks-chart@1.16.3 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.16.3@sha256:6fd7021a0cf4e145dde449f4d877f4d4ecfbb919d2c0f8a7fc3a48ddab8265bc` |
+| aws-controllers-k8s/eks-chart@1.29.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44` |
 | aws-controllers-k8s/iam-chart@1.7.3 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | `cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.68.1@sha256:2d4ce9b1ea01901b6366e7929cc5554cccbbb04e188d04e776fa56122c73e441` |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0@sha256:1c702bf5853606777d6287fefddf4481834851d7dbb9aa17085fb12742b84514` |
 
 ## Files
 
@@ -100,6 +100,10 @@ same Google service account:
 ~~~sh
 cosign verify-blob --bundle runs/installer-oci-index-signature/packages.sigstore.json --certificate-identity helm-expt-package-signer@nth-fort-499605-q5.iam.gserviceaccount.com --certificate-oidc-issuer https://accounts.google.com data/installer-oci-packages/packages.json
 ~~~
+
+Its `public_catalog`, `proof_surface`, `chart_page` and
+`setup_command` columns say how the catalog listed each version on the day
+the index was signed. [packages.csv](./packages.csv) has the current listing.
 
 Evidence: [signature receipt](../../runs/installer-oci-index-signature/signature-receipt.yaml) · [Sigstore bundle](../../runs/installer-oci-index-signature/packages.sigstore.json)
 

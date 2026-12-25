@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -562,6 +562,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff kubeflow-kubeflow-trainer-2-2-0-default.yaml kubeflow-kubeflow-trainer-2-2-0-aicr-eks-training-v0-20-0.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version 2.4.0",
+          "command": "curl -fsSL -o kubeflow-kubeflow-trainer-2-4-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 2.2.0 to 2.4.0",
+          "command": "cub config diff kubeflow-kubeflow-trainer-2-2-0-default.yaml kubeflow-kubeflow-trainer-2-4-0-default.yaml --summary"
         }
       ],
       "siblings": [
@@ -578,6 +586,20 @@
           "version": "2.2.0",
           "base": "aicr-eks-training-v1-0-0",
           "relation": "other-base"
+        },
+        {
+          "id": "kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0",
+          "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0.json",
+          "version": "2.4.0",
+          "base": "aicr-eks-training-v1-5-0",
+          "relation": "other-version"
+        },
+        {
+          "id": "kubeflow-kubeflow-trainer-2-4-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-default.json",
+          "version": "2.4.0",
+          "base": "default",
+          "relation": "other-version"
         }
       ]
     },

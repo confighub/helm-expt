@@ -60,7 +60,7 @@
     "dependency_refresh_survival": "—"
   },
   "argo-cd/argocd-image-updater": {
-    "version": "1.5.0",
+    "version": "1.5.1",
     "not_yet_enabled": "no-crds (template-baked CRDs; no clean chart toggle yet)",
     "buildable_not_yet_run": "existing-secret (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -108,7 +108,7 @@
     "dependency_refresh_survival": "—"
   },
   "aws-controllers-k8s/eks-chart": {
-    "version": "1.16.3",
+    "version": "1.29.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "existing-secret (buildable — not yet run); no-crds (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -132,7 +132,7 @@
     "dependency_refresh_survival": "—"
   },
   "aws-ebs-csi-driver/aws-ebs-csi-driver": {
-    "version": "2.68.1",
+    "version": "2.69.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -180,7 +180,7 @@
     "dependency_refresh_survival": "not-in-refresh-survival-surface"
   },
   "bitnami/memcached": {
-    "version": "8.8.8",
+    "version": "8.8.10",
     "not_yet_enabled": "existing-secret (chart ships no Secret toggle)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "locked 1 deps; source-derived Chart.yaml provenance",
@@ -408,7 +408,7 @@
     "dependency_refresh_survival": "—"
   },
   "dra-driver-nvidia/dra-driver-nvidia-gpu": {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -840,7 +840,7 @@
     "dependency_refresh_survival": "—"
   },
   "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics": {
-    "version": "1.19.2",
+    "version": "1.21.3",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -852,10 +852,10 @@
     "dependency_refresh_survival": "—"
   },
   "kai-scheduler/kai-scheduler": {
-    "version": "v0.16.9",
+    "version": "v0.18.8",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
-    "dependency_lock": "empty closure; no dependency provenance",
+    "dependency_lock": "locked 1 deps; Chart.lock digest",
     "hook_status": "—",
     "hook_route_evidence": "—",
     "hook_route_next_action": "—",
@@ -888,7 +888,7 @@
     "dependency_refresh_survival": "—"
   },
   "kubeflow/kubeflow-trainer": {
-    "version": "2.2.0",
+    "version": "2.4.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "locked 2 deps; source-derived Chart.yaml provenance",
@@ -1044,7 +1044,7 @@
     "dependency_refresh_survival": "—"
   },
   "node-feature-discovery/node-feature-discovery": {
-    "version": "0.19.0",
+    "version": "0.20.1",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -1056,10 +1056,10 @@
     "dependency_refresh_survival": "—"
   },
   "nvidia/cluster-readiness-engine": {
-    "version": "v0.6.0",
+    "version": "v0.12.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
-    "dependency_lock": "empty closure; no dependency provenance",
+    "dependency_lock": "locked 1 deps; Chart.lock digest",
     "hook_status": "—",
     "hook_route_evidence": "—",
     "hook_route_next_action": "—",
@@ -1068,7 +1068,7 @@
     "dependency_refresh_survival": "—"
   },
   "nvidia/gpu-operator": {
-    "version": "v26.7.1",
+    "version": "v26.7.3",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "locked 1 deps; Chart.lock digest",
@@ -1080,7 +1080,7 @@
     "dependency_refresh_survival": "—"
   },
   "nvidia/k8s-nim-operator": {
-    "version": "3.1.2",
+    "version": "3.1.4",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "locked 2 deps; Chart.lock digest",
@@ -1092,7 +1092,7 @@
     "dependency_refresh_survival": "—"
   },
   "nvidia/nodewright": {
-    "version": "v0.19.0",
+    "version": "v0.22.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "no-crds (buildable — not yet run)",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -1116,7 +1116,7 @@
     "dependency_refresh_survival": "—"
   },
   "nvidia/nvsentinel": {
-    "version": "v1.26.0",
+    "version": "v1.36.0",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "locked 16 deps; Chart.lock digest",
@@ -1248,7 +1248,7 @@
     "dependency_refresh_survival": "—"
   },
   "prometheus-community/prometheus-adapter": {
-    "version": "5.3.0",
+    "version": "5.4.3",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
     "dependency_lock": "empty closure; no dependency provenance",
@@ -1284,10 +1284,10 @@
     "dependency_refresh_survival": "—"
   },
   "prometheus-community/prometheus-operator-crds": {
-    "version": "29.0.0",
+    "version": "31.0.1",
     "not_yet_enabled": "— (no open gap: recommended capabilities built or n/a; quirks modeled — Level 2)",
     "buildable_not_yet_run": "—",
-    "dependency_lock": "locked 1 deps; no dependency provenance",
+    "dependency_lock": "locked 1 deps; Chart.lock digest",
     "hook_status": "—",
     "hook_route_evidence": "—",
     "hook_route_next_action": "—",

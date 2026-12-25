@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql.html",
   "counts": {
-    "versions": 4,
-    "bases": 8
+    "versions": 5,
+    "bases": 10
   },
   "versions": [
+    {
+      "version": "18.12.33",
+      "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql-18-12-33.html",
+      "defaultBase": "static-passwords",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "static-passwords",
+          "default": true,
+          "listing": {
+            "id": "bitnami-postgresql-18-12-33-static-passwords",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-static-passwords.json"
+          },
+          "objectCount": 7,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20",
+            "objectSetDigest": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+          }
+        },
+        {
+          "base": "existing-secret",
+          "default": false,
+          "listing": {
+            "id": "bitnami-postgresql-18-12-33-existing-secret",
+            "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-existing-secret.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9",
+            "objectSetDigest": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+          }
+        }
+      ]
+    },
     {
       "version": "18.12.28",
       "page": "https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql-18-12-28.html",
@@ -210,6 +259,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "18.12.28",
+        "base": "static-passwords",
+        "listing": "bitnami-postgresql-18-12-28-static-passwords"
+      },
+      "to": {
+        "version": "18.12.33",
+        "base": "static-passwords",
+        "listing": "bitnami-postgresql-18-12-33-static-passwords"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 7,
+      "unchanged": 0,
+      "line": "From 18.12.28 to 18.12.33 on the static-passwords base, 7 of 7 objects change."
+    },
     {
       "from": {
         "version": "18.7.0",

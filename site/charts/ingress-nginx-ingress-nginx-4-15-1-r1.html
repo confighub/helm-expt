@@ -817,7 +817,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-ingress-nginx-ingress-nginx-4-15-1-r1-default" data-entry-plan="ingress-nginx-ingress-nginx-4-15-1-r1-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/ingress-nginx-ingress-nginx-4-15-1-r1/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -908,7 +908,7 @@ bd8eaecf1947090d776de86bef2ab4fbff9d29db799ac462cfbca53591da62cf  ingress-nginx-
         <details class="entry-inputs" id="plan-ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled" data-entry-plan="ingress-nginx-ingress-nginx-4-15-1-r1-admission-disabled">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/ingress-nginx-ingress-nginx-4-15-1-r1/admission-disabled/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -999,7 +999,7 @@ ad133758fa1985241f9dd1fe766f6ca9f17e199bf7562e37b3c2834a6588c25e  ingress-nginx-
         <details class="entry-inputs" id="plan-ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip" data-entry-plan="ingress-nginx-ingress-nginx-4-15-1-r1-internal-clusterip">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/ingress-nginx-ingress-nginx-4-15-1-r1/internal-clusterip/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -1241,6 +1241,7 @@ a94ba2b56636baf7e732766c12c98d808b57c276156fa7a3a752b4137bf5f46a  ingress-nginx-
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>

@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-operator-crds.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-operator-crds.html",
   "counts": {
-    "versions": 2,
-    "bases": 3
+    "versions": 3,
+    "bases": 5
   },
   "versions": [
+    {
+      "version": "31.0.1",
+      "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-operator-crds-31-0-1.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "prometheus-community-prometheus-operator-crds-31-0-1-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-operator-crds-31-0-1-default.json"
+          },
+          "objectCount": 10,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937",
+            "objectSetDigest": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-prometheus-operator-crds-31-0-1-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-operator-crds-31-0-1-aicr-eks-training.json"
+          },
+          "objectCount": 10,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937",
+            "objectSetDigest": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+          }
+        }
+      ]
+    },
     {
       "version": "29.0.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-operator-crds-29-0-0.html",
@@ -94,6 +143,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "29.0.0",
+        "base": "default",
+        "listing": "prometheus-community-prometheus-operator-crds-29-0-0-default"
+      },
+      "to": {
+        "version": "31.0.1",
+        "base": "default",
+        "listing": "prometheus-community-prometheus-operator-crds-31-0-1-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 10,
+      "unchanged": 0,
+      "line": "From 29.0.0 to 31.0.1 on the default base, 10 of 10 objects change."
+    },
     {
       "from": {
         "version": "28.0.1",

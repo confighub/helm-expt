@@ -13,7 +13,7 @@ never one without the other. Read-only projection over
 [chart-skills](../chart-skills/skills.csv). The browser board is
 [fact-sheets.html](fact-sheets.html).
 
-Covers **122 charts**. By support status: needs-better-base-variant 46 · works-with-operator-review 37 · ready-to-try 18 · works-with-target-prerequisites 14 · not-ready-yet 7.
+Covers **122 charts**. By support status: needs-better-base-variant 44 · works-with-operator-review 39 · ready-to-try 18 · works-with-target-prerequisites 14 · not-ready-yet 7.
 
 After any apply, the honest check is **cub-scout** — `object-set-matches`,
 `prerequisites-met`, `workloads-converged` — because "created" is not "working".
@@ -558,17 +558,17 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## prometheus-community/prometheus-adapter@5.3.0
+## prometheus-community/prometheus-adapter@5.4.3
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
-- **Evidence depth:** proof-grade-compatible-base-needs-standard-lanes (render parity 3/3, local live 1/3, live parity 1/3)
-- **Recommended base:** `apiservice-v1-capability`
+- **Evidence depth:** not-in-current-catalog-lane (render parity 4/4, local live 0/4, live parity 0/4)
+- **Recommended base:** `default`
 - **You must provide/decide:** nothing beyond a cluster and namespace
-- **Quirks & disposition:** extension-slots;tpl;capabilities;rbac — exact rendered objects with render parity and receipts; extension slots routed to reviewed bases
-- **Skill:** live-parity (docs/skills/live-parity.md)
+- **Quirks & disposition:** tpl;capabilities;rbac — exact rendered objects with render parity and receipts
+- **Skill:** none ()
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** Run ConfigHub proof, local live, live Helm-vs-ConfigHub parity, and the APIService runtime contract for the maintained apiservice-v1-capability base before catalog promotion.
+- **Next action:** run catalog promotion review
 
 ## projectcalico/tigera-operator@v3.32.0
 
@@ -594,17 +594,17 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** add at least one user-shaped variant before catalog promotion
 
-## prometheus-community/prometheus-operator-crds@29.0.0
+## prometheus-community/prometheus-operator-crds@31.0.1
 
-- **Status:** Needs a better base (`needs-better-base-variant`)
-- **Support (claim):** not-yet-user-ready
-- **Evidence depth:** proof-grade-needs-user-shaped-variant (render parity 1/1, local live 1/1, live parity 1/1)
+- **Status:** works-with-operator-review (`works-with-operator-review`)
+- **Support (claim):** review-needed
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
-- **You must provide/decide:** a CRD ownership choice (crds vs no-crds base); target facts at variant time; your wanted install shape, until a reviewed base exists
+- **You must provide/decide:** a CRD ownership choice (crds vs no-crds base); target facts at variant time
 - **Quirks & disposition:** crds;generated-facts — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; cluster lookups lifted into declared target facts
-- **Skill:** hook-and-secret-lifecycle (docs/skills/hook-and-secret-lifecycle.md; docs/skills/target-facts-and-lifecycle.md; docs/skills/large-app-evidence-funnel.md; docs/skills/live-parity.md)
+- **Skill:** hook-and-secret-lifecycle (docs/skills/hook-and-secret-lifecycle.md; docs/skills/target-facts-and-lifecycle.md; docs/skills/large-app-evidence-funnel.md)
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** add at least one user-shaped variant before catalog promotion
+- **Next action:** review source/current-version drift and refresh recipe if needed
 
 ## bitnami/zookeeper@13.8.7
 
@@ -726,7 +726,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## bitnami/memcached@8.8.8
+## bitnami/memcached@8.8.10
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -858,11 +858,11 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## node-feature-discovery/node-feature-discovery@0.19.0
+## node-feature-discovery/node-feature-discovery@0.20.1
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
-- **Evidence depth:** not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
 - **You must provide/decide:** a CRD ownership choice (crds vs no-crds base)
 - **Quirks & disposition:** crds;rbac — exact rendered objects with render parity and receipts; CRD handling split into explicit bases
@@ -894,7 +894,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review limitation before promotion: existing-secret (chart ships no Secret toggle)
 
-## aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1
+## aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -966,7 +966,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## argo-cd/argocd-image-updater@1.5.0
+## argo-cd/argocd-image-updater@1.5.1
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -1014,7 +1014,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review chart analysis and create a recipe candidate
 
-## aws-controllers-k8s/eks-chart@1.16.3
+## aws-controllers-k8s/eks-chart@1.29.0
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1098,7 +1098,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** add at least one user-shaped variant before catalog promotion
 
-## dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0
+## dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1206,19 +1206,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2
-
-- **Status:** works-with-operator-review (`works-with-operator-review`)
-- **Support (claim):** review-needed
-- **Evidence depth:** not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)
-- **Recommended base:** `default`
-- **You must provide/decide:** nothing beyond a cluster and namespace
-- **Quirks & disposition:** none-flagged — exact rendered objects with render parity and receipts
-- **Skill:** none ()
-- **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** review chart analysis and create a recipe candidate
-
-## kai-scheduler/kai-scheduler@v0.16.9
+## k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1230,11 +1218,23 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review chart analysis and create a recipe candidate
 
-## kubeflow/kubeflow-trainer@2.2.0
+## kai-scheduler/kai-scheduler@v0.18.8
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
-- **Evidence depth:** not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
+- **Recommended base:** `default`
+- **You must provide/decide:** nothing beyond a cluster and namespace
+- **Quirks & disposition:** none-flagged — exact rendered objects with render parity and receipts
+- **Skill:** none ()
+- **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
+- **Next action:** review chart analysis and create a recipe candidate
+
+## kubeflow/kubeflow-trainer@2.4.0
+
+- **Status:** works-with-operator-review (`works-with-operator-review`)
+- **Support (claim):** review-needed
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
 - **You must provide/decide:** nothing beyond a cluster and namespace
 - **Quirks & disposition:** none-flagged — exact rendered objects with render parity and receipts
@@ -1302,19 +1302,19 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## nvidia/cluster-readiness-engine@v0.6.0
+## nvidia/cluster-readiness-engine@v0.12.0
 
-- **Status:** Needs a better base (`needs-better-base-variant`)
-- **Support (claim):** not-yet-user-ready
-- **Evidence depth:** proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)
+- **Status:** works-with-operator-review (`works-with-operator-review`)
+- **Support (claim):** review-needed
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
-- **You must provide/decide:** your wanted install shape, until a reviewed base exists
+- **You must provide/decide:** nothing beyond a cluster and namespace
 - **Quirks & disposition:** none-flagged — exact rendered objects with render parity and receipts
 - **Skill:** none ()
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** add at least one user-shaped variant before catalog promotion
+- **Next action:** review chart analysis and create a recipe candidate
 
-## nvidia/gpu-operator@v26.7.1
+## nvidia/gpu-operator@v26.7.3
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1326,7 +1326,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review chart analysis and create a recipe candidate
 
-## nvidia/k8s-nim-operator@3.1.2
+## nvidia/k8s-nim-operator@3.1.4
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -1338,7 +1338,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** add at least one user-shaped variant before catalog promotion
 
-## nvidia/nodewright@v0.19.0
+## nvidia/nodewright@v0.22.0
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1362,11 +1362,11 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review chart analysis and create a recipe candidate
 
-## nvidia/nvsentinel@v1.26.0
+## nvidia/nvsentinel@v1.36.0
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
-- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
+- **Evidence depth:** not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)
 - **Recommended base:** `default`
 - **You must provide/decide:** nothing beyond a cluster and namespace
 - **Quirks & disposition:** none-flagged — exact rendered objects with render parity and receipts

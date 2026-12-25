@@ -13,11 +13,11 @@
     "data/live-run-blocks/run-blocks.csv",
     "data/lifecycle-route-actions/actions.csv"
   ],
-  "cellCount": 1804,
+  "cellCount": 1803,
   "byCompletionClass": {
     "needs-target-or-prereq-fix": 1568,
     "already-decided": 124,
-    "needs-run": 67,
+    "needs-run": 66,
     "needs-modeling": 45
   },
   "byLane": {
@@ -26,7 +26,7 @@
     "P": 279,
     "L": 270,
     "K": 197,
-    "lifecycle": 67
+    "lifecycle": 66
   },
   "cells": [
     {
@@ -1083,20 +1083,6 @@
       "chart": "argo-cd/argocd-image-updater",
       "version": "1.5.0",
       "variant": "default",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
-    },
-    {
-      "chart": "argo-cd/argocd-image-updater",
-      "version": "1.5.0",
-      "variant": "default",
       "lane": "P",
       "lane_label": "live-helm-vs-confighub-parity",
       "state": "missing",
@@ -1162,6 +1148,20 @@
       "owner": "tooling/target",
       "completion_class": "needs-target-or-prereq-fix",
       "command": "npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default"
+    },
+    {
+      "chart": "argo-cd/argocd-image-updater",
+      "version": "1.5.1",
+      "variant": "default",
+      "lane": "lifecycle",
+      "lane_label": "lifecycle-observed",
+      "state": "todo",
+      "reason": "chart has hook/lifecycle behavior with no live observation yet",
+      "next_action": "decide and record the lifecycle route, then observe it live",
+      "support_artifact": "",
+      "owner": "catalog",
+      "completion_class": "needs-run",
+      "command": ""
     },
     {
       "chart": "argo-cd/argocd-image-updater",
@@ -15377,20 +15377,6 @@
       "chart": "node-feature-discovery/node-feature-discovery",
       "version": "0.19.0",
       "variant": "aicr-eks-training-v0-20-0",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
-    },
-    {
-      "chart": "node-feature-discovery/node-feature-discovery",
-      "version": "0.19.0",
-      "variant": "aicr-eks-training-v0-20-0",
       "lane": "P",
       "lane_label": "live-helm-vs-confighub-parity",
       "state": "missing",
@@ -15461,20 +15447,6 @@
       "chart": "node-feature-discovery/node-feature-discovery",
       "version": "0.19.0",
       "variant": "aicr-eks-training-v1-0-0",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
-    },
-    {
-      "chart": "node-feature-discovery/node-feature-discovery",
-      "version": "0.19.0",
-      "variant": "aicr-eks-training-v1-0-0",
       "lane": "P",
       "lane_label": "live-helm-vs-confighub-parity",
       "state": "missing",
@@ -15540,20 +15512,6 @@
       "owner": "tooling/target",
       "completion_class": "needs-target-or-prereq-fix",
       "command": "npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default"
-    },
-    {
-      "chart": "node-feature-discovery/node-feature-discovery",
-      "version": "0.19.0",
-      "variant": "default",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
     },
     {
       "chart": "node-feature-discovery/node-feature-discovery",
@@ -15643,6 +15601,20 @@
       "chart": "node-feature-discovery/node-feature-discovery",
       "version": "0.20.1",
       "variant": "aicr-eks-training-v1-5-0",
+      "lane": "lifecycle",
+      "lane_label": "lifecycle-observed",
+      "state": "todo",
+      "reason": "chart has hook/lifecycle behavior with no live observation yet",
+      "next_action": "decide and record the lifecycle route, then observe it live",
+      "support_artifact": "",
+      "owner": "catalog",
+      "completion_class": "needs-run",
+      "command": ""
+    },
+    {
+      "chart": "node-feature-discovery/node-feature-discovery",
+      "version": "0.20.1",
+      "variant": "aicr-eks-training-v1-5-0",
       "lane": "P",
       "lane_label": "live-helm-vs-confighub-parity",
       "state": "missing",
@@ -15708,6 +15680,20 @@
       "owner": "tooling/target",
       "completion_class": "needs-target-or-prereq-fix",
       "command": "npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default"
+    },
+    {
+      "chart": "node-feature-discovery/node-feature-discovery",
+      "version": "0.20.1",
+      "variant": "default",
+      "lane": "lifecycle",
+      "lane_label": "lifecycle-observed",
+      "state": "todo",
+      "reason": "chart has hook/lifecycle behavior with no live observation yet",
+      "next_action": "decide and record the lifecycle route, then observe it live",
+      "support_artifact": "",
+      "owner": "catalog",
+      "completion_class": "needs-run",
+      "command": ""
     },
     {
       "chart": "node-feature-discovery/node-feature-discovery",
@@ -22741,20 +22727,6 @@
       "chart": "prometheus-community/prometheus-adapter",
       "version": "5.3.0",
       "variant": "apiservice-v1-capability",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
-    },
-    {
-      "chart": "prometheus-community/prometheus-adapter",
-      "version": "5.3.0",
-      "variant": "apiservice-v1-capability",
       "lane": "promotion",
       "lane_label": "variant-promotion (proven)",
       "state": "proven",
@@ -23637,20 +23609,6 @@
       "chart": "prometheus-community/prometheus-operator-crds",
       "version": "29.0.0",
       "variant": "default",
-      "lane": "lifecycle",
-      "lane_label": "lifecycle-observed",
-      "state": "todo",
-      "reason": "chart has hook/lifecycle behavior with no live observation yet",
-      "next_action": "decide and record the lifecycle route, then observe it live",
-      "support_artifact": "",
-      "owner": "catalog",
-      "completion_class": "needs-run",
-      "command": ""
-    },
-    {
-      "chart": "prometheus-community/prometheus-operator-crds",
-      "version": "29.0.0",
-      "variant": "default",
       "lane": "promotion",
       "lane_label": "variant-promotion (proven)",
       "state": "proven",
@@ -23721,6 +23679,20 @@
       "chart": "prometheus-community/prometheus-operator-crds",
       "version": "31.0.1",
       "variant": "aicr-eks-training",
+      "lane": "lifecycle",
+      "lane_label": "lifecycle-observed",
+      "state": "todo",
+      "reason": "chart has hook/lifecycle behavior with no live observation yet",
+      "next_action": "decide and record the lifecycle route, then observe it live",
+      "support_artifact": "",
+      "owner": "catalog",
+      "completion_class": "needs-run",
+      "command": ""
+    },
+    {
+      "chart": "prometheus-community/prometheus-operator-crds",
+      "version": "31.0.1",
+      "variant": "aicr-eks-training",
       "lane": "P",
       "lane_label": "live-helm-vs-confighub-parity",
       "state": "missing",
@@ -23772,6 +23744,20 @@
       "owner": "tooling/target",
       "completion_class": "needs-target-or-prereq-fix",
       "command": "npm run live-parity:run -- --recipe recipes/prometheus-community/prometheus-operator-crds/31.0.1 --base default"
+    },
+    {
+      "chart": "prometheus-community/prometheus-operator-crds",
+      "version": "31.0.1",
+      "variant": "default",
+      "lane": "lifecycle",
+      "lane_label": "lifecycle-observed",
+      "state": "todo",
+      "reason": "chart has hook/lifecycle behavior with no live observation yet",
+      "next_action": "decide and record the lifecycle route, then observe it live",
+      "support_artifact": "",
+      "owner": "catalog",
+      "completion_class": "needs-run",
+      "command": ""
     },
     {
       "chart": "prometheus-community/prometheus-operator-crds",

@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "kai-scheduler"
+spec:
+  chart: "kai-scheduler/kai-scheduler"
+  version: "v0.18.8"
+  packagePath: "packages/kai-scheduler/kai-scheduler/v0.18.8"
+  tag: "v0.18.8"
+  reference: "ghcr.io/confighub/workshop-packages/kai-scheduler:v0.18.8"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kai-scheduler@sha256:e133b152c618b76d81a6d2b1e49a420a775d29dfa5701d85535beb85dc428dd7"
+  manifestDigest: "sha256:e133b152c618b76d81a6d2b1e49a420a775d29dfa5701d85535beb85dc428dd7"
+  layerDigest: "sha256:2a272e27f0b1af87a22ff2fed3aad23a791ee6e25dd84fb0772957a9d1767fd5"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.18.8 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e133b152c618b76d81a6d2b1e49a420a775d29dfa5701d85535beb85dc428dd7"
+  observedAt: "2026-12-25T11:39:31.492Z"
+status:
+  result: "pass"

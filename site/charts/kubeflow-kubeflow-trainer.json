@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/kubeflow-kubeflow-trainer.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/kubeflow-kubeflow-trainer.html",
   "counts": {
-    "versions": 1,
-    "bases": 3
+    "versions": 2,
+    "bases": 5
   },
   "versions": [
+    {
+      "version": "2.4.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/kubeflow-kubeflow-trainer-2-4-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.4.0@sha256:0c52248e4ee9c506bded57a5347cbab3a56a85a332ed698edf915cb67632df6a",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.4.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "kubeflow-kubeflow-trainer-2-4-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-default.json"
+          },
+          "objectCount": 37,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:2082dcf280a2a7656142aba9943dfc77781fac75d7966c7337a0b61b98d5a2e6",
+            "objectSetDigest": "sha256:2082dcf280a2a7656142aba9943dfc77781fac75d7966c7337a0b61b98d5a2e6"
+          }
+        },
+        {
+          "base": "aicr-eks-training-v1-5-0",
+          "default": false,
+          "listing": {
+            "id": "kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0",
+            "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0.json"
+          },
+          "objectCount": 40,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:19e3c6dc1a709376288cfb9e61dadf0c9463208abe0f120e3b35c6fe8faed40f",
+            "objectSetDigest": "sha256:19e3c6dc1a709376288cfb9e61dadf0c9463208abe0f120e3b35c6fe8faed40f"
+          }
+        }
+      ]
+    },
     {
       "version": "2.2.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/kubeflow-kubeflow-trainer-2-2-0.html",
@@ -80,7 +129,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "2.2.0",
+        "base": "default",
+        "listing": "kubeflow-kubeflow-trainer-2-2-0-default"
+      },
+      "to": {
+        "version": "2.4.0",
+        "base": "default",
+        "listing": "kubeflow-kubeflow-trainer-2-4-0-default"
+      },
+      "added": 11,
+      "removed": 2,
+      "changed": 25,
+      "unchanged": 1,
+      "line": "From 2.2.0 to 2.4.0 on the default base, 25 of 28 objects change, 11 are added and 2 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

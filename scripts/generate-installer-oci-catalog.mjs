@@ -42,6 +42,15 @@ const outputs = {
   json: join(root, "packages.json"),
 };
 
+// Four columns of the signed index say how the catalog listed a version, and not
+// what the package is. They move whenever a newer version of a chart becomes the
+// current one, and signing the index again needs the earlier registry's Google
+// service account. The index keeps the listing it was signed with for as long as
+// every other column still matches. A row added, removed or changed in any other
+// column gives a new index, whose signature reads as stale until it is signed.
+// packages.csv always has the current listing.
+const SIGNED_LISTING_COLUMNS = ["public_catalog", "proof_surface", "chart_page", "setup_command"];
+
 if (mode === "--generate") {
   const report = buildReport();
   rmSync(root, { recursive: true, force: true });
@@ -153,11 +162,34 @@ function buildReport() {
   // The signed index lists the packages in the earlier registry, with the
   // columns it was signed with, so its bytes and its signature stay valid
   // while GHCR becomes the published location (see summaryMd).
-  const indexRows = rows.map((item) => item.earlier).filter((row) => row.publication_status === "published-receipt");
+  const indexRows = holdSignedListing(
+    rows.map((item) => item.earlier).filter((row) => row.publication_status === "published-receipt"),
+    signedIndexRows(),
+  );
   const index = { rows: indexRows, generatedAt: latestRecordedTime(indexRows) };
   const catalogRows = rows.map((item) => item.row);
   const indexSignature = indexSignatureStatus(catalogJson(index));
   return { rows: catalogRows, csv: toCsv(catalogRows), index, summary: summaryMd(catalogRows, index.rows, indexSignature), indexSignature };
+}
+
+function holdSignedListing(rows, signedRows) {
+  if (signedRows.length !== rows.length) return rows;
+  const held = rows.map((row, index) => {
+    const signed = signedRows[index];
+    const merged = { ...row };
+    for (const column of SIGNED_LISTING_COLUMNS) merged[column] = signed[column];
+    return JSON.stringify(merged) === JSON.stringify(signed) ? merged : null;
+  });
+  return held.includes(null) ? rows : held;
+}
+
+// The rows of the committed index, when the signature receipt binds its bytes.
+function signedIndexRows() {
+  const { receiptPath } = installerOciIndexSignaturePaths();
+  if (!existsSync(outputs.json) || !existsSync(receiptPath)) return [];
+  const text = readFileSync(outputs.json, "utf8");
+  if (readYaml(receiptPath)?.spec?.subject?.catalogSHA256 !== sha256(text)) return [];
+  return JSON.parse(text).packages ?? [];
 }
 
 // A catalog row names the GHCR package when a receipt records it there: the
@@ -338,6 +370,10 @@ same Google service account:
 ${indexSignature.command}
 ~~~
 
+Its \`public_catalog\`, \`proof_surface\`, \`chart_page\` and
+\`setup_command\` columns say how the catalog listed each version on the day
+the index was signed. [packages.csv](./packages.csv) has the current listing.
+
 ${indexSignature.status === "signed-receipt"
     ? `Evidence: [signature receipt](../../${indexSignature.receipt}) · [Sigstore bundle](../../${indexSignature.bundle})`
     : "The index must be regenerated and signed after the package evidence changes."}
@@ -472,6 +508,13 @@ function selfTest() {
     badDigestRejected = /digest is invalid/.test(String(error.message));
   }
   check(badDigestRejected, "digest-pinned ref accepted an invalid manifest digest");
+  const signedRow = { chart: "example/chart", version: "1.0.0", manifest_digest: digest, public_catalog: "yes", proof_surface: "next80", chart_page: "site/charts/example.html", setup_command: "setup --namespace example" };
+  const relisted = { ...signedRow, public_catalog: "no", proof_surface: "", chart_page: "", setup_command: "setup" };
+  const rebuilt = { ...relisted, manifest_digest: `sha256:${"b".repeat(64)}` };
+  check(holdSignedListing([relisted], [signedRow])[0].public_catalog === "yes", "the signed index did not keep the listing it was signed with");
+  check(holdSignedListing([rebuilt], [signedRow])[0] === rebuilt, "the signed index hid a changed package digest");
+  check(holdSignedListing([relisted, relisted], [signedRow])[0] === relisted, "the signed index hid an added package");
+  check(holdSignedListing([relisted], [])[0] === relisted, "an unsigned index kept an older listing");
   const report = buildReport();
   for (const row of report.rows.filter((candidate) => candidate.publication_status === "published-receipt")) {
     check(row.digest_pinned_ref === `${row.installer_oci_ref}@${row.manifest_digest}`, `${row.chart}@${row.version}: exact ref drifted`);

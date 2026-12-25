@@ -28,13 +28,13 @@ for exact base-variant evidence.
 
 | Field | Value |
 | --- | --- |
-| Adoption bucket | not-ready |
-| User status | proof-grade-compatible-base-needs-standard-lanes |
-| Strongest evidence | live-helm-vs-confighub-parity |
+| Adoption bucket | - |
+| User status | - |
+| Strongest evidence | - |
 | Proof lanes | render parity 3/3; ConfigHub 3/3; local live 1/3; GitOps live 1/3; live parity 1/3 |
-| Feature summary | extension-slots |
+| Feature summary | none-recorded |
 | Hard gap | - |
-| Next action | Run ConfigHub proof, local live, live Helm-vs-ConfigHub parity, and the APIService runtime contract for the maintained apiservice-v1-capability base before catalog promotion. |
+| Next action | - |
 
 ## Artifact Chain
 

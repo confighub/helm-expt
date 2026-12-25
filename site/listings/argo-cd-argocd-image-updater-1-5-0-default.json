@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/argo-cd-argocd-image-updater-1-5-0-default.yaml",
-      "sha256": "sha256:6826f21591c75f01c5ea49a8338c2b32e8c685891d37f817195c87ae6fb5883b",
+      "sha256": "sha256:c854ba489992c71328fc25c5cdb6583d5683ca0b2c2b1ea271519c66cefd0c83",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/argo-cd-argocd-image-updater-1-5-0-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -242,8 +242,8 @@
         "declared": "todo"
       },
       "lifecycle_observation": {
-        "status": "not_checked",
-        "declared": "todo"
+        "status": "not_applicable",
+        "declared": "n/a"
       },
       "gitops_oci_live": {
         "status": "not_checked",
@@ -463,6 +463,13 @@
           "id": "argo-cd-argocd-image-updater-1-2-2-default",
           "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-2-2-default.json",
           "version": "1.2.2",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "argo-cd-argocd-image-updater-1-5-1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-1-default.json",
+          "version": "1.5.1",
           "base": "default",
           "relation": "other-version"
         }

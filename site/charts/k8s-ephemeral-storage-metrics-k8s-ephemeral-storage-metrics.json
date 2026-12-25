@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics.html",
   "counts": {
-    "versions": 1,
-    "bases": 3
+    "versions": 2,
+    "bases": 5
   },
   "versions": [
+    {
+      "version": "1.21.3",
+      "page": "https://confighub.github.io/helm-expt/site/charts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.21.3@sha256:377a8896d9c44971a57f62df3bb2124dcca256be96ea84e924e2c72a988ab754",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.21.3 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:f6f0397097968d625ac8a42f994262eb5c991a828ceaaca4390bfa173a3dcb5d",
+            "objectSetDigest": "sha256:f6f0397097968d625ac8a42f994262eb5c991a828ceaaca4390bfa173a3dcb5d"
+          }
+        },
+        {
+          "base": "aicr-eks-training-v1-5-0",
+          "default": false,
+          "listing": {
+            "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0",
+            "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:a7e98d57a722aa3de494da7a2c187d80e0d64b481b898835e3e4ee69a6ae4313",
+            "objectSetDigest": "sha256:a7e98d57a722aa3de494da7a2c187d80e0d64b481b898835e3e4ee69a6ae4313"
+          }
+        }
+      ]
+    },
     {
       "version": "1.19.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2.html",
@@ -80,7 +129,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "1.19.2",
+        "base": "default",
+        "listing": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-default"
+      },
+      "to": {
+        "version": "1.21.3",
+        "base": "default",
+        "listing": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 6,
+      "unchanged": 0,
+      "line": "From 1.19.2 to 1.21.3 on the default base, 6 of 6 objects change."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-cd.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-cd.html",
   "counts": {
-    "versions": 6,
-    "bases": 12
+    "versions": 7,
+    "bases": 14
   },
   "versions": [
+    {
+      "version": "10.20.9",
+      "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-cd-10-20-9.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.9@sha256:d22483c3bee568cb97b5daffd9b90be686085e2b2445d19b93f654e31959885c",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.9 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "argo-cd-argo-cd-10-20-9-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-default.json"
+          },
+          "objectCount": 54,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb",
+            "objectSetDigest": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "argo-cd-argo-cd-10-20-9-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-no-crds.json"
+          },
+          "objectCount": 51,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd",
+            "objectSetDigest": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd"
+          }
+        }
+      ]
+    },
     {
       "version": "10.20.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-cd-10-20-0.html",
@@ -308,6 +357,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "10.20.0",
+        "base": "default",
+        "listing": "argo-cd-argo-cd-10-20-0-default"
+      },
+      "to": {
+        "version": "10.20.9",
+        "base": "default",
+        "listing": "argo-cd-argo-cd-10-20-9-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 51,
+      "unchanged": 3,
+      "line": "From 10.20.0 to 10.20.9 on the default base, 51 of 54 objects change."
+    },
     {
       "from": {
         "version": "10.7.0",

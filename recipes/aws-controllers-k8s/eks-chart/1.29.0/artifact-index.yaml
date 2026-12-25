@@ -1,0 +1,225 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "aws-controllers-k8s-eks-chart-1.29.0"
+  chart: "aws-controllers-k8s/eks-chart"
+  version: "1.29.0"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "aws-controllers-k8s/eks-chart"
+    version: "1.29.0"
+    appVersion: "1.29.0"
+    sourceLock: "recipes/aws-controllers-k8s/eks-chart/1.29.0/source-lock.yaml"
+    dependencyLock: "recipes/aws-controllers-k8s/eks-chart/1.29.0/dependency-lock.yaml"
+    repository: "oci://public.ecr.aws/aws-controllers-k8s"
+    packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552"
+  recipe:
+    path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/aws-controllers-k8s/eks-chart/1.29.0/helm-plan.yaml"
+    chartDossier: "recipes/aws-controllers-k8s/eks-chart/1.29.0/chart-dossier.yaml"
+    controlPoints: "recipes/aws-controllers-k8s/eks-chart/1.29.0/control-points.yaml"
+    valueModel: "recipes/aws-controllers-k8s/eks-chart/1.29.0/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/aws-controllers-k8s/eks-chart/1.29.0/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "crd-policy"
+      - "credentials-secrets"
+      - "dependency-lock"
+      - "extension-slots"
+      - "hook-policy"
+      - "namespace"
+      - "source-lock"
+  catalogStatus:
+    path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "eks-inference"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "extension-slots"
+    hardGap: "-"
+    nextAction: "review chart analysis and create a recipe candidate"
+  installerPackage:
+    path: "packages/aws-controllers-k8s/eks-chart/1.29.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0"
+    manifestDigest: "sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44"
+    layerDigest: "sha256:b55c8904b1b5342f4505392e379c4f8e4c2a3a4d957814b1b482e36ef8dead80"
+    publicationReceipt: "runs/ghcr-packages/ack-eks-controller/v1.29.0.yaml"
+    name: "ack-eks-controller"
+    tag: "v1.29.0"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/ack-eks-controller@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44"
+    installer: "packages/aws-controllers-k8s/eks-chart/1.29.0/installer.yaml"
+    receipt: "recipes/aws-controllers-k8s/eks-chart/1.29.0/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "5776446d705142c80db2ecf97f49380edee8fe38b6c0eb853e22d5bdf92cf9e2"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/aws-controllers-k8s/eks-chart/1.29.0/bases/default"
+        default: true
+        description: "eks-chart default variant rendered from aws-controllers-k8s/eks-chart@1.29.0"
+      -
+        name: "eks-inference"
+        path: "packages/aws-controllers-k8s/eks-chart/1.29.0/bases/eks-inference"
+        default: false
+        description: "eks-chart eks-inference variant rendered from aws-controllers-k8s/eks-chart@1.29.0"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/aws-controllers-k8s/eks-chart/1.29.0/variants/default/variant.yaml"
+      namespace: "ack-system"
+      releaseName: "ack-eks"
+      valuesProfile: "recipes/aws-controllers-k8s/eks-chart/1.29.0/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "hooks-rendered-visible"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/aws-controllers-k8s/eks-chart/1.29.0/bases/default"
+        default: true
+        description: "eks-chart default variant rendered from aws-controllers-k8s/eks-chart@1.29.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44 --base default --work-dir <tmp> --non-interactive --namespace ack-system"
+        helmReleaseObjectCount: 20
+        cubInstallObjectCountIncludingSupport: 21
+        semanticObjectMatches: "20/20"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||ack-system"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/variant-revision.yaml"
+          digest: "b9a6b1645a717fd5c370045824c7091f5c02f6baa6cd7669bd209d3197614f78"
+          renderedObjectSetSHA256: "ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+          renderedObjects: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 20
+          helmObjectCount: 20
+          cubInstallObjectCountIncludingSupport: 21
+          semanticObjectMatches: "20/20"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+    -
+      name: "eks-inference"
+      variant: "recipes/aws-controllers-k8s/eks-chart/1.29.0/variants/eks-inference/variant.yaml"
+      namespace: "ack-system"
+      releaseName: "ack-eks"
+      valuesProfile: "recipes/aws-controllers-k8s/eks-chart/1.29.0/effective-values-eks-inference.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "hooks-rendered-visible"
+      targetFacts:
+        requiredSecrets:
+          -
+            keys:
+              - "credentials"
+            name: "aws-creds"
+            namespace: "ack-system"
+            purpose: "AWS shared credentials file mounted read-only at /var/run/secrets/aws"
+        requiredValues:
+          -
+            installerInput: "awsRegion"
+            path: "aws.region"
+            purpose: "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target"
+            stage: "setup"
+      targetFactSummary: "required Secret ack-system/aws-creds keys credentials; required Value aws.region (setup)"
+      packageBase:
+        name: "eks-inference"
+        path: "packages/aws-controllers-k8s/eks-chart/1.29.0/bases/eks-inference"
+        default: false
+        description: "eks-chart eks-inference variant rendered from aws-controllers-k8s/eks-chart@1.29.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44 --base eks-inference --work-dir <tmp> --non-interactive --namespace ack-system"
+        helmReleaseObjectCount: 20
+        cubInstallObjectCountIncludingSupport: 21
+        semanticObjectMatches: "20/20"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||ack-system"
+      revisions:
+        -
+          name: "eks-inference-r001"
+          revision: "r001"
+          variantRevision: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/variant-revision.yaml"
+          digest: "f8e4a2b2288b812762d4a441c7da9a15666d76b6be071cc840bc173c7d5c1523"
+          renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+          renderedObjects: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/object-inventory.yaml"
+          objectCount: 20
+          helmObjectCount: 20
+          cubInstallObjectCountIncludingSupport: 21
+          semanticObjectMatches: "20/20"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"

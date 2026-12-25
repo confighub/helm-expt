@@ -8,10 +8,77 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/nvidia-nvsentinel.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nvsentinel.html",
   "counts": {
-    "versions": 4,
-    "bases": 11
+    "versions": 5,
+    "bases": 14
   },
   "versions": [
+    {
+      "version": "v1.36.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nvsentinel-v1-36-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "nvidia-nvsentinel-v1-36-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-default.json"
+          },
+          "objectCount": 28,
+          "verdict": "safe-to-flatten",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/nvsentinel/v1.36.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/nvsentinel/v1.36.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:0f4211b5cd1ff51f04c6d7afd6f6325d7787d8ce77ad85763d6a73d7047a371c",
+            "objectSetDigest": "sha256:0f4211b5cd1ff51f04c6d7afd6f6325d7787d8ce77ad85763d6a73d7047a371c"
+          }
+        },
+        {
+          "base": "no-pod-monitor",
+          "default": false,
+          "listing": {
+            "id": "nvidia-nvsentinel-v1-36-0-no-pod-monitor",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-no-pod-monitor.json"
+          },
+          "objectCount": 27,
+          "verdict": "safe-to-flatten",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/nvsentinel/v1.36.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/nvsentinel/v1.36.0/revisions/no-pod-monitor/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:7c8e0f7e58c407b1b467279b102b2bc504b3b8767b94b1f634371e723c8bc30b",
+            "objectSetDigest": "sha256:7c8e0f7e58c407b1b467279b102b2bc504b3b8767b94b1f634371e723c8bc30b"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "nvidia-nvsentinel-v1-36-0-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-aicr-eks-training.json"
+          },
+          "objectCount": 26,
+          "verdict": "safe-to-flatten",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/nvsentinel/v1.36.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/nvsentinel/v1.36.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6",
+            "objectSetDigest": "sha256:2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6"
+          }
+        }
+      ]
+    },
     {
       "version": "v1.26.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nvsentinel-v1-26-0.html",
@@ -264,6 +331,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "v1.26.0",
+        "base": "default",
+        "listing": "nvidia-nvsentinel-v1-26-0-default"
+      },
+      "to": {
+        "version": "v1.36.0",
+        "base": "default",
+        "listing": "nvidia-nvsentinel-v1-36-0-default"
+      },
+      "added": 8,
+      "removed": 2,
+      "changed": 15,
+      "unchanged": 5,
+      "line": "From v1.26.0 to v1.36.0 on the default base, 15 of 22 objects change, 8 are added and 2 are removed."
+    },
     {
       "from": {
         "version": "v1.25.0",

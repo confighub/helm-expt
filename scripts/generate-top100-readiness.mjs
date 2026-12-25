@@ -98,12 +98,28 @@ function buildReport() {
     row.next_action_source === "apiservice-coverage" &&
     row.next_action_receipt === "data/runtime-gitops/receipts/kedacore-keda/default/latest.yaml"
   ), "expected KEDA APIService promotion focus row");
-  check(rows.some((row) =>
-    row.chart === "prometheus-community/prometheus-adapter@5.3.0" &&
-    row.proof_focus === "api-service-compatible-base-standard-lanes" &&
-    row.next_action_source === "apiservice-coverage" &&
-    row.next_action_receipt === "data/apiservice-coverage/capability-profile-candidates/prometheus-community-prometheus-adapter-5.3.0-apiservice-v1.yaml"
-  ), "expected Prometheus Adapter APIService compatible-base focus row");
+  // The Prometheus Adapter's APIService evidence was recorded on 5.3.0. While
+  // 5.3.0 is the current version its row carries that evidence. A newer version
+  // starts without it, because nobody has run the newer version's APIService.
+  const adapterEvidence = "data/apiservice-coverage/capability-profile-candidates/prometheus-community-prometheus-adapter-5.3.0-apiservice-v1.yaml";
+  check(
+    apiServiceEvidence.get("prometheus-community/prometheus-adapter@5.3.0")?.capability_candidate_receipt === adapterEvidence,
+    "expected Prometheus Adapter 5.3.0 APIService compatible-base evidence",
+  );
+  const adapterRows = rows.filter((row) => row.chart.startsWith("prometheus-community/prometheus-adapter@"));
+  check(adapterRows.length === 1, `expected one Prometheus Adapter row; found ${adapterRows.length}`);
+  const adapterCarriesEvidence =
+    adapterRows[0].proof_focus === "api-service-compatible-base-standard-lanes" &&
+    adapterRows[0].next_action_source === "apiservice-coverage" &&
+    adapterRows[0].next_action_receipt === adapterEvidence;
+  if (adapterRows[0].chart === "prometheus-community/prometheus-adapter@5.3.0") {
+    check(adapterCarriesEvidence, "expected Prometheus Adapter APIService compatible-base focus row");
+  } else {
+    check(
+      adapterRows[0].proof_focus_receipt !== adapterEvidence && adapterRows[0].next_action_receipt !== adapterEvidence,
+      `${adapterRows[0].chart} carries APIService evidence recorded on 5.3.0`,
+    );
+  }
 
   return {
     rows,

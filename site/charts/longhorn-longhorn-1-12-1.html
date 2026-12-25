@@ -816,7 +816,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-longhorn-longhorn-1-12-1-default" data-entry-plan="longhorn-longhorn-1-12-1-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/longhorn-longhorn-1-12-1/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -1062,6 +1062,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog publishes no plain objects for this entry, because its verdict is unsafe-to-flatten. It has no plain-objects test.</li>
       </ul>
     </section>

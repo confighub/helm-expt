@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "cluster-readiness-engine"
+spec:
+  chart: "nvidia/cluster-readiness-engine"
+  version: "v0.12.0"
+  packagePath: "packages/nvidia/cluster-readiness-engine/v0.12.0"
+  tag: "v0.12.0"
+  reference: "ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cluster-readiness-engine@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+  manifestDigest: "sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+  layerDigest: "sha256:a2b461dd9a4a23604afb881a9182efcdd3a5990d19a9f5a3cb8b001dc5f2bd45"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+  observedAt: "2026-12-25T11:39:11.876Z"
+status:
+  result: "pass"

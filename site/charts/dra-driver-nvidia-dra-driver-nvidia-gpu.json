@@ -8,10 +8,77 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/dra-driver-nvidia-dra-driver-nvidia-gpu.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/dra-driver-nvidia-dra-driver-nvidia-gpu.html",
   "counts": {
-    "versions": 2,
-    "bases": 6
+    "versions": 3,
+    "bases": 9
   },
   "versions": [
+    {
+      "version": "0.5.1",
+      "page": "https://confighub.github.io/helm-expt/site/charts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1@sha256:4f39e9946431c44fc7513652d6d0bbfff259379f2d13066280bc49b4f85602be",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.json"
+          },
+          "objectCount": 21,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14",
+            "objectSetDigest": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14"
+          }
+        },
+        {
+          "base": "gpu-resources",
+          "default": false,
+          "listing": {
+            "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources",
+            "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources.json"
+          },
+          "objectCount": 24,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/gpu-resources/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/gpu-resources/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3",
+            "objectSetDigest": "sha256:b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.json"
+          },
+          "objectCount": 21,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:ab4e6a7a70fffeb9cc77464044d9ed162cfef1445e5270c8c645d8d877c28244",
+            "objectSetDigest": "sha256:ab4e6a7a70fffeb9cc77464044d9ed162cfef1445e5270c8c645d8d877c28244"
+          }
+        }
+      ]
+    },
     {
       "version": "0.5.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0.html",
@@ -148,6 +215,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "0.5.0",
+        "base": "default",
+        "listing": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default"
+      },
+      "to": {
+        "version": "0.5.1",
+        "base": "default",
+        "listing": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 6,
+      "unchanged": 15,
+      "line": "From 0.5.0 to 0.5.1 on the default base, 6 of 21 objects change."
+    },
     {
       "from": {
         "version": "0.4.1",

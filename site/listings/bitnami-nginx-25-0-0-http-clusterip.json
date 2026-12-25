@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -544,6 +544,20 @@
           "id": "bitnami-nginx-25-2-19-http-clusterip",
           "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-19-http-clusterip.json",
           "version": "25.2.19",
+          "base": "http-clusterip",
+          "relation": "other-version"
+        },
+        {
+          "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+          "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-existing-tls-ingress.json",
+          "version": "25.2.22",
+          "base": "existing-tls-ingress",
+          "relation": "other-version"
+        },
+        {
+          "id": "bitnami-nginx-25-2-22-http-clusterip",
+          "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-http-clusterip.json",
+          "version": "25.2.22",
           "base": "http-clusterip",
           "relation": "other-version"
         }

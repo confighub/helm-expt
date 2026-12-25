@@ -15,8 +15,8 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 
 ```text
 charts: 214
-supported (Level 2, all 6): 186
-not yet supported: 28
+supported (Level 2, all 6): 208
+not yet supported: 6
 variant-rich (enhancement, >1 variant): 144
 ```
 
@@ -24,7 +24,7 @@ variant-rich (enhancement, >1 variant): 144
 
 - `render_equivalent`: 214/214
 - `behaviorally_complete`: 208/214
-- `readable`: 192/214
+- `readable`: 214/214
 - `usable`: 214/214
 - `verifiable`: 214/214
 - `honestly_scoped`: 214/214
@@ -32,41 +32,18 @@ variant-rich (enhancement, >1 variant): 144
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 22
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
 
 | Chart | Score | Missing support criteria |
 | --- | ---: | --- |
-| `argo-cd/argo-cd@10.20.9` | 5/6 | readable |
-| `argo-cd/argocd-image-updater@1.5.1` | 5/6 | readable |
-| `aws-controllers-k8s/eks-chart@1.29.0` | 5/6 | readable |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0` | 5/6 | readable |
-| `bitnami/memcached@8.8.10` | 5/6 | readable |
-| `bitnami/mongodb@20.0.26` | 5/6 | readable |
-| `bitnami/nginx@25.2.22` | 5/6 | readable |
-| `bitnami/postgresql@18.12.33` | 5/6 | readable |
-| `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.7.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
-| `jetstack/cert-manager@v1.20.5` | 5/6 | readable |
-| `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
-| `kai-scheduler/kai-scheduler@v0.18.8` | 5/6 | readable |
-| `kubeflow/kubeflow-trainer@2.4.0` | 5/6 | readable |
-| `node-feature-discovery/node-feature-discovery@0.20.1` | 5/6 | readable |
-| `nvidia/cluster-readiness-engine@v0.12.0` | 5/6 | readable |
-| `nvidia/gpu-operator@v26.7.3` | 5/6 | readable |
-| `nvidia/k8s-nim-operator@3.1.4` | 5/6 | readable |
-| `nvidia/nodewright@v0.22.0` | 5/6 | readable |
-| `nvidia/nvsentinel@v1.36.0` | 5/6 | readable |
-| `prometheus-community/kube-prometheus-stack@88.6.5` | 5/6 | readable |
-| `prometheus-community/prometheus-adapter@5.4.3` | 5/6 | readable |
-| `prometheus-community/prometheus-operator-crds@31.0.1` | 5/6 | readable |
 
 ## Notes
 

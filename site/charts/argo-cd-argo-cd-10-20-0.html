@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=argo-cd%2Fargo-cd&current=10.20.0&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./argo-cd-argo-cd.html">See every version of argo-cd/argo-cd and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../example-argo-cd.html">Open the worked Argo CD YAML walkthrough</a> to inspect all 55 rendered objects, 3 CRDs, and the Redis password Secret generator before installing. <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./argo-cd-argo-cd-10-20-0.html"><strong>10.20.0</strong></a> · <a href="./argo-cd-argo-cd-10-7-0.html">10.7.0</a> · <a href="./argo-cd-argo-cd-10-2-1.html">10.2.1</a> · <a href="./argo-cd-argo-cd-10-1-3.html">10.1.3</a> · <a href="./argo-cd-argo-cd-9-5-17.html">9.5.17</a> · <a href="./argo-cd-argo-cd-9-5-15.html">9.5.15</a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./argo-cd-argo-cd-10-20-9.html">10.20.9</a> · <a href="./argo-cd-argo-cd-10-20-0.html"><strong>10.20.0</strong></a> · <a href="./argo-cd-argo-cd-10-7-0.html">10.7.0</a> · <a href="./argo-cd-argo-cd-10-2-1.html">10.2.1</a> · <a href="./argo-cd-argo-cd-10-1-3.html">10.1.3</a> · <a href="./argo-cd-argo-cd-9-5-17.html">9.5.17</a> · <a href="./argo-cd-argo-cd-9-5-15.html">9.5.15</a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -819,7 +819,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-argo-cd-argo-cd-10-20-0-default" data-entry-plan="argo-cd-argo-cd-10-20-0-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/argo-cd-argo-cd-10-20-0/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -840,7 +840,7 @@ fc28048aad6b8d9792abeffb70e6ae43ff4436a8168873573ee4e130cfb8b612  argo-cd-argo-c
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, no-crds. The Catalog holds 5 other versions, 9.5.15, 9.5.17, 10.1.3, 10.2.1 and 10.7.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, no-crds. The Catalog holds 6 other versions, 9.5.15, 9.5.17, 10.1.3, 10.2.1, 10.7.0 and 10.20.9.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the no-crds base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o argo-cd-argo-cd-10-20-0-no-crds.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/rendered/release-objects.yaml
 
@@ -912,7 +912,7 @@ fc28048aad6b8d9792abeffb70e6ae43ff4436a8168873573ee4e130cfb8b612  argo-cd-argo-c
         <details class="entry-inputs" id="plan-argo-cd-argo-cd-10-20-0-no-crds" data-entry-plan="argo-cd-argo-cd-10-20-0-no-crds">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/argo-cd-argo-cd-10-20-0/no-crds/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -933,7 +933,7 @@ e1ba7cc116bd26a50288a2e038f59f976b4699b2047db1db11a8af1dca6a218f  argo-cd-argo-c
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds 5 other versions, 9.5.15, 9.5.17, 10.1.3, 10.2.1 and 10.7.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds 6 other versions, 9.5.15, 9.5.17, 10.1.3, 10.2.1, 10.7.0 and 10.20.9.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o argo-cd-argo-cd-10-20-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-cd/10.20.0/revisions/default/r001/rendered/release-objects.yaml
 
@@ -1153,6 +1153,7 @@ e1ba7cc116bd26a50288a2e038f59f976b4699b2047db1db11a8af1dca6a218f  argo-cd-argo-c
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>

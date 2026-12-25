@@ -1,0 +1,57 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleTargetRequirements"
+metadata:
+  name: "nvidia-nvsentinel-v1-36-0-default-target-requirements"
+spec:
+  subject:
+    catalogEntry: "nvidia-nvsentinel-v1-36-0-default"
+    chart: "nvidia/nvsentinel"
+    version: "v1.36.0"
+    base: "default"
+    revision: "r001"
+  namespace:
+    name: "nvsentinel"
+    namespaceObjectInBundle: false
+    objectsNamingThisNamespace: 0
+    otherNamespacesNamed:
+      []
+    namespacedObjectsNamingNoNamespace: 20
+    customKindObjectsNamingNoNamespace: 0
+    customKindsNamingNoNamespace:
+      []
+    statement: "The bundle holds no Namespace object, so the namespace nvsentinel must exist on the target before these objects are applied. 20 namespaced objects set no namespace and must be applied into nvsentinel."
+  customResourceDefinitions:
+    inBundle:
+      count: 0
+      names:
+        []
+      orderedBy: ""
+    requiredOnTarget:
+      -
+        name: "podmonitors.monitoring.coreos.com"
+        purpose: "Prometheus Operator PodMonitor CRD required before Kubernetes accepts the rendered PodMonitor object; the chart does not ship it"
+        packagedCopy:
+          installerPackage: "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+          path: "prerequisites/target-facts/default-crds.yaml"
+          repositoryPath: "packages/nvidia/nvsentinel/v1.36.0/prerequisites/target-facts/default-crds.yaml"
+          sha256: "sha256:99579f0dc2cfa3ed4a2411c5026d1f30123aa7f0f05d0e7402d544e1e7be4bc9"
+          bytes: 69222
+  applyMode: "not-recorded"
+  render:
+    renderer: "helm"
+    releaseName: "nvsentinel"
+    namespace: "nvsentinel"
+    kubeVersion: "1.31.0"
+    hookPolicy: "no-hooks"
+    valuesProfile: "recipes/nvidia/nvsentinel/v1.36.0/effective-values.yaml"
+  flattening:
+    lane: "safe-to-flatten"
+    verdict: "recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict.yaml"
+  sourcePackage: "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  checked: "No destination has been checked against these requirements."
+  provenance:
+    emittedBy: "scripts/generate-nvidia-literal-bundles.mjs"
+    generatedFrom:
+      - "data/helm-render-intents/intents/nvidia-nvsentinel-v1-36-0-default.yaml"
+      - "recipes/nvidia/nvsentinel/v1.36.0/revisions/default/r001/rendered/object-inventory.yaml"
+    verdictRef: "recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict.yaml"

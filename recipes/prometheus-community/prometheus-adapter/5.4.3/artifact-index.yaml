@@ -1,0 +1,347 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+  chart: "prometheus-community/prometheus-adapter"
+  version: "5.4.3"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "prometheus-community/prometheus-adapter"
+    version: "5.4.3"
+    appVersion: "v0.12.0"
+    sourceLock: "recipes/prometheus-community/prometheus-adapter/5.4.3/source-lock.yaml"
+    dependencyLock: "recipes/prometheus-community/prometheus-adapter/5.4.3/dependency-lock.yaml"
+    repository: "https://prometheus-community.github.io/helm-charts"
+    packageSHA256: "52c0e217395a76e5d06aa5e867a841682032ebaff9d7d32c4bb7a92d2366ef3d"
+  recipe:
+    path: "recipes/prometheus-community/prometheus-adapter/5.4.3/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/prometheus-community/prometheus-adapter/5.4.3/helm-plan.yaml"
+    chartDossier: "recipes/prometheus-community/prometheus-adapter/5.4.3/chart-dossier.yaml"
+    controlPoints: "recipes/prometheus-community/prometheus-adapter/5.4.3/control-points.yaml"
+    valueModel: "recipes/prometheus-community/prometheus-adapter/5.4.3/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/prometheus-community/prometheus-adapter/5.4.3/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "catalog-coverage"
+      - "dependency-lock"
+      - "lifecycle-policy"
+      - "source-lock"
+      - "target-facts"
+  catalogStatus:
+    path: "recipes/prometheus-community/prometheus-adapter/5.4.3/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "apiservice-v1-capability"
+      - "cluster-metrics-readonly"
+      - "aicr-eks-training"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "4/4"
+      inConfigHub: "0/4"
+      localLive: "0/4"
+      gitopsLive: "0/4"
+      liveParity: "0/4"
+    featureSummary: "none-recorded"
+    hardGap: "-"
+    nextAction: "run catalog promotion review"
+  installerPackage:
+    path: "packages/prometheus-community/prometheus-adapter/5.4.3"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3"
+    manifestDigest: "sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+    layerDigest: "sha256:a595f989c915bb095ddf725d1e95025a90c4013bdac530fcba5f46353ae17979"
+    publicationReceipt: "runs/ghcr-packages/prometheus-adapter/v5.4.3.yaml"
+    name: "prometheus-adapter"
+    tag: "v5.4.3"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/prometheus-adapter@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+    installer: "packages/prometheus-community/prometheus-adapter/5.4.3/installer.yaml"
+    receipt: "recipes/prometheus-community/prometheus-adapter/5.4.3/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "d2a2a3761df098ed8fed559030f8e154c1c49c39e206f0a8e2bb7b4cc241ae5d"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/default"
+        default: true
+        description: "prometheus-adapter chart defaults for a cluster that serves apiregistration.k8s.io/v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      -
+        name: "apiservice-v1-capability"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/apiservice-v1-capability"
+        default: false
+        description: "prometheus-adapter APIService v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      -
+        name: "cluster-metrics-readonly"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/cluster-metrics-readonly"
+        default: false
+        description: "prometheus-adapter cluster metrics, read only variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      -
+        name: "aicr-eks-training"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/aicr-eks-training"
+        default: false
+        description: "prometheus-adapter AICR v1.5.0 EKS training values variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/prometheus-community/prometheus-adapter/5.4.3/variants/default/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-adapter"
+      valuesProfile: "recipes/prometheus-community/prometheus-adapter/5.4.3/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          - "apiregistration.k8s.io/v1"
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/default"
+        default: true
+        description: "prometheus-adapter chart defaults for a cluster that serves apiregistration.k8s.io/v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 11
+        cubInstallObjectCountIncludingSupport: 12
+        semanticObjectMatches: "11/11"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/variant-revision.yaml"
+          digest: "07e0094fa517f37963952165ca821d0d1eb5400514e8c31da34dbafdbca140f9"
+          renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          renderedObjects: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 11
+          helmObjectCount: 11
+          cubInstallObjectCountIncludingSupport: 12
+          semanticObjectMatches: "11/11"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+    -
+      name: "apiservice-v1-capability"
+      variant: "recipes/prometheus-community/prometheus-adapter/5.4.3/variants/apiservice-v1-capability/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-adapter"
+      valuesProfile: "recipes/prometheus-community/prometheus-adapter/5.4.3/effective-values-apiservice-v1-capability.yaml"
+      capabilityProfile:
+        apiVersions:
+          - "apiregistration.k8s.io/v1"
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "apiservice-v1-capability"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/apiservice-v1-capability"
+        default: false
+        description: "prometheus-adapter APIService v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe --base apiservice-v1-capability --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 11
+        cubInstallObjectCountIncludingSupport: 12
+        semanticObjectMatches: "11/11"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "apiservice-v1-capability-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/variant-revision.yaml"
+          digest: "d2bd69ae46e4c7b1f9002d084a245766b67691097b5fe3021638fd32d081081f"
+          renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          renderedObjects: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/object-inventory.yaml"
+          objectCount: 11
+          helmObjectCount: 11
+          cubInstallObjectCountIncludingSupport: 12
+          semanticObjectMatches: "11/11"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+    -
+      name: "cluster-metrics-readonly"
+      variant: "recipes/prometheus-community/prometheus-adapter/5.4.3/variants/cluster-metrics-readonly/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-adapter"
+      valuesProfile: "recipes/prometheus-community/prometheus-adapter/5.4.3/effective-values-cluster-metrics-readonly.yaml"
+      capabilityProfile:
+        apiVersions:
+          - "apiregistration.k8s.io/v1"
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "cluster-metrics-readonly"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/cluster-metrics-readonly"
+        default: false
+        description: "prometheus-adapter cluster metrics, read only variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe --base cluster-metrics-readonly --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 11
+        cubInstallObjectCountIncludingSupport: 12
+        semanticObjectMatches: "11/11"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "cluster-metrics-readonly-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/variant-revision.yaml"
+          digest: "ca42100d0d69ec999aa8fc72bd912da3094cc060edcdee07cfb37bf1638884b0"
+          renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          renderedObjects: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/rendered/object-inventory.yaml"
+          objectCount: 11
+          helmObjectCount: 11
+          cubInstallObjectCountIncludingSupport: 12
+          semanticObjectMatches: "11/11"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+    -
+      name: "aicr-eks-training"
+      variant: "recipes/prometheus-community/prometheus-adapter/5.4.3/variants/aicr-eks-training/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-adapter"
+      valuesProfile: "recipes/prometheus-community/prometheus-adapter/5.4.3/effective-values-aicr-eks-training.yaml"
+      capabilityProfile:
+        apiVersions:
+          - "apiregistration.k8s.io/v1"
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "aicr-eks-training"
+        path: "packages/prometheus-community/prometheus-adapter/5.4.3/bases/aicr-eks-training"
+        default: false
+        description: "prometheus-adapter AICR v1.5.0 EKS training values variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 14
+        cubInstallObjectCountIncludingSupport: 15
+        semanticObjectMatches: "14/14"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "aicr-eks-training-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/variant-revision.yaml"
+          digest: "694dea126909dbcf9053e73fc6f8a8ea94b8b4fea35bac1d3b1e2790cfd39b98"
+          renderedObjectSetSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+          renderedObjects: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+          objectCount: 14
+          helmObjectCount: 14
+          cubInstallObjectCountIncludingSupport: 15
+          semanticObjectMatches: "14/14"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"

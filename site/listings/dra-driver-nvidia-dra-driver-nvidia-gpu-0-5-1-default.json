@@ -1,0 +1,698 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "CatalogListing",
+  "listingVersion": "1",
+  "generatedFrom": {
+    "catalog": {
+      "path": "data/base-variant-records/records.json",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
+    },
+    "record": {
+      "path": "data/base-variant-records/records/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+      "sha256": "sha256:45c5bb93feb52243be59680d7802e943ad362fc19431e326cab66de72a33129d",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+    },
+    "recordKind": "BaseVariantRecord",
+    "recordSchema": "schemas/base-variant-record.schema.json"
+  },
+  "identity": {
+    "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default",
+    "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.json",
+    "name": "dra-driver-nvidia/dra-driver-nvidia-gpu",
+    "format": "helm",
+    "formatLabel": "Helm chart",
+    "version": "0.5.1",
+    "base": "default",
+    "page": "https://confighub.github.io/helm-expt/site/charts/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1.html"
+  },
+  "discovery": {
+    "status": "not-classified",
+    "roles": [],
+    "boundary": "Discovery only: a role does not establish readiness, compatibility or support. An operator needs custom resources; an agent needs its destination. Read the listing prerequisites and coverage before composing."
+  },
+  "source": {
+    "format": "helm",
+    "name": "dra-driver-nvidia/dra-driver-nvidia-gpu",
+    "version": "0.5.1",
+    "reference": "dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1@sha256:4f39e9946431c44fc7513652d6d0bbfff259379f2d13066280bc49b4f85602be",
+    "record": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+    "selection": {
+      "name": "default",
+      "kind": "catalog-preset",
+      "provider": "Config Workshop",
+      "record": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+    },
+    "pin": {
+      "digest": "sha256:3c51cba27b4d77f8932ba4e655d18d313ac7478b81f7dfed46b6b1999f468cc4",
+      "role": "helm-variant-revision",
+      "revision": "r001",
+      "record": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml"
+    },
+    "fixedAtBuildTime": [
+      "chart=dra-driver-nvidia/dra-driver-nvidia-gpu",
+      "version=0.5.1",
+      "base=default",
+      "valuesProfile=recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/effective-values.yaml",
+      "namespace=nvidia-dra-driver",
+      "releaseName=nvidia-dra-driver-gpu",
+      "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.34.0\"}"
+    ]
+  },
+  "flattened": {
+    "method": "helm-render",
+    "materializationStatus": "captured",
+    "format": "kubernetes-yaml",
+    "objectCount": 21,
+    "digest": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14",
+    "digestRole": "canonical-object-set",
+    "verdict": "not-assessed",
+    "verdictStatus": "not-assessed",
+    "action": "assessment-required",
+    "scope": "dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+    "boundaries": [
+      "Helm rendered the pinned chart and values into the exact objects retained by this base."
+    ],
+    "objects": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+    "inventory": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+    "digestRecord": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml",
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml",
+    "retainedObjects": {
+      "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+      "sha256": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14"
+    }
+  },
+  "oci": {
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1@sha256:4f39e9946431c44fc7513652d6d0bbfff259379f2d13066280bc49b4f85602be",
+    "bundles": [
+      {
+        "role": "source-package",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "literal-config",
+        "state": "not-published",
+        "status": "not-published-in-this-record",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+      },
+      {
+        "role": "confighub-upload",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "confighub-release",
+        "state": "not-published",
+        "status": "not-recorded-for-this-base",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+      }
+    ],
+    "runtimes": [
+      {
+        "runtime": "argo-cd",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "flux",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "direct",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      }
+    ]
+  },
+  "images": {
+    "count": 1,
+    "pinnedByDigest": 0,
+    "namedByTag": 1,
+    "references": [
+      {
+        "reference": "registry.k8s.io/dra-driver-nvidia/dra-driver-nvidia-gpu:v0.5.1",
+        "pinned": false
+      }
+    ],
+    "readFrom": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+    "record": "data/catalog-images/images.json",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/catalog-images/images.json",
+    "boundary": "what the objects name, not what the registry holds now; cub config check --images resolves a tag to the bytes behind it"
+  },
+  "variants": {
+    "base": "default",
+    "known": [
+      {
+        "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training",
+        "base": "aicr-eks-training",
+        "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.json",
+        "self": false,
+        "digest": "sha256:ab4e6a7a70fffeb9cc77464044d9ed162cfef1445e5270c8c645d8d877c28244"
+      },
+      {
+        "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default",
+        "base": "default",
+        "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.json",
+        "self": true,
+        "digest": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14"
+      },
+      {
+        "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources",
+        "base": "gpu-resources",
+        "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources.json",
+        "self": false,
+        "digest": "sha256:b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3"
+      }
+    ],
+    "howToMakeOne": {
+      "model": "The catalog builds a base by pinning one source version, fixing one set of inputs, and retaining the exact objects that come out. A new variant starts from a retained base and changes only the fields it owns, so the base stays comparable and the change stays reviewable.",
+      "steps": [
+        "Materialize this base and confirm the object set hashes to sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14. The exact objects are recorded at recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml.",
+        "Put those objects in a local directory called rendered, then preview the retention before writing anything.",
+        "Retain the base in ConfigHub, carrying the object-set hash as an annotation so the accepted identity travels with it.",
+        "Create the new variant from that base and change only the fields the variant owns.",
+        "Preview the promotion and read the mutations before any write command runs."
+      ],
+      "commands": [
+        {
+          "step": "Preview the retention",
+          "command": "cub variant upload --dry-run --component dra-driver-nvidia-dra-driver-nvidia-gpu --variant default --space dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default --unit-annotation workshop.confighub.com/object-set-sha256=sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14 ./rendered",
+          "writes": false
+        },
+        {
+          "step": "Retain this base",
+          "command": "cub variant upload --component dra-driver-nvidia-dra-driver-nvidia-gpu --variant default --space dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default --unit-annotation workshop.confighub.com/object-set-sha256=sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14 ./rendered",
+          "writes": true
+        },
+        {
+          "step": "Create a staging variant",
+          "command": "cub variant create staging dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default --space-pattern template:dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default-staging --environment Staging --unit-annotation workshop.confighub.com/object-set-sha256=sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14",
+          "writes": true
+        },
+        {
+          "step": "Preview the promotion",
+          "command": "cub variant promote dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default-staging --dry-run -o mutations",
+          "writes": false
+        }
+      ],
+      "reference": "https://github.com/confighub/helm-expt/blob/main/data/config-workshop-command-contract/summary.md"
+    }
+  },
+  "routing": {
+    "routeStatus": "required-at-destination",
+    "requirementsStatus": "recorded",
+    "targetFactsStatus": "recorded",
+    "resolutionStatus": "awaits-variant-and-target",
+    "resolutionRule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+    "requirements": [
+      {
+        "id": "computedomaincliques.resource.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the controller that reconciles it"
+      },
+      {
+        "id": "computedomains.resource.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the controller that reconciles it"
+      }
+    ],
+    "routes": [],
+    "records": [
+      {
+        "name": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+        "path": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+      }
+    ]
+  },
+  "lifecycle": {
+    "installTimeStatus": "partly-declared",
+    "installTimeInputs": [
+      {
+        "name": "computedomaincliques.resource.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the controller that reconciles it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "computedomains.resource.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the controller that reconciles it",
+        "status": "declared-not-checked"
+      }
+    ],
+    "promotion": {
+      "state": "not-recorded",
+      "status": "missing-confighub-proof"
+    },
+    "coverage": {
+      "render_parity": {
+        "status": "checked",
+        "declared": "yes"
+      },
+      "confighub_scan_ops": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "local_kubernetes": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "lifecycle_observation": {
+        "status": "not_applicable",
+        "declared": "n/a"
+      },
+      "gitops_oci_live": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "live_dual_parity": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "two_cluster_kind": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "variant_promotion": {
+        "status": "not_checked",
+        "declared": "missing-confighub-proof"
+      }
+    },
+    "policy": {
+      "profile": "catalog-standard",
+      "productionAdds": [
+        "workflow-approval"
+      ]
+    },
+    "operations": {
+      "resourceClass": "not-yet-classified",
+      "ownerClass": "not-yet-classified",
+      "changeCadence": "not-yet-classified"
+    },
+    "ownership": {
+      "status": "partly-declared",
+      "sourceControlled": [
+        "Fields produced from the recorded chart values and render context"
+      ],
+      "variantControlled": [
+        "Post-render object fields recorded in ConfigHub after upload"
+      ],
+      "targetSupplied": [
+        "computedomaincliques.resource.nvidia.com",
+        "computedomains.resource.nvidia.com"
+      ],
+      "deliveryProtected": [],
+      "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+    },
+    "notes": []
+  },
+  "assessment": {
+    "stages": [
+      {
+        "id": "inspection",
+        "question": "What do I have?",
+        "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+        "evidenceState": "completed",
+        "resultState": "available",
+        "nextAction": "Inspect or compare the source and exact files before choosing a destination.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The chart and values, a rendered object set, or a package that contains them"
+        ],
+        "records": [
+          {
+            "name": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "path": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+          },
+          {
+            "name": "release-objects.yaml",
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml"
+          },
+          {
+            "name": "object-inventory.yaml",
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml"
+          }
+        ]
+      },
+      {
+        "id": "materialization",
+        "question": "What will it produce?",
+        "answer": "The chart refuses to render its own defaults, so the default base sets resources.gpus.enabled false: is that the right meaning of default for this entry, or should the entry have no default base? The DeviceClass objects are rendered as resource.k8s.io/v1, which Kubernetes serves from 1.34, although the chart accepts 1.32: does the Catalog need bases for clusters that serve only v1beta1 or v1beta2?",
+        "evidenceState": "completed",
+        "resultState": "watch",
+        "nextAction": "Review the exact object set and its digest, and settle the open question before relying on this base.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The pinned chart, version, values, namespace, release name, and render capabilities"
+        ],
+        "records": [
+          {
+            "name": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "path": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+          },
+          {
+            "name": "variant-revision.yaml",
+            "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml"
+          }
+        ]
+      },
+      {
+        "id": "destination",
+        "question": "Can this destination accept it?",
+        "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+        "evidenceState": "not-run",
+        "resultState": "not-run",
+        "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The exact candidate configuration",
+          "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+        ],
+        "records": [
+          {
+            "name": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "path": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+          }
+        ]
+      },
+      {
+        "id": "post-deployment",
+        "question": "Did it work?",
+        "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+        "evidenceState": "not-run",
+        "resultState": "not-run",
+        "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": true,
+        "requiredInputs": [
+          "The exact delivered revision and destination",
+          "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+        ],
+        "records": []
+      }
+    ]
+  },
+  "evidence": {
+    "links": [
+      {
+        "name": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+        "path": "data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+      },
+      {
+        "name": "object-inventory.yaml",
+        "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/object-inventory.yaml"
+      },
+      {
+        "name": "release-objects.yaml",
+        "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml"
+      },
+      {
+        "name": "variant-revision.yaml",
+        "path": "recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/variant-revision.yaml"
+      }
+    ],
+    "attributes": []
+  },
+  "nextSteps": [
+    {
+      "id": "get-objects",
+      "label": "Get the exact objects",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 21 objects in one file.",
+      "basis": [
+        "flattened.materializationStatus",
+        "flattened.retainedObjects",
+        "flattened.inventory",
+        "flattened.digest"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the retained objects for this entry",
+          "command": "curl -fsSL -o dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "check the bytes against the listing",
+          "command": "shasum -a 256 dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml",
+          "expect": "575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14  dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml"
+        },
+        {
+          "comment": "render this base from the signed package; step 3 can upload this directory",
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1@sha256:4f39e9946431c44fc7513652d6d0bbfff259379f2d13066280bc49b4f85602be --base default --work-dir ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default --non-interactive --namespace nvidia-dra-driver"
+        }
+      ],
+      "notes": [
+        "An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record."
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Compare with another version or base",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
+      "basis": [
+        "variants.known",
+        "source.name",
+        "flattened.format"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the aicr-eks-training base of the same version",
+          "command": "curl -fsSL -o dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what differs between the two bases",
+          "command": "cub config diff dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version 0.5.0",
+          "command": "curl -fsSL -o dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changed from 0.5.0 to 0.5.1",
+          "command": "cub config diff dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default.yaml dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-aicr-eks-training.json",
+          "version": "0.4.1",
+          "base": "aicr-eks-training",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-default.json",
+          "version": "0.4.1",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-gpu-resources",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-4-1-gpu-resources.json",
+          "version": "0.4.1",
+          "base": "gpu-resources",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-aicr-eks-training.json",
+          "version": "0.5.0",
+          "base": "aicr-eks-training",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-default.json",
+          "version": "0.5.0",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-gpu-resources",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-0-gpu-resources.json",
+          "version": "0.5.0",
+          "base": "gpu-resources",
+          "relation": "other-version"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.json",
+          "version": "0.5.1",
+          "base": "aicr-eks-training",
+          "relation": "other-base"
+        },
+        {
+          "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources",
+          "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources.json",
+          "version": "0.5.1",
+          "base": "gpu-resources",
+          "relation": "other-base"
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "label": "Upload it as a variant",
+      "state": "not-run-for-this-entry",
+      "summary": "The Catalog has not uploaded this entry. The commands use its signed installer package.",
+      "basis": [
+        "source.ociRef",
+        "oci.bundles[literal-config]",
+        "oci.bundles[confighub-upload]",
+        "oci.bundles[confighub-release]",
+        "lifecycle.coverage.confighub_scan_ops"
+      ],
+      "commands": [
+        {
+          "comment": "sign in; steps 3 to 5 write to your ConfigHub organization",
+          "command": "cub auth login",
+          "needsAccount": true
+        },
+        {
+          "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/dra-driver-nvidia-gpu:v0.5.1@sha256:4f39e9946431c44fc7513652d6d0bbfff259379f2d13066280bc49b4f85602be --base default --space <your-space> --namespace nvidia-dra-driver --non-interactive",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "or, to name the Component yourself, upload step 1's directory instead",
+          "command": "cub installer upload --work-dir ./dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default --space <your-space> --component <your-component>",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "list the Units the upload created",
+          "command": "cub unit list --space <your-space>",
+          "needsAccount": true
+        }
+      ],
+      "notes": [
+        "Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.",
+        "`cub package install` names the Component after the package. To choose its name, run step 1's `cub installer setup` and then `cub installer upload` with `--component`. In the run of 2026-11-26 for the nginx entry, both forms created the same Units.",
+        "In the walk of 2026-10-08, a Space named for the nginx entry's id and a Component named bitnami-nginx already existed, so the walk chose its own names.",
+        "The cub installer plugin reads your organization from `CUB_CONTEXT` and ignores `--context`. If you use a context other than your default, export `CUB_CONTEXT` first, or the plugin works in your default organization."
+      ],
+      "liveWalk": {
+        "date": "2026-11-26",
+        "path": "docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1 and installer plugin 0.6.1"
+      }
+    },
+    {
+      "id": "deploy",
+      "label": "Deploy it",
+      "state": "not-run-for-this-entry",
+      "summary": "No delivery run is recorded for this entry. Argo CD has not run, Flux has not run, and kubectl has not run.",
+      "basis": [
+        "oci.runtimes",
+        "lifecycle.installTimeInputs"
+      ],
+      "commands": [
+        {
+          "comment": "clone the base onto a Target as a dev variant",
+          "command": "cub variant create dev <your-space> --target workshop/target --space-pattern \"template:<your-space>-dev\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that the cluster's Argo CD pulls",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "Use the Space name you chose in step 3. The upload also keeps a record of the package as a hidden Unit named `installer`. The variant does not clone it, so one publish deploys the rendered objects.",
+        "ConfigHub shows nothing when Argo CD fails to read a Release. Run `kubectl -n argocd get applications.argoproj.io` and read the Sync column, because Healthy alone is not a pass. In the walk, the Application was Synced and Healthy about 4.5 minutes after the publish, on a cluster made without k8sbot.",
+        "Make the cluster with `cub cluster up --name workshop --no-k8sbot`. That command creates two Spaces, a Target, a service account and a Trigger, opens ten ports on the machine, and installs Argo CD from an unpinned upstream manifest. Argo CD in the cluster pulls each Release from the ConfigHub server, so the cluster has to reach it."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      },
+      "carries": [
+        "computedomaincliques.resource.nvidia.com",
+        "computedomains.resource.nvidia.com"
+      ]
+    },
+    {
+      "id": "promote",
+      "label": "Promote a change",
+      "state": "not-run-for-this-entry",
+      "summary": "No promotion is recorded for this entry.",
+      "basis": [
+        "lifecycle.promotion"
+      ],
+      "commands": [
+        {
+          "comment": "preview what the dev variant would take from the base",
+          "command": "cub variant promote <your-space>-dev --dry-run -o mutations",
+          "needsAccount": true
+        },
+        {
+          "comment": "promote once you have read the preview",
+          "command": "cub variant promote <your-space>-dev --change-desc \"Pull the reviewed base forward\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that carries the change",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. The promotion also adds the hidden `installer` Unit to the dev Space, without a Target, and the Release leaves it out.",
+        "The preview lists the whole installer record as added. In the walk, the preview of a one-field change to nginx ran to 57 lines, and about 50 of them were that record."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      }
+    }
+  ]
+}

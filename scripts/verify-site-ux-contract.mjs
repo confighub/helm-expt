@@ -118,12 +118,12 @@ const checks = [
     file: "site/charts/nvidia-gpu-operator-v26-7-1.html",
     terms: ["This entry's plan, and how to test it", "ConfigHub stores them and does not carry them out", "Written down. Not run by the Catalog.", "Test the install steps yourself", "sh/nvidia-gpu-operator-v26-7-1/default/try.sh", "live-walk-test-a-plan-gpu-operator-2026-10-10.html", "carried out this entry's upgrade and delete steps by hand", "Technical notes and disclaimers", "What it is.", "Check it locally (no account, nothing is installed).", "Needs first.", "It does not wait for the workloads to start", "It does not show the workload using a GPU"],
   },
-  // An entry with no packaged base still has a script that tests its retained
-  // objects. Its page must offer that script, say what it needs, and link the
-  // dated log of its run.
+  // An older version keeps both of its scripts after a newer one becomes the
+  // current version. Its page must offer the script that tests its retained
+  // objects, say what it needs, and link the dated log of its run.
   {
     file: "site/charts/nvidia-gpu-operator-v26-3-3.html",
-    terms: ["Test the plain objects yourself", "sh/nvidia-gpu-operator-v26-3-3/default/try-objects.sh", "tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account", "live-walk-test-plain-objects-2026-10-11.html"],
+    terms: ["Test the plain objects.", "sh/nvidia-gpu-operator-v26-3-3/default/try-objects.sh", "tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account", "live-walk-test-plain-objects-2026-10-11.html"],
   },
   // The change-review Guide rests on one recorded run, so it must keep the
   // part that needs no account, the approval command, and the two limits a
