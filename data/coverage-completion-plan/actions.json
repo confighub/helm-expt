@@ -13,20 +13,20 @@
     "data/live-run-blocks",
     "data/variant-promotion-proof-batches"
   ],
-  "nonGreenCellsCovered": 1629,
+  "nonGreenCellsCovered": 1651,
   "familyCount": 21,
   "byActionType": {
-    "stage-prereq": 731,
-    "run-promotion": 668,
+    "stage-prereq": 747,
+    "run-promotion": 674,
     "record-decision": 114,
     "refresh-image": 74,
     "fix-model": 25,
     "lifecycle-observe": 17
   },
   "byOwnerLane": {
-    "Codex-live": 685,
-    "product-decision": 633,
-    "upstream-implementation": 186,
+    "Codex-live": 691,
+    "product-decision": 645,
+    "upstream-implementation": 190,
     "Claude-non-live": 125
   },
   "top10": [
@@ -34,21 +34,21 @@
       "action_id": "CCP-01",
       "action_type": "run-promotion",
       "sub_group": "promotion-rerun-after-server-fix",
-      "affected_cell_count": 668,
+      "affected_cell_count": 674,
       "owner_lane": "Codex-live"
     },
     {
       "action_id": "CCP-02",
       "action_type": "stage-prereq",
       "sub_group": "stage-prereq-other",
-      "affected_cell_count": 492,
+      "affected_cell_count": 504,
       "owner_lane": "product-decision"
     },
     {
       "action_id": "CCP-03",
       "action_type": "stage-prereq",
       "sub_group": "local-kind-apply-harness",
-      "affected_cell_count": 186,
+      "affected_cell_count": 190,
       "owner_lane": "upstream-implementation"
     },
     {
@@ -107,7 +107,7 @@
       "action_type": "run-promotion",
       "sub_group": "promotion-rerun-after-server-fix",
       "owner_lane": "Codex-live",
-      "affected_cell_count": 668,
+      "affected_cell_count": 674,
       "lanes": [
         "promotion"
       ],
@@ -517,6 +517,9 @@
         "kubeflow/kubeflow-trainer@2.2.0/aicr-eks-training-v0-20-0 [promotion]",
         "kubeflow/kubeflow-trainer@2.2.0/aicr-eks-training-v1-0-0 [promotion]",
         "kubeflow/kubeflow-trainer@2.2.0/default [promotion]",
+        "kubeflow/kubeflow-trainer@2.4.0/(source) [promotion]",
+        "kubeflow/kubeflow-trainer@2.4.0/aicr-eks-training-v1-5-0 [promotion]",
+        "kubeflow/kubeflow-trainer@2.4.0/default [promotion]",
         "kyverno/kyverno-policies@3.8.0/(source) [promotion]",
         "kyverno/kyverno-policies@3.8.0/default [promotion]",
         "kyverno/kyverno-policies@3.8.2/(source) [promotion]",
@@ -581,6 +584,9 @@
         "node-feature-discovery/node-feature-discovery@0.19.0/aicr-eks-training-v0-20-0 [promotion]",
         "node-feature-discovery/node-feature-discovery@0.19.0/aicr-eks-training-v1-0-0 [promotion]",
         "node-feature-discovery/node-feature-discovery@0.19.0/default [promotion]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/(source) [promotion]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/aicr-eks-training-v1-5-0 [promotion]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/default [promotion]",
         "nvidia/cluster-readiness-engine@v0.6.0/(source) [promotion]",
         "nvidia/cluster-readiness-engine@v0.6.0/default [promotion]",
         "nvidia/gpu-operator@v25.10.1/(source) [promotion]",
@@ -793,7 +799,7 @@
       "action_type": "stage-prereq",
       "sub_group": "stage-prereq-other",
       "owner_lane": "product-decision",
-      "affected_cell_count": 492,
+      "affected_cell_count": 504,
       "lanes": [
         "G",
         "K",
@@ -1043,6 +1049,12 @@
         "kubeflow/kubeflow-trainer@2.2.0/default [G]",
         "kubeflow/kubeflow-trainer@2.2.0/default [K]",
         "kubeflow/kubeflow-trainer@2.2.0/default [P]",
+        "kubeflow/kubeflow-trainer@2.4.0/aicr-eks-training-v1-5-0 [G]",
+        "kubeflow/kubeflow-trainer@2.4.0/aicr-eks-training-v1-5-0 [K]",
+        "kubeflow/kubeflow-trainer@2.4.0/aicr-eks-training-v1-5-0 [P]",
+        "kubeflow/kubeflow-trainer@2.4.0/default [G]",
+        "kubeflow/kubeflow-trainer@2.4.0/default [K]",
+        "kubeflow/kubeflow-trainer@2.4.0/default [P]",
         "kyverno/kyverno-policies@3.8.2/default [G]",
         "kyverno/kyverno-policies@3.8.2/default [P]",
         "kyverno/kyverno-policies@3.9.0/default [G]",
@@ -1078,6 +1090,12 @@
         "node-feature-discovery/node-feature-discovery@0.19.0/default [G]",
         "node-feature-discovery/node-feature-discovery@0.19.0/default [K]",
         "node-feature-discovery/node-feature-discovery@0.19.0/default [P]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/aicr-eks-training-v1-5-0 [G]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/aicr-eks-training-v1-5-0 [K]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/aicr-eks-training-v1-5-0 [P]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/default [G]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/default [K]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/default [P]",
         "nvidia/cluster-readiness-engine@v0.6.0/default [G]",
         "nvidia/cluster-readiness-engine@v0.6.0/default [K]",
         "nvidia/cluster-readiness-engine@v0.6.0/default [P]",
@@ -1305,7 +1323,7 @@
       "action_type": "stage-prereq",
       "sub_group": "local-kind-apply-harness",
       "owner_lane": "upstream-implementation",
-      "affected_cell_count": 186,
+      "affected_cell_count": 190,
       "lanes": [
         "L"
       ],
@@ -1411,6 +1429,8 @@
         "kubeflow/kubeflow-trainer@2.2.0/aicr-eks-training-v0-20-0 [L]",
         "kubeflow/kubeflow-trainer@2.2.0/aicr-eks-training-v1-0-0 [L]",
         "kubeflow/kubeflow-trainer@2.2.0/default [L]",
+        "kubeflow/kubeflow-trainer@2.4.0/aicr-eks-training-v1-5-0 [L]",
+        "kubeflow/kubeflow-trainer@2.4.0/default [L]",
         "kyverno/kyverno-policies@3.8.2/default [L]",
         "kyverno/kyverno-policies@3.9.0/default [L]",
         "kyverno/kyverno@3.8.2/default [L]",
@@ -1426,6 +1446,8 @@
         "node-feature-discovery/node-feature-discovery@0.19.0/aicr-eks-training-v0-20-0 [L]",
         "node-feature-discovery/node-feature-discovery@0.19.0/aicr-eks-training-v1-0-0 [L]",
         "node-feature-discovery/node-feature-discovery@0.19.0/default [L]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/aicr-eks-training-v1-5-0 [L]",
+        "node-feature-discovery/node-feature-discovery@0.20.1/default [L]",
         "nvidia/cluster-readiness-engine@v0.6.0/default [L]",
         "nvidia/gpu-operator@v25.10.1/default [L]",
         "nvidia/gpu-operator@v25.10.1/driver-580.126.20 [L]",

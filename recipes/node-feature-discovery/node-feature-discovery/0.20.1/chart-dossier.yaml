@@ -1,0 +1,26 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartDossier"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0.20.1"
+spec:
+  chart: "node-feature-discovery/node-feature-discovery"
+  version: "0.20.1"
+  caveats:
+    - "A flattened delete that skips the post-delete action leaves the node labels, annotations, taints and extended resources NFD created. The AICR base has no such action, so a delete of it always leaves them."
+    - "The topology updater in the AICR bases reads the kubelet's pod resources socket on every node and runs with host access."
+    - "The hook Job image is the tag the chart renders. It is not pinned by digest here."
+  maintainedNotes:
+    - "This package is the exact node-feature-discovery@0.20.1 chart, locked by archive URL and SHA-256."
+    - "With chart defaults node-feature-discovery@0.20.1 renders 17 objects as release nfd in namespace node-feature-discovery, the names the AICR entries use: three CRDs from the chart's crds directory, the master Deployment, the worker DaemonSet, the garbage collector Deployment, three ServiceAccounts, two ConfigMaps and RBAC. It renders no Secret and no webhook configuration."
+    - "The same values also render four post-delete Helm hook objects that no base holds: the prune Job with its ServiceAccount, ClusterRole and ClusterRoleBinding. They are packaged under prerequisites/node-feature-discovery-lifecycle with a lifecycle-actions.yaml record. Nothing runs them automatically and none has been run on a cluster."
+    - "The aicr-eks-training-v1-5-0 base renders 24 objects with the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/009-nfd/values.yaml): the topology updater on with its CRD and resource requests and limits, Prometheus monitoring on, the post-delete cleanup off, the worker told not to publish 13 groups of features, and the master, worker, garbage collector and topology updater tolerating every taint. The AICR v1.5.0 bundle holds these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render."
+    - "The chart contains no lookup, no .Capabilities branch, no generated credential, no keep annotation, no Namespace template and no subchart."
+    - "The gpu-operator chart vendors this chart as a subchart. A cluster that takes the gpu-operator default base already runs node-feature-discovery; this entry is for running it separately, as the AICR entries do with the gpu-operator's own copy turned off."
+    - "The retained root proves exact source bytes, deterministic rendering, and deterministic ConfigHub installer packaging. It does not claim publication, live convergence, or production support."
+  knownControlPoints:
+    - "source-lock"
+    - "dependency-lock"
+    - "capability-profile"
+    - "helm-hook-lifecycle-actions"
+    - "target-facts"
+    - "production-readiness-review"

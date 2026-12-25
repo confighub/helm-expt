@@ -7,15 +7,15 @@ image pinning, not a registry-resolution receipt.
 ## Current Reading
 
 ```text
-rendered image references:             1666
-rendered subjects:                     377
-image references needing resolution:   1567
-rendered subjects needing resolution:  322
+rendered image references:             1677
+rendered subjects:                     381
+image references needing resolution:   1578
+rendered subjects needing resolution:  326
 resolution receipts recorded:          24
 support policy decisions recorded:     28
 catalog-supported subjects:            122
 catalog-supported needing resolution:  82
-charts with rendered image references: 197
+charts with rendered image references: 199
 priority subjects listed:              30
 ```
 

@@ -1,0 +1,27 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "kubeflow-trainer-aicr-eks-training-v1-5-0-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+    apiVersions:
+      - "monitoring.coreos.com/v1/ServiceMonitor"
+  inputs:
+    sourceLockSHA256: "b2e948fe738ba73661c0c08c04ac14c029ee17120a4ebf10ead3ed8b69075970"
+    dependencyLockSHA256: "141df5be160e90c88a579f01ccd20720baaa504acfc77cfe407771fbf3e7a4ec"
+    effectiveValuesSHA256: "8a419e4ec76ef2e0e9c4e5f94600c96148c3e86b9d1292352c2b0c645a03e25d"
+  outputs:
+    renderedObjectSetSHA256: "19e3c6dc1a709376288cfb9e61dadf0c9463208abe0f120e3b35c6fe8faed40f"
+    renderedObjectInventorySHA256: "72dcc007b5bbbcc36eb512af34ad0a60cd53a91cb06b1ae67a26d20be7a6c6ba"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 40
+    renderedSecretCount: 2
+    secretCountSeparatedByCubInstall: 2

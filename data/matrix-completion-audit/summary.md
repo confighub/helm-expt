@@ -18,29 +18,29 @@ columns). It changes no status and runs nothing.
 
 ## Completion classes
 
-1629 non-green cells:
+1651 non-green cells:
 
 | Class | Cells | Meaning |
 | --- | ---: | --- |
-| `needs-target-or-prereq-fix` | 1397 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
+| `needs-target-or-prereq-fix` | 1419 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
 | `already-decided` | 124 | A watch row with a recorded product decision: evidence plus a named residue. Usable today with the caveat. |
 | `needs-run` | 63 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
 | `needs-modeling` | 45 | The catalog/model has to change before this can pass. |
 
 | Lane | Cells |
 | --- | ---: |
-| `promotion` | 668 |
-| `G` | 246 |
-| `P` | 246 |
-| `L` | 237 |
-| `K` | 169 |
+| `promotion` | 674 |
+| `G` | 250 |
+| `P` | 250 |
+| `L` | 241 |
+| `K` | 173 |
 | `lifecycle` | 63 |
 
 | State | Cells |
 | --- | ---: |
-| `missing` | 667 |
-| `blocked` | 295 |
-| `not-applicable-source` | 203 |
+| `missing` | 683 |
+| `blocked` | 299 |
+| `not-applicable-source` | 205 |
 | `proven` | 179 |
 | `watch` | 124 |
 | `not-applicable-candidate` | 67 |
@@ -118,7 +118,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | strimzi/strimzi-kafka-operator@1.0.0 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | traefik/traefik@41.4.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 
-## needs-target-or-prereq-fix (1397)
+## needs-target-or-prereq-fix (1419)
 
 Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change.
 
@@ -889,6 +889,17 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | kubeflow/kubeflow-trainer@2.2.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | kubeflow/kubeflow-trainer@2.2.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | kubeflow/kubeflow-trainer@2.2.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| kubeflow/kubeflow-trainer@2.4.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| kubeflow/kubeflow-trainer@2.4.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| kubeflow/kubeflow-trainer@2.4.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | kyverno/kyverno-policies@3.8.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | kyverno/kyverno-policies@3.8.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | kyverno/kyverno-policies@3.8.2 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
@@ -1007,6 +1018,17 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | node-feature-discovery/node-feature-discovery@0.19.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | node-feature-discovery/node-feature-discovery@0.19.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | node-feature-discovery/node-feature-discovery@0.19.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| node-feature-discovery/node-feature-discovery@0.20.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | nvidia/cluster-readiness-engine@v0.6.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | nvidia/cluster-readiness-engine@v0.6.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | nvidia/cluster-readiness-engine@v0.6.0 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |

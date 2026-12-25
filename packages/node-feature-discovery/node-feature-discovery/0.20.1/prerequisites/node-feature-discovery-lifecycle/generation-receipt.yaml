@@ -1,0 +1,51 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "PackagedLifecycleGenerationReceipt"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0-20-1"
+spec:
+  chart: "node-feature-discovery/node-feature-discovery"
+  version: "0.20.1"
+  sourceLock: "recipes/node-feature-discovery/node-feature-discovery/0.20.1/source-lock.yaml"
+  chartArtifactURL: "https://github.com/kubernetes-sigs/node-feature-discovery/releases/download/v0.20.1/node-feature-discovery-chart-0.20.1.tgz"
+  chartPackageSha256: "c7e2a38ca3bf0faca5ec7ce0981eeb24bf249407748b35a4b6f087f5a8c7acdd"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+  evidenceState: "rendered-not-run"
+  bases:
+    -
+      name: "default"
+      valuesSHA256: null
+      totalChartObjects: 21
+      ordinaryObjects: 17
+      hookObjects: 4
+      hookJobs: 1
+      jobImages:
+        - "registry.k8s.io/nfd/node-feature-discovery:v0.20.1"
+      jobImagesPinnedByDigest: false
+      files:
+        -
+          phase: "post-delete"
+          path: "default/post-delete.yaml"
+          sha256: "827ccd3d95904c3b4072dc80707cd2ebcf8fbc27cafc96e0cbb6496fa14e6133"
+          objects:
+            - "batch/v1|Job|node-feature-discovery|nfd-node-feature-discovery-prune"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||nfd-node-feature-discovery-prune"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||nfd-node-feature-discovery-prune"
+            - "v1|ServiceAccount|node-feature-discovery|nfd-node-feature-discovery-prune"
+    -
+      name: "aicr-eks-training-v1-5-0"
+      valuesSHA256: "ab30c5f122ab3bf700cd1fdd1e66561cbe2d856ca29e3a3213e81a94973af503"
+      totalChartObjects: 24
+      ordinaryObjects: 24
+      hookObjects: 0
+      hookJobs: 0
+      jobImages:
+        []
+      jobImagesPinnedByDigest: false
+      files:
+        []

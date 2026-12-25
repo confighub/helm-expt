@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "kubeflow"
+  repositoryURL: "oci://ghcr.io/kubeflow/charts"
+  chart: "kubeflow-trainer"
+  version: "2.4.0"
+  packageSHA256: "b3aabe73ed562499ee35a71675257423ce3d7767c6d2f8e0a3d677dcea79110a"
+  packageBytes: 474883
+  exactArtifact:
+    url: "oci://ghcr.io/kubeflow/charts/kubeflow-trainer:2.4.0"
+    sha256: "b3aabe73ed562499ee35a71675257423ce3d7767c6d2f8e0a3d677dcea79110a"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

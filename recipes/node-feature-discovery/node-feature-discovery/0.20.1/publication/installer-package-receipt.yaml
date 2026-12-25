@@ -1,0 +1,95 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0.20.1"
+spec:
+  chart:
+    name: "node-feature-discovery"
+    repository: "node-feature-discovery"
+    version: "0.20.1"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/node-feature-discovery/node-feature-discovery/0.20.1 -o <tmp>/node-feature-discovery-0.20.1.tgz"
+    sha256: "770294eb2c9c8359105e7fd3f0816c09a2d24d8a3bc762a0b54d96ad36f6994e"
+  package:
+    name: "node-feature-discovery-node-feature-discovery"
+    path: "packages/node-feature-discovery/node-feature-discovery/0.20.1"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "009e873133df1baef90fa58d55dcdf6079ddc1c14a73ff74ade9d5f4ea9e14c3"
+        bytes: 328
+      -
+        path: "bases/aicr-eks-training-v1-5-0/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training-v1-5-0/upstream.yaml"
+        sha256: "c09d564521290ededbac1c092090407e84d1cd6ce5af03f1d9c4cd1aa6ac0b96"
+        bytes: 74386
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "443e02724c69191fefc37ceb4d4e79d4cc7a90bd12c101a1f575c29fb9647376"
+        bytes: 55749
+      -
+        path: "collector/target-facts.sh"
+        sha256: "08855e1776f5c6841159c651d9a39e86143f93b68b9ece3b68b7726f7ffc5172"
+        bytes: 5589
+      -
+        path: "installer.yaml"
+        sha256: "6992482d609fc02c751d6ff82e8846aee7551fb522b028de12577b1cc927322c"
+        bytes: 3303
+      -
+        path: "prerequisites/node-feature-discovery-lifecycle/README.md"
+        sha256: "22e88c5fb4e50d48466d802c8199aabf8d379153b7fec28409418f3c57294eb6"
+        bytes: 1305
+      -
+        path: "prerequisites/node-feature-discovery-lifecycle/default/post-delete.yaml"
+        sha256: "827ccd3d95904c3b4072dc80707cd2ebcf8fbc27cafc96e0cbb6496fa14e6133"
+        bytes: 3944
+      -
+        path: "prerequisites/node-feature-discovery-lifecycle/generation-receipt.yaml"
+        sha256: "aaf5f6b08dcff08a75f9351e1a95ea00f34cde0b0682231d98841bb62a9ed7d1"
+        bytes: 1907
+      -
+        path: "prerequisites/node-feature-discovery-lifecycle/lifecycle-actions.yaml"
+        sha256: "95a8d7325021fdb585a8fb806d0ee5b6f5f2a6e7d2a8e483b64f76065d4bb2fd"
+        bytes: 2297
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-v1-5-0-crds.yaml"
+        sha256: "8772534861a04a116ab8b5469860a43a93885281eac315b5b1a21990c0735972"
+        bytes: 118420
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "1fb2e3f687c1871c9a352d935b7117ed9933c05a1da344792541bcbb171ff922"
+        bytes: 38338
+    version: "v0.20.1"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||node-feature-discovery"
+      base: "default"
+      command: "cub installer setup --pull packages/node-feature-discovery/node-feature-discovery/0.20.1 --base default --work-dir <tmp> --non-interactive --namespace node-feature-discovery"
+      cubInstallObjectCountIncludingSupport: 18
+      helmReleaseObjectCount: 17
+      semanticObjectMatches: "17/17"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||node-feature-discovery"
+      base: "aicr-eks-training-v1-5-0"
+      command: "cub installer setup --pull packages/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0 --work-dir <tmp> --non-interactive --namespace node-feature-discovery"
+      cubInstallObjectCountIncludingSupport: 25
+      helmReleaseObjectCount: 24
+      semanticObjectMatches: "24/24"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training-v1-5-0"

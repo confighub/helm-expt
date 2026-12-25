@@ -1,0 +1,43 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0-aicr-eks-training-v1-5-0"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training-v1-5-0.yaml"
+      source: "inline-proof"
+      sha256: "e7edaf8d68c4f22007985f4a9c3cfa092d4f294c379ef2f671a38188fc08f0b2"
+  mergedValuesCaptured: false
+  values:
+    acceleratedNodeSelector:
+      nvidia.com/gpu.present: "true"
+    acceleratedTolerations:
+      -
+        operator: "Exists"
+    fullnameOverride: "kubeflow-trainer"
+    jobset:
+      controller:
+        tolerations:
+          -
+            operator: "Exists"
+      install: true
+      prometheus:
+        enable: true
+    manager:
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "512Mi"
+        requests:
+          cpu: "100m"
+          memory: "256Mi"
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - "ALL"
+        readOnlyRootFilesystem: true
+      tolerations:
+        -
+          operator: "Exists"

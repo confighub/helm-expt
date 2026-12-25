@@ -6,7 +6,7 @@
 
 The path to **100% verified disposition** of the master matrix — *not* 100% green.
 A correct `watch` / `blocked` / `refused` / `n-a` with evidence and a named next
-action is a valid product answer. This collapses the 1629 non-green cells from the
+action is a valid product answer. This collapses the 1651 non-green cells from the
 [matrix-completion-audit](../matrix-completion-audit/summary.md) into
 **21 action families**, ranked by cells-cleared-per-action, so a large
 matrix becomes a short punch-list.
@@ -18,9 +18,9 @@ recorded dispositions (`record-decision` / `refuse-or-scope`) are not prediction
 
 | # | Action | Family | Cells | Owner lane | Command / prerequisite |
 | --- | --- | --- | ---: | --- | --- |
-| CCP-01 | run-promotion | promotion-rerun-after-server-fix | 668 | Codex-live | rerun old fallback receipts on the fixed server |
-| CCP-02 | stage-prereq | stage-prereq-other | 492 | product-decision | see target-prerequisite-actions |
-| CCP-03 | stage-prereq | local-kind-apply-harness | 186 | upstream-implementation | local-kind kubectl-apply harness fix |
+| CCP-01 | run-promotion | promotion-rerun-after-server-fix | 674 | Codex-live | rerun old fallback receipts on the fixed server |
+| CCP-02 | stage-prereq | stage-prereq-other | 504 | product-decision | see target-prerequisite-actions |
+| CCP-03 | stage-prereq | local-kind-apply-harness | 190 | upstream-implementation | local-kind kubectl-apply harness fix |
 | CCP-04 | refresh-image | remote-image-refresh | 74 | Claude-non-live | a pullable image or retained digest |
 | CCP-05 | record-decision | verified-watch | 67 | product-decision | — |
 | CCP-06 | record-decision | lifecycle-not-applicable | 47 | product-decision | — |
@@ -33,8 +33,8 @@ recorded dispositions (`record-decision` / `refuse-or-scope`) are not prediction
 
 | Action type | Cells |
 | --- | ---: |
-| `stage-prereq` | 731 |
-| `run-promotion` | 668 |
+| `stage-prereq` | 747 |
+| `run-promotion` | 674 |
 | `record-decision` | 114 |
 | `refresh-image` | 74 |
 | `fix-model` | 25 |
@@ -44,23 +44,23 @@ recorded dispositions (`record-decision` / `refuse-or-scope`) are not prediction
 
 | Owner lane | Cells |
 | --- | ---: |
-| `Codex-live` | 685 |
-| `product-decision` | 633 |
-| `upstream-implementation` | 186 |
+| `Codex-live` | 691 |
+| `product-decision` | 645 |
+| `upstream-implementation` | 190 |
 | `Claude-non-live` | 125 |
 
 ## Variant promotion (first-class family)
 
-The promotion (V) lane is the loudest hole: **179 proven / 17 watch / 187 todo / 2 blocked / 0 n/a**.
-- `CCP-01` **run-promotion** - 668 old fallback receipts to rerun on ConfigHub v0.1.80+.
+The promotion (V) lane is the loudest hole: **179 proven / 17 watch / 191 todo / 2 blocked / 0 n/a**.
+- `CCP-01` **run-promotion** - 674 old fallback receipts to rerun on ConfigHub v0.1.80+.
 
 ## All action families
 
 | # | Action | Family | Cells | Lanes | Owner | Expected (pred?) | Evidence surface | Issues |
 | --- | --- | --- | ---: | --- | --- | --- | --- | --- |
-| CCP-01 | run-promotion | promotion-rerun-after-server-fix | 668 | promotion | Codex-live | pass after rerun on ConfigHub v0.1.80+ (prediction) | variant-promotion-closeout | #682; #948 |
-| CCP-02 | stage-prereq | stage-prereq-other | 492 | G/K/P | product-decision | pass after the prerequisite is staged (prediction) | target-prerequisite-workdown | #248; #753 |
-| CCP-03 | stage-prereq | local-kind-apply-harness | 186 | L | upstream-implementation | pass after the local-kind apply harness is fixed (prediction) | outcome-coverage/base-outcomes | #248; #753 |
+| CCP-01 | run-promotion | promotion-rerun-after-server-fix | 674 | promotion | Codex-live | pass after rerun on ConfigHub v0.1.80+ (prediction) | variant-promotion-closeout | #682; #948 |
+| CCP-02 | stage-prereq | stage-prereq-other | 504 | G/K/P | product-decision | pass after the prerequisite is staged (prediction) | target-prerequisite-workdown | #248; #753 |
+| CCP-03 | stage-prereq | local-kind-apply-harness | 190 | L | upstream-implementation | pass after the local-kind apply harness is fixed (prediction) | outcome-coverage/base-outcomes | #248; #753 |
 | CCP-04 | refresh-image | remote-image-refresh | 74 | G/K/L/P | Claude-non-live | pass after the image is pullable (refresh tag / pin digest / mirror) (prediction) | remote-image-runtime-workdown | #753 |
 | CCP-05 | record-decision | verified-watch | 67 | G/K/P | product-decision | watch (verified disposition; recorded with evidence) | (already recorded) | #753 |
 | CCP-06 | record-decision | lifecycle-not-applicable | 47 | lifecycle | product-decision | n/a (no routed lifecycle to observe) | master-catalog-matrix | #753 |

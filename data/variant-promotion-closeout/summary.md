@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 206 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 210 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 187 |
+| `blocked-needs-confighub-proof` | 191 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 187 |
+| `todo` | 191 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,7 +74,7 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (187)
+## Blocked — needs the ConfigHub proof first (191)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
@@ -176,6 +176,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | run the ConfigHub proof lane first |
 | kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | run the ConfigHub proof lane first |
 | kubeflow/kubeflow-trainer@2.2.0 | default | run the ConfigHub proof lane first |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | run the ConfigHub proof lane first |
+| kubeflow/kubeflow-trainer@2.4.0 | default | run the ConfigHub proof lane first |
 | kyverno/kyverno-policies@3.8.2 | default | run the ConfigHub proof lane first |
 | kyverno/kyverno-policies@3.9.0 | default | run the ConfigHub proof lane first |
 | kyverno/kyverno@3.8.2 | default | run the ConfigHub proof lane first |
@@ -191,6 +193,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | run the ConfigHub proof lane first |
 | node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | run the ConfigHub proof lane first |
 | node-feature-discovery/node-feature-discovery@0.19.0 | default | run the ConfigHub proof lane first |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | run the ConfigHub proof lane first |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | run the ConfigHub proof lane first |
 | nvidia/cluster-readiness-engine@v0.6.0 | default | run the ConfigHub proof lane first |
 | nvidia/gpu-operator@v25.10.1 | default | run the ConfigHub proof lane first |
 | nvidia/gpu-operator@v25.10.1 | driver-580.126.20 | run the ConfigHub proof lane first |

@@ -67,7 +67,7 @@ On the bare `kubectl apply` path a chart's CRs can apply before its CRDs are est
 | kai-scheduler/kai-scheduler | `default` | 6 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | karpenter/karpenter | `default` | 5 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | kedacore/keda | `default` | 6 | `no-crds` base separates CRDs; apply CRDs first + wait, or use a controller (#1015/#1019) |
-| kubeflow/kubeflow-trainer | `default` | 4 | apply CRDs first + wait, or use a controller (#1015/#1019) |
+| kubeflow/kubeflow-trainer | `default` | 5 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | kyverno/kyverno | `default` | 22 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | linkerd/linkerd-crds | `default` | 8 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | longhorn/longhorn | `default` | 25 | apply CRDs first + wait, or use a controller (#1015/#1019) |

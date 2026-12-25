@@ -42,7 +42,10 @@ const aicrPair = ["aicr-eks-training-v0-20-0", "aicr-eks-training-v1-0-0"];
 export const HELM_OPEN_QUESTIONS = Object.freeze({
   "kai-scheduler/kai-scheduler": { "v0.14.1": kaiRows, "v0.16.9": kaiRows },
   "dra-driver-nvidia/dra-driver-nvidia-gpu": { "0.4.1": draRows, "0.5.0": draRows, "0.5.1": draRows },
-  "kubeflow/kubeflow-trainer": { "2.2.0": [{ bases: ["default", ...aicrPair], question: trainerSecrets }] },
+  "kubeflow/kubeflow-trainer": {
+    "2.2.0": [{ bases: ["default", ...aicrPair], question: trainerSecrets }],
+    "2.4.0": [{ bases: ["default", "aicr-eks-training-v1-5-0"], question: trainerSecrets }],
+  },
   "prometheus-community/kube-prometheus-stack": {
     "84.4.0": [
       { bases: ["default", ...aicrPair], question: kpsAdmissionRoute },

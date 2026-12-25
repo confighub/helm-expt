@@ -143,7 +143,7 @@ function readme(version) {
     const phases = Object.entries(base.expected.hooks)
       .map(([phase, count]) => `\`${base.name}/${phaseFile(phase)}.yaml\` (${count} ${count === 1 ? "object" : "objects"})`)
       .join(", ");
-    return `- \`${base.name}\`: ${phases}.`;
+    return `- \`${base.name}\`: ${phases || "no hook objects, because its values turn them off"}.`;
   });
   return `# ${profile.title} lifecycle actions
 

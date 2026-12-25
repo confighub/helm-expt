@@ -1,0 +1,38 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ValueModel"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0.20.1"
+spec:
+  checkedValues:
+    -
+      path: "<chart defaults>"
+      variant: "default"
+      disposition: "default-render-captured"
+      reason: "the exact chart-default render of the locked archive is captured"
+    -
+      path: "topologyUpdater.enable / topologyUpdater.createCRDs"
+      disposition: "variant-axis"
+      reason: "Both false by chart default. The AICR values turn both on, which adds the topology updater DaemonSet, its ServiceAccount, ClusterRole, ClusterRoleBinding and ConfigMap, and the NodeResourceTopology CRD."
+      note: "the AICR base holds those six objects; the default base does not"
+      evidence: "templates/topologyupdater.yaml, templates/topologyupdater-crds.yaml, templates/clusterrole.yaml, values.yaml topologyUpdater"
+    -
+      path: "postDeleteCleanup"
+      disposition: "variant-axis"
+      reason: "True by chart default. It renders a post-delete hook: a Job that removes the labels, annotations, taints and extended resources NFD put on nodes, with its ServiceAccount, ClusterRole and ClusterRoleBinding. The AICR values turn it off."
+      note: "packaged as a recorded lifecycle action for the default base, not automatic and not run; the AICR base has none"
+      evidence: "templates/post-delete-job.yaml"
+    -
+      path: "prometheus.enable"
+      disposition: "variant-axis"
+      reason: "False by chart default. The AICR values turn it on, which adds one monitoring.coreos.com/v1 PodMonitor. The chart ships no Prometheus Operator CRD."
+      note: "recorded as a target fact of the AICR base with a packaged copy of the CRD"
+      evidence: "templates/prometheus.yaml, values.yaml prometheus"
+    -
+      path: "<aicr-eks-training-v1-5-0 values>"
+      variant: "aicr-eks-training-v1-5-0"
+      disposition: "variant-axis"
+      reason: "the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/009-nfd/values.yaml): the topology updater on with its CRD and resource requests and limits, Prometheus monitoring on, the post-delete cleanup off, the worker told not to publish 13 groups of features, and the master, worker, garbage collector and topology updater tolerating every taint"
+      note: "differs from the default base by adding apiextensions.k8s.io/v1|CustomResourceDefinition||noderesourcetopologies.topology.node.k8s.io, apps/v1|DaemonSet|node-feature-discovery|nfd-node-feature-discovery-topology-updater, rbac.authorization.k8s.io/v1|ClusterRoleBinding||nfd-node-feature-discovery-topology-updater, rbac.authorization.k8s.io/v1|ClusterRole||nfd-node-feature-discovery-topology-updater, v1|ConfigMap|node-feature-discovery|nfd-node-feature-discovery-topology-updater-conf, v1|ServiceAccount|node-feature-discovery|nfd-node-feature-discovery-topology-updater, monitoring.coreos.com/v1|PodMonitor|node-feature-discovery|nfd-node-feature-discovery and by the fields those values reach; the proof checks the removed and added sets"
+  unknownValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
+  deadValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
+  ignoredValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"

@@ -1,0 +1,32 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0"
+spec:
+  readiness:
+    status: "packaged-with-controls"
+    chart: "kubeflow/kubeflow-trainer"
+    version: "2.4.0"
+    variants:
+      - "default"
+      - "aicr-eks-training-v1-5-0"
+    helmObjectsByVariant:
+      default: 37
+      aicr-eks-training-v1-5-0: 40
+    cubInstallObjectsByVariant:
+      default: 38
+      aicr-eks-training-v1-5-0: 41
+    helmMatchByVariant:
+      default: "37/37"
+      aicr-eks-training-v1-5-0: "40/40"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish and sign the package, then complete target-specific live qualification before production"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/install-gate.yaml"

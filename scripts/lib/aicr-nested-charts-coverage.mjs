@@ -97,6 +97,17 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     targetFacts: true,
     ociManifestDigest: "sha256:332c2e6a31e7497af6bafa5aa44b07f17709d5555e9ee9a16a1b95e1c389d478",
   }),
+  // AICR v1.5.0 pins 2.4.0. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("kubeflow", "kubeflow-trainer", "2.4.0", "oci://ghcr.io/kubeflow/charts/kubeflow-trainer:2.4.0", "b3aabe73ed562499ee35a71675257423ce3d7767c6d2f8e0a3d677dcea79110a", generic, {
+    candidate: "kubeflow-trainer",
+    targetFacts: true,
+    ociManifestDigest: "sha256:2234be436c58ea843e1e82a9d5c74add9f4bfd12847877052efd9a1d447427e8",
+  }),
+  // AICR v1.5.0 pins 0.20.1. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("node-feature-discovery", "node-feature-discovery", "0.20.1", "https://github.com/kubernetes-sigs/node-feature-discovery/releases/download/v0.20.1/node-feature-discovery-chart-0.20.1.tgz", "c7e2a38ca3bf0faca5ec7ce0981eeb24bf249407748b35a4b6f087f5a8c7acdd", generic, {
+    candidate: "node-feature-discovery",
+    ...hooks,
+  }),
   entry("node-feature-discovery", "node-feature-discovery", "0.19.0", "https://github.com/kubernetes-sigs/node-feature-discovery/releases/download/v0.19.0/node-feature-discovery-chart-0.19.0.tgz", "9e93b360e6167b782759026de40ba9d68d44c3e8b0b53b735592ad48fd3339ad", generic, {
     candidate: "node-feature-discovery",
     ...hooks,
