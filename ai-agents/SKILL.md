@@ -70,15 +70,27 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.94`, ~7 MB, `S
 ---
 
 ## Step 2: 2-Second Self-Test + 60-Second Live AI-Led Story
-0. **Instant offline proof or AI-led story (original repo is NEVER modified):** run `cub agent test` (2-second offline hold self-test) or `cub agent story 3-agents` (synthetic `/tmp` sample app — add `--from-repo .` to rehearse on a secret-free `/tmp` copy of your own repo excluding `.env*` & secrets; works with all 36 field stories, 18 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, `--cli`, or `/cub:story 3-agents` in chat). Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
+0. **Instant offline proof or AI-led story (original repo is NEVER modified):** run `cub agent test` (2-second offline hold self-test), `cub agent story 3-agents` (synthetic `/tmp` sample app — add `--from-repo .` to rehearse on a secret-free `/tmp` copy of your own repo excluding `.env*` & secrets), or `cub agent story cold-handoff` (AI Operations Factory proof: kill agent mid-upgrade + mutate prod + invalidated approval + Outer Loop). Works with all 9 flagships, 36 field stories, 18 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, `--cli`, or `/cub:story` in chat. Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
 3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Every command echoes `❯ cub ...` on stdout. Inspect anytime with `/cub:why` or `cub agent changes`.
 
 ---
 
+## Complete Zero Hub & Local Hub Capability Quick-Map (Full Atlas: `brief/reference.md`)
+
+- **Zero Hub (100% offline, MIT, zero server, Space at `~/.confighub/agent-changes/` outside Git):**
+  - Memory, locks & compare: `cub agent why KEY [--vercel production|preview|development]`, `cub agent lock KEY --reason "WHY"`, `cub agent undo [--dry-run]`, `cub agent changes [--export-md diff.md] [--verify] [--signing-key]` (cryptographic signed-record verification).
+  - Safety & editor tools: `cub agent halt [--agent NAME]` / `resume` (stops every active Claude/Codex/Antigravity session at its next tool call), `cub agent permissions [--read|--apply|--yes|--undo]` (audit/narrow Claude `.claude/settings.local.json` allowlists), `cub agent checks [off|log|warn|repeats|ask]` (watch/throttle mutating MCP tool calls), `cub agent mcp` (read-only local stdio MCP server for Cursor/Windsurf: `{"mcpServers":{"confighub":{"command":"cub","args":["agent","mcp"]}}}`).
+  - Sandboxes, starters, sharing & GitOps: `cub agent claude|codex|agy --in nono|coder:WS|daytona:SB --with STACK`, `cub agent starter [list|NAME|--save|apply]` (18 starters + `confighub.starter.yaml`), `cub agent share --mode test --proxy ...` / `cub agent join`, `cub repo inventory` (`/cub:inventory` — offline zero-cluster-call Kustomize/Helm/Argo/Flux map), `cub bundle init|validate|build|inspect|podspec` (K8s 1.36+ `volumes[].image`).
+- **Local Hub (`cub server local up`, Apple Silicon Mac offline) & Cloud Hub (`cub auth login`):**
+  - Graduate & preview: `cub agent push [--cloud|--local] [--apply-guards]`, `cub agent preview [--set 'K=V'|--staging|--production|--from-live Friday|--try NAME|--status|--stop]` (including historical Friday production replay).
+  - Approvals, keys & live delivery: `cub agent require-approval APP --variant live --agent NAME`, `cub agent reach NAME` (inspect key rights), `cub agent revoke NAME`, `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--tui|--gui|--web]`, `cub repo adopt|drift|deliver [--compare]|rollback --reason "WHY"`.
+
+---
+
 ## Reference Links (Only When Needed)
-- Human overview & trust: `https://confighub.github.io/helm-expt/ai-agents/how-it-works.html`
+- Complete Zero + Local + Cloud CLI Atlas: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Full CLI reference & Cloud Hub: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Sharing test access (`--proxy`): `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md`
 - Coder workspaces (intra- & cross-sandbox durable Spaces): `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md`
