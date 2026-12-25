@@ -70,7 +70,7 @@ jetstack/cert-manager,v1.21.3,default,no,,,,yes,6,no-crds,customize;prune;ssa-co
 jetstack/cert-manager-csi-driver,v0.14.0,default,no,,,,no,0,,customize;prune;ssa-conflict
 jetstack/trust-manager,v0.22.1,default,no,,default,kubectl -n default create secret generic trust-manager-tls --from-literal=tls.crt=<value> --from-literal=tls.key=<value>,yes,3,no-crds,customize;prune;ssa-conflict
 k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics,1.21.3,default,no,,,,yes,1,,customize;prune;ssa-conflict
-kai-scheduler/kai-scheduler,v0.16.9,default,no,,,,yes,6,,customize;prune;ssa-conflict
+kai-scheduler/kai-scheduler,v0.18.8,default,no,,,,yes,6,,customize;prune;ssa-conflict
 karpenter/karpenter,1.14.0,default,no,,,,yes,5,,customize;prune;ssa-conflict
 kedacore/keda,2.19.0,default,no,,,,yes,6,no-crds,customize;prune;ssa-conflict
 kubeflow/kubeflow-trainer,2.4.0,default,no,,,,yes,5,,customize;prune;ssa-conflict
@@ -89,8 +89,8 @@ nats/surveyor,0.20.9,default,no,,,,no,0,,customize;prune;ssa-conflict
 nfs-subdir-external-provisioner/nfs-subdir-external-provisioner,4.0.18,default,no,,,,no,0,,customize;prune;ssa-conflict
 node-feature-discovery/node-feature-discovery,0.20.1,default,no,,,,yes,3,,customize;prune;ssa-conflict
 nvidia/cluster-readiness-engine,v0.6.0,default,no,,,,yes,8,,customize;prune;ssa-conflict
-nvidia/gpu-operator,v26.7.1,default,no,,,,yes,8,,customize;prune;ssa-conflict
-nvidia/k8s-nim-operator,3.1.2,default,no,,,,yes,9,,customize;prune;ssa-conflict
+nvidia/gpu-operator,v26.7.3,default,no,,,,yes,8,,customize;prune;ssa-conflict
+nvidia/k8s-nim-operator,3.1.4,default,no,,,,yes,9,,customize;prune;ssa-conflict
 nvidia/nodewright,v0.22.0,default,no,,,,yes,4,,customize;prune;ssa-conflict
 nvidia/nvidia-device-plugin,0.19.3,default,no,,,,no,0,,customize;prune;ssa-conflict
 nvidia/nvsentinel,v1.9.0,default,no,,,,yes,1,,customize;prune;ssa-conflict

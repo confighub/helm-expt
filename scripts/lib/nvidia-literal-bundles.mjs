@@ -30,7 +30,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { installerOciPublication } from "./installer-oci-publication.mjs";
+import { installerOciPublication, pendingPublicationRecipes } from "./installer-oci-publication.mjs";
 import { check, readYamlFiles, readYamlText, repoRoot, serializeYaml, trackedExists } from "./proof-common.mjs";
 import { deterministicGzip, deterministicTar, readLayerFiles, writeNimServiceOciLayout } from "./nimservice-publication.mjs";
 
@@ -746,7 +746,11 @@ export function loadNvidiaLiteralBundleEntries({ root = repoRoot, receipts = "tr
   check(receipts === "tracked" || receipts === "none", `loadNvidiaLiteralBundleEntries: receipts must be "tracked" or "none", not ${receipts}`);
   const intentPaths = readdirSync(join(root, INTENT_ROOT)).filter((name) => INTENT_FILE.test(name)).sort().map((name) => join(root, INTENT_ROOT, name));
   check(intentPaths.length > 0, `no render intent for the NVIDIA charts was found under ${INTENT_ROOT}`);
-  const intents = [...readYamlFiles(intentPaths).values()];
+  // A bundle's files name the published installer package it was rendered from.
+  // A chart version declared pending publication has none yet, and the Catalog
+  // holds no record of it, so its bases are planned once its receipt exists.
+  const pending = pendingPublicationRecipes();
+  const intents = [...readYamlFiles(intentPaths).values()].filter((intent) => !pending.has(intent.spec.renderInputs.recipe));
   const pathsOf = (pick) => [...new Set(intents.map(pick))].map((rel) => join(root, rel)).filter((path) => existsSync(path));
   const context = {
     root,

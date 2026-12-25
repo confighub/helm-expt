@@ -1,0 +1,96 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "PackagedLifecycleGenerationReceipt"
+metadata:
+  name: "kai-scheduler-kai-scheduler-v0-18-8"
+spec:
+  chart: "kai-scheduler/kai-scheduler"
+  version: "v0.18.8"
+  sourceLock: "recipes/kai-scheduler/kai-scheduler/v0.18.8/source-lock.yaml"
+  chartArtifactURL: "oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler:v0.18.8"
+  chartPackageSha256: "eb51f65b4a81694119c62de204039a9a0cc1f535ce726393105c58025488339c"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+  evidenceState: "rendered-not-run"
+  bases:
+    -
+      name: "default"
+      valuesSHA256: null
+      totalChartObjects: 54
+      ordinaryObjects: 37
+      hookObjects: 17
+      hookJobs: 4
+      jobImages:
+        - "ghcr.io/kai-scheduler/kai-scheduler/helm-hooks:v0.18.8"
+      jobImagesPinnedByDigest: false
+      files:
+        -
+          phase: "pre-install,pre-upgrade"
+          path: "default/pre-install-pre-upgrade.yaml"
+          sha256: "60562780c3c6365334397a010e280b06c60b46cdabe02d8d28d931fc5463a864"
+          objects:
+            - "batch/v1|Job|kai-scheduler|crd-upgrader"
+            - "batch/v1|Job|kai-scheduler|topology-migration"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-scheduler-crd-manager"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-topology-migration"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-scheduler-crd-manager"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-topology-migration"
+            - "v1|ServiceAccount|kai-scheduler|kai-scheduler-crd-manager"
+            - "v1|ServiceAccount|kai-scheduler|kai-topology-migration"
+        -
+          phase: "post-install,post-upgrade"
+          path: "default/post-install-post-upgrade.yaml"
+          sha256: "e070c2fcb44e5741afa236038f0b50bea59454541d089582ea7269384e1c0814"
+          objects:
+            - "batch/v1|Job|kai-scheduler|kai-config-deployer"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-scheduler-config-deployer"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-scheduler-config-deployer"
+            - "v1|ConfigMap|kai-scheduler|kai-config-manifest"
+            - "v1|ServiceAccount|kai-scheduler|kai-config-deployer"
+        -
+          phase: "post-delete"
+          path: "default/post-delete.yaml"
+          sha256: "0ea57fa5e7425a3db5b337ee4e919b84bfb0b8b9b6b839dd856d57d3157a4387"
+          objects:
+            - "batch/v1|Job|kai-scheduler|post-delete-cleanup"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||post-delete-cleanup"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||post-delete-cleanup"
+            - "v1|ServiceAccount|kai-scheduler|post-delete-cleanup"
+    -
+      name: "aicr-eks-training"
+      valuesSHA256: "2709590a4642b4776a0b38954a113837cf0490c0b9a75258ff4865b6bec6a997"
+      totalChartObjects: 50
+      ordinaryObjects: 37
+      hookObjects: 13
+      hookJobs: 3
+      jobImages:
+        - "ghcr.io/kai-scheduler/kai-scheduler/helm-hooks:v0.18.8"
+      jobImagesPinnedByDigest: false
+      files:
+        -
+          phase: "pre-install,pre-upgrade"
+          path: "aicr-eks-training/pre-install-pre-upgrade.yaml"
+          sha256: "894c505110ff20e9af99fc353b35ff6992d6218ddcefab2028cd88ab7a92cf3c"
+          objects:
+            - "batch/v1|Job|kai-scheduler|crd-upgrader"
+            - "batch/v1|Job|kai-scheduler|topology-migration"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-scheduler-crd-manager"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-topology-migration"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-scheduler-crd-manager"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-topology-migration"
+            - "v1|ServiceAccount|kai-scheduler|kai-scheduler-crd-manager"
+            - "v1|ServiceAccount|kai-scheduler|kai-topology-migration"
+        -
+          phase: "post-install,post-upgrade"
+          path: "aicr-eks-training/post-install-post-upgrade.yaml"
+          sha256: "70d585180a3f336a4710e339c888159971b56e20f97e0d2421b1e4fa4532357f"
+          objects:
+            - "batch/v1|Job|kai-scheduler|kai-config-deployer"
+            - "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kai-scheduler-config-deployer"
+            - "rbac.authorization.k8s.io/v1|ClusterRole||kai-scheduler-config-deployer"
+            - "v1|ConfigMap|kai-scheduler|kai-config-manifest"
+            - "v1|ServiceAccount|kai-scheduler|kai-config-deployer"

@@ -67,6 +67,19 @@ const nvcreCRDs = [
   "workloadruns.nvcre.nvidia.com",
 ];
 
+// The CRDs a cluster-readiness-engine base holds, which must be established first.
+const nvcreOwnCRDs = (sourceVariant) =>
+  nvcreCRDs.map((name) => ({
+    name,
+    sourceVariant,
+    purpose:
+      name === "logprofiles.nvcre.nvidia.com"
+        ? "CRD included in this base; it must be established before Kubernetes accepts the four rendered LogProfile objects"
+        : "CRD included in this base and applied before the controller that reconciles it",
+    deliveryLanes,
+    applyMode: "server-side",
+  }));
+
 // The values an AICR recipe supplies to its nvsentinel Application, per chart
 // version. Where the example retains a nested render, the base is compared with
 // it. Where it retains only the bundle, the values bytes are checked against the
@@ -80,6 +93,20 @@ const aicrExample = (release, directory, { nestedRender }) => {
     bundleChecksumsPath: `${root}/argocd-helm-bundle/checksums.txt`,
     bundleChecksumsEntry: "015-nvsentinel/values.yaml",
     applicationTemplatePath: `${root}/argocd-helm-bundle/templates/nvsentinel.yaml`,
+  };
+};
+
+// The values the retained AICR v1.5.0 bundle holds for one of its components.
+const aicrV150Bundle = (directory, application) => {
+  const root = "examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle";
+  return {
+    release: "v1.5.0",
+    retainedBundle: true,
+    valuesPath: `${root}/${directory}/values.yaml`,
+    nestedRenderReceiptPath: null,
+    bundleChecksumsPath: `${root}/checksums.txt`,
+    bundleChecksumsEntry: `${directory}/values.yaml`,
+    applicationTemplatePath: `${root}/templates/${application}.yaml`,
   };
 };
 
@@ -97,7 +124,29 @@ const candidates = {
       "v1.25.0": { objects: 22, crds: [], dependencies: 16, aicr: { ...aicrExample("v1.0.0", "eks-h100-training-kubeflow-v1-0-0", { nestedRender: false }), objects: 21 } },
       // No retained AICR example pins v1.26.0, so it has no AICR base.
       "v1.26.0": { objects: 22, crds: [], dependencies: 16 },
+      "v1.36.0": {
+        objects: 28,
+        crds: [],
+        dependencies: 16,
+        aicr: {
+          ...aicrV150Bundle("017-nvsentinel", "nvsentinel"),
+          objects: 26,
+          removes: ["networking.k8s.io/v1|NetworkPolicy||metrics-access", "networking.k8s.io/v1|NetworkPolicy||nvidia-metadata-collector-metrics-access"],
+          what: "both metrics NetworkPolicies off, the pods the chart schedules tolerating every taint, the labeler given expected GPU and NIC counts, the platform connectors given resource requests and limits, and the syslog health monitor given four checks and NIC driver patterns",
+        },
+      },
     },
+    // The PodMonitor names the install namespace in its namespaceSelector, which
+    // set-namespace does not rewrite. Versions published before the namespace
+    // step keep the package they have and never read this.
+    packageTransformers: [
+      {
+        description: "The PodMonitor selects the pods in the install namespace.",
+        invocations: [{ name: "set-yq", args: ['.spec.namespaceSelector.matchNames = ["{{ .Namespace }}"]'] }],
+        toolchain: "Kubernetes/YAML",
+        whereResource: "ConfigHub.ResourceType = 'monitoring.coreos.com/v1/PodMonitor'",
+      },
+    ],
     // Bases beyond the chart-default one. Each lists the objects it removes from
     // the default base and whether it still renders the PodMonitor.
     extraBases: (version, expected) => [
@@ -120,17 +169,20 @@ const candidates = {
               name: "aicr-eks-training",
               displayName: "AICR EKS training values",
               valuesText: readFileSync(join(repoRoot, expected.aicr.valuesPath), "utf8"),
-              valuesSummary: `the values the AICR ${expected.aicr.release} EKS training recipe supplies (${expected.aicr.valuesPath}): the metrics-access NetworkPolicy off and the labeler Deployment tolerating every taint${version === "v1.25.0" ? ", the labeler selected onto the system-worker node group, and the syslog health monitor given four checks and NIC driver patterns" : ""}`,
+              valuesSummary: `the values the AICR ${expected.aicr.release} EKS training recipe supplies (${expected.aicr.valuesPath}): ${expected.aicr.what ?? "the metrics-access NetworkPolicy off and the labeler Deployment tolerating every taint"}${version === "v1.25.0" ? ", the labeler selected onto the system-worker node group, and the syslog health monitor given four checks and NIC driver patterns" : ""}`,
               objects: expected.aicr.objects,
               podMonitor: true,
-              removedFromDefault: ["networking.k8s.io/v1|NetworkPolicy||metrics-access"],
+              removedFromDefault: expected.aicr.removes ?? ["networking.k8s.io/v1|NetworkPolicy||metrics-access"],
               changesNothingElse: false,
               aicr: expected.aicr,
             },
           ]
         : []),
     ],
-    describe: "NVSentinel is NVIDIA's GPU node health monitoring system. With chart defaults it runs the GPU health monitors, the syslog health monitors, the labeler, the metadata collector and the platform connectors.",
+    describe: (version) =>
+      version === "v1.36.0"
+        ? "NVSentinel is NVIDIA's GPU node health monitoring system. With chart defaults it runs the GPU health monitor, the syslog health monitors, the labeler, the NVIDIA labeler, the metadata collector, the pod device mapper and the platform connectors."
+        : "NVSentinel is NVIDIA's GPU node health monitoring system. With chart defaults it runs the GPU health monitors, the syslog health monitors, the labeler, the metadata collector and the platform connectors.",
     requiredCRDs: () => [
       {
         name: "podmonitors.monitoring.coreos.com",
@@ -172,17 +224,21 @@ const candidates = {
         ? [
             expected.aicr.nestedRenderReceiptPath
               ? `The aicr-eks-training base renders ${expected.aicr.objects} objects with the bytes of ${expected.aicr.valuesPath}, the values the AICR ${expected.aicr.release} recipe supplies. Its objects equal the AICR nested render of the same archive, object for object.`
-              : `The aicr-eks-training base renders ${expected.aicr.objects} objects with the bytes of ${expected.aicr.valuesPath}, the values the AICR ${expected.aicr.release} recipe supplies. The values bytes match the bundle's own checksum list and its Application pins this chart version. That example retains no nested render of this component, so this base is not compared with an AICR render.`,
+              : `The aicr-eks-training base renders ${expected.aicr.objects} objects with the bytes of ${expected.aicr.valuesPath}, the values the AICR ${expected.aicr.release} recipe supplies. The values bytes match the bundle's own checksum list and its Application pins this chart version. ${expected.aicr.retainedBundle ? "The retained bundle holds" : "That example retains"} no nested render of this component, so this base is not compared with an AICR render.`,
           ]
         : []),
-      "No namespaced object in the render carries metadata.namespace, because the chart templates leave it to Helm. A flattened copy must be applied into the nvsentinel namespace.",
+      `No namespaced object in the render carries metadata.namespace, because the chart templates leave it to Helm. A flattened copy must be applied into the nvsentinel namespace.${setsNamespace ? " The installer package writes the install namespace on each one." : ""}`,
       "The platform-connectors DaemonSet refers to a ConfigMap named mongodb-config and a Secret named mongo-app-client-cert-secret that the default render does not contain. Both references are marked optional, so Kubernetes starts the pods without them.",
       "The installer round trip drops one leading blank line from TOML files held in the syslog-health-monitor-config ConfigMap. The equivalence check admits only that whitespace difference, in that one ConfigMap, and compares everything else exactly.",
       `The packaged Chart.lock lists ${expected.dependencies} dependencies and Chart.yaml lists more; the lock digest is the same in every reviewed version, so the lock is older than the chart. The dependency lock here records the Chart.lock list as packaged.`,
     ],
-    caveats: [
-      "The GPU health monitor DaemonSets connect to a DCGM service in the gpu-operator namespace (nvidia-dcgm.gpu-operator.svc:5555). The GPU Operator provides it when DCGM is enabled; this chart does not install it.",
-      "The GPU health monitor, syslog health monitor and metadata collector DaemonSets select nodes by nvsentinel.dgxc.nvidia.com labels, so they run no pods on nodes without those labels. The platform-connectors DaemonSet has no node selector and runs on every node.",
+    caveats: (version) => [
+      version === "v1.36.0"
+        ? "The GPU health monitor DaemonSet connects to a DCGM service in the gpu-operator namespace, nvidia-dcgm-dra or nvidia-dcgm on port 5555. The GPU Operator provides it when DCGM is enabled; this chart does not install it. This version has a monitor for DCGM 4.x only; earlier versions also had one for DCGM 3.x."
+        : "The GPU health monitor DaemonSets connect to a DCGM service in the gpu-operator namespace (nvidia-dcgm.gpu-operator.svc:5555). The GPU Operator provides it when DCGM is enabled; this chart does not install it.",
+      version === "v1.36.0"
+        ? "The GPU health monitor and syslog health monitor DaemonSets select nodes by nvsentinel.dgxc.nvidia.com labels, the metadata collector by one of those and nvidia.com/gpu.present, and the pod device mapper by nvidia.com/gpu.present, so they run no pods on nodes without those labels. The platform-connectors DaemonSet has no node selector and runs on every node."
+        : "The GPU health monitor, syslog health monitor and metadata collector DaemonSets select nodes by nvsentinel.dgxc.nvidia.com labels, so they run no pods on nodes without those labels. The platform-connectors DaemonSet has no node selector and runs on every node.",
       "Chart defaults leave the datastore and the remediation components off, so this base detects and reports faults and does not quarantine, drain or remediate nodes.",
       "The AICR recipes install this chart with their own values. The default base is the chart-default render; the aicr-eks-training base, where a version has one, is the render with the retained AICR values.",
       "The chart's values.yaml also documents an internal MongoDB or PostgreSQL datastore and the remediation components that need one. Those bring lookup-or-generate credentials, keep-annotated volumes, setup Jobs, webhooks and CRDs, so they are not offered as bases here; each would need its own review.",
@@ -196,20 +252,29 @@ const candidates = {
     namespace: "nvcre",
     versions: {
       "v0.6.0": { objects: 43, crds: nvcreCRDs, dependencies: 0 },
+      "v0.12.0": { objects: 45, crds: nvcreCRDs, dependencies: 1, aicr: { ...aicrV150Bundle("015-nvcre", "nvcre"), objects: 44 } },
     },
+    extraBases: (version, expected) =>
+      expected.aicr
+        ? [
+            {
+              name: "aicr-eks-training",
+              displayName: "AICR EKS training values",
+              valuesText: readFileSync(join(repoRoot, expected.aicr.valuesPath), "utf8"),
+              valuesSummary: `the values the AICR ${expected.aicr.release} EKS training recipe supplies (${expected.aicr.valuesPath}): the ServiceMonitor off, the manager image pinned by digest, and the manager tolerating every taint`,
+              objects: expected.aicr.objects,
+              requiredCRDs: nvcreOwnCRDs("aicr-eks-training"),
+              removedFromDefault: ["monitoring.coreos.com/v1|ServiceMonitor|nvcre|nvcre-metrics-monitor"],
+              changesNothingElse: false,
+              aicr: expected.aicr,
+              targetFactNote: "the seven nvcre.nvidia.com CRDs must be established before the four LogProfile objects; this base renders no ServiceMonitor, so it needs no Prometheus Operator CRD",
+            },
+          ]
+        : [],
     describe:
       "The NVIDIA Cluster Readiness Engine is a controller that certifies GPU clusters by running training and communication workloads and reporting the nodes that fail.",
     requiredCRDs: () => [
-      ...nvcreCRDs.map((name) => ({
-        name,
-        sourceVariant: "default",
-        purpose:
-          name === "logprofiles.nvcre.nvidia.com"
-            ? "CRD included in this base; it must be established before Kubernetes accepts the four rendered LogProfile objects"
-            : "CRD included in this base and applied before the controller that reconciles it",
-        deliveryLanes,
-        applyMode: "server-side",
-      })),
+      ...nvcreOwnCRDs("default"),
       {
         name: "servicemonitors.monitoring.coreos.com",
         ...prometheusOperatorCRDSource,
@@ -220,7 +285,7 @@ const candidates = {
     ],
     targetFactNote:
       "the seven nvcre.nvidia.com CRDs must be established before the four LogProfile objects, and the target must already have the Prometheus Operator ServiceMonitor CRD",
-    valueModel: [
+    valueModel: (version) => [
       {
         path: "metrics.serviceMonitor.enabled",
         disposition: "default-render-captured",
@@ -235,17 +300,48 @@ const candidates = {
         note: "the upstream release notes publish the signed image index digest; this base does not pin it",
         evidence: "values.yaml manager.image, templates/deployment.yaml",
       },
+      ...(version === "v0.6.0"
+        ? []
+        : [
+            {
+              path: "rbac.scope",
+              disposition: "left-at-default",
+              reason:
+                "cluster by chart default and in both bases, so the nvcre-run-role ClusterRole, which holds the controller's writes to ConfigMaps, volume claims, workloads and resource claims, is bound in every namespace. The value namespaced binds it only in the namespaces rbac.runNamespaces lists.",
+              note: "the chart's values.yaml says the default becomes namespaced in the next minor release",
+              evidence: "templates/run-role.yaml, templates/run-rolebinding.yaml, values.yaml rbac",
+            },
+            {
+              path: "crds.enabled",
+              disposition: "left-at-default",
+              reason: "True by chart default and in both bases. It turns on the crds subchart, which holds the seven CRDs in its crds directory, so Helm installs them once and never upgrades them.",
+              evidence: "charts/crds, values.yaml crds",
+            },
+          ]),
     ],
     notes: (version, expected) => [
       `With chart defaults cluster-readiness-engine@${version} renders ${expected.objects} objects as release nvcre in namespace nvcre: ${expected.crds.length} CRDs, four cluster-scoped LogProfile objects of one of those CRDs, the manager Deployment, its RBAC, a metrics Service and a ServiceMonitor. It renders no Secrets and no Helm hooks.`,
-      "The packaged chart contains no lookup, no .Capabilities branch, no generated credential, no webhook configuration and no subchart.",
-      "The manager ClusterRole grants access to trainer.kubeflow.org, resource.k8s.io and resource.nvidia.com resources. This chart installs none of those APIs.",
-      "The upstream v0.6.0 release notes name the chart's registry manifest digest; scripts/lib/nvidia-gpu-stack-coverage.mjs records the same digest beside the archive SHA-256.",
+      ...(version === "v0.6.0"
+        ? [
+            "The packaged chart contains no lookup, no .Capabilities branch, no generated credential, no webhook configuration and no subchart.",
+            "The manager ClusterRole grants access to trainer.kubeflow.org, resource.k8s.io and resource.nvidia.com resources. This chart installs none of those APIs.",
+            "The upstream v0.6.0 release notes name the chart's registry manifest digest; scripts/lib/nvidia-gpu-stack-coverage.mjs records the same digest beside the archive SHA-256.",
+          ]
+        : [
+            "The packaged chart contains no lookup, no .Capabilities branch, no generated credential and no webhook configuration.",
+            "Its one subchart, crds, holds the seven CRDs.",
+            "The nvcre-run-role ClusterRole grants writes to trainer.kubeflow.org, resource.k8s.io and resource.nvidia.com resources. This chart installs none of those APIs.",
+            `The aicr-eks-training base renders ${expected.aicr.objects} objects with the bytes of ${expected.aicr.valuesPath}, the values the AICR ${expected.aicr.release} recipe supplies. The values bytes match the bundle's own checksum list and its Application pins this chart version. The retained bundle holds no nested render of this component, so this base is not compared with an AICR render.`,
+          ]),
     ],
-    caveats: [
-      "This entry has the default base only. The chart's values.yaml documents no alternative deployment scenario: its switches are a PodDisruptionBudget and the ServiceMonitor, and no retained AICR recipe installs this chart.",
+    caveats: (version) => [
+      version === "v0.6.0"
+        ? "This entry has the default base only. The chart's values.yaml documents no alternative deployment scenario: its switches are a PodDisruptionBudget and the ServiceMonitor, and no retained AICR recipe installs this chart."
+        : "In both bases the controller may write ConfigMaps, volume claims, workloads and resource claims in every namespace. No base sets rbac.scope to namespaced, which narrows that.",
       "Installing the controller certifies nothing by itself. A certification run needs GPU nodes and the workload APIs the controller drives, which this chart does not install.",
-      "Three of the CRDs are large. Their JSON forms are between 160 and 230 kilobytes, close to the 262144-byte limit that client-side kubectl apply puts on the last-applied annotation, so the target facts ask for server-side apply.",
+      version === "v0.6.0"
+        ? "Three of the CRDs are large. Their JSON forms are between 160 and 230 kilobytes, close to the 262144-byte limit that client-side kubectl apply puts on the last-applied annotation, so the target facts ask for server-side apply."
+        : "Three of the CRDs are large. Their JSON forms are between 175 and 259 kilobytes, and the largest, workflows.nvcre.nvidia.com, is within 4 kilobytes of the 262144-byte limit that client-side kubectl apply puts on the last-applied annotation, so the target facts ask for server-side apply.",
     ],
   },
   "k8s-nim-operator": {
@@ -301,7 +397,7 @@ const candidates = {
       })),
     targetFactNote:
       "the nine apps.nvidia.com CRDs must be established before the operator starts; the four pre-upgrade hook objects are a packaged lifecycle action, not part of the base",
-    valueModel: [
+    valueModel: (version) => [
       {
         path: "operator.upgradeCRD",
         disposition: "left-at-default",
@@ -333,12 +429,24 @@ const candidates = {
         note: "turning it on adds an nfd.k8s-sigs.io custom resource and with it a CRD precondition",
         evidence: "templates/node-feature-rule.yaml",
       },
+      ...(nimOperatorExpectations(version).openshiftSwitch
+        ? [
+            {
+              path: "openshift.enabled",
+              disposition: "left-at-default",
+              reason:
+                "False by chart default. The manager ClusterRole then leaves out its rules for OpenShift security context constraints, Routes and configuration, which 3.1.2 always rendered.",
+              note: "an OpenShift target needs it set true, and no base here does that",
+              evidence: "templates/manager-rbac.yaml, values.yaml openshift",
+            },
+          ]
+        : []),
     ],
     notes: (version, expected) => [
       `With chart defaults k8s-nim-operator@${version} renders ${expected.objects} objects as release k8s-nim-operator in namespace nvidia-nim: nine CRDs from the chart's crds directory, the operator Deployment, its ServiceAccount, RBAC and a metrics Service. It renders no Secret and no instance of its own custom resources.`,
       "The same values also render four Helm hook objects, all pre-upgrade: a Job that applies the CRD files inside the operator image, with its ServiceAccount, ClusterRole and ClusterRoleBinding. The bases are rendered with --no-hooks, and the four objects are packaged under prerequisites/k8s-nim-operator-lifecycle with a lifecycle-actions.yaml record. Nothing runs them automatically and none has been run on a cluster.",
       "The release name and namespace are the ones the AICR NIM inference recipes use. NVIDIA's own install instructions name both nim-operator.",
-      "The operator Deployment, ServiceAccount, Role, RoleBinding and metrics Service carry no metadata.namespace, because the chart templates leave it to Helm. A flattened copy must be applied into the nvidia-nim namespace.",
+      `The operator Deployment, ServiceAccount, Role, RoleBinding and metrics Service carry no metadata.namespace, because the chart templates leave it to Helm. A flattened copy must be applied into the nvidia-nim namespace.${setsNamespace ? " The installer package writes the install namespace on each one." : ""}`,
       `The packaged Chart.lock lists ${expected.dependencies} dependencies, dynamo-platform and dynamo-crds, both gated by dynamo.enabled, which every base leaves false.`,
       "The chart archive was pulled anonymously from the NGC Helm repository. The operator image is nvcr.io/nvidia/cloud-native/k8s-nim-operator, with imagePullPolicy Always. The NIM model images the operator later pulls need an NGC key; nothing in this entry deploys one.",
       ...(expected.aicr
@@ -391,6 +499,10 @@ const chart = {
 // A candidate whose reviewed sentences differ between chart versions gives a
 // function of the version in place of a list or a sentence.
 const byVersion = (value) => (typeof value === "function" ? value(chart.version) : value);
+
+// Whether this version's package writes the install namespace on its objects.
+// Versions published before the namespace step do not.
+const setsNamespace = takesNamespaceStep(chart.repository, chart.name, chart.version);
 
 // A chart whose own defaults refuse to render declares the smallest values that
 // do, as `expected.defaultBase`; the base says so in its display name.
@@ -491,7 +603,7 @@ runProofCli({
   // and its namespace-move check then holds the package to what Helm renders
   // into another namespace. A version published before the namespace step has
   // no such steps and is never rebuilt, so it does not take them.
-  ...(selected.packageTransformers && takesNamespaceStep(chart.repository, chart.name, chart.version) ? { packageTransformers: selected.packageTransformers } : {}),
+  ...(selected.packageTransformers && setsNamespace ? { packageTransformers: selected.packageTransformers } : {}),
   ...(selected.lifecycle
     ? { packageExtraPaths: ({ ctx }) => [{ source: `${selected.lifecycle.extras}/${ctx.chart.version}`, destination: selected.lifecycle.root }] }
     : {}),
@@ -506,6 +618,8 @@ runProofCli({
     // Another chart with the same round-trip difference names the one ConfigMap it is admitted in.
     if (selected.leadingBlankLineConfigMaps?.includes(key)) return leadingBlankLineOnly(key, helmObjectJson, cubObjectJson, key);
     if (candidateName !== "nvsentinel") return false;
+    // The chart leaves the namespace off, and a package with the namespace step writes it.
+    if (setsNamespace && key === "v1|ConfigMap|nvsentinel|syslog-health-monitor-config") return leadingBlankLineOnly(key, helmObjectJson, cubObjectJson, key);
     return leadingBlankLineOnly(key, helmObjectJson, cubObjectJson);
   },
   valueModel: {
@@ -687,7 +801,11 @@ runProofCli({
       if (candidateName === "cluster-readiness-engine") {
         const profiles = docs.filter((doc) => doc.kind === "LogProfile");
         check(profiles.length === 4 && profiles.every((doc) => !doc.metadata?.namespace), "cluster-readiness-engine must render four cluster-scoped LogProfile objects");
-        check(docs.filter((doc) => doc.kind === "ServiceMonitor").length === 1, "cluster-readiness-engine must render exactly one ServiceMonitor");
+        const monitorOff = (item.removedFromDefault ?? []).some((key) => key.includes("|ServiceMonitor|"));
+        check(
+          docs.filter((doc) => doc.kind === "ServiceMonitor").length === (monitorOff ? 0 : 1),
+          `cluster-readiness-engine ${item.name} must render ${monitorOff ? "no" : "exactly one"} ServiceMonitor`,
+        );
       }
       if (item.name === "default") continue;
       // A base says which objects it removes from the default base; the render must agree.

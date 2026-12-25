@@ -22,7 +22,7 @@ cloudpirates-nginx,cloudpirates/nginx,oci://registry-1.docker.io/cloudpirates/ng
 cloudpirates-rabbitmq,cloudpirates/rabbitmq,oci://registry-1.docker.io/cloudpirates/rabbitmq,v0.21.13,v0.21.13,oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq
 cloudpirates-redis,cloudpirates/redis,oci://registry-1.docker.io/cloudpirates/redis,v0.34.11,v0.34.11,oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis
 cluster-autoscaler,autoscaler/cluster-autoscaler,https://kubernetes.github.io/autoscaler,v9.57.0,v9.57.0,oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler
-cluster-readiness-engine,nvidia/cluster-readiness-engine,oci://ghcr.io/nvidia,v0.6.0,v0.6.0,oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine
+cluster-readiness-engine,nvidia/cluster-readiness-engine,oci://ghcr.io/nvidia,v0.12.0,v0.6.0 v0.12.0,oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine
 consul,hashicorp/consul,https://helm.releases.hashicorp.com,v2.0.0,v2.0.0,oci://ghcr.io/confighub/workshop-packages/consul
 contour,bitnami/contour,https://charts.bitnami.com/bitnami,v21.1.4,v21.1.4,oci://ghcr.io/confighub/workshop-packages/contour
 coredns,coredns/coredns,https://coredns.github.io/helm,v1.50.8,v1.45.2 v1.50.8,oci://ghcr.io/confighub/workshop-packages/coredns
@@ -42,7 +42,7 @@ fluentd,fluent/fluentd,https://fluent.github.io/helm-charts,v0.5.3,v0.5.3,oci://
 gatekeeper,gatekeeper/gatekeeper,https://open-policy-agent.github.io/gatekeeper/charts,v3.22.2,v3.22.2,oci://ghcr.io/confighub/workshop-packages/gatekeeper
 gitlab-runner,gitlab/gitlab-runner,https://charts.gitlab.io,v0.89.0,v0.89.0,oci://ghcr.io/confighub/workshop-packages/gitlab-runner
 goldilocks,fairwinds-stable/goldilocks,https://charts.fairwinds.com/stable,v10.3.0,v10.3.0,oci://ghcr.io/confighub/workshop-packages/goldilocks
-gpu-operator,nvidia/gpu-operator,https://helm.ngc.nvidia.com/nvidia,v26.7.1,v25.10.1 v26.3.2 v26.3.3 v26.7.1,oci://ghcr.io/confighub/workshop-packages/gpu-operator
+gpu-operator,nvidia/gpu-operator,https://helm.ngc.nvidia.com/nvidia,v26.7.3,v25.10.1 v26.3.2 v26.3.3 v26.7.1 v26.7.3,oci://ghcr.io/confighub/workshop-packages/gpu-operator
 grafana,grafana/grafana,https://grafana.github.io/helm-charts,v10.5.15,v10.5.15,oci://ghcr.io/confighub/workshop-packages/grafana
 hashicorp-terraform,hashicorp/terraform,https://helm.releases.hashicorp.com,v1.1.2,v1.1.2,oci://ghcr.io/confighub/workshop-packages/hashicorp-terraform
 ingress-nginx,ingress-nginx/ingress-nginx,https://kubernetes.github.io/ingress-nginx,v4.15.1-r1,v4.15.1 v4.15.1-r1,oci://ghcr.io/confighub/workshop-packages/ingress-nginx
@@ -51,8 +51,8 @@ istiod,istio/istiod,https://istio-release.storage.googleapis.com/charts,v1.30.0,
 jaeger,jaegertracing/jaeger,https://jaegertracing.github.io/helm-charts,v4.8.0,v4.8.0,oci://ghcr.io/confighub/workshop-packages/jaeger
 jaeger-operator,jaegertracing/jaeger-operator,https://jaegertracing.github.io/helm-charts,v2.57.0,v2.57.0,oci://ghcr.io/confighub/workshop-packages/jaeger-operator
 k8s-ephemeral-storage-metrics,k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics,https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart,v1.21.3,v1.19.2 v1.21.3,oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics
-k8s-nim-operator,nvidia/k8s-nim-operator,https://helm.ngc.nvidia.com/nvidia,v3.1.2,v3.1.0 v3.1.2,oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator
-kai-scheduler,kai-scheduler/kai-scheduler,oci://ghcr.io/kai-scheduler/kai-scheduler,v0.16.9,v0.14.1 v0.16.9,oci://ghcr.io/confighub/workshop-packages/kai-scheduler
+k8s-nim-operator,nvidia/k8s-nim-operator,https://helm.ngc.nvidia.com/nvidia,v3.1.4,v3.1.0 v3.1.2 v3.1.4,oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator
+kai-scheduler,kai-scheduler/kai-scheduler,oci://ghcr.io/kai-scheduler/kai-scheduler,v0.18.8,v0.14.1 v0.16.9 v0.18.8,oci://ghcr.io/confighub/workshop-packages/kai-scheduler
 karpenter,karpenter/karpenter,oci://public.ecr.aws/karpenter,v1.14.0,v1.14.0,oci://ghcr.io/confighub/workshop-packages/karpenter
 keda,kedacore/keda,https://kedacore.github.io/charts,v2.19.0,v2.19.0,oci://ghcr.io/confighub/workshop-packages/keda
 kibana,elastic/kibana,https://helm.elastic.co,v8.5.1,v8.5.1,oci://ghcr.io/confighub/workshop-packages/kibana
@@ -82,7 +82,7 @@ nfs-subdir-external-provisioner,nfs-subdir-external-provisioner/nfs-subdir-exter
 node-feature-discovery,node-feature-discovery/node-feature-discovery,https://kubernetes-sigs.github.io/node-feature-discovery/charts,v0.20.1,v0.19.0 v0.20.1,oci://ghcr.io/confighub/workshop-packages/node-feature-discovery
 nodewright,nvidia/nodewright,oci://ghcr.io/nvidia/nodewright/charts,v0.22.0,v0.17.1 v0.19.0 v0.22.0,oci://ghcr.io/confighub/workshop-packages/nodewright
 nvidia-device-plugin,nvidia/nvidia-device-plugin,https://nvidia.github.io/k8s-device-plugin,v0.19.3,v0.19.3,oci://ghcr.io/confighub/workshop-packages/nvidia-device-plugin
-nvsentinel,nvidia/nvsentinel,oci://ghcr.io/nvidia,v1.26.0,v1.9.0 v1.20.0 v1.25.0 v1.26.0,oci://ghcr.io/confighub/workshop-packages/nvsentinel
+nvsentinel,nvidia/nvsentinel,oci://ghcr.io/nvidia,v1.36.0,v1.9.0 v1.20.0 v1.25.0 v1.26.0 v1.36.0,oci://ghcr.io/confighub/workshop-packages/nvsentinel
 oauth2-proxy,oauth2-proxy/oauth2-proxy,https://oauth2-proxy.github.io/manifests,v10.7.0,v10.7.0,oci://ghcr.io/confighub/workshop-packages/oauth2-proxy
 opencost,opencost/opencost,https://opencost.github.io/opencost-helm-chart,v2.5.21,v2.5.21,oci://ghcr.io/confighub/workshop-packages/opencost
 opensearch,bitnami/opensearch,https://charts.bitnami.com/bitnami,v2.0.10,v2.0.10,oci://ghcr.io/confighub/workshop-packages/opensearch

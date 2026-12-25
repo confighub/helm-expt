@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "no-pod-monitor-r001"
+spec:
+  variant: "../../../variants/no-pod-monitor/variant.yaml"
+  revision: "r001"
+  digest: "bc469e8b9728c8c692974953e24817cb537307b48635bc16b11311f0f53d1e6d"
+  digestInputs:
+    recipeSHA256: "e2b6a62aa73a2d6f872e37f01dece9c7cbe4fd730b0f41a028cdbbce87c5bd8f"
+    variantSHA256: "843dac7a19e0fdb57e5deddea68e03916a3f5502e6710211fec53dbf823fbe17"
+    effectiveValuesSHA256: "2aa193324202264e434cf0682cd28a1a17e7fa24098f34a8c583dd2d43027439"
+    rendererSHA256: "9bfc45a85aeb59e59bfba0bcd479aba97d9c0bc7080f39e11351071d732ac707"
+    renderedObjectSetSHA256: "7c8e0f7e58c407b1b467279b102b2bc504b3b8767b94b1f634371e723c8bc30b"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 27

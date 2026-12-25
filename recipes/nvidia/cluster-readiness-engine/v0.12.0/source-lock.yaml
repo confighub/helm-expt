@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "nvidia"
+  repositoryURL: "oci://ghcr.io/nvidia"
+  chart: "cluster-readiness-engine"
+  version: "v0.12.0"
+  appVersion: "v0.12.0"
+  packageSHA256: "94045095818d2fe27477f7403f091515cbb52f438dee2a83f2840ac21be661d6"
+  packageBytes: 218904
+  exactArtifact:
+    url: "oci://ghcr.io/nvidia/cluster-readiness-engine:v0.12.0"
+    sha256: "94045095818d2fe27477f7403f091515cbb52f438dee2a83f2840ac21be661d6"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

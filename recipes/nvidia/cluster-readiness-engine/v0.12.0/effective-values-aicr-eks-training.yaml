@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0-aicr-eks-training"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training.yaml"
+      source: "inline-proof"
+      sha256: "ff1680f9b8ad5a919b684e7acb6a18fdaf548f9531f85a340e0daea23eeeae7e"
+  mergedValuesCaptured: false
+  values:
+    fullnameOverride: "nvcre"
+    manager:
+      image:
+        tag: "v0.12.0@sha256:50eb3e1e022bacdbf103ea4694d2a939a766596b9f13d66005457482c9370eaa"
+      tolerations:
+        -
+          operator: "Exists"
+    metrics:
+      serviceMonitor:
+        enabled: false
+    rbac:
+      scope: "cluster"

@@ -1,0 +1,142 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "kai-scheduler-kai-scheduler"
+  version: "v0.18.8"
+spec:
+  bases:
+    -
+      default: true
+      description: "kai-scheduler chart defaults variant rendered from kai-scheduler/kai-scheduler@v0.18.8"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD bindrequests.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD configs.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podgroups.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD queues.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD schedulingshards.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD topologies.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/default-crds.yaml"
+          applyMode: "server-side"
+      name: "default"
+      path: "bases/default"
+    -
+      description: "kai-scheduler AICR v1.5.0 EKS training values variant rendered from kai-scheduler/kai-scheduler@v0.18.8"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD bindrequests.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD configs.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podgroups.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD queues.scheduling.run.ai"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD schedulingshards.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD topologies.kai.scheduler"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+      name: "aicr-eks-training"
+      path: "bases/aicr-eks-training"
+  collector:
+    command: "/bin/sh"
+    args:
+      - "collector/target-facts.sh"
+    description: "Records target-fact bindings and can live-check cluster-visible requirements."
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "RoleBinding kai-resource-reservation stays in kai-resource-reservation."
+      invocations:
+        -
+          args:
+            - ".metadata.namespace = \"kai-resource-reservation\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'kai-resource-reservation'"
+    -
+      description: "ServiceAccount kai-resource-reservation stays in kai-resource-reservation."
+      invocations:
+        -
+          args:
+            - ".metadata.namespace = \"kai-resource-reservation\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'v1/ServiceAccount' AND ConfigHub.ResourceNameWithoutScope = 'kai-resource-reservation'"
+    -
+      description: "The Namespace object keeps its name, kai-resource-reservation."
+      invocations:
+        -
+          args:
+            - ".metadata.name = \"kai-resource-reservation\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'v1/Namespace'"
+    -
+      description: "The kai-resource-reservation RoleBinding keeps its subject in the kai-resource-reservation namespace."
+      invocations:
+        -
+          args:
+            - ".subjects[].namespace = \"kai-resource-reservation\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'kai-resource-reservation'"
+    -
+      description: "The operator is told the install namespace, as an argument and as the namespace to watch."
+      invocations:
+        -
+          args:
+            - "(.spec.template.spec.containers[] | select(.name == \"operator\") | .args[] | select(test(\"^--namespace=\"))) = \"--namespace={{ .Namespace }}\""
+          name: "set-yq"
+        -
+          args:
+            - "(.spec.template.spec.containers[] | select(.name == \"operator\") | .env[] | select(.name == \"WATCH_NAMESPACE\") | .value) = \"{{ .Namespace }}\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment'"

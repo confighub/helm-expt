@@ -1,0 +1,79 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  chart:
+    name: "cluster-readiness-engine"
+    repository: "nvidia"
+    version: "v0.12.0"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/nvidia/cluster-readiness-engine/v0.12.0 -o <tmp>/cluster-readiness-engine-v0.12.0.tgz"
+    sha256: "d521d3988f6e523ee8175f550ed4a6fac58ad4f0385a5f1e30c41184694d1bf8"
+  package:
+    name: "nvidia-cluster-readiness-engine"
+    path: "packages/nvidia/cluster-readiness-engine/v0.12.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "2e275841cc88002bdb1ae00daccef68f2550ece0f6333f0b445a41beb94f0958"
+        bytes: 319
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+        bytes: 2031076
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+        bytes: 2031733
+      -
+        path: "collector/target-facts.sh"
+        sha256: "b2d1afa041c3a2842ed821af6f3db5e12e446637d4aca0e9eabb650c3ec856cc"
+        bytes: 8223
+      -
+        path: "installer.yaml"
+        sha256: "2827d86694561f984d5a6829ea8cfed2de322a9b21810f61619cc8763dbe93e2"
+        bytes: 4367
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "73276b4ad0de5d0bdf378efeeb838e1cb071cdd6957b3a26faadaf8495ee0349"
+        bytes: 1589745
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "94451cc030b2c7a422241065ec2a23858fa18420cfed643472843ad3ab381142"
+        bytes: 1659550
+    version: "v0.12.0"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nvcre"
+      base: "default"
+      command: "cub installer setup --pull packages/nvidia/cluster-readiness-engine/v0.12.0 --base default --work-dir <tmp> --non-interactive --namespace nvcre"
+      cubInstallObjectCountIncludingSupport: 46
+      helmReleaseObjectCount: 45
+      semanticObjectMatches: "45/45"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nvcre"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace nvcre"
+      cubInstallObjectCountIncludingSupport: 45
+      helmReleaseObjectCount: 44
+      semanticObjectMatches: "44/44"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

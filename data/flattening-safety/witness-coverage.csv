@@ -2,6 +2,8 @@ recipe,repository,chart,version,status,detail,witness
 recipes/aqua/trivy-operator/0.32.1,aqua,trivy-operator,0.32.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/aqua-trivy-operator-0.32.1.yaml
 recipes/argo-cd/argo-cd/10.1.3,argo-cd,argo-cd,10.1.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-cd-10.1.3.yaml
 recipes/argo-cd/argo-cd/10.2.1,argo-cd,argo-cd,10.2.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-cd-10.2.1.yaml
+recipes/argo-cd/argo-cd/10.20.0,argo-cd,argo-cd,10.20.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/argo-cd/argo-cd/10.20.9,argo-cd,argo-cd,10.20.9,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/argo-cd/argo-cd/10.7.0,argo-cd,argo-cd,10.7.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-cd-10.7.0.yaml
 recipes/argo-cd/argo-cd/9.5.15,argo-cd,argo-cd,9.5.15,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-cd-9.5.15.yaml
 recipes/argo-cd/argo-cd/9.5.17,argo-cd,argo-cd,9.5.17,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-cd-9.5.17.yaml
@@ -9,26 +11,39 @@ recipes/argo-cd/argo-events/2.4.21,argo-cd,argo-events,2.4.21,current,witness al
 recipes/argo-cd/argo-rollouts/2.40.9,argo-cd,argo-rollouts,2.40.9,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-rollouts-2.40.9.yaml
 recipes/argo-cd/argo-workflows/1.0.14,argo-cd,argo-workflows,1.0.14,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argo-workflows-1.0.14.yaml
 recipes/argo-cd/argocd-image-updater/1.2.2,argo-cd,argocd-image-updater,1.2.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/argo-cd-argocd-image-updater-1.2.2.yaml
+recipes/argo-cd/argocd-image-updater/1.5.0,argo-cd,argocd-image-updater,1.5.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/argo-cd/argocd-image-updater/1.5.1,argo-cd,argocd-image-updater,1.5.1,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/autoscaler/cluster-autoscaler/9.57.0,autoscaler,cluster-autoscaler,9.57.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/autoscaler-cluster-autoscaler-9.57.0.yaml
 recipes/autoscaler/vertical-pod-autoscaler/0.9.0,autoscaler,vertical-pod-autoscaler,0.9.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/autoscaler-vertical-pod-autoscaler-0.9.0.yaml
 recipes/aws-controllers-k8s/ec2-chart/1.18.4,aws-controllers-k8s,ec2-chart,1.18.4,current,witness already matches the locked hash,data/flattening-safety/witnesses/aws-controllers-k8s-ec2-chart-1.18.4.yaml
 recipes/aws-controllers-k8s/eks-chart/1.16.3,aws-controllers-k8s,eks-chart,1.16.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/aws-controllers-k8s-eks-chart-1.16.3.yaml
+recipes/aws-controllers-k8s/eks-chart/1.29.0,aws-controllers-k8s,eks-chart,1.29.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/aws-controllers-k8s/iam-chart/1.7.3,aws-controllers-k8s,iam-chart,1.7.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/aws-controllers-k8s-iam-chart-1.7.3.yaml
 recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0,aws-ebs-csi-driver,aws-ebs-csi-driver,2.59.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/aws-ebs-csi-driver-aws-ebs-csi-driver-2.59.0.yaml
 recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.60.1,aws-ebs-csi-driver,aws-ebs-csi-driver,2.60.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/aws-ebs-csi-driver-aws-ebs-csi-driver-2.60.1.yaml
+recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1,aws-ebs-csi-driver,aws-ebs-csi-driver,2.68.1,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0,aws-ebs-csi-driver,aws-ebs-csi-driver,2.69.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/bitnami/apache/11.4.29,bitnami,apache,11.4.29,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-apache-11.4.29.yaml
 recipes/bitnami/contour/21.1.4,bitnami,contour,21.1.4,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-contour-21.1.4.yaml
 recipes/bitnami/elasticsearch/22.1.6,bitnami,elasticsearch,22.1.6,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-elasticsearch-22.1.6.yaml
 recipes/bitnami/memcached/8.5.5,bitnami,memcached,8.5.5,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-memcached-8.5.5.yaml
+recipes/bitnami/memcached/8.8.10,bitnami,memcached,8.8.10,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/bitnami/memcached/8.8.8,bitnami,memcached,8.8.8,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/bitnami/mongodb/19.0.7,bitnami,mongodb,19.0.7,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-mongodb-19.0.7.yaml
 recipes/bitnami/mongodb/19.0.9,bitnami,mongodb,19.0.9,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-mongodb-19.0.9.yaml
 recipes/bitnami/mongodb/19.1.0,bitnami,mongodb,19.1.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-mongodb-19.1.0.yaml
+recipes/bitnami/mongodb/20.0.23,bitnami,mongodb,20.0.23,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/bitnami/mongodb/20.0.26,bitnami,mongodb,20.0.26,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/bitnami/mysql/14.0.3,bitnami,mysql,14.0.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-mysql-14.0.3.yaml
 recipes/bitnami/nginx/24.0.2,bitnami,nginx,24.0.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-nginx-24.0.2.yaml
 recipes/bitnami/nginx/24.0.4,bitnami,nginx,24.0.4,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-nginx-24.0.4.yaml
 recipes/bitnami/nginx/25.0.0,bitnami,nginx,25.0.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-nginx-25.0.0.yaml
+recipes/bitnami/nginx/25.2.19,bitnami,nginx,25.2.19,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/bitnami/nginx/25.2.22,bitnami,nginx,25.2.22,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/bitnami/opensearch/2.0.10,bitnami,opensearch,2.0.10,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-opensearch-2.0.10.yaml
 recipes/bitnami/phpmyadmin/20.0.0,bitnami,phpmyadmin,20.0.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-phpmyadmin-20.0.0.yaml
+recipes/bitnami/postgresql/18.12.28,bitnami,postgresql,18.12.28,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/bitnami/postgresql/18.12.33,bitnami,postgresql,18.12.33,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/bitnami/postgresql/18.6.10,bitnami,postgresql,18.6.10,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-postgresql-18.6.10.yaml
 recipes/bitnami/postgresql/18.6.7,bitnami,postgresql,18.6.7,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-postgresql-18.6.7.yaml
 recipes/bitnami/postgresql/18.7.0,bitnami,postgresql,18.7.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-postgresql-18.7.0.yaml
@@ -39,15 +54,18 @@ recipes/bitnami/spark/10.0.3,bitnami,spark,10.0.3,current,witness already matche
 recipes/bitnami/zookeeper/13.8.7,bitnami,zookeeper,13.8.7,current,witness already matches the locked hash,data/flattening-safety/witnesses/bitnami-zookeeper-13.8.7.yaml
 recipes/cloudnative-pg/cloudnative-pg/0.28.2,cloudnative-pg,cloudnative-pg,0.28.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/cloudnative-pg-cloudnative-pg-0.28.2.yaml
 recipes/cloudnative-pg/cloudnative-pg/0.29.0,cloudnative-pg,cloudnative-pg,0.29.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/cloudnative-pg-cloudnative-pg-0.29.0.yaml
+recipes/cloudnative-pg/cloudnative-pg/0.29.2,cloudnative-pg,cloudnative-pg,0.29.2,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/cloudpirates/nginx/0.16.1,cloudpirates,nginx,0.16.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/cloudpirates-nginx-0.16.1.yaml
 recipes/cloudpirates/rabbitmq/0.21.13,cloudpirates,rabbitmq,0.21.13,current,witness already matches the locked hash,data/flattening-safety/witnesses/cloudpirates-rabbitmq-0.21.13.yaml
 recipes/cloudpirates/redis/0.34.11,cloudpirates,redis,0.34.11,current,witness already matches the locked hash,data/flattening-safety/witnesses/cloudpirates-redis-0.34.11.yaml
 recipes/coredns/coredns/1.45.2,coredns,coredns,1.45.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/coredns-coredns-1.45.2.yaml
+recipes/coredns/coredns/1.50.8,coredns,coredns,1.50.8,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/crossplane-stable/crossplane/2.3.1,crossplane-stable,crossplane,2.3.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/crossplane-stable-crossplane-2.3.1.yaml
 recipes/descheduler/descheduler/0.36.0,descheduler,descheduler,0.36.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/descheduler-descheduler-0.36.0.yaml
 recipes/dex/dex/0.24.0,dex,dex,0.24.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/dex-dex-0.24.0.yaml
 recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1,dra-driver-nvidia,dra-driver-nvidia-gpu,0.4.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/dra-driver-nvidia-dra-driver-nvidia-gpu-0.4.1.yaml
 recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0,dra-driver-nvidia,dra-driver-nvidia-gpu,0.5.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/dra-driver-nvidia-dra-driver-nvidia-gpu-0.5.0.yaml
+recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1,dra-driver-nvidia,dra-driver-nvidia-gpu,0.5.1,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/eks/aws-efa-k8s-device-plugin/v0.5.29,eks,aws-efa-k8s-device-plugin,v0.5.29,current,witness already matches the locked hash,data/flattening-safety/witnesses/eks-aws-efa-k8s-device-plugin-v0.5.29.yaml
 recipes/elastic/eck-operator/3.4.0,elastic,eck-operator,3.4.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/elastic-eck-operator-3.4.0.yaml
 recipes/elastic/filebeat/8.5.1,elastic,filebeat,8.5.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/elastic-filebeat-8.5.1.yaml
@@ -56,6 +74,7 @@ recipes/elastic/logstash/8.5.1,elastic,logstash,8.5.1,current,witness already ma
 recipes/elastic/metricbeat/8.5.1,elastic,metricbeat,8.5.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/elastic-metricbeat-8.5.1.yaml
 recipes/external-dns/external-dns/1.21.1,external-dns,external-dns,1.21.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/external-dns-external-dns-1.21.1.yaml
 recipes/external-secrets/external-secrets/2.10.0,external-secrets,external-secrets,2.10.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/external-secrets-external-secrets-2.10.0.yaml
+recipes/external-secrets/external-secrets/2.15.0,external-secrets,external-secrets,2.15.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/external-secrets/external-secrets/2.5.0,external-secrets,external-secrets,2.5.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/external-secrets-external-secrets-2.5.0.yaml
 recipes/external-secrets/external-secrets/2.7.0,external-secrets,external-secrets,2.7.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/external-secrets-external-secrets-2.7.0.yaml
 recipes/external-secrets/external-secrets/2.8.0,external-secrets,external-secrets,2.8.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/external-secrets-external-secrets-2.8.0.yaml
@@ -83,6 +102,7 @@ recipes/hashicorp/consul/2.0.0,hashicorp,consul,2.0.0,current,witness already ma
 recipes/hashicorp/terraform/1.1.2,hashicorp,terraform,1.1.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/hashicorp-terraform-1.1.2.yaml
 recipes/hashicorp/vault/0.32.0,hashicorp,vault,0.32.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/hashicorp-vault-0.32.0.yaml
 recipes/ingress-nginx/ingress-nginx/4.15.1,ingress-nginx,ingress-nginx,4.15.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/ingress-nginx-ingress-nginx-4.15.1.yaml
+recipes/ingress-nginx/ingress-nginx/4.15.1-r1,ingress-nginx,ingress-nginx,4.15.1-r1,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/istio/gateway/1.30.0,istio,gateway,1.30.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/istio-gateway-1.30.0.yaml
 recipes/istio/istiod/1.30.0,istio,istiod,1.30.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/istio-istiod-1.30.0.yaml
 recipes/jaegertracing/jaeger-operator/2.57.0,jaegertracing,jaeger-operator,2.57.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/jaegertracing-jaeger-operator-2.57.0.yaml
@@ -91,13 +111,17 @@ recipes/jetstack/cert-manager-csi-driver/v0.14.0,jetstack,cert-manager-csi-drive
 recipes/jetstack/cert-manager/v1.20.2,jetstack,cert-manager,v1.20.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/jetstack-cert-manager-v1.20.2.yaml
 recipes/jetstack/cert-manager/v1.21.0,jetstack,cert-manager,v1.21.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/jetstack-cert-manager-v1.21.0.yaml
 recipes/jetstack/cert-manager/v1.21.1,jetstack,cert-manager,v1.21.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/jetstack-cert-manager-v1.21.1.yaml
+recipes/jetstack/cert-manager/v1.21.3,jetstack,cert-manager,v1.21.3,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/jetstack/trust-manager/v0.22.1,jetstack,trust-manager,v0.22.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/jetstack-trust-manager-v0.22.1.yaml
 recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2,k8s-ephemeral-storage-metrics,k8s-ephemeral-storage-metrics,1.19.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1.19.2.yaml
+recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3,k8s-ephemeral-storage-metrics,k8s-ephemeral-storage-metrics,1.21.3,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/kai-scheduler/kai-scheduler/v0.14.1,kai-scheduler,kai-scheduler,v0.14.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/kai-scheduler-kai-scheduler-v0.14.1.yaml
 recipes/kai-scheduler/kai-scheduler/v0.16.9,kai-scheduler,kai-scheduler,v0.16.9,current,witness already matches the locked hash,data/flattening-safety/witnesses/kai-scheduler-kai-scheduler-v0.16.9.yaml
+recipes/kai-scheduler/kai-scheduler/v0.18.8,kai-scheduler,kai-scheduler,v0.18.8,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/karpenter/karpenter/1.14.0,karpenter,karpenter,1.14.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/karpenter-karpenter-1.14.0.yaml
 recipes/kedacore/keda/2.19.0,kedacore,keda,2.19.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/kedacore-keda-2.19.0.yaml
 recipes/kubeflow/kubeflow-trainer/2.2.0,kubeflow,kubeflow-trainer,2.2.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/kubeflow-kubeflow-trainer-2.2.0.yaml
+recipes/kubeflow/kubeflow-trainer/2.4.0,kubeflow,kubeflow-trainer,2.4.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/kyverno/kyverno-policies/3.8.0,kyverno,kyverno-policies,3.8.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/kyverno-kyverno-policies-3.8.0.yaml
 recipes/kyverno/kyverno-policies/3.8.2,kyverno,kyverno-policies,3.8.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/kyverno-kyverno-policies-3.8.2.yaml
 recipes/kyverno/kyverno-policies/3.9.0,kyverno,kyverno-policies,3.9.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/kyverno-kyverno-policies-3.9.0.yaml
@@ -120,19 +144,25 @@ recipes/nats/nats/2.14.0,nats,nats,2.14.0,current,witness already matches the lo
 recipes/nats/surveyor/0.20.9,nats,surveyor,0.20.9,current,witness already matches the locked hash,data/flattening-safety/witnesses/nats-surveyor-0.20.9.yaml
 recipes/nfs-subdir-external-provisioner/nfs-subdir-external-provisioner/4.0.18,nfs-subdir-external-provisioner,nfs-subdir-external-provisioner,4.0.18,current,witness already matches the locked hash,data/flattening-safety/witnesses/nfs-subdir-external-provisioner-nfs-subdir-external-provisioner-4.0.18.yaml
 recipes/node-feature-discovery/node-feature-discovery/0.19.0,node-feature-discovery,node-feature-discovery,0.19.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/node-feature-discovery-node-feature-discovery-0.19.0.yaml
+recipes/node-feature-discovery/node-feature-discovery/0.20.1,node-feature-discovery,node-feature-discovery,0.20.1,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
+recipes/nvidia/cluster-readiness-engine/v0.12.0,nvidia,cluster-readiness-engine,v0.12.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-cluster-readiness-engine-v0.12.0.yaml
 recipes/nvidia/cluster-readiness-engine/v0.6.0,nvidia,cluster-readiness-engine,v0.6.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-cluster-readiness-engine-v0.6.0.yaml
 recipes/nvidia/gpu-operator/v25.10.1,nvidia,gpu-operator,v25.10.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-gpu-operator-v25.10.1.yaml
 recipes/nvidia/gpu-operator/v26.3.2,nvidia,gpu-operator,v26.3.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-gpu-operator-v26.3.2.yaml
 recipes/nvidia/gpu-operator/v26.3.3,nvidia,gpu-operator,v26.3.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-gpu-operator-v26.3.3.yaml
 recipes/nvidia/gpu-operator/v26.7.1,nvidia,gpu-operator,v26.7.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-gpu-operator-v26.7.1.yaml
+recipes/nvidia/gpu-operator/v26.7.3,nvidia,gpu-operator,v26.7.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-gpu-operator-v26.7.3.yaml
 recipes/nvidia/k8s-nim-operator/3.1.0,nvidia,k8s-nim-operator,3.1.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-k8s-nim-operator-3.1.0.yaml
 recipes/nvidia/k8s-nim-operator/3.1.2,nvidia,k8s-nim-operator,3.1.2,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-k8s-nim-operator-3.1.2.yaml
+recipes/nvidia/k8s-nim-operator/3.1.4,nvidia,k8s-nim-operator,3.1.4,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-k8s-nim-operator-3.1.4.yaml
 recipes/nvidia/nodewright/v0.17.1,nvidia,nodewright,v0.17.1,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nodewright-v0.17.1.yaml
 recipes/nvidia/nodewright/v0.19.0,nvidia,nodewright,v0.19.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nodewright-v0.19.0.yaml
+recipes/nvidia/nodewright/v0.22.0,nvidia,nodewright,v0.22.0,not-scanned,"no committed witness matches the locked hash, and this offline run fetched nothing",
 recipes/nvidia/nvidia-device-plugin/0.19.3,nvidia,nvidia-device-plugin,0.19.3,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvidia-device-plugin-0.19.3.yaml
 recipes/nvidia/nvsentinel/v1.20.0,nvidia,nvsentinel,v1.20.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvsentinel-v1.20.0.yaml
 recipes/nvidia/nvsentinel/v1.25.0,nvidia,nvsentinel,v1.25.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvsentinel-v1.25.0.yaml
 recipes/nvidia/nvsentinel/v1.26.0,nvidia,nvsentinel,v1.26.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvsentinel-v1.26.0.yaml
+recipes/nvidia/nvsentinel/v1.36.0,nvidia,nvsentinel,v1.36.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvsentinel-v1.36.0.yaml
 recipes/nvidia/nvsentinel/v1.9.0,nvidia,nvsentinel,v1.9.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/nvidia-nvsentinel-v1.9.0.yaml
 recipes/oauth2-proxy/oauth2-proxy/10.7.0,oauth2-proxy,oauth2-proxy,10.7.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/oauth2-proxy-oauth2-proxy-10.7.0.yaml
 recipes/open-telemetry/opentelemetry-operator/0.114.0,open-telemetry,opentelemetry-operator,0.114.0,current,witness already matches the locked hash,data/flattening-safety/witnesses/open-telemetry-opentelemetry-operator-0.114.0.yaml

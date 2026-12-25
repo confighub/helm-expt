@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "aicr-eks-training-r001"
+spec:
+  variant: "../../../variants/aicr-eks-training/variant.yaml"
+  revision: "r001"
+  digest: "29f3455eef8d6bcee62b67be8730103b6d0bc12490cf922432a61b3ea237ae50"
+  digestInputs:
+    recipeSHA256: "62325af2d08d62345ffa902106b466eb487afeff99d9ca58af6f032057f38866"
+    variantSHA256: "c20678270f807a6bb7c278ea0a162995ccf7fb9b12add4f7bbf3e4a55c981a17"
+    effectiveValuesSHA256: "a57970048e58408a389c7e8149fa005078b45331a9267ccbb9ef2305af2c1cfc"
+    rendererSHA256: "9bfc45a85aeb59e59bfba0bcd479aba97d9c0bc7080f39e11351071d732ac707"
+    renderedObjectSetSHA256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 13

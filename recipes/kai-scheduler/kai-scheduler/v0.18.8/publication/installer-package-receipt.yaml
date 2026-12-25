@@ -1,0 +1,111 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "kai-scheduler-kai-scheduler-v0.18.8"
+spec:
+  chart:
+    name: "kai-scheduler"
+    repository: "kai-scheduler"
+    version: "v0.18.8"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/kai-scheduler/kai-scheduler/v0.18.8 -o <tmp>/kai-scheduler-v0.18.8.tgz"
+    sha256: "49fd6b1f6a6619352d9e56ffc58fb957cc0d601dc1980a6b7438680c1cd2d5d9"
+  package:
+    name: "kai-scheduler-kai-scheduler"
+    path: "packages/kai-scheduler/kai-scheduler/v0.18.8"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "17c2b3fe3ce0c62c088f2785559f98af42dd0d23f359a8d843f7b413a2076c98"
+        bytes: 286
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df"
+        bytes: 1018841
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "70167dbdb61c420ab2548618d5eef940bb2808fe400ff29cdea92bc58aa78763"
+        bytes: 1019083
+      -
+        path: "collector/target-facts.sh"
+        sha256: "36cfe61e49bd99aa1a71fbb568b86d4ab00d34733e6391ce6114a334b6372081"
+        bytes: 7626
+      -
+        path: "installer.yaml"
+        sha256: "fce53c98b1f724a7c8a6e3c114b66a55af3ace10bbd3a5f1a9e4ab8ea1146db8"
+        bytes: 5921
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/README.md"
+        sha256: "bfba035ba65a71e10bda0d924bb459bf39edf8952157ae9581a243bae81b6a26"
+        bytes: 1470
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/aicr-eks-training/post-install-post-upgrade.yaml"
+        sha256: "70d585180a3f336a4710e339c888159971b56e20f97e0d2421b1e4fa4532357f"
+        bytes: 6927
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/aicr-eks-training/pre-install-pre-upgrade.yaml"
+        sha256: "894c505110ff20e9af99fc353b35ff6992d6218ddcefab2028cd88ab7a92cf3c"
+        bytes: 5245
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/default/post-delete.yaml"
+        sha256: "0ea57fa5e7425a3db5b337ee4e919b84bfb0b8b9b6b839dd856d57d3157a4387"
+        bytes: 2690
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/default/post-install-post-upgrade.yaml"
+        sha256: "e070c2fcb44e5741afa236038f0b50bea59454541d089582ea7269384e1c0814"
+        bytes: 6840
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/default/pre-install-pre-upgrade.yaml"
+        sha256: "60562780c3c6365334397a010e280b06c60b46cdabe02d8d28d931fc5463a864"
+        bytes: 5153
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/generation-receipt.yaml"
+        sha256: "fac1f7be0568b2bbb736be43bf1dec7da5546ee112cb3a438c26bc5b29f4f87f"
+        bytes: 4614
+      -
+        path: "prerequisites/kai-scheduler-lifecycle/lifecycle-actions.yaml"
+        sha256: "66d0bc006f543e9dca2f0f00892c1cbc7134c2381f9740851c84869f513d1143"
+        bytes: 6256
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "a3a96588b16edf271e56afe8c21f59f547e0783f8ce70d6ce6b9c96f11420426"
+        bytes: 909345
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "fd233a003b0b2f5453d8db47c08e397cdd83dc23badb2d4a16b82ef8b46f5806"
+        bytes: 909335
+    version: "v0.18.8"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        []
+      base: "default"
+      command: "cub installer setup --pull packages/kai-scheduler/kai-scheduler/v0.18.8 --base default --work-dir <tmp> --non-interactive --namespace kai-scheduler"
+      cubInstallObjectCountIncludingSupport: 37
+      helmReleaseObjectCount: 37
+      semanticObjectMatches: "37/37"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        []
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace kai-scheduler"
+      cubInstallObjectCountIncludingSupport: 37
+      helmReleaseObjectCount: 37
+      semanticObjectMatches: "37/37"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

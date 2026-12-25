@@ -1,0 +1,40 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "nvidia-nvsentinel-v1.36.0"
+spec:
+  readiness:
+    status: "packaged-with-controls"
+    chart: "nvidia/nvsentinel"
+    version: "v1.36.0"
+    variants:
+      - "default"
+      - "no-pod-monitor"
+      - "aicr-eks-training"
+    helmObjectsByVariant:
+      default: 28
+      no-pod-monitor: 27
+      aicr-eks-training: 26
+    cubInstallObjectsByVariant:
+      default: 29
+      no-pod-monitor: 28
+      aicr-eks-training: 27
+    helmMatchByVariant:
+      default: "28/28"
+      no-pod-monitor: "27/27"
+      aicr-eks-training: "26/26"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish and sign the package, then complete target-specific live qualification on a GPU target before production"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/no-pod-monitor/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/no-pod-monitor/r001/receipts/render-receipt.yaml"
+    - "revisions/no-pod-monitor/r001/receipts/scan-receipt.yaml"
+    - "revisions/no-pod-monitor/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/install-gate.yaml"

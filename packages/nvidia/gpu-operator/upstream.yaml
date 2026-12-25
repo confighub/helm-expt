@@ -7,7 +7,7 @@ type: helm
 repository: https://helm.ngc.nvidia.com/nvidia
 chart: gpu-operator
 # The newest chart version packaged here.
-version: v26.7.1
+version: v26.7.3
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:<tag> --space <space>
 name: gpu-operator
@@ -17,3 +17,4 @@ versions:
   - {directory: v26.3.2, tag: v26.3.2}
   - {directory: v26.3.3, tag: v26.3.3}
   - {directory: v26.7.1, tag: v26.7.1}
+  - {directory: v26.7.3, tag: v26.7.3}

@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "nvsentinel-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "2bf9a998ec80e15f8e7a7e9475288fe3e97624c9bb98431db667494a75f68120"
+    dependencyLockSHA256: "28db46a8f4a3fbaa5eaa7e9a75ba76294ec319c0be081f86302f309d4f522c5f"
+    effectiveValuesSHA256: "3ccecf58e2223af6a0df0c8fe5f0b1ee0cfd2457e7a777beb5faa55b2b61c832"
+  outputs:
+    renderedObjectSetSHA256: "2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6"
+    renderedObjectInventorySHA256: "c4f7705654443185c35fd9d38a60bfa3985372a7176c543b2feecd22376f57a7"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 26
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

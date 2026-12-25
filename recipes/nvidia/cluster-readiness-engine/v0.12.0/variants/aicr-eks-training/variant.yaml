@@ -1,0 +1,86 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Variant"
+metadata:
+  name: "aicr-eks-training"
+spec:
+  recipe: "../../recipe.yaml"
+  namespace: "nvcre"
+  releaseName: "nvcre"
+  valuesProfile: "../../effective-values-aicr-eks-training.yaml"
+  capabilityProfile:
+    kubeVersion: "1.31.0"
+    apiVersions:
+      []
+  hookPolicy: "no-hooks"
+  targetFacts:
+    requiredCRDs:
+      -
+        name: "bandwidthmeasurements.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "certifications.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "goodputmeasurements.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "jobs.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "logprofiles.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base; it must be established before Kubernetes accepts the four rendered LogProfile objects"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "workflows.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "workloadruns.nvcre.nvidia.com"
+        sourceVariant: "aicr-eks-training"
+        purpose: "CRD included in this base and applied before the controller that reconciles it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"

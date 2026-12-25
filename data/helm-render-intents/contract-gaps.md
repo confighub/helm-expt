@@ -13,8 +13,8 @@ required.
 | Area | Gaps |
 | --- | ---: |
 | Lifecycle route | 17 |
-| Target prerequisite | 188 |
-| Total | 205 |
+| Target prerequisite | 189 |
+| Total | 206 |
 
 ## Work List
 
@@ -163,6 +163,7 @@ required.
 | nvidia/nvsentinel@v1.20.0 | `no-pod-monitor` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/nvidia-nvsentinel-v1-20-0-no-pod-monitor.yaml) |
 | nvidia/nvsentinel@v1.25.0 | `no-pod-monitor` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/nvidia-nvsentinel-v1-25-0-no-pod-monitor.yaml) |
 | nvidia/nvsentinel@v1.26.0 | `no-pod-monitor` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/nvidia-nvsentinel-v1-26-0-no-pod-monitor.yaml) |
+| nvidia/nvsentinel@v1.36.0 | `no-pod-monitor` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/nvidia-nvsentinel-v1-36-0-no-pod-monitor.yaml) |
 | nvidia/nvsentinel@v1.9.0 | `no-pod-monitor` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/nvidia-nvsentinel-v1-9-0-no-pod-monitor.yaml) |
 | oauth2-proxy/oauth2-proxy@10.7.0 | `default` | target-prerequisite | This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology. | Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence. | [intent](./intents/oauth2-proxy-oauth2-proxy-10-7-0-default.yaml) |
 | opencost/opencost@2.5.21 | `default` | target-prerequisite | 2 observed prerequisite action records exist, but the base does not declare the prerequisite. | Add the observed prerequisite to spec.targetFacts in the base variant, then rerun its proof. | [intent](./intents/opencost-opencost-2-5-21-default.yaml) |

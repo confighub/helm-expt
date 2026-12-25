@@ -50,6 +50,8 @@ export const NVIDIA_GPU_STACK_ADDITIONS = Object.freeze([
   // AICR v1.0.0 pins this version (examples/aicr/eks-h100-training-kubeflow-v1-0-0 names targetRevision 26.7.1). Its
   // aicr-eks-training base uses the values that example retains; the example has no nested render to compare with.
   entry("gpu-operator", "v26.7.1", "https://helm.ngc.nvidia.com/nvidia/charts/gpu-operator-v26.7.1.tgz", "fdce4cba07db5ddb6dfd0bdf61276a44c24136f2b193bc6ebc81dd1b0f049777", "gpu-operator-proof.mjs", gpuOperator),
+  // AICR v1.5.0 pins v26.7.3. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("gpu-operator", "v26.7.3", "https://helm.ngc.nvidia.com/nvidia/charts/gpu-operator-v26.7.3.tgz", "506898724dc23aa55bbc9cbe6f3e28d413c20867e76715e726b6fff6ef13d4c7", "gpu-operator-proof.mjs", gpuOperator),
   // nvsentinel: AICR v0.19.0 pins v1.9.0, AICR v0.20.0 pins v1.20.0, AICR v1.0.0 pins v1.25.0 (the same example), and v1.26.0 was the latest release on 2026-10-07.
   entry("nvsentinel", "v1.9.0", "oci://ghcr.io/nvidia/nvsentinel:v1.9.0", "3f145e8ac66057f06ac434619abbe7aa24b384e63713fc0a55e7f47493335220", generic, {
     candidate: "nvsentinel",
@@ -71,11 +73,23 @@ export const NVIDIA_GPU_STACK_ADDITIONS = Object.freeze([
     targetFacts: true,
     ociManifestDigest: "sha256:b5b05f216120c4155beba88fc52b8976d1753029b022f2aa65e25292282f9d05",
   }),
+  // AICR v1.5.0 pins v1.36.0. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("nvsentinel", "v1.36.0", "oci://ghcr.io/nvidia/nvsentinel:v1.36.0", "ca30876174095ee00199f1677a7ada8dd9ba534402998f846b9112bd4347675a", generic, {
+    candidate: "nvsentinel",
+    targetFacts: true,
+    ociManifestDigest: "sha256:3acf7ef2a383173f19c8cf742510a5a7acfe328f32779f65b047be03b4c2d8d3",
+  }),
   // cluster-readiness-engine: the v0.6.0 release notes name this manifest digest as the published chart.
   entry("cluster-readiness-engine", "v0.6.0", "oci://ghcr.io/nvidia/cluster-readiness-engine:v0.6.0", "dc85e9cb4ec6b481f62315c5cff95cc4353b58dfa2a5ba86cb347fb509ee8a43", generic, {
     candidate: "cluster-readiness-engine",
     targetFacts: true,
     ociManifestDigest: "sha256:af20cf1d7827a35e60a539ef9f7fc8445e0def61f345e8bdb030afc76f01f6cf",
+  }),
+  // AICR v1.5.0 pins v0.12.0. The retained v1.5.0 bundle supplies the values of its AICR base.
+  entry("cluster-readiness-engine", "v0.12.0", "oci://ghcr.io/nvidia/cluster-readiness-engine:v0.12.0", "94045095818d2fe27477f7403f091515cbb52f438dee2a83f2840ac21be661d6", generic, {
+    candidate: "cluster-readiness-engine",
+    targetFacts: true,
+    ociManifestDigest: "sha256:2ccbc4834af7038df6c7cf00375b8b162b76e40e5d7c4485b2237f7808f6de39",
   }),
   // k8s-nim-operator from the NGC Helm repository, pulled anonymously on 2026-10-07. Each SHA-256 equals the digest the
   // repository index listed for that version. The AICR NIM inference recipes pin 3.1.0; 3.1.2 was the latest release.
@@ -85,6 +99,11 @@ export const NVIDIA_GPU_STACK_ADDITIONS = Object.freeze([
     targetFacts: true,
   }),
   entry("k8s-nim-operator", "3.1.2", "https://helm.ngc.nvidia.com/nvidia/charts/k8s-nim-operator-3.1.2.tgz", "ebb31e27b4a62d22ac10a24083ff21a340e48030b1ac4c1e7b99b24318f8f92a", generic, {
+    candidate: "k8s-nim-operator",
+    lifecycle: "generate-gpu-operator-packaged-lifecycle.mjs",
+    targetFacts: true,
+  }),
+  entry("k8s-nim-operator", "3.1.4", "https://helm.ngc.nvidia.com/nvidia/charts/k8s-nim-operator-3.1.4.tgz", "1c0deee30ffd03ae21eba66dd5cd18277a1bbeffff905588112e48d4ee046478", generic, {
     candidate: "k8s-nim-operator",
     lifecycle: "generate-gpu-operator-packaged-lifecycle.mjs",
     targetFacts: true,

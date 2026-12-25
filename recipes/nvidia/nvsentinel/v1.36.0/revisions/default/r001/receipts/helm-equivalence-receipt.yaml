@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "nvsentinel-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "0f4211b5cd1ff51f04c6d7afd6f6325d7787d8ce77ad85763d6a73d7047a371c"
+    objectCount: 28
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 29
+    uploadedManifestFiles: 29
+    separatedSecretFiles: 0
+    semanticObjectMatches: "28/28"
+  semanticNormalizations:
+    - "prune-null-fields"
+    - "nvsentinel-configmap-leading-blank-line-pruned-by-kustomize"
+  classifications:
+    -
+      identity: "v1|Namespace||nvsentinel"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run nvidia-gpu-stack-coverage:compare"

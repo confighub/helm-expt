@@ -1,0 +1,58 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "FlatteningWitness"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  chart:
+    repository: "nvidia"
+    name: "cluster-readiness-engine"
+    version: "v0.12.0"
+  package:
+    sha256: "94045095818d2fe27477f7403f091515cbb52f438dee2a83f2840ac21be661d6"
+    observedAt: "2026-12-25T00:00:00Z"
+    scanner: "scripts/scan-flattening-witness.mjs"
+  scannedFiles: 51
+  subcharts:
+    count: 1
+    conditions:
+      -
+        dependency: "crds"
+        condition: "crds.enabled"
+  crds:
+    files: 7
+    documents: 7
+  hookValues:
+    []
+  findings:
+    lookup:
+      count: 0
+      files:
+        []
+    capabilities:
+      count: 0
+      files:
+        []
+    helm-hooks:
+      count: 0
+      files:
+        []
+    resource-policy-keep:
+      count: 0
+      files:
+        []
+    generated-secrets:
+      count: 0
+      files:
+        []
+    webhook-config:
+      count: 0
+      files:
+        []
+    namespace-creation:
+      count: 0
+      files:
+        []
+    test-hooks:
+      count: 0
+      files:
+        []

@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "nvidia-nvsentinel-v1.36.0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "nvidia"
+  repositoryURL: "oci://ghcr.io/nvidia"
+  chart: "nvsentinel"
+  version: "v1.36.0"
+  appVersion: "v1.36.0"
+  packageSHA256: "ca30876174095ee00199f1677a7ada8dd9ba534402998f846b9112bd4347675a"
+  packageBytes: 674703
+  exactArtifact:
+    url: "oci://ghcr.io/nvidia/nvsentinel:v1.36.0"
+    sha256: "ca30876174095ee00199f1677a7ada8dd9ba534402998f846b9112bd4347675a"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

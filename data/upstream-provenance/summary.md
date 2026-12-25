@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-12-24**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-12-25**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**51 of 205 retained charts** publish a Helm provenance file, which is
-25% of the catalog. 93 publish none, and 61 could not be asked, mostly
+**51 of 210 retained charts** publish a Helm provenance file, which is
+24% of the catalog. 95 publish none, and 64 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -52,7 +52,7 @@ never done it.
 | https://haproxytech.github.io/helm-charts | 1 | 0 | publishes none |
 | https://helm.elastic.co | 5 | 0 | publishes none |
 | https://helm.linkerd.io/stable | 1 | 0 | publishes none |
-| https://helm.ngc.nvidia.com/nvidia | 6 | 0 | publishes none |
+| https://helm.ngc.nvidia.com/nvidia | 8 | 0 | publishes none |
 | https://helm.releases.hashicorp.com | 3 | 3 | signs every retained chart |
 | https://helm.runix.net | 1 | 0 | publishes none |
 | https://istio-release.storage.googleapis.com/charts | 2 | 0 | could not be asked |
@@ -87,9 +87,9 @@ never done it.
 | https://valkey.io/valkey-helm | 1 | 0 | publishes none |
 | https://victoriametrics.github.io/helm-charts | 2 | 0 | publishes none |
 | https://vmware-tanzu.github.io/helm-charts | 2 | 0 | publishes none |
-| oci://ghcr.io/kai-scheduler/kai-scheduler | 2 | 0 | OCI-hosted, no provenance convention |
+| oci://ghcr.io/kai-scheduler/kai-scheduler | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/kubeflow/charts | 2 | 0 | OCI-hosted, no provenance convention |
-| oci://ghcr.io/nvidia | 5 | 0 | OCI-hosted, no provenance convention |
+| oci://ghcr.io/nvidia | 7 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia/nodewright/charts | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/aws-controllers-k8s | 4 | 0 | OCI-hosted, no provenance convention |
@@ -168,7 +168,7 @@ check at the point they pull the chart.
 ## Why the rest could not be asked
 
 - **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
-- **25** sit in an OCI repository, which has no index and no provenance convention.
+- **28** sit in an OCI repository, which has no index and no provenance convention.
 - **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.

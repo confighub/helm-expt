@@ -1,0 +1,43 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ValueModel"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+spec:
+  checkedValues:
+    -
+      path: "<chart defaults>"
+      variant: "default"
+      disposition: "default-render-captured"
+      reason: "the exact chart-default render of the locked archive is captured"
+    -
+      path: "metrics.serviceMonitor.enabled"
+      disposition: "default-render-captured"
+      reason: "True by chart default, so the render contains one monitoring.coreos.com/v1 ServiceMonitor labelled release: prometheus. The chart ships no Prometheus Operator CRD."
+      note: "recorded as a target fact with a packaged copy of the CRD"
+      evidence: "templates/metrics-monitor.yaml, values.yaml metrics.serviceMonitor"
+    -
+      path: "manager.image.tag / manager.image.digest"
+      disposition: "default-render-captured"
+      reason: "Both empty by chart default, so the manager image falls back to the chart appVersion tag."
+      note: "the upstream release notes publish the signed image index digest; this base does not pin it"
+      evidence: "values.yaml manager.image, templates/deployment.yaml"
+    -
+      path: "rbac.scope"
+      disposition: "left-at-default"
+      reason: "cluster by chart default and in both bases, so the nvcre-run-role ClusterRole, which holds the controller's writes to ConfigMaps, volume claims, workloads and resource claims, is bound in every namespace. The value namespaced binds it only in the namespaces rbac.runNamespaces lists."
+      note: "the chart's values.yaml says the default becomes namespaced in the next minor release"
+      evidence: "templates/run-role.yaml, templates/run-rolebinding.yaml, values.yaml rbac"
+    -
+      path: "crds.enabled"
+      disposition: "left-at-default"
+      reason: "True by chart default and in both bases. It turns on the crds subchart, which holds the seven CRDs in its crds directory, so Helm installs them once and never upgrades them."
+      evidence: "charts/crds, values.yaml crds"
+    -
+      path: "<aicr-eks-training values>"
+      variant: "aicr-eks-training"
+      disposition: "variant-axis"
+      reason: "the values the AICR v1.5.0 EKS training recipe supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/015-nvcre/values.yaml): the ServiceMonitor off, the manager image pinned by digest, and the manager tolerating every taint"
+      note: "differs from the default base by removing monitoring.coreos.com/v1|ServiceMonitor|nvcre|nvcre-metrics-monitor and by the fields those values reach; the proof checks the removed and added sets"
+  unknownValues: "not-exhaustively-checked-by-nvidia-gpu-stack-coverage-proof"
+  deadValues: "not-exhaustively-checked-by-nvidia-gpu-stack-coverage-proof"
+  ignoredValues: "not-exhaustively-checked-by-nvidia-gpu-stack-coverage-proof"

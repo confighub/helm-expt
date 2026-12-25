@@ -73,11 +73,13 @@ argo-cd/argocd-image-updater,1.2.2,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,
 argo-cd/argocd-image-updater,1.5.0,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 argo-cd/argocd-image-updater,1.5.1,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 autoscaler/cluster-autoscaler,9.57.0,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
-dra-driver-nvidia/dra-driver-nvidia-gpu,0.5.0,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
+dra-driver-nvidia/dra-driver-nvidia-gpu,0.4.1,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
+dra-driver-nvidia/dra-driver-nvidia-gpu,0.5.1,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
 aws-controllers-k8s/ec2-chart,1.18.4,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 aws-controllers-k8s/eks-chart,1.16.3,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 aws-controllers-k8s/eks-chart,1.29.0,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 aws-controllers-k8s/iam-chart,1.7.3,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
+elastic/eck-operator,3.4.0,proof-grade,next80-proof-grade,3,3,3,3,0,0,0,resolve image digests for each affected variant before production OCI support
 bitnami/apache,11.4.29,proof-grade,next80-proof-grade,2,2,4,4,0,0,0,resolve image digests for each affected variant before production OCI support
 bitnami/phpmyadmin,20.0.0,proof-grade,next80-proof-grade,2,2,4,4,0,0,0,resolve image digests for each affected variant before production OCI support
 cloudnative-pg/cloudnative-pg,0.28.2,proof-grade,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
@@ -97,10 +99,8 @@ dex/dex,0.24.0,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digest
 cloudpirates/nginx,0.16.1,proof-grade,next80-proof-grade,1,0,1,0,0,0,0,none
 cloudpirates/rabbitmq,0.21.13,proof-grade,next80-proof-grade,2,0,4,0,0,0,0,none
 cloudpirates/redis,0.34.11,proof-grade,next80-proof-grade,2,0,4,0,0,0,0,none
-dra-driver-nvidia/dra-driver-nvidia-gpu,0.4.1,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
-dra-driver-nvidia/dra-driver-nvidia-gpu,0.5.1,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
+dra-driver-nvidia/dra-driver-nvidia-gpu,0.5.0,catalog-candidate,next80-proof-grade,3,3,10,10,0,0,0,resolve image digests for each affected variant before production OCI support
 eks/aws-efa-k8s-device-plugin,v0.5.29,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
-elastic/eck-operator,3.4.0,proof-grade,next80-proof-grade,3,3,3,3,0,0,0,resolve image digests for each affected variant before production OCI support
 external-dns/external-dns,1.21.1,proof-grade,next80-proof-grade,3,3,3,3,0,0,0,resolve image digests for each affected variant before production OCI support
 grafana/pyroscope,2.0.2,proof-grade,next80-proof-grade,3,3,9,9,0,0,0,resolve image digests for each affected variant before production OCI support
 elastic/filebeat,8.5.1,proof-grade,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
@@ -139,6 +139,7 @@ node-feature-discovery/node-feature-discovery,0.19.0,catalog-candidate,next80-pr
 k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics,1.21.3,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 kai-scheduler/kai-scheduler,v0.14.1,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 kai-scheduler/kai-scheduler,v0.16.9,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
+kai-scheduler/kai-scheduler,v0.18.8,catalog-candidate,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 kubeflow/kubeflow-trainer,2.4.0,catalog-candidate,next80-proof-grade,2,2,4,4,0,0,0,resolve image digests for each affected variant before production OCI support
 karpenter/karpenter,1.14.0,catalog-candidate,next80-proof-grade,3,0,3,0,0,0,0,none
 kyverno/kyverno,3.8.2,proof-grade,next80-proof-grade,1,1,5,5,0,0,0,resolve image digests for each affected variant before production OCI support
@@ -149,16 +150,20 @@ minio-operator/tenant,7.1.1,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve
 mysql/mysql-operator,2.3.0,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 nfs-subdir-external-provisioner/nfs-subdir-external-provisioner,4.0.18,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 node-feature-discovery/node-feature-discovery,0.20.1,catalog-candidate,next80-proof-grade,2,2,7,7,0,0,0,resolve image digests for each affected variant before production OCI support
+nvidia/cluster-readiness-engine,v0.12.0,proof-grade,next80-proof-grade,2,1,2,1,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/cluster-readiness-engine,v0.6.0,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/gpu-operator,v26.3.3,catalog-candidate,next80-proof-grade,7,7,162,22,140,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/gpu-operator,v26.7.1,catalog-candidate,next80-proof-grade,7,7,162,22,140,0,0,resolve image digests for each affected variant before production OCI support
+nvidia/gpu-operator,v26.7.3,catalog-candidate,next80-proof-grade,7,7,162,22,140,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/gpu-operator,v25.10.1,catalog-candidate,next80-proof-grade,6,6,147,21,126,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/gpu-operator,v26.3.2,catalog-candidate,next80-proof-grade,6,6,141,21,120,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/k8s-nim-operator,3.1.0,proof-grade,next80-proof-grade,2,2,2,2,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/k8s-nim-operator,3.1.2,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
+nvidia/k8s-nim-operator,3.1.4,proof-grade,next80-proof-grade,1,1,1,1,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nvidia-device-plugin,0.19.3,catalog-candidate,next80-proof-grade,3,3,13,13,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nvsentinel,v1.20.0,catalog-candidate,next80-proof-grade,3,3,21,21,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nvsentinel,v1.25.0,catalog-candidate,next80-proof-grade,3,3,21,21,0,0,0,resolve image digests for each affected variant before production OCI support
+nvidia/nvsentinel,v1.36.0,catalog-candidate,next80-proof-grade,3,3,24,24,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nvsentinel,v1.9.0,catalog-candidate,next80-proof-grade,3,3,21,21,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nvsentinel,v1.26.0,catalog-candidate,next80-proof-grade,2,2,14,14,0,0,0,resolve image digests for each affected variant before production OCI support
 nvidia/nodewright,v0.17.1,catalog-candidate,next80-proof-grade,2,0,4,0,0,0,0,none

@@ -20,6 +20,8 @@ export const HELM_OPEN_QUESTION_NEXT_ACTION =
 
 const kaiConfig =
   "The kai-config object that tells the operator which scheduler services to run is delivered by a Helm hook, and no base holds it, so should it be part of the base instead of a lifecycle action that nothing runs automatically?";
+const kaiConfigRender =
+  "The kai-config object that tells the operator which scheduler services to run is delivered by a Helm hook by default and no base holds it, but this version can render it as an ordinary object with kaiConfig.render, so should a base turn that on instead of leaving a lifecycle action that nothing runs automatically?";
 const draDefault =
   "The chart refuses to render its own defaults, so the default base sets resources.gpus.enabled false: is that the right meaning of default for this entry, or should the entry have no default base?";
 const draApiVersion =
@@ -40,7 +42,7 @@ const aicrPair = ["aicr-eks-training-v0-20-0", "aicr-eks-training-v1-0-0"];
 
 // component ("<repository>/<chart>") -> version -> rows of { bases, question }.
 export const HELM_OPEN_QUESTIONS = Object.freeze({
-  "kai-scheduler/kai-scheduler": { "v0.14.1": kaiRows, "v0.16.9": kaiRows },
+  "kai-scheduler/kai-scheduler": { "v0.14.1": kaiRows, "v0.16.9": kaiRows, "v0.18.8": [{ bases: ["default", "aicr-eks-training"], question: kaiConfigRender }] },
   "dra-driver-nvidia/dra-driver-nvidia-gpu": { "0.4.1": draRows, "0.5.0": draRows, "0.5.1": draRows },
   "kubeflow/kubeflow-trainer": {
     "2.2.0": [{ bases: ["default", ...aicrPair], question: trainerSecrets }],
