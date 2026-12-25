@@ -658,7 +658,7 @@ body.present .slide.active { display: flex; }
         </tr>
         <tr>
           <td>02 · LOCAL / CLOUD</td>
-          <td>Staging vs. approval-gated prod, <code>cub variant approve --change-order</code> (<code>--tui</code>/<code>--gui</code>/<code>--web</code>), <code>cub agent run --test</code>, zero-loss <code>cub local to-hub</code>, 1:1 Vercel/Fly/SSM delivery.</td>
+          <td>Staging vs. approval-gated prod, <code>cub variant approve --change-order</code> (<code>--tui</code>/<code>--gui</code>/<code>--web</code>), <code>cub agent claude --test</code>, zero-loss <code>cub agent push</code>, 1:1 Vercel/Fly/SSM delivery.</td>
           <td>Native Linux/Intel Mac zero-Docker <code>cub-server</code>; unified single-binary <code>cub</code> delegation.</td>
         </tr>
         <tr>
@@ -697,13 +697,13 @@ body.present .slide.active { display: flex; }
       <tbody>
         <tr>
           <td>1 · Install</td>
-          <td><code>claude plugin install confighub@confighub</code> (or <code>brew install confighub/tap/confighub-plugin</code>)</td>
+          <td><code>claude plugin install cub@confighub</code> (or <code>brew install confighub/tap/confighub-plugin</code>)</td>
           <td>Cross-session <code>.env</code> memory, pre-write undo hold, live-key refusal, direct prod CLI holds</td>
           <td>OFFLINE · MIT</td>
         </tr>
         <tr>
           <td>2 · Stage</td>
-          <td><code>/confighub:staging</code> (or <code>cub repo attach</code>)</td>
+          <td><code>/cub:staging</code> (or <code>cub repo attach</code>)</td>
           <td>Isolated staging previews, quiet PR config review Action, <code>cub agent lock</code></td>
           <td>LOCAL / ZERO HUB</td>
         </tr>
@@ -715,7 +715,7 @@ body.present .slide.active { display: flex; }
         </tr>
         <tr>
           <td>4 · Scale</td>
-          <td><code>cub auth login &amp;&amp; cub local push</code> (or <code>cub local to-hub --yes --apply-guards</code>)</td>
+          <td><code>cub auth login &amp;&amp; cub local push</code> (or <code>cub agent push --yes --apply-guards</code>)</td>
           <td>Team Cloud Hub, Web GUI 1-tap approvals, scoped ServiceAccounts, 50-cluster Helm/OCI ops</td>
           <td>CLOUD HUB</td>
         </tr>

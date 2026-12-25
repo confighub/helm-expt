@@ -108,10 +108,10 @@
   </div>
 </div>
 <div class="agent-strip">
-  <p class="agent-strip-text"><strong>Play this 3-agent story live in 60s (isolated <code>/tmp</code> worktrees):</strong> run <code>cub agent story 3-agents</code> (or <code>cub agent story 28 --cli</code>) — or hand your agent the prompt below.</p>
+  <p class="agent-strip-text"><strong>Play this 3-agent story live in 60s (works even if <code>cub</code> isn't installed yet · isolated <code>/tmp</code> worktrees):</strong> installs <code>&lt;7 MB</code> <code>cub</code> if missing and runs <code>cub agent story 3-agents</code> (or <code>cub agent story 28 --cli</code>).</p>
   <div class="agent-actions">
-    <button class="btn-mono" type="button" data-copy-prompt="cub agent story 3-agents">Copy CLI: 3-agents</button>
-    <button class="btn-mono" type="button" data-copy-prompt="Walk me through David's 3-agent ConfigHub story (Story 28) live in a scratch repo using /cub:story 3-agents.">Copy chat prompt</button>
+    <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy CLI (zero-install)</button>
+    <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story (Story 28) live in an isolated /tmp scratch repo (ask before installing cub if it is not on PATH yet, or run /cub:story 3-agents if already installed).">Copy chat prompt</button>
     <a class="btn-mono btn-ghost" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/examples/walkthroughs/story-28-multi-agent-handoff.md">Source .md ↗</a>
     <a class="btn-mono btn-ghost" href="../../../brief/with/multi-agent.html">02 Multi-Agent guide →</a>
   </div>
