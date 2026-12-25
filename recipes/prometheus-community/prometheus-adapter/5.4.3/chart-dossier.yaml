@@ -1,0 +1,26 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartDossier"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  chart: "prometheus-community/prometheus-adapter"
+  version: "5.4.3"
+  caveats:
+    - "Only one server can hold v1beta1.custom.metrics.k8s.io, and the same is true of the external metrics API. Applying this over another adapter, such as KEDA's external metrics server, takes the API away from it."
+    - "Each APIService sets insecureSkipTLSVerify true, so the API server does not verify the adapter it talks to."
+    - "The 5.3.0 package was rendered into the namespace default, and this one into monitoring. Name the namespace at install or upgrade when it is another one."
+  maintainedNotes:
+    - "This package is the exact prometheus-adapter@5.4.3 chart, locked by archive URL and SHA-256."
+    - "With chart defaults prometheus-adapter@5.4.3 renders 11 objects as release prometheus-adapter in namespace monitoring: the adapter Deployment, its Service, ServiceAccount and ConfigMap, two ClusterRoles, three ClusterRoleBindings, a RoleBinding in kube-system and the custom metrics APIService. It renders no Secret, no CRD and no Helm hook."
+    - "The chart writes its APIService as apiregistration.k8s.io/v1 only when the render is told the cluster serves it, and as v1beta1 otherwise. Kubernetes stopped serving v1beta1 in 1.22, so every base is rendered with apiregistration.k8s.io/v1. The 5.3.0 default base holds v1beta1."
+    - "The apiservice-v1-capability base renders 11 objects with chart defaults, the same as the default base; kept so an install that chose this base in 5.3.0 keeps upgrading."
+    - "The cluster-metrics-readonly base renders 11 objects with chart defaults, the same as the default base; kept so an install that chose this base in 5.3.0 keeps upgrading."
+    - "The aicr-eks-training base renders 14 objects with the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/018-prometheus-adapter/values.yaml): the chart's default rules replaced by six custom metrics and three external metrics for GPUs, the Prometheus address set to http://kube-prometheus-prometheus, the custom metrics role narrowed to six named pod metrics, resource requests and limits set, and the pod tolerating every taint. The AICR v1.5.0 bundle holds these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render."
+    - "The chart's one .Capabilities check is that API version. It contains no lookup, no generated credential, no keep annotation, no Namespace template and no subchart."
+    - "The retained root proves exact source bytes, deterministic rendering, and deterministic ConfigHub installer packaging. It does not claim publication, live convergence, or production support."
+  knownControlPoints:
+    - "source-lock"
+    - "dependency-lock"
+    - "capability-profile"
+    - "target-facts"
+    - "production-readiness-review"

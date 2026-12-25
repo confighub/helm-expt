@@ -1,0 +1,61 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "prometheus-community-prometheus-adapter"
+  version: "v5.4.3"
+spec:
+  bases:
+    -
+      name: "default"
+      path: "bases/default"
+      default: true
+      description: "prometheus-adapter chart defaults for a cluster that serves apiregistration.k8s.io/v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+    -
+      name: "apiservice-v1-capability"
+      path: "bases/apiservice-v1-capability"
+      description: "prometheus-adapter APIService v1 variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+    -
+      name: "cluster-metrics-readonly"
+      path: "bases/cluster-metrics-readonly"
+      description: "prometheus-adapter cluster metrics, read only variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+    -
+      name: "aicr-eks-training"
+      path: "bases/aicr-eks-training"
+      description: "prometheus-adapter AICR v1.5.0 EKS training values variant rendered from prometheus-community/prometheus-adapter@5.4.3"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          name: "set-namespace"
+          args:
+            - "{{ .Namespace }}"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "RoleBinding prometheus-adapter-auth-reader stays in kube-system."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - ".metadata.namespace = \"kube-system\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'prometheus-adapter-auth-reader'"
+    -
+      description: "Each APIService sends requests to the adapter Service in the install namespace."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - ".spec.service.namespace = \"{{ .Namespace }}\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'apiregistration.k8s.io/v1/APIService'"
+    -
+      description: "The external metrics binding keeps its subject, the horizontal pod autoscaler, in kube-system."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - ".subjects[].namespace = \"kube-system\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/ClusterRoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'prometheus-adapter-hpa-controller-external-metrics'"

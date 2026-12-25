@@ -1,0 +1,32 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ControlPoints"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  points:
+    -
+      category: "source-lock"
+      status: "handled"
+      evidence: "source-lock.yaml"
+    -
+      category: "dependency-lock"
+      status: "handled"
+      evidence: "dependency-lock.yaml"
+      dependencyCount: 0
+    -
+      category: "capability-profile"
+      status: "handled"
+      kubeVersion: "1.31.0"
+    -
+      category: "lifecycle-policy"
+      status: "handled"
+      policy: "no-hooks"
+      note: "no base's render contains a Helm hook object, with or without --no-hooks"
+    -
+      category: "target-facts"
+      status: "review-required"
+      note: "the target must already run a Prometheus at the address the values name, http://prometheus.default.svc by chart default, and no other server may already hold the custom metrics API"
+    -
+      category: "catalog-coverage"
+      status: "packaged-with-controls"
+      note: "exact source and deterministic package are retained; publication, live qualification and production support remain separate gates"

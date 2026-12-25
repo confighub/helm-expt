@@ -1,0 +1,103 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "jetstack-cert-manager"
+  version: "v1.20.5"
+spec:
+  bases:
+    -
+      default: true
+      description: "cert-manager default variant rendered from jetstack/cert-manager@v1.20.5"
+      name: "default"
+      path: "bases/default"
+    -
+      description: "cert-manager CRDs enabled variant rendered from jetstack/cert-manager@v1.20.5"
+      name: "crds-enabled"
+      path: "bases/crds-enabled"
+    -
+      description: "cert-manager CRDs disabled variant rendered from jetstack/cert-manager@v1.20.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD challenges.acme.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD orders.acme.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD certificaterequests.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD certificates.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD clusterissuers.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+        -
+          kind: "ClusterFeature"
+          name: "CRD issuers.cert-manager.io"
+          suggestedSource: "package://prerequisites/target-facts/no-crds-crds.yaml"
+          applyMode: "server-side"
+      name: "no-crds"
+      path: "bases/no-crds"
+    -
+      description: "cert-manager AICR v1.5.0 EKS training values variant rendered from jetstack/cert-manager@v1.20.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          applyMode: "server-side"
+      name: "aicr-eks-training"
+      path: "bases/aicr-eks-training"
+  collector:
+    command: "/bin/sh"
+    args:
+      - "collector/target-facts.sh"
+    description: "Records target-fact bindings and can live-check cluster-visible requirements."
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "RoleBinding objects cert-manager-cainjector:leaderelection, cert-manager:leaderelection stay in kube-system."
+      invocations:
+        -
+          args:
+            - ".metadata.namespace = \"kube-system\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope IN ('cert-manager-cainjector:leaderelection', 'cert-manager:leaderelection')"
+    -
+      description: "Role objects cert-manager-cainjector:leaderelection, cert-manager:leaderelection stay in kube-system."
+      invocations:
+        -
+          args:
+            - ".metadata.namespace = \"kube-system\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/Role' AND ConfigHub.ResourceNameWithoutScope IN ('cert-manager-cainjector:leaderelection', 'cert-manager:leaderelection')"
+    -
+      description: "The webhook configurations read their CA from the install namespace."
+      invocations:
+        -
+          args:
+            - ".metadata.annotations[\"cert-manager.io/inject-ca-from-secret\"] |= sub(\"^[^/]+/\"; \"{{ .Namespace }}/\")"
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType IN ('admissionregistration.k8s.io/v1/MutatingWebhookConfiguration', 'admissionregistration.k8s.io/v1/ValidatingWebhookConfiguration')"

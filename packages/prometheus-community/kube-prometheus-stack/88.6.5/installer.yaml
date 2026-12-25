@@ -1,0 +1,261 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack"
+  version: "v88.6.5"
+spec:
+  bases:
+    -
+      name: "default"
+      path: "bases/default"
+      default: true
+      description: "kube-prometheus-stack default with Grafana password bound variant rendered from prometheus-community/kube-prometheus-stack@88.6.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagerconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podmonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD probes.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusagents.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheuses.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusrules.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD scrapeconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD thanosrulers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "Secret monitoring/kube-prometheus-stack-admission keys ca,cert,key"
+          namespace: "monitoring"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/prepare.sh"
+    -
+      name: "no-crds"
+      path: "bases/no-crds"
+      description: "kube-prometheus-stack CRDs disabled variant rendered from prometheus-community/kube-prometheus-stack@88.6.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagerconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podmonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD probes.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusagents.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheuses.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusrules.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD scrapeconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD thanosrulers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "Secret monitoring/kube-prometheus-stack-admission keys ca,cert,key"
+          namespace: "monitoring"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/prepare.sh"
+    -
+      name: "existing-secret"
+      path: "bases/existing-secret"
+      description: "kube-prometheus-stack Grafana credentials from an existing Secret variant rendered from prometheus-community/kube-prometheus-stack@88.6.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagerconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podmonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD probes.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusagents.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheuses.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusrules.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD scrapeconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "CRD thanosrulers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+          applyMode: "server-side-force-conflicts"
+        -
+          kind: "ClusterFeature"
+          name: "Secret monitoring/grafana-admin-credentials keys admin-user,admin-password"
+          namespace: "monitoring"
+          suggestedSource: "ExternalSecret monitoring/grafana-admin-credentials or an equivalent target-owned Secret"
+        -
+          kind: "ClusterFeature"
+          name: "Secret monitoring/kube-prometheus-stack-admission keys ca,cert,key"
+          namespace: "monitoring"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/prepare.sh"
+    -
+      name: "aicr-eks-training"
+      path: "bases/aicr-eks-training"
+      description: "kube-prometheus-stack AICR v1.5.0 EKS training values variant rendered from prometheus-community/kube-prometheus-stack@88.6.5"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagerconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD alertmanagers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD podmonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD probes.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusagents.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheuses.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD prometheusrules.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD scrapeconfigs.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD servicemonitors.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        -
+          kind: "ClusterFeature"
+          name: "CRD thanosrulers.monitoring.coreos.com"
+          suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+  collector:
+    command: "/bin/sh"
+    args:
+      - "collector/target-facts.sh"
+    description: "Records target-fact bindings and can live-check cluster-visible Secret and CRD requirements."
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          name: "set-namespace"
+          args:
+            - "{{ .Namespace }}"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "Service objects kube-prometheus-stack-coredns, kube-prometheus-stack-kube-controller-manager, kube-prometheus-stack-kube-etcd, kube-prometheus-stack-kube-proxy, kube-prometheus-stack-kube-scheduler stay in kube-system."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - ".metadata.namespace = \"kube-system\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'v1/Service' AND ConfigHub.ResourceNameWithoutScope IN ('kube-prometheus-stack-coredns', 'kube-prometheus-stack-kube-controller-manager', 'kube-prometheus-stack-kube-etcd', 'kube-prometheus-stack-kube-proxy', 'kube-prometheus-stack-kube-scheduler')"
+    -
+      description: "Alerting rules, ServiceMonitors, the Prometheus and Alertmanager resources and Grafana's data sources name the install namespace."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - "(select(.kind == \"PrometheusRule\") | .spec.groups[].rules[].expr) |= sub(\"namespace=\\\"monitoring\\\"\"; \"namespace=\\\"{{ .Namespace }}\\\"\") | (select(.kind == \"PrometheusRule\") | .spec.groups[].rules[] | select(.annotations.description != null) | .annotations.description) |= sub(\"namespace=\\\"monitoring\\\"\"; \"namespace=\\\"{{ .Namespace }}\\\"\") | (select(.kind == \"ServiceMonitor\" and .spec.namespaceSelector.matchNames != null) | .spec.namespaceSelector.matchNames[] | select(. == \"monitoring\")) = \"{{ .Namespace }}\" | (select((.kind == \"Alertmanager\" or .kind == \"Prometheus\") and .spec.externalUrl != null) | .spec.externalUrl) |= sub(\"\\.monitoring:\"; \".{{ .Namespace }}:\") | (select(.kind == \"Prometheus\" and .spec.alerting.alertmanagers != null) | .spec.alerting.alertmanagers[].namespace) = \"{{ .Namespace }}\" | (select(.kind == \"ConfigMap\" and .metadata.name == \"kube-prometheus-stack-grafana-datasource\") | .data[\"datasource.yaml\"]) |= sub(\"\\.monitoring:\"; \".{{ .Namespace }}:\")"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType IN ('monitoring.coreos.com/v1/PrometheusRule', 'monitoring.coreos.com/v1/ServiceMonitor', 'monitoring.coreos.com/v1/Alertmanager', 'monitoring.coreos.com/v1/Prometheus', 'v1/ConfigMap')"

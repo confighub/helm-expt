@@ -1,0 +1,75 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack-88.6.5-aicr-eks-training-r001"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3"
+  objectCount: 11
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|monitoring|kube-prometheus-operator"
+      kind: "Deployment"
+      name: "kube-prometheus-operator"
+      namespace: "monitoring"
+    -
+      apiVersion: "monitoring.coreos.com/v1"
+      identity: "monitoring.coreos.com/v1|Prometheus|monitoring|kube-prometheus-prometheus"
+      kind: "Prometheus"
+      name: "kube-prometheus-prometheus"
+      namespace: "monitoring"
+    -
+      apiVersion: "monitoring.coreos.com/v1"
+      identity: "monitoring.coreos.com/v1|ServiceMonitor|monitoring|kube-prometheus-prometheus"
+      kind: "ServiceMonitor"
+      name: "kube-prometheus-prometheus"
+      namespace: "monitoring"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kube-prometheus-operator"
+      kind: "ClusterRoleBinding"
+      name: "kube-prometheus-operator"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||kube-prometheus-prometheus"
+      kind: "ClusterRoleBinding"
+      name: "kube-prometheus-prometheus"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||kube-prometheus-operator"
+      kind: "ClusterRole"
+      name: "kube-prometheus-operator"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||kube-prometheus-prometheus"
+      kind: "ClusterRole"
+      name: "kube-prometheus-prometheus"
+      namespace: ""
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|monitoring|kube-prometheus-operator"
+      kind: "ServiceAccount"
+      name: "kube-prometheus-operator"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|monitoring|kube-prometheus-prometheus"
+      kind: "ServiceAccount"
+      name: "kube-prometheus-prometheus"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|monitoring|kube-prometheus-operator"
+      kind: "Service"
+      name: "kube-prometheus-operator"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|monitoring|kube-prometheus-prometheus"
+      kind: "Service"
+      name: "kube-prometheus-prometheus"
+      namespace: "monitoring"

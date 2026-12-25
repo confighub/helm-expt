@@ -15,7 +15,7 @@ aws-efa-k8s-device-plugin,eks/aws-efa-k8s-device-plugin,https://aws.github.io/ek
 bitnami-nginx,bitnami/nginx,https://charts.bitnami.com/bitnami,v25.2.22,v24.0.2 v24.0.4 v25.0.0 v25.2.19 v25.2.22,oci://ghcr.io/confighub/workshop-packages/bitnami-nginx
 bitnami-rabbitmq,bitnami/rabbitmq,https://charts.bitnami.com/bitnami,v16.0.14,v16.0.14,oci://ghcr.io/confighub/workshop-packages/bitnami-rabbitmq
 bitnami-redis,bitnami/redis,https://charts.bitnami.com/bitnami,v27.0.0,v25.5.3 v27.0.0,oci://ghcr.io/confighub/workshop-packages/bitnami-redis
-cert-manager,jetstack/cert-manager,https://charts.jetstack.io,v1.21.3,v1.20.2 v1.21.0 v1.21.1 v1.21.3,oci://ghcr.io/confighub/workshop-packages/cert-manager
+cert-manager,jetstack/cert-manager,https://charts.jetstack.io,v1.21.3,v1.20.2 v1.20.5 v1.21.0 v1.21.1 v1.21.3,oci://ghcr.io/confighub/workshop-packages/cert-manager
 cert-manager-csi-driver,jetstack/cert-manager-csi-driver,https://charts.jetstack.io,v0.14.0,v0.14.0,oci://ghcr.io/confighub/workshop-packages/cert-manager-csi-driver
 cloudnative-pg,cloudnative-pg/cloudnative-pg,https://cloudnative-pg.github.io/charts,v0.29.2,v0.28.2 v0.29.0 v0.29.2,oci://ghcr.io/confighub/workshop-packages/cloudnative-pg
 cloudpirates-nginx,cloudpirates/nginx,oci://registry-1.docker.io/cloudpirates/nginx,v0.16.1,v0.16.1,oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx
@@ -56,7 +56,7 @@ kai-scheduler,kai-scheduler/kai-scheduler,oci://ghcr.io/kai-scheduler/kai-schedu
 karpenter,karpenter/karpenter,oci://public.ecr.aws/karpenter,v1.14.0,v1.14.0,oci://ghcr.io/confighub/workshop-packages/karpenter
 keda,kedacore/keda,https://kedacore.github.io/charts,v2.19.0,v2.19.0,oci://ghcr.io/confighub/workshop-packages/keda
 kibana,elastic/kibana,https://helm.elastic.co,v8.5.1,v8.5.1,oci://ghcr.io/confighub/workshop-packages/kibana
-kube-prometheus-stack,prometheus-community/kube-prometheus-stack,https://prometheus-community.github.io/helm-charts,v88.6.3,v84.4.0 v85.3.3 v86.1.0 v87.15.1 v87.19.2 v88.6.3,oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack
+kube-prometheus-stack,prometheus-community/kube-prometheus-stack,https://prometheus-community.github.io/helm-charts,v88.6.5,v84.4.0 v85.3.3 v86.1.0 v87.15.1 v87.19.2 v88.6.3 v88.6.5,oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack
 kube-state-metrics,prometheus-community/kube-state-metrics,https://prometheus-community.github.io/helm-charts,v7.4.0,v7.4.0,oci://ghcr.io/confighub/workshop-packages/kube-state-metrics
 kubeflow-trainer,kubeflow/kubeflow-trainer,oci://ghcr.io/kubeflow/charts,v2.4.0,v2.2.0 v2.4.0,oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer
 kubernetes-ingress,haproxytech/kubernetes-ingress,https://haproxytech.github.io/helm-charts,v1.52.0,v1.52.0,oci://ghcr.io/confighub/workshop-packages/kubernetes-ingress
@@ -93,10 +93,10 @@ phpmyadmin,bitnami/phpmyadmin,https://charts.bitnami.com/bitnami,v20.0.0,v20.0.0
 policy-reporter,policy-reporter/policy-reporter,https://kyverno.github.io/policy-reporter,v3.10.0,v3.9.1 v3.10.0,oci://ghcr.io/confighub/workshop-packages/policy-reporter
 postgresql,bitnami/postgresql,https://charts.bitnami.com/bitnami,v18.12.33,v18.6.7 v18.6.10 v18.7.0 v18.12.28 v18.12.33,oci://ghcr.io/confighub/workshop-packages/postgresql
 prometheus,prometheus-community/prometheus,https://prometheus-community.github.io/helm-charts,v29.9.0,v29.8.0 v29.9.0,oci://ghcr.io/confighub/workshop-packages/prometheus
-prometheus-adapter,prometheus-community/prometheus-adapter,https://prometheus-community.github.io/helm-charts,v5.3.0,v5.3.0,oci://ghcr.io/confighub/workshop-packages/prometheus-adapter
+prometheus-adapter,prometheus-community/prometheus-adapter,https://prometheus-community.github.io/helm-charts,v5.4.3,v5.3.0 v5.4.3,oci://ghcr.io/confighub/workshop-packages/prometheus-adapter
 prometheus-blackbox-exporter,prometheus-community/prometheus-blackbox-exporter,https://prometheus-community.github.io/helm-charts,v11.18.0,v11.10.0 v11.15.1 v11.18.0,oci://ghcr.io/confighub/workshop-packages/prometheus-blackbox-exporter
 prometheus-node-exporter,prometheus-community/prometheus-node-exporter,https://prometheus-community.github.io/helm-charts,v4.55.0,v4.55.0,oci://ghcr.io/confighub/workshop-packages/prometheus-node-exporter
-prometheus-operator-crds,prometheus-community/prometheus-operator-crds,https://prometheus-community.github.io/helm-charts,v29.0.0,v28.0.1 v29.0.0,oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds
+prometheus-operator-crds,prometheus-community/prometheus-operator-crds,https://prometheus-community.github.io/helm-charts,v31.0.1,v28.0.1 v29.0.0 v31.0.1,oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds
 prometheus-pushgateway,prometheus-community/prometheus-pushgateway,https://prometheus-community.github.io/helm-charts,v3.6.0,v3.6.0,oci://ghcr.io/confighub/workshop-packages/prometheus-pushgateway
 promtail,grafana/promtail,https://grafana.github.io/helm-charts,v6.17.1,v6.17.1,oci://ghcr.io/confighub/workshop-packages/promtail
 psmdb-operator,percona/psmdb-operator,https://percona.github.io/percona-helm-charts/,v1.23.0,v1.22.0 v1.23.0,oci://ghcr.io/confighub/workshop-packages/psmdb-operator

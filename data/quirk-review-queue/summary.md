@@ -8,11 +8,11 @@ auto-resolving would be cosmetic).
 ## Headline
 
 ```text
-flagged quirks: 353
-charts affected: 180
-  standard (confirm a catalog-wide home): 151
+flagged quirks: 359
+charts affected: 184
+  standard (confirm a catalog-wide home): 155
   build    (build a variant, then handle):  22
-  sme      (genuine per-chart human call):   180
+  sme      (genuine per-chart human call):   182
 ```
 
 ## Work it down in this order
@@ -23,9 +23,9 @@ _Resolution: confirm the catalog-wide ConfigHub home applies (CRD lifecycle / sc
 
 | Category | Flags | Charts |
 | --- | ---: | ---: |
-| `catalog-coverage` | 43 | 43 |
+| `catalog-coverage` | 45 | 45 |
 | `crds` | 38 | 38 |
-| `crd-policy` | 20 | 20 |
+| `crd-policy` | 22 | 22 |
 | `stateful-storage` | 14 | 14 |
 | `replicaset-topology` | 5 | 5 |
 | `edge-ingress-policy` | 5 | 5 |
@@ -64,7 +64,7 @@ _Resolution: per-chart human call: confirm safe (lifecycle policy / explicit ext
 | --- | ---: | ---: |
 | `extension-slots` | 78 | 78 |
 | `tpl-extension-slots` | 75 | 75 |
-| `tpl` | 19 | 19 |
+| `tpl` | 21 | 21 |
 | `gitops-handoff` | 5 | 5 |
 | `chart-deprecation` | 2 | 2 |
 | `platform-variant` | 1 | 1 |

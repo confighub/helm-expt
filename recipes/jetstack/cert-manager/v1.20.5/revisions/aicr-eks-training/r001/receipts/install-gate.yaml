@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "cert-manager-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "8e3a2398fb504a7fc706193d8edf53beb4883c167cf060c2e6acd1212a4eff53"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for aicr-eks-training"
+    - "CRD install/upgrade behavior needs explicit lifecycle policy before production"
+    - "Admission webhook availability needs a fresh observation receipt after apply"
+    - "Helm startup API check hook Job needs explicit lifecycle policy before production"
+    - "Cluster-scoped RBAC needs production review"
+    - "renders the six cert-manager CRDs and a ServiceMonitor, which needs the Prometheus Operator ServiceMonitor CRD on the target; excludes the Helm startup API check hook Job from the rendered revision"

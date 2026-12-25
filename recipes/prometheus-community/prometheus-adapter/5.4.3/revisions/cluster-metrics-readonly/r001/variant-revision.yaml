@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "cluster-metrics-readonly-r001"
+spec:
+  variant: "../../../variants/cluster-metrics-readonly/variant.yaml"
+  revision: "r001"
+  digest: "ca42100d0d69ec999aa8fc72bd912da3094cc060edcdee07cfb37bf1638884b0"
+  digestInputs:
+    recipeSHA256: "cd7f1851ea9c244646c7fd8c679e4039a656a6bea402cbd0ad34511a94cd3adf"
+    variantSHA256: "d16aa8b9be7e7d160be8982fb0bd06db710eabd495e7a9b178fd249157825660"
+    effectiveValuesSHA256: "609ae442222d4d9d16433c63c0719c516e12d87c420c76f946993b329f22010f"
+    rendererSHA256: "916acce6cb20139752fad7e06db5d9c0bdac899738b23d2ed0f057bd3b618f02"
+    renderedObjectSetSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 11

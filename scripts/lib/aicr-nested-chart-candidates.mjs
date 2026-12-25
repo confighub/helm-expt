@@ -1255,6 +1255,7 @@ const prometheusOperatorCRDs = {
   nextAction,
   versions: {
     "28.0.1": {
+      operatorVersion: "v0.90.1",
       objects: 10,
       crds: prometheusCRDs,
       dependencies: 1,
@@ -1272,14 +1273,30 @@ const prometheusOperatorCRDs = {
         }),
       ],
     },
+    "31.0.1": {
+      operatorVersion: "v0.93.1",
+      objects: 10,
+      crds: prometheusCRDs,
+      dependencies: 1,
+      bases: [
+        aicrBase({
+          name: "aicr-eks-training",
+          bindings: aicrBinding("v1.5.0", "004-prometheus-operator-crds", "prometheus-operator-crds"),
+          what: "one key, enabled: true, which the chart does not read, so the render equals the default base",
+          objects: 10,
+          changesNothingElse: true,
+          requiredCRDs: ownCRDs(prometheusCRDs, "CRD included in this base; the entry exists to install it")("aicr-eks-training"),
+        }),
+      ],
+    },
   },
   extraBases: (version, expected) => expected.bases,
-  describe:
-    "prometheus-operator-crds installs the ten Prometheus Operator CRDs, version v0.90.1, and nothing else, so the CRDs can be managed apart from the operator.",
+  describe: (version) =>
+    `prometheus-operator-crds installs the ten Prometheus Operator CRDs, version ${prometheusOperatorCRDs.versions[version].operatorVersion}, and nothing else, so the CRDs can be managed apart from the operator.`,
   requiredCRDs: ownCRDs(prometheusCRDs, "CRD included in this base; the entry exists to install it"),
   targetFactNote:
     "the ten CRDs are the whole base; they are large, so they need server-side apply, and a cluster that already has these CRDs from another source gets them replaced",
-  valueModel: [
+  valueModel: (version) => [
     {
       path: "enabled",
       disposition: "left-at-default",
@@ -1291,20 +1308,140 @@ const prometheusOperatorCRDs = {
       path: "crds.<name>.enabled",
       disposition: "left-at-default",
       reason: "Every CRD is on by chart default and in every base.",
-      evidence: "charts/crds/values.yaml",
+      evidence: version === "28.0.1" ? "charts/crds/values.yaml" : "values.yaml",
     },
   ],
   notes: (version, expected) => [
-    `With chart defaults prometheus-operator-crds@${version} renders ${expected.objects} objects: the ten monitoring.coreos.com CRDs of Prometheus Operator v0.90.1, from the templates of its crds subchart. It renders nothing else: no workload, no RBAC, no Secret and no Helm hook.`,
+    `With chart defaults prometheus-operator-crds@${version} renders ${expected.objects} objects: the ten monitoring.coreos.com CRDs of Prometheus Operator ${expected.operatorVersion}, from the templates of its crds subchart. It renders nothing else: no workload, no RBAC, no Secret and no Helm hook.`,
     "The CRDs are cluster-scoped, so the release namespace changes no object. The bases use monitoring, the namespace the AICR entries use.",
     ...expected.bases.map(baseNote),
     "The packaged Chart.lock lists one dependency, the crds subchart vendored in the archive with an empty repository.",
-    "The AICR entries install this chart before kube-prometheus-stack 84.4.0 and set crds.enabled false there, so these are the CRDs that stack uses.",
+    version === "28.0.1"
+      ? "The AICR entries install this chart before kube-prometheus-stack 84.4.0 and set crds.enabled false there, so these are the CRDs that stack uses."
+      : "The AICR v1.5.0 bundle installs this chart before kube-prometheus-stack 88.6.5 and sets crds.enabled false there, so these are the CRDs that stack uses.",
   ],
   caveats: [
     "This entry installs no operator. The CRDs do nothing until a Prometheus Operator runs.",
     "Deleting the delivered objects deletes the CRDs and with them every ServiceMonitor, PrometheusRule and other custom resource of these kinds in the cluster.",
     "The CRDs are large. Client-side kubectl apply can exceed the last-applied annotation limit, so the target facts ask for server-side apply.",
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// prometheus-adapter
+// ---------------------------------------------------------------------------
+//
+// 5.3.0 was built by an earlier generator, in the namespace default, and its
+// default base holds an APIService at apiregistration.k8s.io/v1beta1, which
+// Kubernetes stopped serving in 1.22. The chart writes v1 only when the render
+// is told the cluster serves it, so every base here is rendered that way.
+
+const adapterApiVersions = ["apiregistration.k8s.io/v1"];
+// 5.3.0 had both of these bases. They render the same objects as default now
+// and are kept so an install that chose one keeps upgrading.
+const adapterKeptBase = (name, displayName, what) => ({
+  name,
+  displayName,
+  valuesText: "",
+  valuesSummary: `chart defaults, the same as the default base; ${what}`,
+  objects: 11,
+  apiVersions: adapterApiVersions,
+  changesNothingElse: true,
+});
+const prometheusAdapter = {
+  repository: "prometheus-community",
+  repositoryURL: "https://prometheus-community.github.io/helm-charts",
+  name: "prometheus-adapter",
+  releaseName: "prometheus-adapter",
+  namespace: "monitoring",
+  scriptPrefix,
+  nextAction,
+  versions: {
+    "5.4.3": {
+      objects: 11,
+      crds: [],
+      dependencies: 0,
+      defaultBase: {
+        displayName: "chart defaults for a cluster that serves apiregistration.k8s.io/v1",
+        valuesSummary: "chart defaults, rendered for a cluster that serves apiregistration.k8s.io/v1",
+        apiVersions: adapterApiVersions,
+      },
+      bases: [
+        adapterKeptBase("apiservice-v1-capability", "APIService v1", "kept so an install that chose this base in 5.3.0 keeps upgrading"),
+        adapterKeptBase("cluster-metrics-readonly", "cluster metrics, read only", "kept so an install that chose this base in 5.3.0 keeps upgrading"),
+        aicrBase({
+          name: "aicr-eks-training",
+          bindings: aicrBinding("v1.5.0", "018-prometheus-adapter", "prometheus-adapter"),
+          what: "the chart's default rules replaced by six custom metrics and three external metrics for GPUs, the Prometheus address set to http://kube-prometheus-prometheus, the custom metrics role narrowed to six named pod metrics, resource requests and limits set, and the pod tolerating every taint",
+          objects: 14,
+          apiVersions: adapterApiVersions,
+          addedToDefault: [
+            "apiregistration.k8s.io/v1|APIService||v1beta1.external.metrics.k8s.io",
+            "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-hpa-controller-external-metrics",
+            "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-external-metrics",
+          ],
+          targetFactNote:
+            "the target must already run the Prometheus that kube-prometheus-stack installs as kube-prometheus-prometheus, in the namespace this base is installed into, and no other server may already hold the custom or external metrics API",
+        }),
+      ],
+    },
+  },
+  extraBases: (version, expected) => expected.bases,
+  packageTransformers: [
+    {
+      description: "Each APIService sends requests to the adapter Service in the install namespace.",
+      invocations: [{ name: "set-yq", args: ['.spec.service.namespace = "{{ .Namespace }}"'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'apiregistration.k8s.io/v1/APIService'",
+    },
+    {
+      // set-namespace moves RBAC subjects to the install namespace, and this
+      // one is the Kubernetes controller manager's own account.
+      description: "The external metrics binding keeps its subject, the horizontal pod autoscaler, in kube-system.",
+      invocations: [{ name: "set-yq", args: ['.subjects[].namespace = "kube-system"'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource:
+        "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/ClusterRoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'prometheus-adapter-hpa-controller-external-metrics'",
+    },
+  ],
+  describe:
+    "prometheus-adapter answers the Kubernetes custom metrics API from Prometheus queries, so a HorizontalPodAutoscaler can scale on them.",
+  requiredCRDs: () => [],
+  targetFactNote:
+    "the target must already run a Prometheus at the address the values name, http://prometheus.default.svc by chart default, and no other server may already hold the custom metrics API",
+  valueModel: [
+    {
+      path: "prometheus.url / prometheus.port",
+      disposition: "variant-axis",
+      reason: "http://prometheus.default.svc and 9090 by chart default. The AICR values name http://kube-prometheus-prometheus, the Service kube-prometheus-stack creates in the same namespace.",
+      note: "the address is a container argument, and the adapter answers no metric until a Prometheus is there",
+      evidence: "values.yaml prometheus, templates/deployment.yaml",
+    },
+    {
+      path: "rules.default / rules.custom / rules.external",
+      disposition: "variant-axis",
+      reason:
+        "The chart's own rules are on by default. The AICR values turn them off and supply six custom rules and three external rules over DCGM metrics. The external rules add the external metrics APIService, its ClusterRole and its ClusterRoleBinding.",
+      evidence: "templates/configmap.yaml, templates/external-metrics-apiservice.yaml",
+    },
+    {
+      path: "tls.enable / certManager.enabled",
+      disposition: "left-at-default",
+      reason: "Both false by chart default and in every base. The adapter serves a certificate it signs itself, and each APIService sets insecureSkipTLSVerify true.",
+      note: "the API server does not verify the adapter's certificate; turning either value on needs a base of its own",
+      evidence: "values.yaml tls and certManager, templates/custom-metrics-apiservice.yaml",
+    },
+  ],
+  notes: (version, expected) => [
+    `With chart defaults prometheus-adapter@${version} renders ${expected.objects} objects as release prometheus-adapter in namespace monitoring: the adapter Deployment, its Service, ServiceAccount and ConfigMap, two ClusterRoles, three ClusterRoleBindings, a RoleBinding in kube-system and the custom metrics APIService. It renders no Secret, no CRD and no Helm hook.`,
+    "The chart writes its APIService as apiregistration.k8s.io/v1 only when the render is told the cluster serves it, and as v1beta1 otherwise. Kubernetes stopped serving v1beta1 in 1.22, so every base is rendered with apiregistration.k8s.io/v1. The 5.3.0 default base holds v1beta1.",
+    ...expected.bases.map(baseNote),
+    "The chart's one .Capabilities check is that API version. It contains no lookup, no generated credential, no keep annotation, no Namespace template and no subchart.",
+  ],
+  caveats: [
+    "Only one server can hold v1beta1.custom.metrics.k8s.io, and the same is true of the external metrics API. Applying this over another adapter, such as KEDA's external metrics server, takes the API away from it.",
+    "Each APIService sets insecureSkipTLSVerify true, so the API server does not verify the adapter it talks to.",
+    "The 5.3.0 package was rendered into the namespace default, and this one into monitoring. Name the namespace at install or upgrade when it is another one.",
   ],
 };
 
@@ -1487,6 +1624,7 @@ export const AICR_NESTED_CHART_CANDIDATES = Object.freeze({
   "k8s-ephemeral-storage-metrics": ephemeralStorageMetrics,
   "aws-ebs-csi-driver": awsEbsCsiDriver,
   "prometheus-operator-crds": prometheusOperatorCRDs,
+  "prometheus-adapter": prometheusAdapter,
   "kube-prometheus-stack": kubePrometheusStack,
 });
 

@@ -17,7 +17,7 @@ These are the same for all 124 charts, so they are stated once here rather than 
 
 ## Per-chart caveats (these vary by chart)
 
-**5/124 charts** still bake a shared placeholder password in their default setup; **58/124 charts** ship CRDs that need first-ordering on cub-direct. Full data for all 124 charts: [caveats.csv](./caveats.csv) · [summary.html](./summary.html).
+**5/124 charts** still bake a shared placeholder password in their default setup; **59/124 charts** ship CRDs that need first-ordering on cub-direct. Full data for all 124 charts: [caveats.csv](./caveats.csv) · [summary.html](./summary.html).
 
 ### Shared placeholder password (#1012) — 5 charts
 
@@ -31,7 +31,7 @@ If a chart appears here, its default base bakes a password Secret that is **the 
 | falcosecurity/falcosidekick | `default` | 1 | replace the placeholder before prod |
 | runix/pgadmin4 | `default` | 1 | replace the placeholder before prod |
 
-### CRDs need first-ordering on cub-direct (#1015) — 58 charts
+### CRDs need first-ordering on cub-direct (#1015) — 59 charts
 
 On the bare `kubectl apply` path a chart's CRs can apply before its CRDs are established. A controller handles ordering; on cub-direct, apply CRDs first and wait, or use the managed applier (#1019).
 
@@ -88,6 +88,7 @@ On the bare `kubectl apply` path a chart's CRs can apply before its CRDs are est
 | percona/pxc-operator | `default` | 3 | `no-crds` base separates CRDs; apply CRDs first + wait, or use a controller (#1015/#1019) |
 | projectcalico/tigera-operator | `default` | 4 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | prometheus-community/kube-prometheus-stack | `default` | 10 | `no-crds` base separates CRDs; apply CRDs first + wait, or use a controller (#1015/#1019) |
+| prometheus-community/prometheus-operator-crds | `default` | 10 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | rook-release/rook-ceph | `default` | 25 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | rook-release/rook-ceph-cluster | `default` | 5 | apply CRDs first + wait, or use a controller (#1015/#1019) |
 | sealed-secrets/sealed-secrets | `default` | 1 | `no-crds` base separates CRDs; apply CRDs first + wait, or use a controller (#1015/#1019) |

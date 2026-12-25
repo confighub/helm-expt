@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "kube-prometheus-stack-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "92731cae632d46b6c61e8451623a7614367d8d6fa7d87ba0dc86fd7da7e67edc"
+    objectCount: 125
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 126
+    uploadedManifestFiles: 126
+    separatedSecretFiles: 2
+    semanticObjectMatches: "125/125"
+  semanticNormalizations:
+    - "prune-null-fields"
+    - "prune-empty-metadata-maps"
+  classifications:
+    -
+      identity: "v1|Namespace||monitoring"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run kube-prometheus-stack:compare"

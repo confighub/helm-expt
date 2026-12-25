@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "prometheus-community"
+  repositoryURL: "https://prometheus-community.github.io/helm-charts"
+  chart: "prometheus-adapter"
+  version: "5.4.3"
+  appVersion: "v0.12.0"
+  packageSHA256: "52c0e217395a76e5d06aa5e867a841682032ebaff9d7d32c4bb7a92d2366ef3d"
+  packageBytes: 10974
+  exactArtifact:
+    url: "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-adapter-5.4.3/prometheus-adapter-5.4.3.tgz"
+    sha256: "52c0e217395a76e5d06aa5e867a841682032ebaff9d7d32c4bb7a92d2366ef3d"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

@@ -1,0 +1,168 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmRenderIntent"
+metadata:
+  name: "jetstack-cert-manager-v1-20-5-aicr-eks-training"
+  labels:
+    component: "jetstack/cert-manager"
+    chart: "jetstack/cert-manager"
+    version: "v1.20.5"
+    base: "aicr-eks-training"
+    catalogLayer: "F2b"
+spec:
+  component: "jetstack/cert-manager"
+  chart:
+    name: "jetstack/cert-manager"
+    version: "v1.20.5"
+    sourceRepository: "https://charts.jetstack.io"
+    sourceContent: ""
+  baseVariant: "aicr-eks-training"
+  renderInputs:
+    recipe: "recipes/jetstack/cert-manager/v1.20.5"
+    variant: "recipes/jetstack/cert-manager/v1.20.5/variants/aicr-eks-training/variant.yaml"
+    revision: "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/variant-revision.yaml"
+    packageBase: "packages/jetstack/cert-manager/v1.20.5/bases/aicr-eks-training"
+    installerPackageOciRef: ""
+    sourceLock: "recipes/jetstack/cert-manager/v1.20.5/source-lock.yaml"
+    namespace: "cert-manager"
+    releaseName: "cert-manager"
+    valuesProfile: "recipes/jetstack/cert-manager/v1.20.5/effective-values-aicr-eks-training.yaml"
+    capabilityProfile:
+      apiVersions:
+        []
+      kubeVersion: "1.30.0"
+    hookPolicy: "no-hooks"
+  renderOutput:
+    renderedObjects: "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+    objectInventory: "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+    revision: "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/variant-revision.yaml"
+    packageBase: "packages/jetstack/cert-manager/v1.20.5/bases/aicr-eks-training"
+  evidence:
+    renderParity: "yes"
+    confighubScanOps: "todo"
+    localKind: "todo"
+    lifecycleObserved: "n/a"
+    gitopsOciLive: "todo"
+    liveDualParity: "todo"
+    twoClusterKind: "todo"
+    variantPromotion: "missing-confighub-proof"
+  lifecycle:
+    routeContract: "n/a"
+    routeCount: "0"
+    dispositions: "n/a"
+    executionModes: "n/a"
+    safeAutomatic: "n/a"
+    contractPath: ""
+    jsonPath: ""
+    variantRoutes:
+      []
+    coverage:
+      state: "no-route-required"
+      reason: "The current catalog record has no source hook or separate lifecycle step for this base."
+      evidence:
+        []
+      nextAction: ""
+  targetFacts:
+    status: "declared-target-facts"
+    declared:
+      requiredCRDs:
+        -
+          applyMode: "server-side"
+          deliveryLanes:
+            - "regularHelm"
+            - "cubInstallerApply"
+            - "configHubKubectlApply"
+            - "configHubOciArgo"
+          name: "servicemonitors.monitoring.coreos.com"
+          purpose: "Prometheus Operator ServiceMonitor CRD required before Kubernetes accepts the rendered ServiceMonitor; the AICR bundle installs it first from this chart version"
+          sourcePath: "../../../prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml"
+          sourceVariant: "prometheus-community/prometheus-operator-crds@31.0.1/default"
+          packageSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          packagePath: "packages/jetstack/cert-manager/v1.20.5/prerequisites/target-facts/aicr-eks-training-crds.yaml"
+    requirements:
+      -
+        category: "crd"
+        name: "servicemonitors.monitoring.coreos.com"
+        namespace: ""
+        requiredBefore: "apply"
+        freshness:
+          policy: "recheck-before-apply"
+          maxAge: "one-apply"
+        purpose: "Prometheus Operator ServiceMonitor CRD required before Kubernetes accepts the rendered ServiceMonitor; the AICR bundle installs it first from this chart version"
+        check: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        packageSource: "package://prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        packagePath: "packages/jetstack/cert-manager/v1.20.5/prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        declarationPath: "recipes/jetstack/cert-manager/v1.20.5/variants/aicr-eks-training/variant.yaml"
+        sourceVariant: "prometheus-community/prometheus-operator-crds@31.0.1/default"
+        sourcePath: "../../../prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml"
+        applyMode: "server-side"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        evidence:
+          - "recipes/jetstack/cert-manager/v1.20.5/variants/aicr-eks-training/variant.yaml"
+          - "packages/jetstack/cert-manager/v1.20.5/prerequisites/target-facts/aicr-eks-training-crds.yaml"
+    actions:
+      []
+    review:
+      status: "not-recorded"
+      decision: "not-reviewed"
+      scope: ""
+      evidence:
+        []
+    coverage:
+      state: "attached"
+      reason: "1 target prerequisite declared by this base."
+      declarationSource: "recipes/jetstack/cert-manager/v1.20.5/variants/aicr-eks-training/variant.yaml"
+      evidence:
+        []
+      nextAction: ""
+  settingSources:
+    helmValues:
+      status: "recorded"
+      valuesProfile: "recipes/jetstack/cert-manager/v1.20.5/effective-values-aicr-eks-training.yaml"
+      controls: "base-render"
+    configHubChanges:
+      status: "none-in-catalog-base"
+      controls: "post-render-fields"
+      recordsAfterUpload:
+        - "Unit revisions"
+        - "derived variants"
+        - "promotion receipts"
+    installWork:
+      status: "recorded"
+      controls: "prerequisites-and-lifecycle"
+      targetRequirementCount: 1
+      lifecycleRouteCount: 0
+    liveCluster:
+      status: "observation-only"
+      controls: "observed-state"
+    overlapPolicy: "review-required"
+  provenance:
+    matrixRowKind: "base"
+    catalogLayer: "F2b"
+    customizationLayer: "F2b rendered standard fork"
+    rowStatus: "real"
+    githubRecipeUrl: "https://github.com/confighub/helm-expt/tree/main/recipes/jetstack/cert-manager/v1.20.5"
+    githubPackageBaseUrl: "https://github.com/confighub/helm-expt/tree/main/packages/jetstack/cert-manager/v1.20.5/bases/aicr-eks-training"
+    fullModelPath:
+      - "chart/version: jetstack/cert-manager@v1.20.5"
+      - "recipe: recipes/jetstack/cert-manager/v1.20.5"
+      - "base variant: aicr-eks-training"
+      - "render intent: data/helm-render-intents/intents/jetstack-cert-manager-v1-20-5-aicr-eks-training.yaml"
+      - "rendered revision: recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/variant-revision.yaml"
+      - "full rendered YAML: recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+      - "installer package OCI: "
+      - "package base: packages/jetstack/cert-manager/v1.20.5/bases/aicr-eks-training"
+      - "ConfigHub Units: created when the package is uploaded"
+      - "managed variants: created after upload with cub variant create/promote"
+      - "targets and observations: recorded by the live lanes when run"
+status:
+  disposition: "real-base-render-intent"
+  claim: "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green."
+  limits:
+    - "Candidate and custom-discussion rows are not emitted as runnable render intents."
+    - "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration."
+    - "Missing lifecycle route data is not treated as proof that no route is needed."
+    - "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."

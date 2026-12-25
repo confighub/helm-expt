@@ -1,0 +1,112 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack-88.6.5-aicr-eks-training"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training.yaml"
+      source: "inline-proof"
+      sha256: "5a93eaa2af1314260d83d32fd61f8e392ec88b48ba5494cfedf9a8b38576186f"
+  mergedValuesCaptured: false
+  values:
+    alertmanager:
+      enabled: false
+    crds:
+      enabled: false
+    defaultRules:
+      create: false
+    fullnameOverride: "kube-prometheus"
+    grafana:
+      enabled: false
+    kubeStateMetrics:
+      enabled: false
+    kubernetesServiceMonitors:
+      enabled: false
+    nodeExporter:
+      enabled: false
+    prometheus:
+      prometheusSpec:
+        podMonitorNamespaceSelector:
+          matchExpressions:
+            -
+              key: "kubernetes.io/metadata.name"
+              operator: "In"
+              values:
+                - "gpu-operator"
+                - "monitoring"
+        podMonitorSelector:
+          matchExpressions:
+            []
+        probeNamespaceSelector:
+          matchExpressions:
+            -
+              key: "kubernetes.io/metadata.name"
+              operator: "DoesNotExist"
+        resources:
+          limits:
+            cpu: 1
+            memory: "1Gi"
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+        retention: "24h"
+        retentionSize: "1GB"
+        ruleNamespaceSelector:
+          matchExpressions:
+            -
+              key: "kubernetes.io/metadata.name"
+              operator: "DoesNotExist"
+        scrapeClasses:
+          -
+            default: true
+            metricRelabelings:
+              -
+                action: "keep"
+                regex: "^(?:(?:DCGM_FI_DEV_FB_USED)|(?:DCGM_FI_DEV_GPU_UTIL)|(?:DCGM_FI_DEV_POWER_USAGE)|(?:ai_conformance_hpa_queue_depth))$"
+                sourceLabels:
+                  - "__name__"
+            name: "aicr-promql-consumers"
+        scrapeConfigNamespaceSelector:
+          matchExpressions:
+            -
+              key: "kubernetes.io/metadata.name"
+              operator: "DoesNotExist"
+        serviceMonitorNamespaceSelector:
+          matchExpressions:
+            -
+              key: "kubernetes.io/metadata.name"
+              operator: "In"
+              values:
+                - "gpu-operator"
+                - "monitoring"
+        serviceMonitorSelector:
+          matchExpressions:
+            []
+        storageSpec:
+          emptyDir:
+            sizeLimit: "2Gi"
+        tolerations:
+          -
+            operator: "Exists"
+      serviceMonitor:
+        selfMonitor: true
+    prometheusOperator:
+      admissionWebhooks:
+        enabled: false
+      kubeletService:
+        enabled: false
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "512Mi"
+        requests:
+          cpu: "50m"
+          memory: "128Mi"
+      serviceMonitor:
+        selfMonitor: false
+      tls:
+        enabled: false
+      tolerations:
+        -
+          operator: "Exists"

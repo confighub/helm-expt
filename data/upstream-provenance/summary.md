@@ -15,8 +15,8 @@ Surveyed **2026-12-25**. For each retained chart, the upstream repository index 
 
 ## The answer
 
-**51 of 210 retained charts** publish a Helm provenance file, which is
-24% of the catalog. 95 publish none, and 64 could not be asked, mostly
+**55 of 214 retained charts** publish a Helm provenance file, which is
+26% of the catalog. 95 publish none, and 64 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -40,7 +40,7 @@ never done it.
 | https://charts.external-secrets.io | 5 | 5 | signs every retained chart |
 | https://charts.fairwinds.com/stable | 2 | 0 | could not be asked |
 | https://charts.gitlab.io | 1 | 1 | signs every retained chart |
-| https://charts.jetstack.io | 6 | 4 | signs some |
+| https://charts.jetstack.io | 7 | 5 | signs some |
 | https://charts.longhorn.io | 3 | 0 | publishes none |
 | https://charts.rook.io/release | 2 | 0 | publishes none |
 | https://cloudnative-pg.github.io/charts | 3 | 3 | signs every retained chart |
@@ -80,7 +80,7 @@ never done it.
 | https://opencost.github.io/opencost-helm-chart | 1 | 0 | publishes none |
 | https://operator.min.io | 2 | 0 | publishes none |
 | https://percona.github.io/percona-helm-charts | 4 | 0 | publishes none |
-| https://prometheus-community.github.io/helm-charts | 18 | 17 | signs some |
+| https://prometheus-community.github.io/helm-charts | 21 | 20 | signs some |
 | https://stakater.github.io/stakater-charts | 3 | 0 | publishes none |
 | https://strimzi.io/charts | 1 | 0 | publishes none |
 | https://traefik.github.io/charts | 1 | 1 | signs every retained chart |
@@ -116,6 +116,7 @@ never done it.
 | `argocd-image-updater` | 1.5.0 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.5.1 | https://argoproj.github.io/argo-helm |
 | `cert-manager` | v1.20.2 | https://charts.jetstack.io |
+| `cert-manager` | v1.20.5 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.0 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.1 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.3 | https://charts.jetstack.io |
@@ -135,6 +136,7 @@ never done it.
 | `kube-prometheus-stack` | 87.15.1 | https://prometheus-community.github.io/helm-charts |
 | `kube-prometheus-stack` | 87.19.2 | https://prometheus-community.github.io/helm-charts |
 | `kube-prometheus-stack` | 88.6.3 | https://prometheus-community.github.io/helm-charts |
+| `kube-prometheus-stack` | 88.6.5 | https://prometheus-community.github.io/helm-charts |
 | `kube-state-metrics` | 7.4.0 | https://prometheus-community.github.io/helm-charts |
 | `node-feature-discovery` | 0.19.0 | https://kubernetes-sigs.github.io/node-feature-discovery/charts |
 | `node-feature-discovery` | 0.20.1 | https://kubernetes-sigs.github.io/node-feature-discovery/charts |
@@ -143,12 +145,14 @@ never done it.
 | `prometheus` | 29.8.0 | https://prometheus-community.github.io/helm-charts |
 | `prometheus` | 29.9.0 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-adapter` | 5.3.0 | https://prometheus-community.github.io/helm-charts |
+| `prometheus-adapter` | 5.4.3 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-blackbox-exporter` | 11.10.0 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-blackbox-exporter` | 11.15.1 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-blackbox-exporter` | 11.18.0 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-node-exporter` | 4.55.0 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-operator-crds` | 28.0.1 | https://prometheus-community.github.io/helm-charts |
 | `prometheus-operator-crds` | 29.0.0 | https://prometheus-community.github.io/helm-charts |
+| `prometheus-operator-crds` | 31.0.1 | https://prometheus-community.github.io/helm-charts |
 | `terraform` | 1.1.2 | https://helm.releases.hashicorp.com |
 | `traefik` | 40.2.0 | https://traefik.github.io/charts |
 | `vault` | 0.32.0 | https://helm.releases.hashicorp.com |

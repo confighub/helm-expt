@@ -18,37 +18,37 @@ columns). It changes no status and runs nothing.
 
 ## Completion classes
 
-1731 non-green cells:
+1804 non-green cells:
 
 | Class | Cells | Meaning |
 | --- | ---: | --- |
-| `needs-target-or-prereq-fix` | 1499 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
+| `needs-target-or-prereq-fix` | 1568 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
 | `already-decided` | 124 | A watch row with a recorded product decision: evidence plus a named residue. Usable today with the caveat. |
-| `needs-run` | 63 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
+| `needs-run` | 67 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
 | `needs-modeling` | 45 | The catalog/model has to change before this can pass. |
 
 | Lane | Cells |
 | --- | ---: |
-| `promotion` | 694 |
-| `G` | 265 |
-| `P` | 265 |
-| `L` | 256 |
-| `K` | 188 |
-| `lifecycle` | 63 |
+| `promotion` | 712 |
+| `G` | 279 |
+| `P` | 279 |
+| `L` | 270 |
+| `K` | 197 |
+| `lifecycle` | 67 |
 
 | State | Cells |
 | --- | ---: |
-| `missing` | 743 |
-| `blocked` | 314 |
-| `not-applicable-source` | 210 |
+| `missing` | 791 |
+| `blocked` | 331 |
+| `not-applicable-source` | 214 |
 | `proven` | 179 |
 | `watch` | 124 |
 | `not-applicable-candidate` | 67 |
-| `todo` | 63 |
+| `todo` | 67 |
 | `fail` | 18 |
 | `not-applicable-derived-variant` | 13 |
 
-## needs-run (63)
+## needs-run (67)
 
 A command exists — just run it (the burn-down / run-block surfaces have the exact command).
 
@@ -109,6 +109,10 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | prometheus-community/kube-prometheus-stack@88.6.3 | default | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
 | prometheus-community/kube-prometheus-stack@88.6.3 | existing-secret | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
 | prometheus-community/kube-prometheus-stack@88.6.3 | no-crds | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
+| prometheus-community/kube-prometheus-stack@88.6.5 | no-crds | lifecycle | todo | lifecycle route(s) defined (observed:7) but not yet observed live | decide and record the lifecycle route, then observe it live |
 | prometheus-community/prometheus-adapter@5.3.0 | apiservice-v1-capability | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | prometheus-community/prometheus-adapter@5.3.0 | cluster-metrics-readonly | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | prometheus-community/prometheus-adapter@5.3.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
@@ -118,7 +122,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | strimzi/strimzi-kafka-operator@1.0.0 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | traefik/traefik@41.4.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 
-## needs-target-or-prereq-fix (1499)
+## needs-target-or-prereq-fix (1568)
 
 Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change.
 
@@ -768,6 +772,25 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | jetstack/cert-manager@v1.20.2 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | jetstack/cert-manager@v1.20.2 | crds-enabled | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | jetstack/cert-manager@v1.20.2 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| jetstack/cert-manager@v1.20.5 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| jetstack/cert-manager@v1.20.5 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| jetstack/cert-manager@v1.20.5 | crds-enabled | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | crds-enabled | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | crds-enabled | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | crds-enabled | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| jetstack/cert-manager@v1.20.5 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| jetstack/cert-manager@v1.20.5 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | no-crds | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| jetstack/cert-manager@v1.20.5 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | jetstack/cert-manager@v1.21.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | jetstack/cert-manager@v1.21.0 | crds-enabled | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | jetstack/cert-manager@v1.21.0 | crds-enabled | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -1493,6 +1516,26 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | prometheus-community/kube-prometheus-stack@88.6.3 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | prometheus-community/kube-prometheus-stack@88.6.3 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | prometheus-community/kube-prometheus-stack@88.6.3 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/kube-prometheus-stack@88.6.5 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | K | blocked | variant-keyed K rig: the chart-variant's only two-cluster kind parity receipt is on 86.1.0 and is blocked (parity: semantic object diff), so no version has a passing K proof — runs/live-kind-parity/prometheus-community-kube-prometheus-stack-default/receipt.yaml | resolve the variant's K blocker on 86.1.0; the K rig keys receipts by chart-variant, so re-running this version would overwrite that receipt |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/kube-prometheus-stack@88.6.5 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/kube-prometheus-stack@88.6.5 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | prometheus-community/kube-state-metrics@7.4.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | prometheus-community/kube-state-metrics@7.4.0 | cluster-metrics-readonly | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | prometheus-community/kube-state-metrics@7.4.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
@@ -1502,6 +1545,26 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | prometheus-community/prometheus-adapter@5.3.0 | cluster-metrics-readonly | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | prometheus-community/prometheus-adapter@5.3.0 | default + crd | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | prometheus-community/prometheus-adapter@5.3.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| prometheus-community/prometheus-adapter@5.4.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| prometheus-community/prometheus-adapter@5.4.3 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/prometheus-adapter@5.4.3 | apiservice-v1-capability | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | apiservice-v1-capability | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | apiservice-v1-capability | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | apiservice-v1-capability | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/prometheus-adapter@5.4.3 | cluster-metrics-readonly | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | cluster-metrics-readonly | K | blocked | variant-keyed K rig: the chart-variant's only two-cluster kind parity receipt is on 5.3.0 and is blocked (target-prerequisite: CRDs missing), so no version has a passing K proof — runs/live-kind-parity/prometheus-community-prometheus-adapter-cluster-metrics-readonly/receipt.yaml | resolve the variant's K blocker on 5.3.0; the K rig keys receipts by chart-variant, so re-running this version would overwrite that receipt |
+| prometheus-community/prometheus-adapter@5.4.3 | cluster-metrics-readonly | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | cluster-metrics-readonly | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | cluster-metrics-readonly | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/prometheus-adapter@5.4.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | default | K | blocked | variant-keyed K rig: the chart-variant's only two-cluster kind parity receipt is on 5.3.0 and is blocked (target-prerequisite: CRDs missing), so no version has a passing K proof — runs/live-kind-parity/prometheus-community-prometheus-adapter-default/receipt.yaml | resolve the variant's K blocker on 5.3.0; the K rig keys receipts by chart-variant, so re-running this version would overwrite that receipt |
+| prometheus-community/prometheus-adapter@5.4.3 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-adapter@5.4.3 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | prometheus-community/prometheus-blackbox-exporter@11.10.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | prometheus-community/prometheus-blackbox-exporter@11.10.0 | cluster-metrics-readonly | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | prometheus-community/prometheus-blackbox-exporter@11.10.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
@@ -1531,6 +1594,16 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | prometheus-community/prometheus-operator-crds@29.0.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | prometheus-community/prometheus-operator-crds@29.0.0 | cluster-metrics-readonly | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | prometheus-community/prometheus-operator-crds@29.0.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| prometheus-community/prometheus-operator-crds@31.0.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| prometheus-community/prometheus-operator-crds@31.0.1 | aicr-eks-training | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | aicr-eks-training | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | aicr-eks-training | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | aicr-eks-training | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | aicr-eks-training | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| prometheus-community/prometheus-operator-crds@31.0.1 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| prometheus-community/prometheus-operator-crds@31.0.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | prometheus-community/prometheus-pushgateway@3.6.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | prometheus-community/prometheus-pushgateway@3.6.0 | cluster-metrics-readonly | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | prometheus-community/prometheus-pushgateway@3.6.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |

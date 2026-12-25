@@ -122,10 +122,12 @@ bitnami/postgresql@18.7.0,tpl,sme,extension-slot
 external-secrets/external-secrets@2.10.0,tpl,sme,extension-slot
 external-secrets/external-secrets@2.15.0,tpl,sme,extension-slot
 ingress-nginx/ingress-nginx@4.15.1-r1,tpl,sme,extension-slot
+jetstack/cert-manager@v1.20.5,tpl,sme,extension-slot
 jetstack/cert-manager@v1.21.1,tpl,sme,extension-slot
 jetstack/cert-manager@v1.21.3,tpl,sme,extension-slot
 prometheus-community/kube-prometheus-stack@86.1.0,tpl,sme,extension-slot
 prometheus-community/kube-prometheus-stack@88.6.3,tpl,sme,extension-slot
+prometheus-community/kube-prometheus-stack@88.6.5,tpl,sme,extension-slot
 aqua/trivy-operator@0.32.1,tpl-extension-slots,sme,extension-slot
 argo-cd/argo-events@2.4.21,tpl-extension-slots,sme,extension-slot
 argo-cd/argo-rollouts@2.40.9,tpl-extension-slots,sme,extension-slot
@@ -244,8 +246,10 @@ nvidia/nvsentinel@v1.36.0,catalog-coverage,standard,recipe
 nvidia/nvsentinel@v1.9.0,catalog-coverage,standard,recipe
 policy-reporter/policy-reporter@3.10.0,catalog-coverage,standard,recipe
 prometheus-community/kube-prometheus-stack@84.4.0,catalog-coverage,standard,recipe
+prometheus-community/prometheus-adapter@5.4.3,catalog-coverage,standard,recipe
 prometheus-community/prometheus-blackbox-exporter@11.18.0,catalog-coverage,standard,recipe
 prometheus-community/prometheus-operator-crds@28.0.1,catalog-coverage,standard,recipe
+prometheus-community/prometheus-operator-crds@31.0.1,catalog-coverage,standard,recipe
 stakater/reloader@2.2.16,catalog-coverage,standard,recipe
 traefik/traefik@41.4.0,catalog-coverage,standard,recipe
 prometheus-community/prometheus@29.8.0,component-selection,standard,recipe
@@ -262,6 +266,7 @@ external-secrets/external-secrets@2.10.0,crd-policy,standard,recipe
 external-secrets/external-secrets@2.15.0,crd-policy,standard,recipe
 external-secrets/external-secrets@2.5.0,crd-policy,standard,recipe
 jetstack/cert-manager@v1.20.2,crd-policy,standard,recipe
+jetstack/cert-manager@v1.20.5,crd-policy,standard,recipe
 jetstack/cert-manager@v1.21.1,crd-policy,standard,recipe
 jetstack/cert-manager@v1.21.3,crd-policy,standard,recipe
 karpenter/karpenter@1.14.0,crd-policy,standard,recipe
@@ -270,6 +275,7 @@ nvidia/nvidia-device-plugin@0.19.3,crd-policy,standard,recipe
 prometheus-community/kube-prometheus-stack@85.3.3,crd-policy,standard,recipe
 prometheus-community/kube-prometheus-stack@86.1.0,crd-policy,standard,recipe
 prometheus-community/kube-prometheus-stack@88.6.3,crd-policy,standard,recipe
+prometheus-community/kube-prometheus-stack@88.6.5,crd-policy,standard,recipe
 aqua/trivy-operator@0.32.1,crds,standard,recipe
 argo-cd/argo-events@2.4.21,crds,standard,recipe
 argo-cd/argo-rollouts@2.40.9,crds,standard,recipe

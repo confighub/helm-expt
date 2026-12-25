@@ -14,25 +14,25 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 210
+charts: 214
 supported (Level 2, all 6): 186
-not yet supported: 24
-variant-rich (enhancement, >1 variant): 140
+not yet supported: 28
+variant-rich (enhancement, >1 variant): 144
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 210/210
-- `behaviorally_complete`: 204/210
-- `readable`: 192/210
-- `usable`: 210/210
-- `verifiable`: 210/210
-- `honestly_scoped`: 210/210
-- _enhancement_ `variant_complete`: 140/210  (not a support criterion)
+- `render_equivalent`: 214/214
+- `behaviorally_complete`: 208/214
+- `readable`: 192/214
+- `usable`: 214/214
+- `verifiable`: 214/214
+- `honestly_scoped`: 214/214
+- _enhancement_ `variant_complete`: 144/214  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 18
+- `readable`: 22
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
@@ -54,6 +54,7 @@ variant-rich (enhancement, >1 variant): 140
 | `external-secrets/external-secrets@2.7.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
+| `jetstack/cert-manager@v1.20.5` | 5/6 | readable |
 | `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
 | `kai-scheduler/kai-scheduler@v0.18.8` | 5/6 | readable |
 | `kubeflow/kubeflow-trainer@2.4.0` | 5/6 | readable |
@@ -63,6 +64,9 @@ variant-rich (enhancement, >1 variant): 140
 | `nvidia/k8s-nim-operator@3.1.4` | 5/6 | readable |
 | `nvidia/nodewright@v0.22.0` | 5/6 | readable |
 | `nvidia/nvsentinel@v1.36.0` | 5/6 | readable |
+| `prometheus-community/kube-prometheus-stack@88.6.5` | 5/6 | readable |
+| `prometheus-community/prometheus-adapter@5.4.3` | 5/6 | readable |
+| `prometheus-community/prometheus-operator-crds@31.0.1` | 5/6 | readable |
 
 ## Notes
 

@@ -8,16 +8,16 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 210
-charts needing variant work: 137
-charts already variant-complete: 73
-total variants to build: 166
+charts: 214
+charts needing variant work: 138
+charts already variant-complete: 76
+total variants to build: 167
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
 - `existing-secret`: 83 charts
-- `no-crds`: 55 charts
+- `no-crds`: 56 charts
 - `ha`: 24 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
@@ -149,6 +149,7 @@ total variants to build: 166
 | `prometheus-community/prometheus-node-exporter@4.55.0` | 2 | existing-secret |
 | `prometheus-community/prometheus-operator-crds@28.0.1` | 2 | no-crds |
 | `prometheus-community/prometheus-operator-crds@29.0.0` | 1 | existing-secret, no-crds |
+| `prometheus-community/prometheus-operator-crds@31.0.1` | 2 | no-crds |
 | `prometheus-community/prometheus@29.8.0` | 2 | ha |
 | `prometheus-community/prometheus@29.9.0` | 2 | ha |
 | `rook-release/rook-ceph-cluster@v1.19.5` | 1 | existing-secret |

@@ -2069,6 +2069,28 @@
     },
     {
       "chart": "jetstack/cert-manager",
+      "version": "v1.20.5",
+      "top_skill": "serious-chart-playbooks",
+      "matched_signals": [
+        "named-serious"
+      ],
+      "applicable": [
+        {
+          "slug": "serious-chart-playbooks",
+          "title": "Serious Chart Playbooks",
+          "doc": "docs/skills/serious-chart-playbooks.md",
+          "why": "a named hard chart, or one that combines CRDs and admission webhooks"
+        },
+        {
+          "slug": "large-app-evidence-funnel",
+          "title": "Large App Evidence Funnel",
+          "doc": "docs/skills/large-app-evidence-funnel.md",
+          "why": "renders many Units, so a single pass/fail can hide where an operation is stuck"
+        }
+      ]
+    },
+    {
+      "chart": "jetstack/cert-manager",
       "version": "v1.21.0",
       "top_skill": "serious-chart-playbooks",
       "matched_signals": [
@@ -3144,6 +3166,35 @@
       ]
     },
     {
+      "chart": "prometheus-community/kube-prometheus-stack",
+      "version": "88.6.5",
+      "top_skill": "serious-chart-playbooks",
+      "matched_signals": [
+        "named-serious",
+        "hooks:2"
+      ],
+      "applicable": [
+        {
+          "slug": "serious-chart-playbooks",
+          "title": "Serious Chart Playbooks",
+          "doc": "docs/skills/serious-chart-playbooks.md",
+          "why": "a named hard chart, or one that combines CRDs and admission webhooks"
+        },
+        {
+          "slug": "hook-and-secret-lifecycle",
+          "title": "Hook And Secret Lifecycle",
+          "doc": "docs/skills/hook-and-secret-lifecycle.md",
+          "why": "uses Helm hooks, generated Secret material, or webhook certificates"
+        },
+        {
+          "slug": "large-app-evidence-funnel",
+          "title": "Large App Evidence Funnel",
+          "doc": "docs/skills/large-app-evidence-funnel.md",
+          "why": "renders many Units, so a single pass/fail can hide where an operation is stuck"
+        }
+      ]
+    },
+    {
       "chart": "prometheus-community/kube-state-metrics",
       "version": "7.4.0",
       "top_skill": "hook-and-secret-lifecycle",
@@ -3188,6 +3239,13 @@
           "why": "has live, GitOps/OCI, or two-cluster parity work"
         }
       ]
+    },
+    {
+      "chart": "prometheus-community/prometheus-adapter",
+      "version": "5.4.3",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
     },
     {
       "chart": "prometheus-community/prometheus-blackbox-exporter",
@@ -3290,6 +3348,13 @@
           "why": "has live, GitOps/OCI, or two-cluster parity work"
         }
       ]
+    },
+    {
+      "chart": "prometheus-community/prometheus-operator-crds",
+      "version": "31.0.1",
+      "top_skill": "none",
+      "matched_signals": [],
+      "applicable": []
     },
     {
       "chart": "prometheus-community/prometheus-pushgateway",

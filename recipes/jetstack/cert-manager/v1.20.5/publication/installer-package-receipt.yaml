@@ -1,0 +1,119 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "jetstack-cert-manager-v1.20.5"
+spec:
+  chart:
+    name: "cert-manager"
+    repository: "jetstack"
+    version: "v1.20.5"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/jetstack/cert-manager/v1.20.5 -o <tmp>/cert-manager-v1.20.5.tgz"
+    sha256: "2cb794eb605893f7d8969ef255fa4a8947fde5d4bbf2e260069caf3a76b236b4"
+  package:
+    name: "jetstack-cert-manager"
+    path: "packages/jetstack/cert-manager/v1.20.5"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "6912dd930a3551586952487f2c7e0f3c6d1647c74c5b9b84fd817adbddb363a1"
+        bytes: 277
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "8e3a2398fb504a7fc706193d8edf53beb4883c167cf060c2e6acd1212a4eff53"
+        bytes: 1017368
+      -
+        path: "bases/crds-enabled/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/crds-enabled/upstream.yaml"
+        sha256: "496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c"
+        bytes: 1016076
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c"
+        bytes: 1016076
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "e2fcf8ba75c33990b6670108e22572c418db0b117d1444a16264de48b1221a81"
+        bytes: 41968
+      -
+        path: "collector/target-facts.sh"
+        sha256: "d45f46f7ccac9d48ff3aeaeec1e3da9ee960879583a5ccf394f892e494d15bfe"
+        bytes: 5181
+      -
+        path: "installer.yaml"
+        sha256: "7816eb9c9dcf22699c8d60793e7b7aac0c726540fd381c5c7c19d09345d5b09d"
+        bytes: 4345
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "068c79b45dd61096a3c7951c9c10c4ead50b278ec5c27f064889ab1fec4d63d7"
+        bytes: 70074
+      -
+        path: "prerequisites/target-facts/no-crds-crds.yaml"
+        sha256: "22a175b034639683732cf5d017922099fd8fe8dbe6554f20072c77d0eebbdc73"
+        bytes: 898737
+    version: "v1.20.5"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cert-manager"
+      base: "default"
+      command: "cub installer setup --pull packages/jetstack/cert-manager/v1.20.5 --base default --work-dir <tmp> --non-interactive --namespace cert-manager"
+      cubInstallObjectCountIncludingSupport: 49
+      helmReleaseObjectCount: 48
+      semanticObjectMatches: "48/48"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cert-manager"
+      base: "crds-enabled"
+      command: "cub installer setup --pull packages/jetstack/cert-manager/v1.20.5 --base crds-enabled --work-dir <tmp> --non-interactive --namespace cert-manager"
+      cubInstallObjectCountIncludingSupport: 49
+      helmReleaseObjectCount: 48
+      semanticObjectMatches: "48/48"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      variant: "crds-enabled"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cert-manager"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/jetstack/cert-manager/v1.20.5 --base no-crds --work-dir <tmp> --non-interactive --namespace cert-manager"
+      cubInstallObjectCountIncludingSupport: 43
+      helmReleaseObjectCount: 42
+      semanticObjectMatches: "42/42"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "no-crds"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cert-manager"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/jetstack/cert-manager/v1.20.5 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace cert-manager"
+      cubInstallObjectCountIncludingSupport: 50
+      helmReleaseObjectCount: 49
+      semanticObjectMatches: "49/49"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

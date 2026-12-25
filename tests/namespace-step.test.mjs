@@ -63,3 +63,14 @@ test("ordinary charts get only the generic namespace step and published EBS 2.68
   assert.doesNotMatch(historicalInstaller, /name: "set-namespace"/);
   assert.equal(takesNamespaceStep("aws-ebs-csi-driver", "aws-ebs-csi-driver", "2.69.0"), true);
 });
+
+test("objects kept in another namespace share one step per kind only when the declaration asks", () => {
+  const service = (name, namespace) => `apiVersion: v1\nkind: Service\nmetadata:\n  name: ${name}\n  namespace: ${namespace}\n`;
+  const rendered = [[service("home", "monitoring"), service("one", "kube-system"), service("two", "kube-system")].join("---\n")];
+  const where = (options) => namespaceTransformers("example/chart", "monitoring", rendered, options).slice(1).map((step) => step.whereResource);
+  assert.deepEqual(where(), [
+    "ConfigHub.ResourceType = 'v1/Service' AND ConfigHub.ResourceNameWithoutScope = 'one'",
+    "ConfigHub.ResourceType = 'v1/Service' AND ConfigHub.ResourceNameWithoutScope = 'two'",
+  ]);
+  assert.deepEqual(where({ groupRestores: true }), ["ConfigHub.ResourceType = 'v1/Service' AND ConfigHub.ResourceNameWithoutScope IN ('one', 'two')"]);
+});

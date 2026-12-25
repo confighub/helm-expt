@@ -577,7 +577,9 @@ function packageTransformers(ctx) {
   const declared = ctx.spec.packageTransformers ?? [];
   if (!kitAddsNamespaceStep(ctx)) return declared;
   const rendered = ctx.variants.map((variant) => readFileSync(join(revisionRoot(ctx, variant.name), "rendered", "release-objects.yaml"), "utf8"));
-  return [...namespaceTransformers(ctx.chartRef, ctx.chart.namespace, rendered), ...declared];
+  // A declaration whose package holds large objects asks for one step per kind
+  // here, because the installer reads every object again for each step.
+  return [...namespaceTransformers(ctx.chartRef, ctx.chart.namespace, rendered, { groupRestores: ctx.spec.groupNamespaceRestores === true }), ...declared];
 }
 
 function generatePackage(ctx) {
