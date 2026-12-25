@@ -1,0 +1,32 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0.20.1"
+spec:
+  readiness:
+    status: "packaged-with-controls"
+    chart: "node-feature-discovery/node-feature-discovery"
+    version: "0.20.1"
+    variants:
+      - "default"
+      - "aicr-eks-training-v1-5-0"
+    helmObjectsByVariant:
+      default: 17
+      aicr-eks-training-v1-5-0: 24
+    cubInstallObjectsByVariant:
+      default: 18
+      aicr-eks-training-v1-5-0: 25
+    helmMatchByVariant:
+      default: "17/17"
+      aicr-eks-training-v1-5-0: "24/24"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish and sign the package, then complete target-specific live qualification before production"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training-v1-5-0/r001/receipts/install-gate.yaml"

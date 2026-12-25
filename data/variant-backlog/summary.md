@@ -8,16 +8,16 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 203
-charts needing variant work: 131
+charts: 205
+charts needing variant work: 133
 charts already variant-complete: 72
-total variants to build: 160
+total variants to build: 162
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
 - `existing-secret`: 83 charts
-- `no-crds`: 49 charts
+- `no-crds`: 51 charts
 - `ha`: 24 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
@@ -103,6 +103,7 @@ total variants to build: 160
 | `kai-scheduler/kai-scheduler@v0.16.9` | 2 | no-crds |
 | `karpenter/karpenter@1.14.0` | 3 | existing-secret |
 | `kubeflow/kubeflow-trainer@2.2.0` | 3 | no-crds |
+| `kubeflow/kubeflow-trainer@2.4.0` | 2 | no-crds |
 | `kyverno/kyverno@3.8.1` | 2 | existing-secret |
 | `kyverno/kyverno@3.8.2` | 1 | no-crds |
 | `kyverno/kyverno@3.9.0` | 1 | no-crds |
@@ -120,6 +121,7 @@ total variants to build: 160
 | `nats/nack@0.34.0` | 2 | existing-secret |
 | `nats/nats@2.14.0` | 2 | existing-secret |
 | `node-feature-discovery/node-feature-discovery@0.19.0` | 3 | no-crds |
+| `node-feature-discovery/node-feature-discovery@0.20.1` | 2 | no-crds |
 | `nvidia/cluster-readiness-engine@v0.6.0` | 1 | no-crds |
 | `nvidia/gpu-operator@v25.10.1` | 6 | no-crds |
 | `nvidia/gpu-operator@v26.3.2` | 6 | no-crds |

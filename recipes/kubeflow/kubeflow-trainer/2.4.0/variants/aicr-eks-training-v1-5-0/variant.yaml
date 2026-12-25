@@ -1,0 +1,77 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Variant"
+metadata:
+  name: "aicr-eks-training-v1-5-0"
+spec:
+  recipe: "../../recipe.yaml"
+  namespace: "kubeflow"
+  releaseName: "kubeflow-trainer"
+  valuesProfile: "../../effective-values-aicr-eks-training-v1-5-0.yaml"
+  capabilityProfile:
+    kubeVersion: "1.31.0"
+    apiVersions:
+      - "monitoring.coreos.com/v1/ServiceMonitor"
+  hookPolicy: "no-hooks"
+  targetFacts:
+    requiredCRDs:
+      -
+        name: "clustertrainingruntimes.trainer.kubeflow.org"
+        sourceVariant: "aicr-eks-training-v1-5-0"
+        purpose: "CRD included in this base and applied before the controllers that reconcile it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "jobsets.jobset.x-k8s.io"
+        sourceVariant: "aicr-eks-training-v1-5-0"
+        purpose: "CRD included in this base and applied before the controllers that reconcile it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "optimizationjobs.trainer.kubeflow.org"
+        sourceVariant: "aicr-eks-training-v1-5-0"
+        purpose: "CRD included in this base and applied before the controllers that reconcile it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "trainingruntimes.trainer.kubeflow.org"
+        sourceVariant: "aicr-eks-training-v1-5-0"
+        purpose: "CRD included in this base and applied before the controllers that reconcile it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "trainjobs.trainer.kubeflow.org"
+        sourceVariant: "aicr-eks-training-v1-5-0"
+        purpose: "CRD included in this base and applied before the controllers that reconcile it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"
+      -
+        name: "servicemonitors.monitoring.coreos.com"
+        sourcePath: "../../../prometheus-community/kube-prometheus-stack/88.6.3/revisions/default/r001/rendered/release-objects.yaml"
+        sourceVariant: "prometheus-community/kube-prometheus-stack@88.6.3/default"
+        purpose: "Prometheus Operator ServiceMonitor CRD required before Kubernetes accepts the rendered ServiceMonitor object; the chart does not ship it"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        applyMode: "server-side"

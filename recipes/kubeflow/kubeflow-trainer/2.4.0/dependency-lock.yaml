@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "DependencyLock"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0"
+spec:
+  chart: "kubeflow/kubeflow-trainer"
+  version: "2.4.0"
+  dependencies:
+    -
+      condition: "jobset.install"
+      name: "jobset"
+      repository: "oci://registry.k8s.io/jobset/charts"
+      version: "0.13.0"
+    -
+      condition: "dataCache.lws.install,dataCache.enabled"
+      name: "lws"
+      repository: "oci://registry.k8s.io/lws/charts"
+      version: "0.8.0"
+  chartLockDigest: null
+  chartLockProvenance:
+    status: "source-derived-from-packaged-chart-yaml"
+    packageSHA256: "b3aabe73ed562499ee35a71675257423ce3d7767c6d2f8e0a3d677dcea79110a"
+    packageContainsChartLock: false
+    dependencySource: "Chart.yaml dependencies from the chart package recorded in source-lock.yaml"

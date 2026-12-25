@@ -39,6 +39,16 @@ const prometheusOperatorCRDSource = {
   sourceVariant: "prometheus-community/kube-prometheus-stack@88.6.3/default",
 };
 
+// One Prometheus Operator CRD the target must already have, because the chart
+// renders an instance of it and does not ship it.
+const prometheusOperatorCRD = (kind, plural, purpose) => ({
+  name: `${plural}.monitoring.coreos.com`,
+  ...prometheusOperatorCRDSource,
+  purpose: purpose ?? `Prometheus Operator ${kind} CRD required before Kubernetes accepts the rendered ${kind} object; the chart does not ship it`,
+  deliveryLanes,
+  applyMode: "server-side",
+});
+
 // v1.5.0 has no hand-retained entry. Its bases are bound to the retained copy
 // of the mirrored bundle, which scripts/verify-aicr-retained-bundles.mjs holds
 // to the bytes it was copied with. The mirror entry itself is replaced in place
@@ -572,6 +582,10 @@ const trainerCRDs = [
   "trainingruntimes.trainer.kubeflow.org",
   "trainjobs.trainer.kubeflow.org",
 ];
+// 2.4.0 adds the OptimizationJob CRD and moves its own CRDs into templates.
+const trainerCRDs240 = [...trainerCRDs, "optimizationjobs.trainer.kubeflow.org"].sort();
+const trainerCRDNames = (version) => (version === "2.2.0" ? trainerCRDs : trainerCRDs240);
+const trainerOwnCRDs = (version, name) => ownCRDs(trainerCRDNames(version), "CRD included in this base and applied before the controllers that reconcile it")(name);
 const trainerUnreadKeys =
   "Several keys in the AICR values, among them crds, manager.metrics, manager.leaderElection and webhook.enabled, are not defined in the chart's values.yaml; the render differs from the default base only in the two controller Deployments";
 const kubeflowTrainer = {
@@ -585,6 +599,20 @@ const kubeflowTrainer = {
   // The installer round trip drops one leading blank line from the configuration
   // file held in this ConfigMap. The equivalence check admits only that.
   leadingBlankLineConfigMaps: ["v1|ConfigMap|kubeflow|jobset-controller-config"],
+  // JobSet's monitoring binds a Role to two ServiceAccounts, prometheus-k8s and
+  // prometheus-operator, in the namespace its prometheus.prometheusNamespace
+  // value names, which is monitoring in every base. set-namespace moves RBAC
+  // subjects to the install namespace, so this step puts those two back.
+  // Versions published before the namespace step keep the package they have
+  // and never read this.
+  packageTransformers: [
+    {
+      description: "The JobSet monitoring RoleBinding keeps its subjects, the two Prometheus ServiceAccounts, in the monitoring namespace.",
+      invocations: [{ name: "set-yq", args: ['.subjects[].namespace = "monitoring"'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'rbac.authorization.k8s.io/v1/RoleBinding' AND ConfigHub.ResourceNameWithoutScope = 'jobset-prometheus-k8s'",
+    },
+  ],
   versions: {
     "2.2.0": {
       objects: 28,
@@ -607,14 +635,40 @@ const kubeflowTrainer = {
         }),
       ],
     },
+    "2.4.0": {
+      objects: 37,
+      crds: trainerCRDs240,
+      secrets: 2,
+      dependencies: 2,
+      openQuestions: reviewedHelmOpenQuestionRows("kubeflow/kubeflow-trainer", "2.4.0"),
+      bases: [
+        aicrBase({
+          name: "aicr-eks-training-v1-5-0",
+          bindings: aicrBinding("v1.5.0", "012-kubeflow-trainer", "kubeflow-trainer"),
+          what: "the full name set to kubeflow-trainer, the manager given resource requests and limits and a container security context, the manager and the JobSet controller tolerating every taint, and JobSet's Prometheus monitoring on. The acceleratedNodeSelector and acceleratedTolerations keys are not defined in the chart's values.yaml",
+          objects: 40,
+          // The JobSet subchart refuses to render its ServiceMonitor unless the
+          // render reports this API, and an offline render does not by itself.
+          apiVersions: ["monitoring.coreos.com/v1/ServiceMonitor"],
+          addedToDefault: [
+            "monitoring.coreos.com/v1|ServiceMonitor|kubeflow|jobset-metrics-service-monitor",
+            "rbac.authorization.k8s.io/v1|RoleBinding|kubeflow|jobset-prometheus-k8s",
+            "rbac.authorization.k8s.io/v1|Role|kubeflow|jobset-prometheus-k8s",
+          ],
+          requiredCRDs: [...trainerOwnCRDs("2.4.0", "aicr-eks-training-v1-5-0"), prometheusOperatorCRD("ServiceMonitor", "servicemonitors")],
+          targetFactNote:
+            "the five CRDs in the base must be established before the two controllers start, and the target must already have the Prometheus Operator ServiceMonitor CRD, which the chart does not ship; each controller writes its own webhook certificate into a Secret the base creates empty, and until it has, the webhook configurations reject writes to its custom resources",
+        }),
+      ],
+    },
   },
   extraBases: (version, expected) => expected.bases,
-  describe:
-    "Kubeflow Trainer runs distributed training jobs from TrainJob custom resources. The chart installs the trainer controller manager and, as a subchart, the JobSet controller, with four CRDs, their RBAC, Services, ConfigMaps, four webhook configurations and two empty webhook certificate Secrets.",
-  requiredCRDs: ownCRDs(trainerCRDs, "CRD included in this base and applied before the controllers that reconcile it"),
-  targetFactNote:
-    "the four CRDs must be established before the two controllers start; each controller writes its own webhook certificate into a Secret the base creates empty, and until it has, the webhook configurations reject writes to its custom resources",
-  valueModel: [
+  describe: (version) =>
+    `Kubeflow Trainer runs distributed training jobs from TrainJob custom resources. The chart installs the trainer controller manager and, as a subchart, the JobSet controller, with ${version === "2.2.0" ? "four" : "five"} CRDs, their RBAC, Services, ConfigMaps, four webhook configurations and two empty webhook certificate Secrets.`,
+  requiredCRDs: (baseName, version) => trainerOwnCRDs(version, baseName),
+  targetFactNote: (version) =>
+    `the ${version === "2.2.0" ? "four" : "five"} CRDs must be established before the two controllers start; each controller writes its own webhook certificate into a Secret the base creates empty, and until it has, the webhook configurations reject writes to its custom resources`,
+  valueModel: (version) => [
     {
       path: "jobset.install",
       disposition: "left-at-default",
@@ -635,25 +689,52 @@ const kubeflowTrainer = {
       note: "the AICR entries add their runtimes through their own kubeflow-trainer-post component, which is not part of this entry",
       evidence: "templates/runtimes, values.yaml runtimes",
     },
-    {
-      path: "jobset.prometheus.enable",
-      disposition: "left-at-default",
-      reason: "False by chart default and in every base. Turning it on makes the JobSet subchart fail the render unless the capability set reports the ServiceMonitor API, which an offline render does not.",
-      evidence: "charts/jobset/templates/prometheus/service_monitor.yaml",
-    },
+    version === "2.2.0"
+      ? {
+          path: "jobset.prometheus.enable",
+          disposition: "left-at-default",
+          reason: "False by chart default and in every base. Turning it on makes the JobSet subchart fail the render unless the capability set reports the ServiceMonitor API, which an offline render does not.",
+          evidence: "charts/jobset/templates/prometheus/service_monitor.yaml",
+        }
+      : {
+          path: "jobset.prometheus.enable",
+          disposition: "variant-axis",
+          reason:
+            "False by chart default. The AICR values turn it on, which adds a ServiceMonitor, a Role and a RoleBinding. The JobSet subchart then fails the render unless the capability set reports the ServiceMonitor API, so that base is rendered with monitoring.coreos.com/v1/ServiceMonitor declared.",
+          note: "a target for that base needs the Prometheus Operator ServiceMonitor CRD; the default base does not",
+          evidence: "charts/jobset/templates/prometheus/monitor.yaml, charts/jobset/templates/prometheus/role.yaml",
+        },
+    ...(version === "2.2.0"
+      ? []
+      : [
+          {
+            path: "crds.enabled / crds.keep",
+            disposition: "left-at-default",
+            reason:
+              "Both true by chart default and in every base. The four trainer.kubeflow.org CRDs are chart templates in this version and carry helm.sh/resource-policy: keep. The JobSet CRD does not.",
+            evidence: "templates/crd, values.yaml crds",
+          },
+        ]),
   ],
   notes: (version, expected) => [
-    `With chart defaults kubeflow-trainer@${version} renders ${expected.objects} objects as release kubeflow-trainer in namespace kubeflow: four CRDs, two controller Deployments (the trainer manager and JobSet), two ServiceAccounts, RBAC, three Services, three ConfigMaps, two MutatingWebhookConfigurations, two ValidatingWebhookConfigurations and two Secrets. It renders no Helm hook.`,
-    "The two Secrets, kubeflow-trainer-webhook-cert and jobset-webhook-server-cert, render with four empty data keys each. Each controller generates its own serving certificate at run time, writes it into its Secret and writes the CA into its webhook configurations, which render with no CA bundle. Nothing is generated at render time.",
+    `With chart defaults kubeflow-trainer@${version} renders ${expected.objects} objects as release kubeflow-trainer in namespace kubeflow: ${expected.crds.length === 4 ? "four" : "five"} CRDs, two controller Deployments (the trainer manager and JobSet), two ServiceAccounts, RBAC, three Services, three ConfigMaps, two MutatingWebhookConfigurations, two ValidatingWebhookConfigurations and two Secrets. It renders no Helm hook.`,
+    `The two Secrets, kubeflow-trainer-webhook-cert and jobset-webhook-server-cert, render with ${version === "2.2.0" ? "four empty data keys each" : "no data"}. Each controller generates its own serving certificate at run time, writes it into its Secret and writes the CA into its webhook configurations, which render with no CA bundle. Nothing is generated at render time.`,
     ...expected.bases.map(baseNote),
-    "The packaged Chart.yaml lists two dependencies, jobset 0.11.0 and lws 0.8.0, and the archive vendors both. The archive has no Chart.lock, so the dependency lock records the Chart.yaml list.",
-    "The chart contains no lookup, no generated credential, no keep annotation and no Namespace template.",
+    `The packaged Chart.yaml lists two dependencies, jobset ${version === "2.2.0" ? "0.11.0" : "0.13.0"} and lws 0.8.0, and the archive vendors both. The archive has no Chart.lock, so the dependency lock records the Chart.yaml list.`,
+    version === "2.2.0"
+      ? "The chart contains no lookup, no generated credential, no keep annotation and no Namespace template."
+      : "The chart contains no lookup, no generated credential and no Namespace template. The four trainer.kubeflow.org CRDs carry helm.sh/resource-policy: keep, so helm uninstall leaves them and the custom resources they hold. A flattened copy has no such memory; deleting the delivered objects deletes them.",
     "The installer round trip drops one leading blank line from the YAML configuration file held in the jobset-controller-config ConfigMap. A YAML parser ignores that line. The equivalence check admits only that whitespace difference, in that one ConfigMap, and compares everything else exactly.",
   ],
-  caveats: [
+  caveats: (version) => [
     "The trainer webhooks have failurePolicy Fail. Until the manager has written its certificate, the API server rejects TrainJob, TrainingRuntime and ClusterTrainingRuntime writes.",
     "A delivery that re-applies the two Secrets with their empty data can erase the certificates the controllers wrote. Whether a given delivery path does that was not observed.",
     "No training runtime is installed. A TrainJob needs a TrainingRuntime or ClusterTrainingRuntime, and none is part of this entry.",
+    ...(version === "2.2.0"
+      ? []
+      : [
+          "The AICR base's JobSet monitoring RoleBinding names the ServiceAccounts prometheus-k8s and prometheus-operator in the namespace monitoring. The AICR bundle names its own Prometheus kube-prometheus, so that Prometheus runs under another account and this RoleBinding gives it nothing. Whether it can read the JobSet metrics was not observed.",
+        ]),
   ],
 };
 
@@ -711,36 +792,96 @@ const nodeFeatureDiscovery = {
         ),
       ],
     },
+    "0.20.1": {
+      objects: 17,
+      crds: nfdCRDs,
+      dependencies: 0,
+      hooks: nfdHooks,
+      cleanupOffInAicr: true,
+      bases: [
+        nfdAicr(
+          "aicr-eks-training-v1-5-0",
+          "v1.5.0",
+          "the topology updater on with its CRD and resource requests and limits, Prometheus monitoring on, the post-delete cleanup off, the worker told not to publish 13 groups of features, and the master, worker, garbage collector and topology updater tolerating every taint",
+          {
+            bindings: aicrBinding("v1.5.0", "009-nfd", "nfd"),
+            objects: 24,
+            hooks: {},
+            addedToDefault: [
+              ...nfdTopologyObjects,
+              "monitoring.coreos.com/v1|PodMonitor|node-feature-discovery|nfd-node-feature-discovery",
+            ],
+            requiredCRDs: [
+              ...ownCRDs([...nfdCRDs, nfdTopologyCRD], "CRD included in this base and applied before the components that use it")("aicr-eks-training-v1-5-0"),
+              prometheusOperatorCRD("PodMonitor", "podmonitors"),
+            ],
+            // The chart does not ship this one; the package's CRD bundle carries a copy.
+            externalCRDs: ["podmonitors.monitoring.coreos.com"],
+            targetFactNote:
+              "the four CRDs in the base must be established before the master and the workers start, and the target must already have the Prometheus Operator PodMonitor CRD, which the chart does not ship; this base renders no hook object",
+          },
+        ),
+      ],
+    },
   },
   extraBases: (version, expected) => expected.bases,
+  // The PodMonitor names the install namespace in its namespaceSelector, which
+  // set-namespace does not rewrite. Versions published before the namespace
+  // step keep the package they have and never read this.
+  packageTransformers: [
+    {
+      description: "The PodMonitor selects the pods in the install namespace.",
+      invocations: [{ name: "set-yq", args: ['.spec.namespaceSelector.matchNames = ["{{ .Namespace }}"]'] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: "ConfigHub.ResourceType = 'monitoring.coreos.com/v1/PodMonitor'",
+    },
+  ],
   lifecycle: {
     root: "prerequisites/node-feature-discovery-lifecycle",
     extras: "config-catalog/package-extras/node-feature-discovery/node-feature-discovery",
-    note: () =>
-      "the bases are rendered with --no-hooks; every base's values also render 4 post-delete Helm hook objects. They are packaged under prerequisites/node-feature-discovery-lifecycle with a lifecycle-actions.yaml record, and nothing runs them automatically. No hook has been run on a cluster for this entry.",
+    note: (expected) =>
+      expected.cleanupOffInAicr
+        ? "the bases are rendered with --no-hooks; the default base's values also render 4 post-delete Helm hook objects, and the AICR base's values render none, because they turn the cleanup off. The four are packaged under prerequisites/node-feature-discovery-lifecycle with a lifecycle-actions.yaml record, and nothing runs them automatically. No hook has been run on a cluster for this entry."
+        : "the bases are rendered with --no-hooks; every base's values also render 4 post-delete Helm hook objects. They are packaged under prerequisites/node-feature-discovery-lifecycle with a lifecycle-actions.yaml record, and nothing runs them automatically. No hook has been run on a cluster for this entry.",
   },
   describe:
     "Node Feature Discovery detects hardware features and system configuration on each node and publishes them as node labels. With chart defaults it runs the master, a worker on every node and the garbage collector, and installs three CRDs.",
   requiredCRDs: ownCRDs(nfdCRDs, "CRD included in this base and applied before the components that use it"),
   targetFactNote:
     "the CRDs must be established before the master and the workers start; the four post-delete hook objects are a packaged lifecycle action, not part of the base",
-  valueModel: [
+  valueModel: (version) => [
     {
       path: "topologyUpdater.enable / topologyUpdater.createCRDs",
       disposition: "variant-axis",
       reason:
         "Both false by chart default. The AICR values turn both on, which adds the topology updater DaemonSet, its ServiceAccount, ClusterRole, ClusterRoleBinding and ConfigMap, and the NodeResourceTopology CRD.",
-      note: "the two AICR bases hold those six objects; the default base does not",
+      note: version === "0.19.0" ? "the two AICR bases hold those six objects; the default base does not" : "the AICR base holds those six objects; the default base does not",
       evidence: "templates/topologyupdater.yaml, templates/topologyupdater-crds.yaml, templates/clusterrole.yaml, values.yaml topologyUpdater",
     },
     {
       path: "postDeleteCleanup",
-      disposition: "left-at-default",
+      disposition: version === "0.19.0" ? "left-at-default" : "variant-axis",
       reason:
-        "True by chart default and in every base. It renders a post-delete hook: a Job that removes the labels, annotations, taints and extended resources NFD put on nodes, with its ServiceAccount, ClusterRole and ClusterRoleBinding.",
-      note: "packaged as a recorded lifecycle action, not automatic and not run",
+        version === "0.19.0"
+          ? "True by chart default and in every base. It renders a post-delete hook: a Job that removes the labels, annotations, taints and extended resources NFD put on nodes, with its ServiceAccount, ClusterRole and ClusterRoleBinding."
+          : "True by chart default. It renders a post-delete hook: a Job that removes the labels, annotations, taints and extended resources NFD put on nodes, with its ServiceAccount, ClusterRole and ClusterRoleBinding. The AICR values turn it off.",
+      note:
+        version === "0.19.0"
+          ? "packaged as a recorded lifecycle action, not automatic and not run"
+          : "packaged as a recorded lifecycle action for the default base, not automatic and not run; the AICR base has none",
       evidence: "templates/post-delete-job.yaml",
     },
+    ...(version === "0.19.0"
+      ? []
+      : [
+          {
+            path: "prometheus.enable",
+            disposition: "variant-axis",
+            reason: "False by chart default. The AICR values turn it on, which adds one monitoring.coreos.com/v1 PodMonitor. The chart ships no Prometheus Operator CRD.",
+            note: "recorded as a target fact of the AICR base with a packaged copy of the CRD",
+            evidence: "templates/prometheus.yaml, values.yaml prometheus",
+          },
+        ]),
   ],
   notes: (version, expected) => [
     `With chart defaults node-feature-discovery@${version} renders ${expected.objects} objects as release nfd in namespace node-feature-discovery, the names the AICR entries use: three CRDs from the chart's crds directory, the master Deployment, the worker DaemonSet, the garbage collector Deployment, three ServiceAccounts, two ConfigMaps and RBAC. It renders no Secret and no webhook configuration.`,
@@ -749,8 +890,8 @@ const nodeFeatureDiscovery = {
     "The chart contains no lookup, no .Capabilities branch, no generated credential, no keep annotation, no Namespace template and no subchart.",
     "The gpu-operator chart vendors this chart as a subchart. A cluster that takes the gpu-operator default base already runs node-feature-discovery; this entry is for running it separately, as the AICR entries do with the gpu-operator's own copy turned off.",
   ],
-  caveats: [
-    "A flattened delete that skips the post-delete action leaves the node labels, annotations, taints and extended resources NFD created.",
+  caveats: (version) => [
+    version === "0.19.0" ? "A flattened delete that skips the post-delete action leaves the node labels, annotations, taints and extended resources NFD created." : "A flattened delete that skips the post-delete action leaves the node labels, annotations, taints and extended resources NFD created. The AICR base has no such action, so a delete of it always leaves them.",
     "The topology updater in the AICR bases reads the kubelet's pod resources socket on every node and runs with host access.",
     "The hook Job image is the tag the chart renders. It is not pinned by digest here.",
   ],
@@ -1420,7 +1561,9 @@ export const AICR_NESTED_CHART_LIFECYCLE_PROFILES = Object.freeze([
     preApply: (base) => ({
       name: `Install and establish the ${base.expected.crds.length} CRDs before the master and the workers start`,
       detail:
-        "The workers write NodeFeature objects and the master reads NodeFeatureRule objects as soon as they start. The bundle holds exactly the CRDs this base renders. No object in the base is an instance of them.",
+        base.externalCRDs
+          ? "The workers write NodeFeature objects and the master reads NodeFeatureRule objects as soon as they start, and Kubernetes rejects the base's PodMonitor object until its CRD is established. The bundle holds the CRDs this base renders and a copy of the Prometheus Operator PodMonitor CRD, which the chart does not ship."
+          : "The workers write NodeFeature objects and the master reads NodeFeatureRule objects as soon as they start. The bundle holds exactly the CRDs this base renders. No object in the base is an instance of them.",
     }),
     actionFor(phase) {
       if (phase === "post-delete") {

@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "node-feature-discovery-aicr-eks-training-v1-5-0-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "c09d564521290ededbac1c092090407e84d1cd6ce5af03f1d9c4cd1aa6ac0b96"
+  decision: "warn"
+  allowedScopes:
+    - "catalog-selection"
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for aicr-eks-training-v1-5-0"
+    - "the exact artifact and deterministic installer package are retained; the package is not published and no live run is recorded"
+    - "the four CRDs in the base must be established before the master and the workers start, and the target must already have the Prometheus Operator PodMonitor CRD, which the chart does not ship; this base renders no hook object"

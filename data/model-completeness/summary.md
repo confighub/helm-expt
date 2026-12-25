@@ -14,25 +14,25 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 203
+charts: 205
 supported (Level 2, all 6): 186
-not yet supported: 17
-variant-rich (enhancement, >1 variant): 134
+not yet supported: 19
+variant-rich (enhancement, >1 variant): 136
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 203/203
-- `behaviorally_complete`: 197/203
-- `readable`: 192/203
-- `usable`: 203/203
-- `verifiable`: 203/203
-- `honestly_scoped`: 203/203
-- _enhancement_ `variant_complete`: 134/203  (not a support criterion)
+- `render_equivalent`: 205/205
+- `behaviorally_complete`: 199/205
+- `readable`: 192/205
+- `usable`: 205/205
+- `verifiable`: 205/205
+- `honestly_scoped`: 205/205
+- _enhancement_ `variant_complete`: 136/205  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 11
+- `readable`: 13
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
@@ -55,6 +55,8 @@ variant-rich (enhancement, >1 variant): 134
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
 | `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
+| `kubeflow/kubeflow-trainer@2.4.0` | 5/6 | readable |
+| `node-feature-discovery/node-feature-discovery@0.20.1` | 5/6 | readable |
 | `nvidia/nodewright@v0.22.0` | 5/6 | readable |
 
 ## Notes

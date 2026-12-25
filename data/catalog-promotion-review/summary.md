@@ -15,29 +15,29 @@ Catalog support must come from explicit catalog-status.yaml files.
 ## Summary
 
 ```text
-recipes reviewed: 203
-machine checks pass: 203
+recipes reviewed: 205
+machine checks pass: 205
 machine checks fail: 0
 proof-grade: 118
-catalog-candidate: 65
+catalog-candidate: 67
 catalog-supported: 20
 blocked: 0
 default-only recipes: 69
-multi-variant recipes: 134
-recipes with warning gates: 186
+multi-variant recipes: 136
+recipes with warning gates: 188
 recipes with non-current executable fixture path: 0
 ```
 
 ## Proof Tiers
 
-- `bespoke-top20`: 108
+- `bespoke-top20`: 110
 - `next80-full`: 87
 - `successor-full`: 8
 
 ## Support Levels
 
 - `machine-proof-only`: 118
-- `promotion-review-needed`: 65
+- `promotion-review-needed`: 67
 - `supported-for-declared-scopes`: 20
 
 ## Catalog Candidates

@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "node-feature-discovery-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "435999159ce2e3a5361c496fd29752daaba42a8003113683b3912f868c3e454c"
+    dependencyLockSHA256: "bdac2c7eb38e96d1724d25ae1660e3a3ab7c88d19e8e3cdd48809fa29444fc0c"
+    effectiveValuesSHA256: "f40ddf700346a878f893abfd656d76b1b306f47b81075931ed4c6339b12c7b3d"
+  outputs:
+    renderedObjectSetSHA256: "443e02724c69191fefc37ceb4d4e79d4cc7a90bd12c101a1f575c29fb9647376"
+    renderedObjectInventorySHA256: "807f5bf4ee499b06333708ae966bdab5843dbc31e91fab56d3b753aa005966e5"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 17
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

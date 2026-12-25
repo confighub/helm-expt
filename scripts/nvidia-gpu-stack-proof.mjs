@@ -388,6 +388,10 @@ const chart = {
   kubeVersion: selected.kubeVersion ?? "1.31.0",
 };
 
+// A candidate whose reviewed sentences differ between chart versions gives a
+// function of the version in place of a list or a sentence.
+const byVersion = (value) => (typeof value === "function" ? value(chart.version) : value);
+
 // A chart whose own defaults refuse to render declares the smallest values that
 // do, as `expected.defaultBase`; the base says so in its display name.
 const defaultVariant = {
@@ -404,7 +408,7 @@ const defaultVariant = {
   podMonitor: true,
   // A base that renders no custom resource and no CRD needs no CRD on the target.
   ...targetFactsFor(selected.requiredCRDs("default", chartVersion), selected.requiredSecrets?.("default", chartVersion)),
-  targetFactNote: selected.targetFactNote,
+  targetFactNote: byVersion(selected.targetFactNote),
 };
 
 const requiredCRDsFor = (base) => base.requiredCRDs ?? selected.requiredCRDs(base.name, chartVersion);
@@ -429,6 +433,8 @@ const variants = [
     expectedSecretCount: base.secrets ?? expected.secrets ?? 0,
     crds: base.crds ?? expected.crds,
     podMonitor: base.podMonitor,
+    // API versions the render is told the cluster has, for a chart that refuses to render without them.
+    ...(base.apiVersions ? { apiVersions: base.apiVersions } : {}),
     removedFromDefault: base.removedFromDefault ?? [],
     addedToDefault: base.addedToDefault ?? [],
     changesNothingElse: base.changesNothingElse,
@@ -438,7 +444,7 @@ const variants = [
     aicr: base.aicr ?? null,
     // A base that renders no custom resource and no CRD needs no CRD on the target.
     ...targetFactsFor(requiredCRDsFor(base), base.requiredSecrets ?? selected.requiredSecrets?.(base.name, chartVersion)),
-    targetFactNote: base.targetFactNote ?? selected.targetFactNote,
+    targetFactNote: base.targetFactNote ?? byVersion(selected.targetFactNote),
   })),
 ];
 
@@ -469,10 +475,6 @@ const scanPolicy = {
     { id: "privileged-workload-review", severity: "medium", description: "Privileged or host-namespace workloads require production review." },
   ],
 };
-
-// A candidate whose reviewed sentences differ between chart versions gives a
-// function of the version in place of a list.
-const byVersion = (value) => (typeof value === "function" ? value(chart.version) : value);
 
 runProofCli({
   chart,
@@ -549,7 +551,7 @@ runProofCli({
     {
       category: "target-facts",
       status: "review-required",
-      note: selected.targetFactNote,
+      note: byVersion(selected.targetFactNote),
     },
     {
       category: "catalog-coverage",
@@ -581,7 +583,7 @@ runProofCli({
     nextAction: selected.nextAction ?? "publish and sign the package, then complete target-specific live qualification on a GPU target before production",
   },
   readme: {
-    intro: `This is the exact-artifact ConfigHub component package for ${selected.name}@${chart.version}. ${selected.describe}`,
+    intro: `This is the exact-artifact ConfigHub component package for ${selected.name}@${chart.version}. ${byVersion(selected.describe)}`,
     proves: [
       "the version-specific upstream artifact and SHA are locked, and a moved tag fails the check instead of changing the entry;",
       "every base renders deterministically and the installer package preserves the rendered object set;",

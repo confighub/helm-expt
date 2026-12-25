@@ -1,0 +1,48 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ValueModel"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0"
+spec:
+  checkedValues:
+    -
+      path: "<chart defaults>"
+      variant: "default"
+      disposition: "default-render-captured"
+      reason: "the exact chart-default render of the locked archive is captured"
+    -
+      path: "jobset.install"
+      disposition: "left-at-default"
+      reason: "True by chart default and in every base, so the vendored JobSet subchart renders: its CRD, controller, webhooks and an empty certificate Secret."
+      note: "a cluster that already runs JobSet would get a second copy; that scenario is not offered as a base"
+      evidence: "Chart.yaml dependencies (jobset with condition jobset.install), charts/jobset"
+    -
+      path: "dataCache.enabled"
+      disposition: "left-at-default"
+      reason: "False by chart default and in every base, so the LeaderWorkerSet subchart and the data cache runtime do not render."
+      evidence: "Chart.yaml dependencies (lws with condition dataCache.enabled,dataCache.lws.install), values.yaml dataCache"
+    -
+      path: "runtimes.defaultEnabled"
+      disposition: "left-at-default"
+      reason: "False by chart default and in every base, so no ClusterTrainingRuntime object renders."
+      note: "the AICR entries add their runtimes through their own kubeflow-trainer-post component, which is not part of this entry"
+      evidence: "templates/runtimes, values.yaml runtimes"
+    -
+      path: "jobset.prometheus.enable"
+      disposition: "variant-axis"
+      reason: "False by chart default. The AICR values turn it on, which adds a ServiceMonitor, a Role and a RoleBinding. The JobSet subchart then fails the render unless the capability set reports the ServiceMonitor API, so that base is rendered with monitoring.coreos.com/v1/ServiceMonitor declared."
+      note: "a target for that base needs the Prometheus Operator ServiceMonitor CRD; the default base does not"
+      evidence: "charts/jobset/templates/prometheus/monitor.yaml, charts/jobset/templates/prometheus/role.yaml"
+    -
+      path: "crds.enabled / crds.keep"
+      disposition: "left-at-default"
+      reason: "Both true by chart default and in every base. The four trainer.kubeflow.org CRDs are chart templates in this version and carry helm.sh/resource-policy: keep. The JobSet CRD does not."
+      evidence: "templates/crd, values.yaml crds"
+    -
+      path: "<aicr-eks-training-v1-5-0 values>"
+      variant: "aicr-eks-training-v1-5-0"
+      disposition: "variant-axis"
+      reason: "the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/012-kubeflow-trainer/values.yaml): the full name set to kubeflow-trainer, the manager given resource requests and limits and a container security context, the manager and the JobSet controller tolerating every taint, and JobSet's Prometheus monitoring on. The acceleratedNodeSelector and acceleratedTolerations keys are not defined in the chart's values.yaml"
+      note: "differs from the default base by adding monitoring.coreos.com/v1|ServiceMonitor|kubeflow|jobset-metrics-service-monitor, rbac.authorization.k8s.io/v1|RoleBinding|kubeflow|jobset-prometheus-k8s, rbac.authorization.k8s.io/v1|Role|kubeflow|jobset-prometheus-k8s and by the fields those values reach; the proof checks the removed and added sets"
+  unknownValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
+  deadValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
+  ignoredValues: "not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"

@@ -15,8 +15,8 @@ Surveyed **2026-12-24**. For each retained chart, the upstream repository index 
 
 ## The answer
 
-**50 of 203 retained charts** publish a Helm provenance file, which is
-25% of the catalog. 93 publish none, and 60 could not be asked, mostly
+**51 of 205 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 93 publish none, and 61 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -64,7 +64,7 @@ never done it.
 | https://kubernetes-sigs.github.io/external-dns | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/metrics-server | 3 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner | 1 | 0 | publishes none |
-| https://kubernetes-sigs.github.io/node-feature-discovery/charts | 1 | 1 | signs every retained chart |
+| https://kubernetes-sigs.github.io/node-feature-discovery/charts | 2 | 2 | signs every retained chart |
 | https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts | 1 | 0 | publishes none |
 | https://kubernetes.github.io/autoscaler | 2 | 0 | publishes none |
 | https://kubernetes.github.io/ingress-nginx | 2 | 0 | publishes none |
@@ -88,7 +88,7 @@ never done it.
 | https://victoriametrics.github.io/helm-charts | 2 | 0 | publishes none |
 | https://vmware-tanzu.github.io/helm-charts | 2 | 0 | publishes none |
 | oci://ghcr.io/kai-scheduler/kai-scheduler | 2 | 0 | OCI-hosted, no provenance convention |
-| oci://ghcr.io/kubeflow/charts | 1 | 0 | OCI-hosted, no provenance convention |
+| oci://ghcr.io/kubeflow/charts | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia | 5 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia/nodewright/charts | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
@@ -137,6 +137,7 @@ never done it.
 | `kube-prometheus-stack` | 88.6.3 | https://prometheus-community.github.io/helm-charts |
 | `kube-state-metrics` | 7.4.0 | https://prometheus-community.github.io/helm-charts |
 | `node-feature-discovery` | 0.19.0 | https://kubernetes-sigs.github.io/node-feature-discovery/charts |
+| `node-feature-discovery` | 0.20.1 | https://kubernetes-sigs.github.io/node-feature-discovery/charts |
 | `policy-reporter` | 3.10.0 | https://kyverno.github.io/policy-reporter |
 | `policy-reporter` | 3.9.1 | https://kyverno.github.io/policy-reporter |
 | `prometheus` | 29.8.0 | https://prometheus-community.github.io/helm-charts |
@@ -167,7 +168,7 @@ check at the point they pull the chart.
 ## Why the rest could not be asked
 
 - **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
-- **24** sit in an OCI repository, which has no index and no provenance convention.
+- **25** sit in an OCI repository, which has no index and no provenance convention.
 - **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.

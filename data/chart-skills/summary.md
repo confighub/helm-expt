@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-127 of 203 charts have at least one applicable skill. A chart
+127 of 205 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -160,6 +160,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | karpenter/karpenter@1.14.0 | 4 | serious-chart-playbooks | crds+webhooks; webhooks; crds |
 | kedacore/keda@2.19.0 | 5 | serious-chart-playbooks | crds+webhooks; hooks:1; webhooks; crds; live |
 | kubeflow/kubeflow-trainer@2.2.0 | 0 | none | — |
+| kubeflow/kubeflow-trainer@2.4.0 | 0 | none | — |
 | kyverno/kyverno-policies@3.8.0 | 1 | live-parity | live |
 | kyverno/kyverno-policies@3.8.2 | 0 | none | — |
 | kyverno/kyverno-policies@3.9.0 | 1 | target-facts-and-lifecycle | lookup |
@@ -182,6 +183,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | nats/surveyor@0.20.9 | 0 | none | — |
 | nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18 | 1 | target-facts-and-lifecycle | stateful-storage |
 | node-feature-discovery/node-feature-discovery@0.19.0 | 2 | target-facts-and-lifecycle | crds |
+| node-feature-discovery/node-feature-discovery@0.20.1 | 0 | none | — |
 | nvidia/cluster-readiness-engine@v0.6.0 | 0 | none | — |
 | nvidia/gpu-operator@v25.10.1 | 0 | none | — |
 | nvidia/gpu-operator@v26.3.2 | 0 | none | — |

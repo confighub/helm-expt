@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-24T22:11:39.033Z",
+  "observedAt": "2026-12-24T23:15:25.525Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -1395,6 +1395,16 @@
       "detail": ""
     },
     {
+      "lock": "recipes/kubeflow/kubeflow-trainer/2.4.0/source-lock.yaml",
+      "repositoryURL": "oci://ghcr.io/kubeflow/charts",
+      "chart": "kubeflow-trainer",
+      "version": "2.4.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/kyverno/kyverno-policies/3.8.0/source-lock.yaml",
       "repositoryURL": "https://kyverno.github.io/kyverno",
       "chart": "kyverno-policies",
@@ -1651,6 +1661,18 @@
       "version": "0.19.0",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/kubernetes-sigs/node-feature-discovery/releases/download/v0.19.0/node-feature-discovery-chart-0.19.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/node-feature-discovery/node-feature-discovery/0.20.1/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/node-feature-discovery/charts",
+      "chart": "node-feature-discovery",
+      "version": "0.20.1",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/node-feature-discovery/releases/download/v0.20.1/node-feature-discovery-chart-0.20.1.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",

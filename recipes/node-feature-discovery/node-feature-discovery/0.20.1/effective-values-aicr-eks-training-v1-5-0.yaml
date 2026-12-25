@@ -1,0 +1,59 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "node-feature-discovery-node-feature-discovery-0.20.1-aicr-eks-training-v1-5-0"
+spec:
+  files:
+    -
+      path: "effective-values-aicr-eks-training-v1-5-0.yaml"
+      source: "inline-proof"
+      sha256: "ab30c5f122ab3bf700cd1fdd1e66561cbe2d856ca29e3a3213e81a94973af503"
+  mergedValuesCaptured: false
+  values:
+    gc:
+      enable: true
+      tolerations:
+        -
+          operator: "Exists"
+    master:
+      enable: true
+      tolerations:
+        -
+          operator: "Exists"
+    postDeleteCleanup: false
+    prometheus:
+      enable: true
+    topologyUpdater:
+      createCRDs: true
+      enable: true
+      kubeletStateDir: ""
+      resources:
+        limits:
+          memory: "256Mi"
+        requests:
+          cpu: "50m"
+          memory: "128Mi"
+      tolerations:
+        -
+          operator: "Exists"
+    worker:
+      config:
+        core:
+          noPublishFeatures:
+            - "cpu.*"
+            - "kernel.config"
+            - "kernel.enabledmodule"
+            - "kernel.kvm"
+            - "kernel.selinux"
+            - "kernel.version"
+            - "local.*"
+            - "memory.*"
+            - "network.*"
+            - "pci.*"
+            - "storage.*"
+            - "system.*"
+            - "usb.*"
+      enable: true
+      tolerations:
+        -
+          operator: "Exists"

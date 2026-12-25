@@ -7,13 +7,13 @@
     "data/master-catalog-matrix/matrix.csv"
   ],
   "changesetBug": "https://github.com/confighub/helm-expt/issues/682",
-  "variantCount": 385,
+  "variantCount": 389,
   "byOwnerClass": {
-    "run-proof": 206,
+    "run-proof": 210,
     "not-applicable-if-any": 179
   },
   "byReadiness": {
-    "blocked-needs-confighub-proof": 187,
+    "blocked-needs-confighub-proof": 191,
     "promotion-proven": 179,
     "watch-grade": 17,
     "blocked-proof-failed": 2
@@ -3212,6 +3212,34 @@
       "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
     },
     {
+      "chart": "kubeflow/kubeflow-trainer",
+      "version": "2.4.0",
+      "base": "aicr-eks-training-v1-5-0",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "kubeflow/kubeflow-trainer",
+      "version": "2.4.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
       "chart": "kyverno/kyverno-policies",
       "version": "3.8.0",
       "base": "default",
@@ -3648,6 +3676,34 @@
     {
       "chart": "node-feature-discovery/node-feature-discovery",
       "version": "0.19.0",
+      "base": "default",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "node-feature-discovery/node-feature-discovery",
+      "version": "0.20.1",
+      "base": "aicr-eks-training-v1-5-0",
+      "promotion_state": "todo",
+      "promotion_status": "missing-confighub-proof",
+      "server_clone_exists": "no",
+      "promote_readiness": "blocked-needs-confighub-proof",
+      "owner_class": "run-proof",
+      "blocked_by": "",
+      "evidence_receipt": "",
+      "next_action": "run the ConfigHub proof lane first",
+      "reason": "promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing"
+    },
+    {
+      "chart": "node-feature-discovery/node-feature-discovery",
+      "version": "0.20.1",
       "base": "default",
       "promotion_state": "todo",
       "promotion_status": "missing-confighub-proof",

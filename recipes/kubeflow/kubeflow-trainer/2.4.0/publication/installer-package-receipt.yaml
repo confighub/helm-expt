@@ -1,0 +1,79 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "kubeflow-kubeflow-trainer-2.4.0"
+spec:
+  chart:
+    name: "kubeflow-trainer"
+    repository: "kubeflow"
+    version: "2.4.0"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/kubeflow/kubeflow-trainer/2.4.0 -o <tmp>/kubeflow-trainer-2.4.0.tgz"
+    sha256: "0d9252e2cfb69412fc64b9479d961966d74b479968a4f9e1c650b9d69ac4b3df"
+  package:
+    name: "kubeflow-kubeflow-trainer"
+    path: "packages/kubeflow/kubeflow-trainer/2.4.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "b17ed4018d687af14500876fde040d9d239a2159d23988eeb93a7612f50f9477"
+        bytes: 287
+      -
+        path: "bases/aicr-eks-training-v1-5-0/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training-v1-5-0/upstream.yaml"
+        sha256: "19e3c6dc1a709376288cfb9e61dadf0c9463208abe0f120e3b35c6fe8faed40f"
+        bytes: 3512618
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "2082dcf280a2a7656142aba9943dfc77781fac75d7966c7337a0b61b98d5a2e6"
+        bytes: 3510097
+      -
+        path: "collector/target-facts.sh"
+        sha256: "092e6c60ff6af98f8d259dae0c15fe3fb87c1f11a027a3de3dbdc1909aaea4ae"
+        bytes: 6836
+      -
+        path: "installer.yaml"
+        sha256: "a9b7a15bbe9b0397601d2a2ace1d625e4e475154063d7861dda1bc57d84ce796"
+        bytes: 4027
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-v1-5-0-crds.yaml"
+        sha256: "964c261aae2f03ce41759694a29c5fb6a131dfd93b96c6a7a5e479541a5ebf7b"
+        bytes: 2815691
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "42c6b5f53eac1524ada18359e2e8c3d9d4ca4825d0bd27357204ddb9f3fe40dd"
+        bytes: 2745859
+    version: "v2.4.0"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||kubeflow"
+      base: "default"
+      command: "cub installer setup --pull packages/kubeflow/kubeflow-trainer/2.4.0 --base default --work-dir <tmp> --non-interactive --namespace kubeflow"
+      cubInstallObjectCountIncludingSupport: 38
+      helmReleaseObjectCount: 37
+      semanticObjectMatches: "37/37"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||kubeflow"
+      base: "aicr-eks-training-v1-5-0"
+      command: "cub installer setup --pull packages/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0 --work-dir <tmp> --non-interactive --namespace kubeflow"
+      cubInstallObjectCountIncludingSupport: 41
+      helmReleaseObjectCount: 40
+      semanticObjectMatches: "40/40"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training-v1-5-0"
