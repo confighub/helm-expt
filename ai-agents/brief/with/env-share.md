@@ -13,7 +13,7 @@ curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 cub plugin install confighubai/confighub-mini-plugin
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.90`)
+## 1. Security Invariants (Enforced in Go, `v0.99.91`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
@@ -49,8 +49,9 @@ cub agent share storefront --for reviewer@team --mode test --ttl 7200 --max-requ
 # Teammate joins using the exact printed command (works even if their local $USER is "reviewer"):
 cub agent join <invite-url> --as reviewer@team -- npm run dev
 
-# Fresh machine (one-command install + join, zero .env on disk):
+# Fresh machine (one-command install + PATH + join, zero .env on disk, zero IDE edits):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
+  export PATH="$HOME/.local/bin:$PATH" && \
   cub agent join <invite-url> --as reviewer@team -- npm run dev
 
 # Or wrap a nono sandbox directly:

@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.90` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.91` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -86,6 +86,16 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 | **Team workspace** (Coder, Daytona, Dev Container) | Just `claude` or `codex` | The workspace template binds `CONFIGHUB_SPACE` and wires hooks at boot. |
 | **This-session-only** (`install.sh --no-setup`) | `cub agent claude ...` / `cub agent push` / `cub server local up` | Zero edits to `~/.claude` or `~/.codex`; arms ephemeral session hooks for that terminal/sandbox only, and progressively downloads full `cub` / `server` when you run Hub commands. |
 
+**What to type in plain English (Zero CLI needed in Claude Desktop / Codex / Antigravity):**
+
+| When | Plain-English prompt | What runs under the hood (`❯ cub ...`) |
+|---|---|---|
+| **Day 1** | *"Lock `DB_MAX_CONNS` at 50 because of our RDS ceiling."* | `cub agent lock DB_MAX_CONNS --reason "RDS ceiling"` |
+| **Day 1** | *"Why is `STRIPE_MODE` set to test here?"* | `cub agent why STRIPE_MODE` |
+| **Day 3** | *"Export a redacted PR note of what config changed and why."* | `cub agent changes --export-md diff.md` |
+| **Day 7** | *"Share this staging branch with Sam using a capped OpenAI test proxy."* | `cub agent share <app> --for sam --mode test --proxy openai=OPENAI_API_KEY --approve-wait` |
+| **Day 7** | *"Promote our Space and locks to Cloud Hub for our Coder sandboxes."* | `cub agent push --cloud --space <space> --apply-guards --guard-unit <unit>` |
+
 *Read more:* [Idempotent bootstrap & Step 0 (`../mini.md`)](../mini.md) · [Compact agent skill (`../SKILL.md`)](../SKILL.md) · [Client capabilities & privacy (`../how-it-works.html`)](../how-it-works.html) · [Agent instructions (`../AGENTS.md`)](../AGENTS.md)
 
 ---
@@ -153,8 +163,9 @@ cub agent changes --export-md diff.md
 
 # 2. Share a capped test proxy strictly in process memory (1st-time recipient uses --no-setup, zero IDE edits)
 cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-# Sam joins in one paste (zero .env on disk, zero global hook edits):
+# Sam joins in one paste (PATH-safe, zero .env on disk, zero global hook edits):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
+  export PATH="$HOME/.local/bin:$PATH" && \
   cub agent join <invite-url> --as sam -- npm run dev
 ```
 

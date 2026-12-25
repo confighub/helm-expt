@@ -22,6 +22,7 @@ Export `CONFIGHUB_SPACE` (from a `coder_parameter`) and `CONFIGHUB_AGENT` (from 
 ## 2. Intra-Sandbox Case (Zero Hub Local Space — Zero Signup)
 
 Inside a single Coder workspace (`coder create agent-1 --template confighub-agent --parameter confighub_space=shop-staging --yes`):
+- Seed defaults & Space locks offline with the built-in `coder` starter: `cub agent starter coder --space shop-staging --save` (writes `confighub.starter.yaml` so sibling sandboxes restore the same defaults via `cub agent starter apply`).
 - Every edit to `.env`, `pyproject.toml`, `config.toml`, `wrangler.jsonc`, or YAML is recorded durably in local Space `shop-staging` (secrets scrubbed).
 - Locking a key (`cub agent lock DB_MAX_CONNS --reason "RDS connection ceiling"`) holds conflicting writes pre-write across fresh chats and sibling Git worktrees inside the workspace.
 - Inspect active Space, `● ConfigHub ON` status, tracked local files, and locks anytime with `cub agent card`.
@@ -29,15 +30,16 @@ Inside a single Coder workspace (`coder create agent-1 --template confighub-agen
 ## 3. Cross-Sandbox Case (Cloud Hub Space — Survives `coder delete`)
 
 Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space across hosts:
-1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply):
+1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply; `--guard-space` defaults to `--space`):
    ```bash
-   cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
+   cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
    ```
-2. Provision a scoped Ed25519 proposer identity for `agent-2` (allowed to read/propose in staging, refused with HTTP `403` on production approval) and pass it into `coder_agent.main.env` via a Coder secret parameter:
+2. Provision a scoped Ed25519 proposer identity for `agent-2` (allowed to write staging and open `ChangeOrder` proposals, refused with HTTP `403` on production approval) and pass its scoped token/config into `coder_agent.main.env` via a Coder secret parameter:
    ```bash
-   # On the human owner's machine (once per sandbox role):
-   cub agent require-approval --space shop-staging --agent agent-2 --role proposer
-   # Inject the issued scoped token + Space into coder_agent.main.env (never a personal owner token):
+   # On the human owner's machine (once per sandbox role — creates ServiceAccount + Ed25519 JWK):
+   cub agent require-approval shop --variant live --agent agent-2
+   # Mints ~/.confighub/keys/agent-2.jwk + scoped cub context (staging = write, live/prod = HTTP 403).
+   # Inject the scoped agent token + Space into coder_agent.main.env (never a personal owner token):
    #   CONFIGHUB_SPACE = var.confighub_space
    #   CUB_TOKEN       = var.confighub_agent_token   # scoped ServiceAccount (staging write, prod HTTP 403)
    ```
@@ -70,10 +72,10 @@ cub agent claude --space api-staging --in daytona:dev-box
 cub agent sandbox daytona:dev-box --space api-staging -- pytest
 
 # 2. Promote Space decisions & locks to Cloud Hub so they survive sandbox deletion across hosts:
-cub agent push --cloud --space api-staging --apply-guards --guard-space api-staging --guard-unit app-config --yes
+cub agent push --cloud --space api-staging --apply-guards --guard-unit app-config --yes
 ```
 
-- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.90` boot inside Daytona images.
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.91` boot inside Daytona images.
 - **Credential hygiene (important distinction):**
   - `--in` / `--with` automatically strip inherited production CLI/API tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `STRIPE_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
   - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:
