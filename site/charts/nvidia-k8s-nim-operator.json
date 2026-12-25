@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/nvidia-k8s-nim-operator.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-k8s-nim-operator.html",
   "counts": {
-    "versions": 2,
-    "bases": 3
+    "versions": 3,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "3.1.4",
+      "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-k8s-nim-operator-3-1-4.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.4@sha256:7215a65441bc0ea9c87f2279fa4d9362c6fdc2d1d7770989773539ebc523769f",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/k8s-nim-operator:v3.1.4 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "nvidia-k8s-nim-operator-3-1-4-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-k8s-nim-operator-3-1-4-default.json"
+          },
+          "objectCount": 17,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/k8s-nim-operator/3.1.4/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/k8s-nim-operator/3.1.4/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:cffb052f3ac7f343981a72484573ebf7d64dfa44bdaa7fd79cc25206f7dda92e",
+            "objectSetDigest": "sha256:cffb052f3ac7f343981a72484573ebf7d64dfa44bdaa7fd79cc25206f7dda92e"
+          }
+        }
+      ]
+    },
     {
       "version": "3.1.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-k8s-nim-operator-3-1-2.html",
@@ -94,6 +125,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "3.1.2",
+        "base": "default",
+        "listing": "nvidia-k8s-nim-operator-3-1-2-default"
+      },
+      "to": {
+        "version": "3.1.4",
+        "base": "default",
+        "listing": "nvidia-k8s-nim-operator-3-1-4-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 16,
+      "unchanged": 1,
+      "line": "From 3.1.2 to 3.1.4 on the default base, 16 of 17 objects change."
+    },
     {
       "from": {
         "version": "3.1.0",

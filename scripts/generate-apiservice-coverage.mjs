@@ -196,7 +196,25 @@ function buildReport() {
   };
 }
 
-function rowFor(source, review, quirk, localTriageByRef, targetDecisions, capabilityCandidates) {
+// A row names one chart version, and its receipts were recorded on that version.
+// The top-100 review lists each chart's current version, which moves on when a
+// newer package is published. The row keeps reading its own version's recipe
+// then, so evidence for one version never stands beside another's objects.
+function reviewForVersion(review, source) {
+  if (!review || review.version === source.version) return review;
+  const root = `recipes/${source.chart}/${source.version}`;
+  const indexPath = join(repoRoot, root, "artifact-index.yaml");
+  if (!existsSync(indexPath)) return review;
+  return {
+    ...review,
+    version: source.version,
+    catalog_status: readYaml(indexPath).spec?.catalogStatus?.status ?? review.catalog_status,
+    recipe_path: `${root}/recipe.yaml`,
+  };
+}
+
+function rowFor(source, currentReview, quirk, localTriageByRef, targetDecisions, capabilityCandidates) {
+  const review = reviewForVersion(currentReview, source);
   const ref = `${source.chart}@${source.version}`;
   const receipts = knownReceipts[ref] ?? {};
   const targetBlock = localTriageByRef.get(ref);

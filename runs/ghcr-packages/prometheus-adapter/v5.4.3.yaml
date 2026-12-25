@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "prometheus-adapter"
+spec:
+  chart: "prometheus-community/prometheus-adapter"
+  version: "5.4.3"
+  packagePath: "packages/prometheus-community/prometheus-adapter/5.4.3"
+  tag: "v5.4.3"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-adapter@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+  manifestDigest: "sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+  layerDigest: "sha256:a595f989c915bb095ddf725d1e95025a90c4013bdac530fcba5f46353ae17979"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe"
+  observedAt: "2026-12-25T11:39:15.448Z"
+status:
+  result: "pass"

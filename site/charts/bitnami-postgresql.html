@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bitnami/postgresql Helm chart · ConfigHub Workshop</title>
-  <meta name="description" content="The ConfigHub Workshop Catalog holds four versions and 8 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
+  <meta name="description" content="The ConfigHub Workshop Catalog holds five versions and 10 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="bitnami/postgresql Helm chart · ConfigHub Workshop">
-  <meta property="og:description" content="The ConfigHub Workshop Catalog holds four versions and 8 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
+  <meta property="og:description" content="The ConfigHub Workshop Catalog holds five versions and 10 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/charts/bitnami-postgresql.html">
   <style>
@@ -728,7 +728,7 @@
     .cw-mobile-nav { display: block; }
   }</style>
 </head>
-<body data-chart-page="bitnami/postgresql" data-chart-description="The ConfigHub Workshop Catalog holds four versions and 8 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
+<body data-chart-page="bitnami/postgresql" data-chart-description="The ConfigHub Workshop Catalog holds five versions and 10 bases of the Helm chart bitnami/postgresql. See what changes between them, then use one in ConfigHub.">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
@@ -756,19 +756,19 @@
   <header>
     
     <h1>Find, compare and use bitnami/postgresql</h1>
-    <p class="lead">The Catalog holds four versions of the Helm chart bitnami/postgresql, with 8 bases across them. The newest is 18.12.28. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
+    <p class="lead">The Catalog holds five versions of the Helm chart bitnami/postgresql, with 10 bases across them. The newest is 18.12.33. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
     <p data-chart-what>Filed under Databases and messaging. Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.</p>
-    <p data-chart-run-state>The Catalog pre-rendered all 8 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
+    <p data-chart-run-state>The Catalog pre-rendered all 10 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p><a href="#versions">Pick a version</a> · <a href="#see-what-changes">See what changes</a> · <a href="./index.html">Back to the Catalog</a></p>
     <p class="chart-guide-links"><strong>Guides.</strong> <a href="../example-postgresql.html">Open the worked PostgreSQL YAML walkthrough</a> to inspect StatefulSet storage, Credentials Secrets, and static checks. <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>bitnami/postgresql</code> 18.12.28, pre-rendered as 7 Kubernetes objects in its <code>static-passwords</code> preset.</p>
-      <p><strong>Install postgresql into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.28 --space postgresql --namespace postgresql</code></p>
+      <p><strong>What it is.</strong> <code>bitnami/postgresql</code> 18.12.33, pre-rendered as 7 Kubernetes objects in its <code>static-passwords</code> preset.</p>
+      <p><strong>Install postgresql into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33 --space postgresql --namespace postgresql</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
-      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-postgresql.html">Worked walkthrough</a>.</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install) · <a href="../example-postgresql.html">Worked walkthrough</a>.</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
       
       <p><strong>Which to use.</strong> Package to install into ConfigHub; YAML to read or apply by hand.</p>
@@ -778,8 +778,23 @@
       <h2 id="versions">Pick a version and a preset</h2>
       <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
       <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
+      <article class="chart-version" data-chart-version="18.12.33">
+        <h3 id="version-18-12-33">18.12.33 <span class="status good">newest</span></h3>
+        <p>2 rendered presets. The installer package has a reserved reference and is not published yet. <a href="./bitnami-postgresql-18-12-33.html">Open version detail page for 18.12.33</a>.</p>
+        <div class="card"><table>
+        <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
+        <tbody><tr><td>static-passwords <span class="status">default</span></td><td>7</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/postgresql/18.12.33/effective-values.yaml">Values</a> · <a href="../listings/bitnami-postgresql-18-12-33-static-passwords.json">JSON</a></td></tr><tr><td>existing-secret</td><td>6</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/postgresql/18.12.33/effective-values-existing-secret.yaml">Values</a> · <a href="../listings/bitnami-postgresql-18-12-33-existing-secret.json">JSON</a></td></tr></tbody>
+      </table></div>
+      <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+        td { overflow-wrap: break-word; }
+        td code, td a { overflow-wrap: anywhere; }
+        th { color: var(--muted); font-weight: 600; }
+      </style>
+      </article>
       <article class="chart-version" data-chart-version="18.12.28">
-        <h3 id="version-18-12-28">18.12.28 <span class="status good">newest</span></h3>
+        <h3 id="version-18-12-28">18.12.28</h3>
         <p>2 rendered presets. The installer package has a reserved reference and is not published yet. <a href="./bitnami-postgresql-18-12-28.html">Open version detail page for 18.12.28</a>.</p>
         <div class="card"><table>
         <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
@@ -846,12 +861,12 @@
       <form class="chart-compare-control" data-compare-control hidden>
         <fieldset>
           <legend>Before</legend>
-          <label>Version <select name="from-version"><option value="18.12.28">18.12.28</option><option value="18.7.0" selected>18.7.0</option><option value="18.6.10">18.6.10</option><option value="18.6.7">18.6.7</option></select></label>
-          <label>Base <select name="from-base"><option value="static-passwords">static-passwords</option><option value="existing-secret" selected>existing-secret (default)</option></select></label>
+          <label>Version <select name="from-version"><option value="18.12.33">18.12.33</option><option value="18.12.28" selected>18.12.28</option><option value="18.7.0">18.7.0</option><option value="18.6.10">18.6.10</option><option value="18.6.7">18.6.7</option></select></label>
+          <label>Base <select name="from-base"><option value="static-passwords" selected>static-passwords (default)</option><option value="existing-secret">existing-secret</option></select></label>
         </fieldset>
         <fieldset>
           <legend>After</legend>
-          <label>Version <select name="to-version"><option value="18.12.28" selected>18.12.28</option><option value="18.7.0">18.7.0</option><option value="18.6.10">18.6.10</option><option value="18.6.7">18.6.7</option></select></label>
+          <label>Version <select name="to-version"><option value="18.12.33" selected>18.12.33</option><option value="18.12.28">18.12.28</option><option value="18.7.0">18.7.0</option><option value="18.6.10">18.6.10</option><option value="18.6.7">18.6.7</option></select></label>
           <label>Base <select name="to-base"><option value="static-passwords" selected>static-passwords (default)</option><option value="existing-secret">existing-secret</option></select></label>
         </fieldset>
         <button class="button primary" type="submit">Compare</button>
@@ -861,24 +876,25 @@
       <h3 id="compare-command">Run the same diff yourself</h3>
       <p>These commands fetch the same two files and compare them on your machine, with no account. They follow the pair you choose above. <code>cub plugin install confighub/cub-workshop@v0.6.61</code> adds <code>cub config diff</code>.</p>
       <div data-compare-command><pre class="terminal-body"><code><span class="term-comment"># fetch the first retained file</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-7-0-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.7.0/revisions/existing-secret/r001/rendered/release-objects.yaml
-
-<span class="term-comment"># fetch the second retained file</span>
 <span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-28-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml
 
+<span class="term-comment"># fetch the second retained file</span>
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-33-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml
+
 <span class="term-comment"># check the bytes against the two listings</span>
-<span class="term-prompt">$</span> shasum -a 256 bitnami-postgresql-18-7-0-existing-secret.yaml bitnami-postgresql-18-12-28-static-passwords.yaml
-bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgresql-18-7-0-existing-secret.yaml
+<span class="term-prompt">$</span> shasum -a 256 bitnami-postgresql-18-12-28-static-passwords.yaml bitnami-postgresql-18-12-33-static-passwords.yaml
 0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c  bitnami-postgresql-18-12-28-static-passwords.yaml
+d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20  bitnami-postgresql-18-12-33-static-passwords.yaml
 
 <span class="term-comment"># count what changes</span>
-<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-7-0-existing-secret.yaml bitnami-postgresql-18-12-28-static-passwords.yaml --summary
+<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-12-28-static-passwords.yaml bitnami-postgresql-18-12-33-static-passwords.yaml --summary
 
 <span class="term-comment"># list every changed field</span>
-<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-7-0-existing-secret.yaml bitnami-postgresql-18-12-28-static-passwords.yaml</code></pre></div>
+<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-12-28-static-passwords.yaml bitnami-postgresql-18-12-33-static-passwords.yaml</code></pre></div>
       <h3 id="stored-summaries">Read one line for each version step</h3>
       <p>These lines are the only diff content this page stores. Each one was computed when the site was generated, by the same code, on the default base of both versions.</p>
       <ul class="chart-summaries">
+        <li data-chart-summary="18.12.28/static-passwords 18.12.33/static-passwords">From 18.12.28 to 18.12.33 on the static-passwords base, 7 of 7 objects change. <a href="?from=18.12.28%2Fstatic-passwords&amp;to=18.12.33%2Fstatic-passwords#see-what-changes" data-compare-from="18.12.28/static-passwords" data-compare-to="18.12.33/static-passwords">Compute this diff</a>.</li>
         <li data-chart-summary="18.7.0/existing-secret 18.12.28/static-passwords">From 18.7.0 on the existing-secret base to 18.12.28 on the static-passwords base, 6 of 6 objects change and 1 is added. <a href="?from=18.7.0%2Fexisting-secret&amp;to=18.12.28%2Fstatic-passwords#see-what-changes" data-compare-from="18.7.0/existing-secret" data-compare-to="18.12.28/static-passwords">Compute this diff</a>.</li>
         <li data-chart-summary="18.6.10/existing-secret 18.7.0/existing-secret">From 18.6.10 to 18.7.0 on the existing-secret base, 6 of 6 objects change. <a href="?from=18.6.10%2Fexisting-secret&amp;to=18.7.0%2Fexisting-secret#see-what-changes" data-compare-from="18.6.10/existing-secret" data-compare-to="18.7.0/existing-secret">Compute this diff</a>.</li>
         <li data-chart-summary="18.6.7/existing-secret 18.6.10/existing-secret">From 18.6.7 to 18.6.10 on the existing-secret base, 6 of 6 objects change. <a href="?from=18.6.7%2Fexisting-secret&amp;to=18.6.10%2Fexisting-secret#see-what-changes" data-compare-from="18.6.7/existing-secret" data-compare-to="18.6.10/existing-secret">Compute this diff</a>.</li>
@@ -890,18 +906,18 @@ bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgr
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
       <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
-      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 18.12.28, the newest version, on its static-passwords base.</p>
-      <div data-entry-steps="bitnami-postgresql-18-12-28-static-passwords">
-        <details class="entry-inputs" data-entry-inputs="bitnami-postgresql-18-12-28-static-passwords" open>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 18.12.33, the newest version, on its static-passwords base.</p>
+      <div data-entry-steps="bitnami-postgresql-18-12-33-static-passwords">
+        <details class="entry-inputs" data-entry-inputs="bitnami-postgresql-18-12-33-static-passwords" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
-        <ul class="entry-inputs-list"><li><code>chart</code> is <code>bitnami/postgresql</code></li><li><code>version</code> is <code>18.12.28</code></li><li><code>base</code> is <code>static-passwords</code></li><li><code>valuesProfile</code> is <code>recipes/bitnami/postgresql/18.12.28/effective-values.yaml</code></li><li><code>namespace</code> is <code>postgresql</code></li><li><code>releaseName</code> is <code>postgresql</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
+        <ul class="entry-inputs-list"><li><code>chart</code> is <code>bitnami/postgresql</code></li><li><code>version</code> is <code>18.12.33</code></li><li><code>base</code> is <code>static-passwords</code></li><li><code>valuesProfile</code> is <code>recipes/bitnami/postgresql/18.12.33/effective-values.yaml</code></li><li><code>namespace</code> is <code>postgresql</code></li><li><code>releaseName</code> is <code>postgresql</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
         <p><strong>Yours to supply or check.</strong> The listing records no input for the destination. The Catalog has not ruled one out for your cluster.</p>
       </details>
-        <span id="plan"></span><details class="entry-inputs" id="plan-bitnami-postgresql-18-12-28-static-passwords" data-entry-plan="bitnami-postgresql-18-12-28-static-passwords" open>
+        <span id="plan"></span><details class="entry-inputs" id="plan-bitnami-postgresql-18-12-33-static-passwords" data-entry-plan="bitnami-postgresql-18-12-33-static-passwords" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/bitnami-postgresql-18-12-33/static-passwords/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -912,29 +928,29 @@ bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgr
           <p>An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record.</p>
           <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
   <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-28-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-33-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the listing</span>
-<span class="term-prompt">$</span> shasum -a 256 bitnami-postgresql-18-12-28-static-passwords.yaml
-0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c  bitnami-postgresql-18-12-28-static-passwords.yaml
+<span class="term-prompt">$</span> shasum -a 256 bitnami-postgresql-18-12-33-static-passwords.yaml
+d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20  bitnami-postgresql-18-12-33-static-passwords.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.28@sha256:235a3c914fa62b61c6f91b7ce8a289fcc958269cfad3d940f52bdde33b3f4200 --base static-passwords --work-dir ./bitnami-postgresql-18-12-28-static-passwords --non-interactive --namespace postgresql</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d --base static-passwords --work-dir ./bitnami-postgresql-18-12-33-static-passwords --non-interactive --namespace postgresql</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret. The Catalog holds 3 other versions, 18.6.7, 18.6.10 and 18.7.0.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret. The Catalog holds 4 other versions, 18.6.7, 18.6.10, 18.7.0 and 18.12.28.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the existing-secret base of the same version</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-28-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.28/revisions/existing-secret/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-33-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># list what differs between the two bases</span>
-<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-12-28-static-passwords.yaml bitnami-postgresql-18-12-28-existing-secret.yaml --summary
+<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-12-33-static-passwords.yaml bitnami-postgresql-18-12-33-existing-secret.yaml --summary
 
-<span class="term-comment"># fetch the static-passwords base at version 18.7.0</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-7-0-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.7.0/revisions/static-passwords/r001/rendered/release-objects.yaml
+<span class="term-comment"># fetch the static-passwords base at version 18.12.28</span>
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-postgresql-18-12-28-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/postgresql/18.12.28/revisions/static-passwords/r001/rendered/release-objects.yaml
 
-<span class="term-comment"># list what changed from 18.7.0 to 18.12.28</span>
-<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-7-0-static-passwords.yaml bitnami-postgresql-18-12-28-static-passwords.yaml --summary</code></pre>
+<span class="term-comment"># list what changed from 18.12.28 to 18.12.33</span>
+<span class="term-prompt">$</span> cub config diff bitnami-postgresql-18-12-28-static-passwords.yaml bitnami-postgresql-18-12-33-static-passwords.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
@@ -947,10 +963,10 @@ bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgr
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.28@sha256:235a3c914fa62b61c6f91b7ce8a289fcc958269cfad3d940f52bdde33b3f4200 --base static-passwords --space &lt;your-space&gt; --namespace postgresql --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d --base static-passwords --space &lt;your-space&gt; --namespace postgresql --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
-<span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-postgresql-18-12-28-static-passwords --space &lt;your-space&gt; --component &lt;your-component&gt;
+<span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-postgresql-18-12-33-static-passwords --space &lt;your-space&gt; --component &lt;your-component&gt;
 
 <span class="term-comment"># list the Units the upload created</span>
 <span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
@@ -982,13 +998,14 @@ bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgr
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/bitnami-postgresql-18-12-28-static-passwords.json">bitnami-postgresql-18-12-28-static-passwords.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/bitnami-postgresql-18-12-33-static-passwords.json">bitnami-postgresql-18-12-33-static-passwords.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
     <section aria-labelledby="other-bases" class="chart-other-bases">
       <h2 id="other-bases">Use another version or base</h2>
       <p>Every other base carries the same five steps, with its own states and commands, on the page of its version.</p>
       <ul>
-        <li><a href="./bitnami-postgresql-18-12-28.html#use-in-confighub">The same five steps on the page for 18.12.28</a> cover the base existing-secret.</li>
+        <li><a href="./bitnami-postgresql-18-12-33.html#use-in-confighub">The same five steps on the page for 18.12.33</a> cover the base existing-secret.</li>
+        <li><a href="./bitnami-postgresql-18-12-28.html#use-in-confighub">The same five steps on the page for 18.12.28</a> cover the bases static-passwords, existing-secret.</li>
         <li><a href="./bitnami-postgresql-18-7-0.html#use-in-confighub">The same five steps on the page for 18.7.0</a> cover the bases static-passwords, existing-secret.</li>
         <li><a href="./bitnami-postgresql-18-6-10.html#use-in-confighub">The same five steps on the page for 18.6.10</a> cover the bases static-passwords, existing-secret.</li>
         <li><a href="./bitnami-postgresql-18-6-7.html#use-in-confighub">The same five steps on the page for 18.6.7</a> cover the bases static-passwords, existing-secret.</li>
@@ -1005,6 +1022,7 @@ bdcfa750a9553ede16f5718d0189d3616820e3ba1422eb82a8217f54c3c70dd2  bitnami-postgr
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>

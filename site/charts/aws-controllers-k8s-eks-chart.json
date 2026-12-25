@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "1.29.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart-1-29-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-default.json"
+          },
+          "objectCount": 20,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26",
+            "objectSetDigest": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26"
+          }
+        },
+        {
+          "base": "eks-inference",
+          "default": false,
+          "listing": {
+            "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+            "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json"
+          },
+          "objectCount": 20,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f",
+            "objectSetDigest": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f"
+          }
+        }
+      ]
+    },
     {
       "version": "1.16.3",
       "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-eks-chart-1-16-3.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "1.16.3",
+        "base": "default",
+        "listing": "aws-controllers-k8s-eks-chart-1-16-3-default"
+      },
+      "to": {
+        "version": "1.29.0",
+        "base": "default",
+        "listing": "aws-controllers-k8s-eks-chart-1-29-0-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 19,
+      "unchanged": 1,
+      "line": "From 1.16.3 to 1.29.0 on the default base, 19 of 20 objects change."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

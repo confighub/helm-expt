@@ -1,0 +1,1119 @@
+{
+  "apiVersion": "catalog.confighub.com/v1alpha1",
+  "kind": "CatalogListing",
+  "listingVersion": "1",
+  "generatedFrom": {
+    "catalog": {
+      "path": "data/base-variant-records/records.json",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
+    },
+    "record": {
+      "path": "data/base-variant-records/records/nvidia-gpu-operator-v26-7-3-default.yaml",
+      "sha256": "sha256:bd4ef6ebeb02b8e0f380807eb2c987aa0ac9a2ae3a41587dd830db736f2fe8f7",
+      "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/nvidia-gpu-operator-v26-7-3-default.yaml"
+    },
+    "recordKind": "BaseVariantRecord",
+    "recordSchema": "schemas/base-variant-record.schema.json"
+  },
+  "identity": {
+    "id": "nvidia-gpu-operator-v26-7-3-default",
+    "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-default.json",
+    "name": "nvidia/gpu-operator",
+    "format": "helm",
+    "formatLabel": "Helm chart",
+    "version": "v26.7.3",
+    "base": "default",
+    "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-gpu-operator-v26-7-3.html"
+  },
+  "discovery": {
+    "status": "not-classified",
+    "roles": [],
+    "boundary": "Discovery only: a role does not establish readiness, compatibility or support. An operator needs custom resources; an agent needs its destination. Read the listing prerequisites and coverage before composing."
+  },
+  "source": {
+    "format": "helm",
+    "name": "nvidia/gpu-operator",
+    "version": "v26.7.3",
+    "reference": "nvidia/gpu-operator@v26.7.3",
+    "ociRef": "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384",
+    "record": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+    "selection": {
+      "name": "default",
+      "kind": "catalog-preset",
+      "provider": "Config Workshop",
+      "record": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+    },
+    "pin": {
+      "digest": "sha256:f119a1cdd73c20728257fe8ec35b72b939471be9871a7b5169d481706ee5308c",
+      "role": "helm-variant-revision",
+      "revision": "r001",
+      "record": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml",
+      "recordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml"
+    },
+    "fixedAtBuildTime": [
+      "chart=nvidia/gpu-operator",
+      "version=v26.7.3",
+      "base=default",
+      "valuesProfile=recipes/nvidia/gpu-operator/v26.7.3/effective-values.yaml",
+      "namespace=gpu-operator",
+      "releaseName=gpu-operator",
+      "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+    ]
+  },
+  "flattened": {
+    "method": "helm-render",
+    "materializationStatus": "captured",
+    "format": "kubernetes-yaml",
+    "objectCount": 27,
+    "digest": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780",
+    "digestRole": "canonical-object-set",
+    "verdict": "flatten-with-routes",
+    "verdictStatus": "decided",
+    "action": "retain-exact-objects-with-routes",
+    "scope": "nvidia/gpu-operator@v26.7.3/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+    "boundaries": [
+      "Helm rendered the pinned chart and values into the exact objects retained by this base."
+    ],
+    "objects": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+    "objectsUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+    "inventory": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml",
+    "inventoryUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml",
+    "digestRecord": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml",
+    "digestRecordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml",
+    "verdictRecord": "recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict.yaml",
+    "verdictRecordUrl": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict.yaml",
+    "retainedObjects": {
+      "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+      "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+      "sha256": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+    }
+  },
+  "oci": {
+    "sourcePackageRef": "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384",
+    "bundles": [
+      {
+        "role": "source-package",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "literal-config",
+        "state": "not-published",
+        "status": "not-published-in-this-record",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt.",
+        "ghcr": {
+          "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-default:r001-250e3df5e53d@sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0",
+          "manifestDigest": "sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0",
+          "state": "awaits-workflow-publication",
+          "publisher": ".github/workflows/catalog-oci-publish.yml",
+          "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-default@sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0"
+        }
+      },
+      {
+        "role": "confighub-upload",
+        "state": "not-recorded",
+        "status": "not-recorded",
+        "reference": "",
+        "referenceState": "none",
+        "digests": []
+      },
+      {
+        "role": "confighub-release",
+        "state": "not-published",
+        "status": "not-recorded-for-this-base",
+        "reference": "",
+        "referenceState": "none",
+        "digests": [],
+        "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+      }
+    ],
+    "runtimes": [
+      {
+        "runtime": "argo-cd",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "flux",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      },
+      {
+        "runtime": "direct",
+        "state": "not-run",
+        "status": "not-recorded-for-this-base"
+      }
+    ]
+  },
+  "images": {
+    "count": 2,
+    "pinnedByDigest": 0,
+    "namedByTag": 2,
+    "references": [
+      {
+        "reference": "nvcr.io/nvidia/gpu-operator:v26.7.3",
+        "pinned": false
+      },
+      {
+        "reference": "registry.k8s.io/nfd/node-feature-discovery:v0.20.1",
+        "pinned": false
+      }
+    ],
+    "readFrom": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+    "record": "data/catalog-images/images.json",
+    "recordUrl": "https://github.com/confighub/helm-expt/blob/main/data/catalog-images/images.json",
+    "boundary": "what the objects name, not what the registry holds now; cub config check --images resolves a tag to the bytes behind it"
+  },
+  "variants": {
+    "base": "default",
+    "known": [
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-aicr-eks-training",
+        "base": "aicr-eks-training",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-aicr-eks-training.json",
+        "self": false,
+        "digest": "sha256:f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-default",
+        "base": "default",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-default.json",
+        "self": true,
+        "digest": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-driver-580-105-08",
+        "base": "driver-580.105.08",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-105-08.json",
+        "self": false,
+        "digest": "sha256:083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-driver-580-126-20",
+        "base": "driver-580.126.20",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-126-20.json",
+        "self": false,
+        "digest": "sha256:4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-external-nfd",
+        "base": "external-nfd",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-external-nfd.json",
+        "self": false,
+        "digest": "sha256:3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver",
+        "base": "preinstalled-driver",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver.json",
+        "self": false,
+        "digest": "sha256:73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+      },
+      {
+        "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit",
+        "base": "preinstalled-driver-and-toolkit",
+        "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit.json",
+        "self": false,
+        "digest": "sha256:1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+      }
+    ],
+    "howToMakeOne": {
+      "model": "The catalog builds a base by pinning one source version, fixing one set of inputs, and retaining the exact objects that come out. A new variant starts from a retained base and changes only the fields it owns, so the base stays comparable and the change stays reviewable.",
+      "steps": [
+        "Materialize this base and confirm the object set hashes to sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780. The exact objects are recorded at recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml.",
+        "Put those objects in a local directory called rendered, then preview the retention before writing anything.",
+        "Retain the base in ConfigHub, carrying the object-set hash as an annotation so the accepted identity travels with it.",
+        "Create the new variant from that base and change only the fields the variant owns.",
+        "Preview the promotion and read the mutations before any write command runs."
+      ],
+      "commands": [
+        {
+          "step": "Preview the retention",
+          "command": "cub variant upload --dry-run --component nvidia-gpu-operator --variant default --space nvidia-gpu-operator-v26-7-3-default --unit-annotation workshop.confighub.com/object-set-sha256=sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780 ./rendered",
+          "writes": false
+        },
+        {
+          "step": "Retain this base",
+          "command": "cub variant upload --component nvidia-gpu-operator --variant default --space nvidia-gpu-operator-v26-7-3-default --unit-annotation workshop.confighub.com/object-set-sha256=sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780 ./rendered",
+          "writes": true
+        },
+        {
+          "step": "Create a staging variant",
+          "command": "cub variant create staging nvidia-gpu-operator-v26-7-3-default --space-pattern template:nvidia-gpu-operator-v26-7-3-default-staging --environment Staging --unit-annotation workshop.confighub.com/object-set-sha256=sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780",
+          "writes": true
+        },
+        {
+          "step": "Preview the promotion",
+          "command": "cub variant promote nvidia-gpu-operator-v26-7-3-default-staging --dry-run -o mutations",
+          "writes": false
+        }
+      ],
+      "reference": "https://github.com/confighub/helm-expt/blob/main/data/config-workshop-command-contract/summary.md"
+    }
+  },
+  "routing": {
+    "routeStatus": "recorded",
+    "requirementsStatus": "recorded",
+    "targetFactsStatus": "recorded",
+    "resolutionStatus": "awaits-variant-and-target",
+    "resolutionRule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+    "requirements": [
+      {
+        "id": "lifecycle-action-pre-upgrade",
+        "type": "lifecycle-action",
+        "origin": "base",
+        "detail": "Before an upgrade, move the CRDs to the new version. Helm does not upgrade CRDs from a chart's crds directory, so the chart ships this Job: it applies the CRD files inside the new operator image, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. A workflow that applies this base's CRD bundle before the other objects does the same work and should skip the Job. A workflow that leaves CRDs alone must run these four objects first, wait for the Job to complete, then delete them."
+      },
+      {
+        "id": "lifecycle-action-pre-delete",
+        "type": "lifecycle-action",
+        "origin": "base",
+        "detail": "Before deleting, remove a chart-managed GPUCluster and wait for it to go. The Job deletes the chart-managed GPUCluster object and waits until it is gone, so the operator can drain workloads under its finalizer while it is still running. It uses the base's own gpu-operator ServiceAccount, so run it and wait for it before deleting the base objects. It does nothing when no GPUCluster exists, which is the case for this base as rendered."
+      },
+      {
+        "id": "lifecycle-action-post-delete",
+        "type": "lifecycle-action",
+        "origin": "base",
+        "detail": "After deleting, prune node-feature-discovery labels from the nodes. The Job runs nfd-master -prune, which removes node-feature-discovery labels, annotations and taints from every node, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. Apply the four objects only after the base objects are deleted, wait for the Job to complete, then delete them. Never apply them with the base: at install time the prune would run immediately."
+      },
+      {
+        "id": "clusterpolicies.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object"
+      },
+      {
+        "id": "computedomaincliques.resource.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "computedomains.resource.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "gpuclusters.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "nodefeaturegroups.nfd.k8s-sigs.io",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "nodefeaturerules.nfd.k8s-sigs.io",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "nodefeatures.nfd.k8s-sigs.io",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      },
+      {
+        "id": "nvidiadrivers.nvidia.com",
+        "type": "target-fact",
+        "origin": "base",
+        "detail": "CRD included in this base and applied before the workloads that use it"
+      }
+    ],
+    "routes": [
+      {
+        "id": "crd-ordering",
+        "phase": "pre-apply",
+        "status": "requires-destination-resolution",
+        "sourceStatus": "recorded-not-run",
+        "automatic": false,
+        "actor": "delivery workflow",
+        "mechanism": "Install and establish the 8 CRDs before the ClusterPolicy object. Kubernetes rejects the rendered ClusterPolicy until clusterpolicies.nvidia.com is established. The bundle holds exactly the CRDs this base renders.",
+        "supportedRuntimes": [],
+        "requirementRefs": [
+          "clusterpolicies.nvidia.com",
+          "computedomaincliques.resource.nvidia.com",
+          "computedomains.resource.nvidia.com",
+          "gpuclusters.nvidia.com",
+          "nodefeaturegroups.nfd.k8s-sigs.io",
+          "nodefeaturerules.nfd.k8s-sigs.io",
+          "nodefeatures.nfd.k8s-sigs.io",
+          "nvidiadrivers.nvidia.com"
+        ],
+        "checks": [],
+        "evidence": [
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/target-facts/default-crds.yaml",
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml"
+        ]
+      },
+      {
+        "id": "lifecycle-action-pre-upgrade",
+        "phase": "destination-resolution",
+        "status": "requires-destination-resolution",
+        "sourceStatus": "recorded-not-run",
+        "automatic": false,
+        "actor": "delivery workflow",
+        "mechanism": "Before an upgrade, move the CRDs to the new version. Helm does not upgrade CRDs from a chart's crds directory, so the chart ships this Job: it applies the CRD files inside the new operator image, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. A workflow that applies this base's CRD bundle before the other objects does the same work and should skip the Job. A workflow that leaves CRDs alone must run these four objects first, wait for the Job to complete, then delete them.",
+        "supportedRuntimes": [],
+        "requirementRefs": [
+          "lifecycle-action-pre-upgrade"
+        ],
+        "checks": [],
+        "evidence": [
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml",
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-upgrade.yaml"
+        ]
+      },
+      {
+        "id": "lifecycle-action-pre-delete",
+        "phase": "destination-resolution",
+        "status": "requires-destination-resolution",
+        "sourceStatus": "recorded-not-run",
+        "automatic": false,
+        "actor": "delivery workflow",
+        "mechanism": "Before deleting, remove a chart-managed GPUCluster and wait for it to go. The Job deletes the chart-managed GPUCluster object and waits until it is gone, so the operator can drain workloads under its finalizer while it is still running. It uses the base's own gpu-operator ServiceAccount, so run it and wait for it before deleting the base objects. It does nothing when no GPUCluster exists, which is the case for this base as rendered.",
+        "supportedRuntimes": [],
+        "requirementRefs": [
+          "lifecycle-action-pre-delete"
+        ],
+        "checks": [],
+        "evidence": [
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml",
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-delete.yaml"
+        ]
+      },
+      {
+        "id": "lifecycle-action-post-delete",
+        "phase": "destination-resolution",
+        "status": "requires-destination-resolution",
+        "sourceStatus": "recorded-not-run",
+        "automatic": false,
+        "actor": "delivery workflow",
+        "mechanism": "After deleting, prune node-feature-discovery labels from the nodes. The Job runs nfd-master -prune, which removes node-feature-discovery labels, annotations and taints from every node, with its own ServiceAccount, ClusterRole and ClusterRoleBinding. Apply the four objects only after the base objects are deleted, wait for the Job to complete, then delete them. Never apply them with the base: at install time the prune would run immediately.",
+        "supportedRuntimes": [],
+        "requirementRefs": [
+          "lifecycle-action-post-delete"
+        ],
+        "checks": [],
+        "evidence": [
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml",
+          "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/post-delete.yaml"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "name": "nvidia-gpu-operator-v26-7-3-default.yaml",
+        "path": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+      },
+      {
+        "name": "post-delete.yaml",
+        "path": "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/post-delete.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/post-delete.yaml"
+      },
+      {
+        "name": "pre-delete.yaml",
+        "path": "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-delete.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-delete.yaml"
+      },
+      {
+        "name": "pre-upgrade.yaml",
+        "path": "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-upgrade.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/default/pre-upgrade.yaml"
+      },
+      {
+        "name": "lifecycle-actions.yaml",
+        "path": "packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/packages/nvidia/gpu-operator/v26.7.3/prerequisites/gpu-operator-lifecycle/lifecycle-actions.yaml"
+      },
+      {
+        "name": "default-crds.yaml",
+        "path": "packages/nvidia/gpu-operator/v26.7.3/prerequisites/target-facts/default-crds.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/packages/nvidia/gpu-operator/v26.7.3/prerequisites/target-facts/default-crds.yaml"
+      }
+    ]
+  },
+  "lifecycle": {
+    "installTimeStatus": "partly-declared",
+    "installTimeInputs": [
+      {
+        "name": "clusterpolicies.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "gpu-operator CRD included in this base; it must be established before Kubernetes accepts the rendered ClusterPolicy object",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "computedomaincliques.resource.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "computedomains.resource.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "gpuclusters.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "nodefeaturegroups.nfd.k8s-sigs.io",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "nodefeaturerules.nfd.k8s-sigs.io",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "nodefeatures.nfd.k8s-sigs.io",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      },
+      {
+        "name": "nvidiadrivers.nvidia.com",
+        "kind": "requiredCRDs",
+        "detail": "CRD included in this base and applied before the workloads that use it",
+        "status": "declared-not-checked"
+      }
+    ],
+    "promotion": {
+      "state": "not-recorded",
+      "status": "missing-confighub-proof"
+    },
+    "coverage": {
+      "render_parity": {
+        "status": "checked",
+        "declared": "yes"
+      },
+      "confighub_scan_ops": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "local_kubernetes": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "lifecycle_observation": {
+        "status": "not_applicable",
+        "declared": "n/a"
+      },
+      "gitops_oci_live": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "live_dual_parity": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "two_cluster_kind": {
+        "status": "not_checked",
+        "declared": "todo"
+      },
+      "variant_promotion": {
+        "status": "not_checked",
+        "declared": "missing-confighub-proof"
+      }
+    },
+    "policy": {
+      "profile": "catalog-standard",
+      "productionAdds": [
+        "workflow-approval"
+      ]
+    },
+    "operations": {
+      "resourceClass": "not-yet-classified",
+      "ownerClass": "not-yet-classified",
+      "changeCadence": "not-yet-classified"
+    },
+    "ownership": {
+      "status": "partly-declared",
+      "sourceControlled": [
+        "Fields produced from the recorded chart values and render context"
+      ],
+      "variantControlled": [
+        "Post-render object fields recorded in ConfigHub after upload"
+      ],
+      "targetSupplied": [
+        "clusterpolicies.nvidia.com",
+        "computedomaincliques.resource.nvidia.com",
+        "computedomains.resource.nvidia.com",
+        "gpuclusters.nvidia.com",
+        "nodefeaturegroups.nfd.k8s-sigs.io",
+        "nodefeaturerules.nfd.k8s-sigs.io",
+        "nodefeatures.nfd.k8s-sigs.io",
+        "nvidiadrivers.nvidia.com"
+      ],
+      "deliveryProtected": [],
+      "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+    },
+    "notes": []
+  },
+  "assessment": {
+    "stages": [
+      {
+        "id": "inspection",
+        "question": "What do I have?",
+        "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+        "evidenceState": "completed",
+        "resultState": "available",
+        "nextAction": "Inspect or compare the source and exact files before choosing a destination.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The chart and values, a rendered object set, or a package that contains them"
+        ],
+        "records": [
+          {
+            "name": "nvidia-gpu-operator-v26-7-3-default.yaml",
+            "path": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+          },
+          {
+            "name": "release-objects.yaml",
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml"
+          },
+          {
+            "name": "object-inventory.yaml",
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml"
+          }
+        ]
+      },
+      {
+        "id": "materialization",
+        "question": "What will it produce?",
+        "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+        "evidenceState": "completed",
+        "resultState": "pass",
+        "nextAction": "Review the exact object set and its digest.",
+        "destinationAccessRequired": false,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The pinned chart, version, values, namespace, release name, and render capabilities"
+        ],
+        "records": [
+          {
+            "name": "nvidia-gpu-operator-v26-7-3-default.yaml",
+            "path": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+          },
+          {
+            "name": "variant-revision.yaml",
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml"
+          }
+        ]
+      },
+      {
+        "id": "destination",
+        "question": "Can this destination accept it?",
+        "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+        "evidenceState": "not-run",
+        "resultState": "not-run",
+        "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": false,
+        "requiredInputs": [
+          "The exact candidate configuration",
+          "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+        ],
+        "records": [
+          {
+            "name": "nvidia-gpu-operator-v26-7-3-default.yaml",
+            "path": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+            "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+          }
+        ]
+      },
+      {
+        "id": "post-deployment",
+        "question": "Did it work?",
+        "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+        "evidenceState": "not-run",
+        "resultState": "not-run",
+        "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately.",
+        "destinationAccessRequired": true,
+        "deploymentRequired": true,
+        "requiredInputs": [
+          "The exact delivered revision and destination",
+          "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+        ],
+        "records": []
+      }
+    ]
+  },
+  "evidence": {
+    "links": [
+      {
+        "name": "nvidia-gpu-operator-v26-7-3-default.yaml",
+        "path": "data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/data/helm-render-intents/intents/nvidia-gpu-operator-v26-7-3-default.yaml"
+      },
+      {
+        "name": "flattening-safety-verdict.yaml",
+        "path": "recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict.yaml"
+      },
+      {
+        "name": "object-inventory.yaml",
+        "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/object-inventory.yaml"
+      },
+      {
+        "name": "release-objects.yaml",
+        "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml"
+      },
+      {
+        "name": "variant-revision.yaml",
+        "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml",
+        "url": "https://github.com/confighub/helm-expt/blob/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/variant-revision.yaml"
+      }
+    ],
+    "attributes": []
+  },
+  "nextSteps": [
+    {
+      "id": "get-objects",
+      "label": "Get the exact objects",
+      "state": "run-for-this-entry",
+      "summary": "The Catalog rendered this entry and retains its 27 objects in one file.",
+      "basis": [
+        "flattened.materializationStatus",
+        "flattened.retainedObjects",
+        "flattened.inventory",
+        "flattened.digest"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the retained objects for this entry",
+          "command": "curl -fsSL -o nvidia-gpu-operator-v26-7-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "check the bytes against the listing",
+          "command": "shasum -a 256 nvidia-gpu-operator-v26-7-3-default.yaml",
+          "expect": "2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780  nvidia-gpu-operator-v26-7-3-default.yaml"
+        },
+        {
+          "comment": "render this base from the signed package; step 3 can upload this directory",
+          "command": "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base default --work-dir ./nvidia-gpu-operator-v26-7-3-default --non-interactive --namespace gpu-operator"
+        }
+      ],
+      "notes": [
+        "An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record."
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Compare with another version or base",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
+      "basis": [
+        "variants.known",
+        "source.name",
+        "flattened.format"
+      ],
+      "commands": [
+        {
+          "comment": "fetch the aicr-eks-training base of the same version",
+          "command": "curl -fsSL -o nvidia-gpu-operator-v26-7-3-aicr-eks-training.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what differs between the two bases",
+          "command": "cub config diff nvidia-gpu-operator-v26-7-3-default.yaml nvidia-gpu-operator-v26-7-3-aicr-eks-training.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version v26.7.1",
+          "command": "curl -fsSL -o nvidia-gpu-operator-v26-7-1-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.1/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changed from v26.7.1 to v26.7.3",
+          "command": "cub config diff nvidia-gpu-operator-v26-7-1-default.yaml nvidia-gpu-operator-v26-7-3-default.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-default.json",
+          "version": "v25.10.1",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-driver-580-126-20",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-driver-580-126-20.json",
+          "version": "v25.10.1",
+          "base": "driver-580.126.20",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-driver-595-91-07",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-driver-595-91-07.json",
+          "version": "v25.10.1",
+          "base": "driver-595.91.07",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-external-nfd",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-external-nfd.json",
+          "version": "v25.10.1",
+          "base": "external-nfd",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-preinstalled-driver",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-preinstalled-driver.json",
+          "version": "v25.10.1",
+          "base": "preinstalled-driver",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v25-10-1-preinstalled-driver-and-toolkit",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v25-10-1-preinstalled-driver-and-toolkit.json",
+          "version": "v25.10.1",
+          "base": "preinstalled-driver-and-toolkit",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-default.json",
+          "version": "v26.3.2",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-driver-580-105-08",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-driver-580-105-08.json",
+          "version": "v26.3.2",
+          "base": "driver-580.105.08",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-driver-595-91-07",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-driver-595-91-07.json",
+          "version": "v26.3.2",
+          "base": "driver-595.91.07",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-external-nfd",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-external-nfd.json",
+          "version": "v26.3.2",
+          "base": "external-nfd",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-preinstalled-driver",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-preinstalled-driver.json",
+          "version": "v26.3.2",
+          "base": "preinstalled-driver",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-2-preinstalled-driver-and-toolkit",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-2-preinstalled-driver-and-toolkit.json",
+          "version": "v26.3.2",
+          "base": "preinstalled-driver-and-toolkit",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-aicr-eks-training.json",
+          "version": "v26.3.3",
+          "base": "aicr-eks-training",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-default.json",
+          "version": "v26.3.3",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-driver-580-105-08",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-driver-580-105-08.json",
+          "version": "v26.3.3",
+          "base": "driver-580.105.08",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-driver-595-91-07",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-driver-595-91-07.json",
+          "version": "v26.3.3",
+          "base": "driver-595.91.07",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-external-nfd",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-external-nfd.json",
+          "version": "v26.3.3",
+          "base": "external-nfd",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-preinstalled-driver",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-preinstalled-driver.json",
+          "version": "v26.3.3",
+          "base": "preinstalled-driver",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-3-3-preinstalled-driver-and-toolkit",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-3-3-preinstalled-driver-and-toolkit.json",
+          "version": "v26.3.3",
+          "base": "preinstalled-driver-and-toolkit",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-aicr-eks-training.json",
+          "version": "v26.7.1",
+          "base": "aicr-eks-training",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-default.json",
+          "version": "v26.7.1",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-driver-580-105-08",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-driver-580-105-08.json",
+          "version": "v26.7.1",
+          "base": "driver-580.105.08",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-driver-580-126-20",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-driver-580-126-20.json",
+          "version": "v26.7.1",
+          "base": "driver-580.126.20",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-external-nfd",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-external-nfd.json",
+          "version": "v26.7.1",
+          "base": "external-nfd",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-preinstalled-driver",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-preinstalled-driver.json",
+          "version": "v26.7.1",
+          "base": "preinstalled-driver",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-1-preinstalled-driver-and-toolkit.json",
+          "version": "v26.7.1",
+          "base": "preinstalled-driver-and-toolkit",
+          "relation": "other-version"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-aicr-eks-training.json",
+          "version": "v26.7.3",
+          "base": "aicr-eks-training",
+          "relation": "other-base"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-driver-580-105-08",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-105-08.json",
+          "version": "v26.7.3",
+          "base": "driver-580.105.08",
+          "relation": "other-base"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-driver-580-126-20",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-126-20.json",
+          "version": "v26.7.3",
+          "base": "driver-580.126.20",
+          "relation": "other-base"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-external-nfd",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-external-nfd.json",
+          "version": "v26.7.3",
+          "base": "external-nfd",
+          "relation": "other-base"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver.json",
+          "version": "v26.7.3",
+          "base": "preinstalled-driver",
+          "relation": "other-base"
+        },
+        {
+          "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit",
+          "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit.json",
+          "version": "v26.7.3",
+          "base": "preinstalled-driver-and-toolkit",
+          "relation": "other-base"
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "label": "Upload it as a variant",
+      "state": "not-run-for-this-entry",
+      "summary": "The Catalog has not uploaded this entry. The commands use its signed installer package.",
+      "basis": [
+        "source.ociRef",
+        "oci.bundles[literal-config]",
+        "oci.bundles[confighub-upload]",
+        "oci.bundles[confighub-release]",
+        "lifecycle.coverage.confighub_scan_ops"
+      ],
+      "commands": [
+        {
+          "comment": "sign in; steps 3 to 5 write to your ConfigHub organization",
+          "command": "cub auth login",
+          "needsAccount": true
+        },
+        {
+          "comment": "put the signed package into a Space in one command: it pulls, renders and uploads",
+          "command": "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384 --base default --space <your-space> --namespace gpu-operator --non-interactive",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "or, to name the Component yourself, upload step 1's directory instead",
+          "command": "cub installer upload --work-dir ./nvidia-gpu-operator-v26-7-3-default --space <your-space> --component <your-component>",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "list the Units the upload created",
+          "command": "cub unit list --space <your-space>",
+          "needsAccount": true
+        }
+      ],
+      "notes": [
+        "Replace each value in angle brackets with a name of your own. The entry id may already exist as a Space in your organization, and the package name as a Component.",
+        "`cub package install` names the Component after the package. To choose its name, run step 1's `cub installer setup` and then `cub installer upload` with `--component`. In the run of 2026-11-26 for the nginx entry, both forms created the same Units.",
+        "In the walk of 2026-10-08, a Space named for the nginx entry's id and a Component named bitnami-nginx already existed, so the walk chose its own names.",
+        "The cub installer plugin reads your organization from `CUB_CONTEXT` and ignores `--context`. If you use a context other than your default, export `CUB_CONTEXT` first, or the plugin works in your default organization."
+      ],
+      "liveWalk": {
+        "date": "2026-11-26",
+        "path": "docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-cub-package-install-2026-11-26.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1 and installer plugin 0.6.1"
+      }
+    },
+    {
+      "id": "deploy",
+      "label": "Deploy it",
+      "state": "not-run-for-this-entry",
+      "summary": "No delivery run is recorded for this entry. Argo CD has not run, Flux has not run, and kubectl has not run.",
+      "basis": [
+        "oci.runtimes",
+        "lifecycle.installTimeInputs"
+      ],
+      "commands": [
+        {
+          "comment": "clone the base onto a Target as a dev variant",
+          "command": "cub variant create dev <your-space> --target workshop/target --space-pattern \"template:<your-space>-dev\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that the cluster's Argo CD pulls",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "Use the Space name you chose in step 3. The upload also keeps a record of the package as a hidden Unit named `installer`. The variant does not clone it, so one publish deploys the rendered objects.",
+        "ConfigHub shows nothing when Argo CD fails to read a Release. Run `kubectl -n argocd get applications.argoproj.io` and read the Sync column, because Healthy alone is not a pass. In the walk, the Application was Synced and Healthy about 4.5 minutes after the publish, on a cluster made without k8sbot.",
+        "Make the cluster with `cub cluster up --name workshop --no-k8sbot`. That command creates two Spaces, a Target, a service account and a Trigger, opens ten ports on the machine, and installs Argo CD from an unpinned upstream manifest. Argo CD in the cluster pulls each Release from the ConfigHub server, so the cluster has to reach it."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      },
+      "carries": [
+        "clusterpolicies.nvidia.com",
+        "computedomaincliques.resource.nvidia.com",
+        "computedomains.resource.nvidia.com",
+        "gpuclusters.nvidia.com",
+        "nodefeaturegroups.nfd.k8s-sigs.io",
+        "nodefeaturerules.nfd.k8s-sigs.io",
+        "nodefeatures.nfd.k8s-sigs.io",
+        "nvidiadrivers.nvidia.com"
+      ]
+    },
+    {
+      "id": "promote",
+      "label": "Promote a change",
+      "state": "not-run-for-this-entry",
+      "summary": "No promotion is recorded for this entry.",
+      "basis": [
+        "lifecycle.promotion"
+      ],
+      "commands": [
+        {
+          "comment": "preview what the dev variant would take from the base",
+          "command": "cub variant promote <your-space>-dev --dry-run -o mutations",
+          "needsAccount": true
+        },
+        {
+          "comment": "promote once you have read the preview",
+          "command": "cub variant promote <your-space>-dev --change-desc \"Pull the reviewed base forward\"",
+          "needsAccount": true,
+          "writes": true
+        },
+        {
+          "comment": "publish the Release that carries the change",
+          "command": "cub release publish <your-space>-dev",
+          "needsAccount": true,
+          "writes": true
+        }
+      ],
+      "notes": [
+        "The promotion changes the dev Space and publishes nothing. The change reaches the cluster only after the publish. The promotion also adds the hidden `installer` Unit to the dev Space, without a Target, and the Release leaves it out.",
+        "The preview lists the whole installer record as added. In the walk, the preview of a one-field change to nginx ran to 57 lines, and about 50 of them were that record."
+      ],
+      "liveWalk": {
+        "date": "2026-11-27",
+        "path": "docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "url": "https://github.com/confighub/helm-expt/blob/main/docs/user/live-walk-entry-deploy-promote-2026-11-27.md",
+        "versions": "cub v0.11.23, ConfigHub server v0.11.1, installer plugin 0.6.1 and kind v0.31.0"
+      }
+    }
+  ]
+}

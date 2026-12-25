@@ -8,10 +8,149 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/nvidia-gpu-operator.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-gpu-operator.html",
   "counts": {
-    "versions": 4,
-    "bases": 26
+    "versions": 5,
+    "bases": 33
   },
   "versions": [
+    {
+      "version": "v26.7.3",
+      "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-gpu-operator-v26-7-3.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-default.json"
+          },
+          "objectCount": 27,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780",
+            "objectSetDigest": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780"
+          }
+        },
+        {
+          "base": "driver-580.105.08",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-driver-580-105-08",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-105-08.json"
+          },
+          "objectCount": 27,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.105.08/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c",
+            "objectSetDigest": "sha256:083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c"
+          }
+        },
+        {
+          "base": "driver-580.126.20",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-driver-580-126-20",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-126-20.json"
+          },
+          "objectCount": 27,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/driver-580.126.20/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6",
+            "objectSetDigest": "sha256:4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6"
+          }
+        },
+        {
+          "base": "preinstalled-driver",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver.json"
+          },
+          "objectCount": 27,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5",
+            "objectSetDigest": "sha256:73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+          }
+        },
+        {
+          "base": "preinstalled-driver-and-toolkit",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit.json"
+          },
+          "objectCount": 27,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/preinstalled-driver-and-toolkit/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79",
+            "objectSetDigest": "sha256:1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79"
+          }
+        },
+        {
+          "base": "external-nfd",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-external-nfd",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-external-nfd.json"
+          },
+          "objectCount": 12,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/external-nfd/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f",
+            "objectSetDigest": "sha256:3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "nvidia-gpu-operator-v26-7-3-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-aicr-eks-training.json"
+          },
+          "objectCount": 13,
+          "verdict": "flatten-with-routes",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/gpu-operator/v26.7.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6",
+            "objectSetDigest": "sha256:f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+          }
+        }
+      ]
+    },
     {
       "version": "v26.7.1",
       "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-gpu-operator-v26-7-1.html",
@@ -534,6 +673,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "v26.7.1",
+        "base": "default",
+        "listing": "nvidia-gpu-operator-v26-7-1-default"
+      },
+      "to": {
+        "version": "v26.7.3",
+        "base": "default",
+        "listing": "nvidia-gpu-operator-v26-7-3-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 23,
+      "unchanged": 4,
+      "line": "From v26.7.1 to v26.7.3 on the default base, 23 of 27 objects change."
+    },
     {
       "from": {
         "version": "v26.3.3",

@@ -1,0 +1,71 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogLiteralBundlePlan"
+metadata:
+  name: "nvidia-gpu-operator-v26-7-3-preinstalled-driver"
+spec:
+  catalogEntry: "nvidia-gpu-operator-v26-7-3-preinstalled-driver"
+  source:
+    kind: "helm-chart"
+    charts:
+      -
+        repository: "nvidia"
+        name: "gpu-operator"
+        version: "v26.7.3"
+    base: "preinstalled-driver"
+    revision: "r001"
+    installerPackage: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+  verdict:
+    lane: "flatten-with-routes"
+    status: "decided"
+    record: "recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-preinstalled-driver.yaml"
+  bundle:
+    contentsKind: "rendered-config"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nvidia-gpu-operator-v26-7-3-preinstalled-driver:r001"
+    manifestDigest: "sha256:39a8bf9866d6ea80ac6d0edcd80d421db677d727ad43db3cc2f506ce5d0ed7f2"
+    layerDigest: "sha256:bb7a612bffc7f251c4b68ef8f86c189cf2dc7f1ea274a8c0d8f4d6ea987104f3"
+    layerBytes: 371760
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 27
+    objectSetSha256: "sha256:73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+    files:
+      -
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/preinstalled-driver/upstream.yaml"
+        stagedAs: "upstream.yaml"
+        role: "rendered object set"
+        sha256: "73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5"
+        bytes: 354326
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-preinstalled-driver/routes/crd-ordering.yaml"
+        stagedAs: "routes/crd-ordering.yaml"
+        role: "route: crd-ordering"
+        sha256: "1eccc9b1f1c9098874c7efbdcbe85211f2c4479bba55ee9eaaf767a086c31f97"
+        bytes: 2946
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-preinstalled-driver/routes/lifecycle-actions.yaml"
+        stagedAs: "routes/lifecycle-actions.yaml"
+        role: "route: lifecycle-actions"
+        sha256: "16921c8ac15ab3adcb877ed3d050bb190b865f0ee2e37542afcd11c1d778d595"
+        bytes: 5134
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-preinstalled-driver/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "8cb49e159cdc1e197a967430e82263f79b561bae33bc46c153fd0362eedf560e"
+        bytes: 2465
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-preinstalled-driver/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "dc3eea0c51df63b1775714c8a1a8d146e355678833ffd6f7e1d8d62afde6cc54"
+        bytes: 1594
+    reproducible: true
+  contents:
+    statement: "The artifact holds the retained render of one base, its route files, its requirements file and its guide. It holds no container image, no Helm hook object and no Secret."
+    containerImages: false
+    helmHookObjects: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/catalog-literal-bundles/nvidia-gpu-operator-v26-7-3-preinstalled-driver/publication-receipt.yaml"
+    rule: "The base is published only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-nvidia-literal-bundles.mjs"

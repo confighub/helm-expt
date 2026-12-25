@@ -8,10 +8,95 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-kube-prometheus-stack.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-kube-prometheus-stack.html",
   "counts": {
-    "versions": 6,
-    "bases": 16
+    "versions": 7,
+    "bases": 20
   },
   "versions": [
+    {
+      "version": "88.6.5",
+      "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-kube-prometheus-stack-88-6-5.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v88.6.5@sha256:ab41829d3fce95e262b557b6f6abf61c0a75a2a75501271e10b7223097475c73",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v88.6.5 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "prometheus-community-kube-prometheus-stack-88-6-5-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-default.json"
+          },
+          "objectCount": 125,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:92731cae632d46b6c61e8451623a7614367d8d6fa7d87ba0dc86fd7da7e67edc",
+            "objectSetDigest": "sha256:92731cae632d46b6c61e8451623a7614367d8d6fa7d87ba0dc86fd7da7e67edc"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-kube-prometheus-stack-88-6-5-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-no-crds.json"
+          },
+          "objectCount": 115,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:2ebec42fc72f9fd9c4a2fd3e4f1b2df65370c86abcb9c2c79da81e10cfe81608",
+            "objectSetDigest": "sha256:2ebec42fc72f9fd9c4a2fd3e4f1b2df65370c86abcb9c2c79da81e10cfe81608"
+          }
+        },
+        {
+          "base": "existing-secret",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-kube-prometheus-stack-88-6-5-existing-secret",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-existing-secret.json"
+          },
+          "objectCount": 124,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/existing-secret/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/existing-secret/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:5e38bcfc5cdce0ea210dd1913c86ed5481e3d47b8f58ee12e8e20556d937af12",
+            "objectSetDigest": "sha256:5e38bcfc5cdce0ea210dd1913c86ed5481e3d47b8f58ee12e8e20556d937af12"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-kube-prometheus-stack-88-6-5-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-aicr-eks-training.json"
+          },
+          "objectCount": 11,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/kube-prometheus-stack/88.6.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3",
+            "objectSetDigest": "sha256:c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3"
+          }
+        }
+      ]
+    },
     {
       "version": "88.6.3",
       "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-kube-prometheus-stack-88-6-3.html",
@@ -380,6 +465,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "88.6.3",
+        "base": "default",
+        "listing": "prometheus-community-kube-prometheus-stack-88-6-3-default"
+      },
+      "to": {
+        "version": "88.6.5",
+        "base": "default",
+        "listing": "prometheus-community-kube-prometheus-stack-88-6-5-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 96,
+      "unchanged": 29,
+      "line": "From 88.6.3 to 88.6.5 on the default base, 96 of 125 objects change."
+    },
     {
       "from": {
         "version": "87.19.2",

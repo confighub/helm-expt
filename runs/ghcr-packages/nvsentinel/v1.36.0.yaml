@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "nvsentinel"
+spec:
+  chart: "nvidia/nvsentinel"
+  version: "v1.36.0"
+  packagePath: "packages/nvidia/nvsentinel/v1.36.0"
+  tag: "v1.36.0"
+  reference: "ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nvsentinel@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  manifestDigest: "sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  layerDigest: "sha256:0223c24143741eac99d545b1a521cb1067b5704fecc6bb2a53b4b698c4969dba"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  observedAt: "2026-12-25T11:39:14.176Z"
+status:
+  result: "pass"

@@ -16,18 +16,18 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "recordKind": "BaseVariantRecord"
   },
   "counts": {
-    "listings": 588,
+    "listings": 641,
     "formats": {
       "aicr": 177,
       "configuration-oci": 1,
       "cub-installer": 1,
-      "helm": 366,
+      "helm": 419,
       "kubara": 1,
       "kubernetes-yaml": 39,
       "sveltos": 1,
@@ -2827,6 +2827,40 @@
       "imagesNamedByTag": 3
     },
     {
+      "id": "argo-cd-argo-cd-10-20-9-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-default.json",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.9",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 54,
+      "digest": "sha256:c3d77c50e1f94d4530cca9d7c23b97f5c60fe295b6b458617f48b9a37f8284eb",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-9-no-crds",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-9-no-crds.json",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.9",
+      "base": "no-crds",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 51,
+      "digest": "sha256:8e891703463abd69c2000e0504107bed70906b02c236d7bce3dcb1dec2240fcd",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
       "id": "argo-cd-argo-cd-10-7-0-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-7-0-default.json",
       "name": "argo-cd/argo-cd",
@@ -3082,6 +3116,23 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-1-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-1-default.json",
+      "name": "argo-cd/argocd-image-updater",
+      "format": "helm",
+      "version": "1.5.1",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:fe91bde9b4f77c42423b7df614186fd23c0622766f22846015bf1c9e37b29d1b",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed.json",
       "name": "autoscaler/cluster-autoscaler",
@@ -3218,6 +3269,40 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-default.json",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:ed0604d107727568b9b24d4e523fc93b3e421870a181ea216106d2c21dea8d26",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-0-eks-inference",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.0",
+      "base": "eks-inference",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:567aedaf17cdc8b565049216752ef237da10fd33e7d9f5d6a888a6b60c509a7f",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "aws-controllers-k8s-iam-chart-1-7-3-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-7-3-default.json",
       "name": "aws-controllers-k8s/iam-chart",
@@ -3332,6 +3417,23 @@
       },
       "objectCount": 21,
       "digest": "sha256:5bcd714e56c4544da0b2179c24df84a49ae3677295d54476457f58254dbe31b0",
+      "flatteningVerdict": "not-assessed",
+      "images": 6,
+      "imagesNamedByTag": 6
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.json",
+      "name": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "format": "helm",
+      "version": "2.69.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488",
       "flatteningVerdict": "not-assessed",
       "images": 6,
       "imagesNamedByTag": 6
@@ -3490,6 +3592,23 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "bitnami-memcached-8-8-10-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-10-default.json",
+      "name": "bitnami/memcached",
+      "format": "helm",
+      "version": "8.8.10",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "bitnami-memcached-8-8-8-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-8-default.json",
       "name": "bitnami/memcached",
@@ -3638,6 +3757,40 @@
       },
       "objectCount": 8,
       "digest": "sha256:e2166c58b0354eff7cd78daa6c41aacf9ac47e61b9532091914e6f99fd516cf6",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-existing-secret-replicaset",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-existing-secret-replicaset.json",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.26",
+      "base": "existing-secret-replicaset",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 10,
+      "digest": "sha256:e635d26eb28d4b74267c978121aee51fe8085636930037772552b1a083b8b9d5",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-mongodb-20-0-26-static-passwords",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-mongodb-20-0-26-static-passwords.json",
+      "name": "bitnami/mongodb",
+      "format": "helm",
+      "version": "20.0.26",
+      "base": "static-passwords",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 8,
+      "digest": "sha256:40c76463159cf4f51a3b12944d6eb09b937022fc80660c6d0025598acdac89f1",
       "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
@@ -3813,6 +3966,40 @@
       "imagesNamedByTag": 0
     },
     {
+      "id": "bitnami-nginx-25-2-22-existing-tls-ingress",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-existing-tls-ingress.json",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.22",
+      "base": "existing-tls-ingress",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:499d6b8014040d86ac9cd962f0b3ca1bbc172e3d6eab9159f7dae2ba91cb8902",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-nginx-25-2-22-http-clusterip",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-nginx-25-2-22-http-clusterip.json",
+      "name": "bitnami/nginx",
+      "format": "helm",
+      "version": "25.2.22",
+      "base": "http-clusterip",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:add83f62342d111eaf0f5756be0ba4108c579d783808b0259d5abd3ef800ff9d",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
       "id": "bitnami-opensearch-2-0-10-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-opensearch-2-0-10-default.json",
       "name": "bitnami/opensearch",
@@ -3927,6 +4114,40 @@
       },
       "objectCount": 7,
       "digest": "sha256:0b2376a77b07524f8f78e0c1e48f1c41ecd55887c7a67f1d569268d615bf976c",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-existing-secret.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.33",
+      "base": "existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-postgresql-18-12-33-static-passwords",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-33-static-passwords.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.33",
+      "base": "static-passwords",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 7,
+      "digest": "sha256:d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20",
       "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
@@ -4663,6 +4884,57 @@
       "objectCount": 24,
       "digest": "sha256:29aaf2e6ba3dce216ef70bcb1cd14afcd8dbcbe4e30cec982c48f36befe6e93d",
       "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-aicr-eks-training.json",
+      "name": "dra-driver-nvidia/dra-driver-nvidia-gpu",
+      "format": "helm",
+      "version": "0.5.1",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:ab4e6a7a70fffeb9cc77464044d9ed162cfef1445e5270c8c645d8d877c28244",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-default.json",
+      "name": "dra-driver-nvidia/dra-driver-nvidia-gpu",
+      "format": "helm",
+      "version": "0.5.1",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:575d258e66573a3b8022532e4282be9be2c9b5df9f7ec4a063300b40943bfd14",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources",
+      "url": "https://confighub.github.io/helm-expt/site/listings/dra-driver-nvidia-dra-driver-nvidia-gpu-0-5-1-gpu-resources.json",
+      "name": "dra-driver-nvidia/dra-driver-nvidia-gpu",
+      "format": "helm",
+      "version": "0.5.1",
+      "base": "gpu-resources",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 24,
+      "digest": "sha256:b84a74a9380a5a7c01b8e1182f3dc0dd5df3200857d9a88e7dbd3a629f776db3",
+      "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 1
     },
@@ -5967,6 +6239,74 @@
       "imagesNamedByTag": 3
     },
     {
+      "id": "jetstack-cert-manager-v1-20-5-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-aicr-eks-training.json",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.20.5",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 49,
+      "digest": "sha256:8e3a2398fb504a7fc706193d8edf53beb4883c167cf060c2e6acd1212a4eff53",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-crds-enabled",
+      "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-crds-enabled.json",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.20.5",
+      "base": "crds-enabled",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 48,
+      "digest": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-default.json",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.20.5",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 48,
+      "digest": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
+      "id": "jetstack-cert-manager-v1-20-5-no-crds",
+      "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-no-crds.json",
+      "name": "jetstack/cert-manager",
+      "format": "helm",
+      "version": "v1.20.5",
+      "base": "no-crds",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 42,
+      "digest": "sha256:e2fcf8ba75c33990b6670108e22572c418db0b117d1444a16264de48b1221a81",
+      "flatteningVerdict": "not-assessed",
+      "images": 3,
+      "imagesNamedByTag": 3
+    },
+    {
       "id": "jetstack-cert-manager-v1-21-0-crds-enabled",
       "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-21-0-crds-enabled.json",
       "name": "jetstack/cert-manager",
@@ -6196,6 +6536,40 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0",
+      "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0.json",
+      "name": "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics",
+      "format": "helm",
+      "version": "1.21.3",
+      "base": "aicr-eks-training-v1-5-0",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:a7e98d57a722aa3de494da7a2c187d80e0d64b481b898835e3e4ee69a6ae4313",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default.json",
+      "name": "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics",
+      "format": "helm",
+      "version": "1.21.3",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:f6f0397097968d625ac8a42f994262eb5c991a828ceaaca4390bfa173a3dcb5d",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "kai-scheduler-kai-scheduler-v0-14-1-aicr-eks-training",
       "url": "https://confighub.github.io/helm-expt/site/listings/kai-scheduler-kai-scheduler-v0-14-1-aicr-eks-training.json",
       "name": "kai-scheduler/kai-scheduler",
@@ -6260,6 +6634,40 @@
       "objectCount": 37,
       "digest": "sha256:7254c6c835430dbc6c8513ccb0d7d5a94b2d4fd0cdc7d4029fed5e13c541dd76",
       "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "kai-scheduler-kai-scheduler-v0-18-8-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/kai-scheduler-kai-scheduler-v0-18-8-aicr-eks-training.json",
+      "name": "kai-scheduler/kai-scheduler",
+      "format": "helm",
+      "version": "v0.18.8",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 37,
+      "digest": "sha256:5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "kai-scheduler-kai-scheduler-v0-18-8-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/kai-scheduler-kai-scheduler-v0-18-8-default.json",
+      "name": "kai-scheduler/kai-scheduler",
+      "format": "helm",
+      "version": "v0.18.8",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 37,
+      "digest": "sha256:70167dbdb61c420ab2548618d5eef940bb2808fe400ff29cdea92bc58aa78763",
+      "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 1
     },
@@ -6413,6 +6821,40 @@
       "objectCount": 28,
       "digest": "sha256:517fb09d2f16a0a4c83b9859ec82b4fddc8ce4c74eb552608c1789df0252b616",
       "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0",
+      "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-aicr-eks-training-v1-5-0.json",
+      "name": "kubeflow/kubeflow-trainer",
+      "format": "helm",
+      "version": "2.4.0",
+      "base": "aicr-eks-training-v1-5-0",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 40,
+      "digest": "sha256:19e3c6dc1a709376288cfb9e61dadf0c9463208abe0f120e3b35c6fe8faed40f",
+      "flatteningVerdict": "not-assessed",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "kubeflow-kubeflow-trainer-2-4-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/kubeflow-kubeflow-trainer-2-4-0-default.json",
+      "name": "kubeflow/kubeflow-trainer",
+      "format": "helm",
+      "version": "2.4.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 37,
+      "digest": "sha256:2082dcf280a2a7656142aba9943dfc77781fac75d7966c7337a0b61b98d5a2e6",
+      "flatteningVerdict": "not-assessed",
       "images": 2,
       "imagesNamedByTag": 2
     },
@@ -7627,6 +8069,74 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "node-feature-discovery-node-feature-discovery-0-20-1-aicr-eks-training-v1-5-0",
+      "url": "https://confighub.github.io/helm-expt/site/listings/node-feature-discovery-node-feature-discovery-0-20-1-aicr-eks-training-v1-5-0.json",
+      "name": "node-feature-discovery/node-feature-discovery",
+      "format": "helm",
+      "version": "0.20.1",
+      "base": "aicr-eks-training-v1-5-0",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 24,
+      "digest": "sha256:c09d564521290ededbac1c092090407e84d1cd6ce5af03f1d9c4cd1aa6ac0b96",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "node-feature-discovery-node-feature-discovery-0-20-1-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/node-feature-discovery-node-feature-discovery-0-20-1-default.json",
+      "name": "node-feature-discovery/node-feature-discovery",
+      "format": "helm",
+      "version": "0.20.1",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 17,
+      "digest": "sha256:443e02724c69191fefc37ceb4d4e79d4cc7a90bd12c101a1f575c29fb9647376",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "nvidia-cluster-readiness-engine-v0-12-0-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-cluster-readiness-engine-v0-12-0-aicr-eks-training.json",
+      "name": "nvidia/cluster-readiness-engine",
+      "format": "helm",
+      "version": "v0.12.0",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 44,
+      "digest": "sha256:8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "nvidia-cluster-readiness-engine-v0-12-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-cluster-readiness-engine-v0-12-0-default.json",
+      "name": "nvidia/cluster-readiness-engine",
+      "format": "helm",
+      "version": "v0.12.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 45,
+      "digest": "sha256:226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "nvidia-cluster-readiness-engine-v0-6-0-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-cluster-readiness-engine-v0-6-0-default.json",
       "name": "nvidia/cluster-readiness-engine",
@@ -8221,6 +8731,125 @@
       "imagesNamedByTag": 2
     },
     {
+      "id": "nvidia-gpu-operator-v26-7-3-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-aicr-eks-training.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 13,
+      "digest": "sha256:f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-default.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:2f04496b75f246cde6c730a3b7fc2284ff67d5b834b5f66a34c4d85434a66780",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-driver-580-105-08",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-105-08.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "driver-580.105.08",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:083fa22e1ae73f12a539eed0795ed23cc4dd768943c2ec8dfe60a82dfc42a79c",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-driver-580-126-20",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-driver-580-126-20.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "driver-580.126.20",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:4cc8567e9c14c3de8b9424c4e676a6bf687c32e79ee05bb0f0b00a0bc9eccee6",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-external-nfd",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-external-nfd.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "external-nfd",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 12,
+      "digest": "sha256:3da3f921ff77ffa245e84e475eff5cfb5f33fff984b29260834147102664695f",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "preinstalled-driver",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:73d38209b281c83d4505f26e5f6ef5e0517057ac974ec7b3073115bbe5c4ffb5",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-gpu-operator-v26-7-3-preinstalled-driver-and-toolkit.json",
+      "name": "nvidia/gpu-operator",
+      "format": "helm",
+      "version": "v26.7.3",
+      "base": "preinstalled-driver-and-toolkit",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:1306a3c9c8797469cc42a3d80fc1b3e6b968690877a47d71ed88a2eb26a81c79",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
       "id": "nvidia-k8s-nim-operator-3-1-0-aicr-eks-inference",
       "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-k8s-nim-operator-3-1-0-aicr-eks-inference.json",
       "name": "nvidia/k8s-nim-operator",
@@ -8282,6 +8911,23 @@
       },
       "objectCount": 17,
       "digest": "sha256:b152742ed9d6d23ffc731464407499cf534c2c155657052cb1f9425000f6830f",
+      "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "nvidia-k8s-nim-operator-3-1-4-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-k8s-nim-operator-3-1-4-default.json",
+      "name": "nvidia/k8s-nim-operator",
+      "format": "helm",
+      "version": "3.1.4",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 17,
+      "digest": "sha256:cffb052f3ac7f343981a72484573ebf7d64dfa44bdaa7fd79cc25206f7dda92e",
       "flatteningVerdict": "flatten-with-routes",
       "images": 1,
       "imagesNamedByTag": 1
@@ -8351,6 +8997,40 @@
       "objectCount": 20,
       "digest": "sha256:4d5e785228886b5681a54f46eb442bb8983d6b908d95e625c0c9ceb045b39430",
       "flatteningVerdict": "flatten-with-routes",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "nvidia-nodewright-v0-22-0-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nodewright-v0-22-0-aicr-eks-training.json",
+      "name": "nvidia/nodewright",
+      "format": "helm",
+      "version": "v0.22.0",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:b7bdde5dda434fb624ad998cff9839c6df78c666fd945b7d6a5bd79b1c5af484",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "nvidia-nodewright-v0-22-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nodewright-v0-22-0-default.json",
+      "name": "nvidia/nodewright",
+      "format": "helm",
+      "version": "v0.22.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 20,
+      "digest": "sha256:6aa64d69e8ad50dd1113737f2f62f34614bfb644555b4b5f2da334c2d05f161f",
+      "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
     },
@@ -8595,6 +9275,57 @@
       "flatteningVerdict": "safe-to-flatten",
       "images": 6,
       "imagesNamedByTag": 6
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-aicr-eks-training.json",
+      "name": "nvidia/nvsentinel",
+      "format": "helm",
+      "version": "v1.36.0",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 26,
+      "digest": "sha256:2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6",
+      "flatteningVerdict": "safe-to-flatten",
+      "images": 7,
+      "imagesNamedByTag": 7
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-default.json",
+      "name": "nvidia/nvsentinel",
+      "format": "helm",
+      "version": "v1.36.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 28,
+      "digest": "sha256:0f4211b5cd1ff51f04c6d7afd6f6325d7787d8ce77ad85763d6a73d7047a371c",
+      "flatteningVerdict": "safe-to-flatten",
+      "images": 7,
+      "imagesNamedByTag": 7
+    },
+    {
+      "id": "nvidia-nvsentinel-v1-36-0-no-pod-monitor",
+      "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nvsentinel-v1-36-0-no-pod-monitor.json",
+      "name": "nvidia/nvsentinel",
+      "format": "helm",
+      "version": "v1.36.0",
+      "base": "no-pod-monitor",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 27,
+      "digest": "sha256:7c8e0f7e58c407b1b467279b102b2bc504b3b8767b94b1f634371e723c8bc30b",
+      "flatteningVerdict": "safe-to-flatten",
+      "images": 7,
+      "imagesNamedByTag": 7
     },
     {
       "id": "nvidia-nvsentinel-v1-9-0-aicr-eks-training",
@@ -9259,6 +9990,74 @@
       "imagesNamedByTag": 7
     },
     {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-aicr-eks-training.json",
+      "name": "prometheus-community/kube-prometheus-stack",
+      "format": "helm",
+      "version": "88.6.5",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3",
+      "flatteningVerdict": "not-assessed",
+      "images": 2,
+      "imagesNamedByTag": 2
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-default.json",
+      "name": "prometheus-community/kube-prometheus-stack",
+      "format": "helm",
+      "version": "88.6.5",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 125,
+      "digest": "sha256:92731cae632d46b6c61e8451623a7614367d8d6fa7d87ba0dc86fd7da7e67edc",
+      "flatteningVerdict": "not-assessed",
+      "images": 7,
+      "imagesNamedByTag": 7
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-existing-secret.json",
+      "name": "prometheus-community/kube-prometheus-stack",
+      "format": "helm",
+      "version": "88.6.5",
+      "base": "existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 124,
+      "digest": "sha256:5e38bcfc5cdce0ea210dd1913c86ed5481e3d47b8f58ee12e8e20556d937af12",
+      "flatteningVerdict": "not-assessed",
+      "images": 7,
+      "imagesNamedByTag": 7
+    },
+    {
+      "id": "prometheus-community-kube-prometheus-stack-88-6-5-no-crds",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-prometheus-stack-88-6-5-no-crds.json",
+      "name": "prometheus-community/kube-prometheus-stack",
+      "format": "helm",
+      "version": "88.6.5",
+      "base": "no-crds",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 115,
+      "digest": "sha256:2ebec42fc72f9fd9c4a2fd3e4f1b2df65370c86abcb9c2c79da81e10cfe81608",
+      "flatteningVerdict": "not-assessed",
+      "images": 7,
+      "imagesNamedByTag": 7
+    },
+    {
       "id": "prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly",
       "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-kube-state-metrics-7-4-0-cluster-metrics-readonly.json",
       "name": "prometheus-community/kube-state-metrics",
@@ -9422,6 +10221,74 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training.json",
+      "name": "prometheus-community/prometheus-adapter",
+      "format": "helm",
+      "version": "5.4.3",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 14,
+      "digest": "sha256:9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability.json",
+      "name": "prometheus-community/prometheus-adapter",
+      "format": "helm",
+      "version": "5.4.3",
+      "base": "apiservice-v1-capability",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly.json",
+      "name": "prometheus-community/prometheus-adapter",
+      "format": "helm",
+      "version": "5.4.3",
+      "base": "cluster-metrics-readonly",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "prometheus-community-prometheus-adapter-5-4-3-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-default.json",
+      "name": "prometheus-community/prometheus-adapter",
+      "format": "helm",
+      "version": "5.4.3",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 11,
+      "digest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "prometheus-community-prometheus-blackbox-exporter-11-10-0-cluster-metrics-readonly",
       "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-blackbox-exporter-11-10-0-cluster-metrics-readonly.json",
       "name": "prometheus-community/prometheus-blackbox-exporter",
@@ -9571,6 +10438,40 @@
       "objectCount": 10,
       "digest": "sha256:32cfda19c8684a1ad319476b44d9056af7824df3c06622b04a7e28d6bdfd5ab4",
       "flatteningVerdict": "flatten-with-routes",
+      "images": 0,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "prometheus-community-prometheus-operator-crds-31-0-1-aicr-eks-training",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-operator-crds-31-0-1-aicr-eks-training.json",
+      "name": "prometheus-community/prometheus-operator-crds",
+      "format": "helm",
+      "version": "31.0.1",
+      "base": "aicr-eks-training",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 10,
+      "digest": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937",
+      "flatteningVerdict": "not-assessed",
+      "images": 0,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "prometheus-community-prometheus-operator-crds-31-0-1-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-operator-crds-31-0-1-default.json",
+      "name": "prometheus-community/prometheus-operator-crds",
+      "format": "helm",
+      "version": "31.0.1",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 10,
+      "digest": "sha256:f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937",
+      "flatteningVerdict": "not-assessed",
       "images": 0,
       "imagesNamedByTag": 0
     },

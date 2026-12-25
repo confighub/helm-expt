@@ -1,0 +1,57 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "BundleTargetRequirements"
+metadata:
+  name: "nvidia-nvsentinel-v1-36-0-aicr-eks-training-target-requirements"
+spec:
+  subject:
+    catalogEntry: "nvidia-nvsentinel-v1-36-0-aicr-eks-training"
+    chart: "nvidia/nvsentinel"
+    version: "v1.36.0"
+    base: "aicr-eks-training"
+    revision: "r001"
+  namespace:
+    name: "nvsentinel"
+    namespaceObjectInBundle: false
+    objectsNamingThisNamespace: 0
+    otherNamespacesNamed:
+      []
+    namespacedObjectsNamingNoNamespace: 18
+    customKindObjectsNamingNoNamespace: 0
+    customKindsNamingNoNamespace:
+      []
+    statement: "The bundle holds no Namespace object, so the namespace nvsentinel must exist on the target before these objects are applied. 18 namespaced objects set no namespace and must be applied into nvsentinel."
+  customResourceDefinitions:
+    inBundle:
+      count: 0
+      names:
+        []
+      orderedBy: ""
+    requiredOnTarget:
+      -
+        name: "podmonitors.monitoring.coreos.com"
+        purpose: "Prometheus Operator PodMonitor CRD required before Kubernetes accepts the rendered PodMonitor object; the chart does not ship it"
+        packagedCopy:
+          installerPackage: "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+          path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          repositoryPath: "packages/nvidia/nvsentinel/v1.36.0/prerequisites/target-facts/aicr-eks-training-crds.yaml"
+          sha256: "sha256:e9444c756ebc8117bb71de71c0c14f1aa00fa911be29dd45e3edc11bcb6e7c37"
+          bytes: 69232
+  applyMode: "not-recorded"
+  render:
+    renderer: "helm"
+    releaseName: "nvsentinel"
+    namespace: "nvsentinel"
+    kubeVersion: "1.31.0"
+    hookPolicy: "no-hooks"
+    valuesProfile: "recipes/nvidia/nvsentinel/v1.36.0/effective-values-aicr-eks-training.yaml"
+  flattening:
+    lane: "safe-to-flatten"
+    verdict: "recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict-aicr-eks-training.yaml"
+  sourcePackage: "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  checked: "No destination has been checked against these requirements."
+  provenance:
+    emittedBy: "scripts/generate-nvidia-literal-bundles.mjs"
+    generatedFrom:
+      - "data/helm-render-intents/intents/nvidia-nvsentinel-v1-36-0-aicr-eks-training.yaml"
+      - "recipes/nvidia/nvsentinel/v1.36.0/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+    verdictRef: "recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict-aicr-eks-training.yaml"

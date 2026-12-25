@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "gpu-operator"
+spec:
+  chart: "nvidia/gpu-operator"
+  version: "v26.7.3"
+  packagePath: "packages/nvidia/gpu-operator/v26.7.3"
+  tag: "v26.7.3"
+  reference: "ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/gpu-operator@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+  manifestDigest: "sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+  layerDigest: "sha256:2e818d128f2074231b2c02fb9668ad566c8b9acc3b33fbf429d1696eebec803d"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+  observedAt: "2026-12-25T11:39:12.303Z"
+status:
+  result: "pass"

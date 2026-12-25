@@ -1,0 +1,59 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogLiteralBundlePlan"
+metadata:
+  name: "nvidia-nvsentinel-v1-36-0-aicr-eks-training"
+spec:
+  catalogEntry: "nvidia-nvsentinel-v1-36-0-aicr-eks-training"
+  source:
+    kind: "helm-chart"
+    charts:
+      -
+        repository: "nvidia"
+        name: "nvsentinel"
+        version: "v1.36.0"
+    base: "aicr-eks-training"
+    revision: "r001"
+    installerPackage: "oci://ghcr.io/confighub/workshop-packages/nvsentinel:v1.36.0@sha256:c719d8876cec351712c9e2567e2aa2c697786f8aab3cc2d0225e5f994240b94e"
+  verdict:
+    lane: "safe-to-flatten"
+    status: "decided"
+    record: "recipes/nvidia/nvsentinel/v1.36.0/publication/flattening-safety-verdict-aicr-eks-training.yaml"
+  bundle:
+    contentsKind: "rendered-config"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nvidia-nvsentinel-v1-36-0-aicr-eks-training:r001"
+    manifestDigest: "sha256:326d3d9d9c24e31dc8862cdbf028f80a69d0117cb2e4de734186f22ae05c87e6"
+    layerDigest: "sha256:0c7673fa0d00f1744c4d943d13aca7be06f17a9b099972cbc62fc65cbdf114c3"
+    layerBytes: 89628
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 26
+    objectSetSha256: "sha256:2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6"
+    files:
+      -
+        path: "packages/nvidia/nvsentinel/v1.36.0/bases/aicr-eks-training/upstream.yaml"
+        stagedAs: "upstream.yaml"
+        role: "rendered object set"
+        sha256: "2103feba0e2d2be449848b90aae27f649fd21b07ef091a7c498f67b2aa8e26d6"
+        bytes: 82358
+      -
+        path: "data/nvidia-literal-bundles/nvidia-nvsentinel-v1-36-0-aicr-eks-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "e06d9a9a4f8943c3357d59d0f2a5e3f8cfcb867e65f1ebbf37c1c9e310d59654"
+        bytes: 2705
+      -
+        path: "data/nvidia-literal-bundles/nvidia-nvsentinel-v1-36-0-aicr-eks-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "0c23e7d4b50e317a1a918ed4dd1ac6659183758812971e87259a25332e25a74f"
+        bytes: 1175
+    reproducible: true
+  contents:
+    statement: "The artifact holds the retained render of one base, its route files, its requirements file and its guide. It holds no container image, no Helm hook object and no Secret."
+    containerImages: false
+    helmHookObjects: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/catalog-literal-bundles/nvidia-nvsentinel-v1-36-0-aicr-eks-training/publication-receipt.yaml"
+    rule: "The base is published only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-nvidia-literal-bundles.mjs"

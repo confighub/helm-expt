@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "cert-manager"
+spec:
+  chart: "jetstack/cert-manager"
+  version: "v1.20.5"
+  packagePath: "packages/jetstack/cert-manager/v1.20.5"
+  tag: "v1.20.5"
+  reference: "ghcr.io/confighub/workshop-packages/cert-manager:v1.20.5"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cert-manager@sha256:a28645f0cb7496f6d69c4538e1cf09f813280af88ada827dcb0dc58de5d75898"
+  manifestDigest: "sha256:a28645f0cb7496f6d69c4538e1cf09f813280af88ada827dcb0dc58de5d75898"
+  layerDigest: "sha256:197fae7f18bcbcf2c5fbee062158e116840b630ce4829d9d01a55a3b0de43d81"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.5 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:a28645f0cb7496f6d69c4538e1cf09f813280af88ada827dcb0dc58de5d75898"
+  observedAt: "2026-12-25T11:39:08.535Z"
+status:
+  result: "pass"

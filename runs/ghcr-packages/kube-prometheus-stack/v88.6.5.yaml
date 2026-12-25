@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "kube-prometheus-stack"
+spec:
+  chart: "prometheus-community/kube-prometheus-stack"
+  version: "88.6.5"
+  packagePath: "packages/prometheus-community/kube-prometheus-stack/88.6.5"
+  tag: "v88.6.5"
+  reference: "ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v88.6.5"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kube-prometheus-stack@sha256:ab41829d3fce95e262b557b6f6abf61c0a75a2a75501271e10b7223097475c73"
+  manifestDigest: "sha256:ab41829d3fce95e262b557b6f6abf61c0a75a2a75501271e10b7223097475c73"
+  layerDigest: "sha256:1ff63ec57d06d596de72841d3aed807f3842be33b10057f8a93e0db65ab959c4"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kube-prometheus-stack:v88.6.5 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:ab41829d3fce95e262b557b6f6abf61c0a75a2a75501271e10b7223097475c73"
+  observedAt: "2026-12-25T11:39:15.089Z"
+status:
+  result: "pass"

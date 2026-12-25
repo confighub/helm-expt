@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-129 of 214 charts have at least one applicable skill. A chart
+130 of 214 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -67,8 +67,8 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/contour@21.1.4 | 4 | hook-and-secret-lifecycle | hooks:1; generated-facts; crds; lookup; live |
 | bitnami/elasticsearch@22.1.6 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/memcached@8.5.5 | 1 | live-parity | live |
-| bitnami/memcached@8.8.10 | 0 | none | — |
-| bitnami/memcached@8.8.8 | 2 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage |
+| bitnami/memcached@8.8.10 | 2 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage |
+| bitnami/memcached@8.8.8 | 0 | none | — |
 | bitnami/mongodb@19.0.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/mongodb@19.0.9 | 1 | live-parity | live |
 | bitnami/mongodb@19.1.0 | 1 | live-parity | live |
@@ -184,8 +184,8 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | nats/nats@2.14.0 | 1 | live-parity | live |
 | nats/surveyor@0.20.9 | 0 | none | — |
 | nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18 | 1 | target-facts-and-lifecycle | stateful-storage |
-| node-feature-discovery/node-feature-discovery@0.19.0 | 2 | target-facts-and-lifecycle | crds |
-| node-feature-discovery/node-feature-discovery@0.20.1 | 0 | none | — |
+| node-feature-discovery/node-feature-discovery@0.19.0 | 0 | none | — |
+| node-feature-discovery/node-feature-discovery@0.20.1 | 2 | target-facts-and-lifecycle | crds |
 | nvidia/cluster-readiness-engine@v0.12.0 | 0 | none | — |
 | nvidia/cluster-readiness-engine@v0.6.0 | 0 | none | — |
 | nvidia/gpu-operator@v25.10.1 | 0 | none | — |
@@ -231,8 +231,8 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | prometheus-community/prometheus-blackbox-exporter@11.18.0 | 0 | none | — |
 | prometheus-community/prometheus-node-exporter@4.55.0 | 3 | hook-and-secret-lifecycle | generated-facts; live |
 | prometheus-community/prometheus-operator-crds@28.0.1 | 0 | none | — |
-| prometheus-community/prometheus-operator-crds@29.0.0 | 4 | hook-and-secret-lifecycle | generated-facts; crds; live |
-| prometheus-community/prometheus-operator-crds@31.0.1 | 0 | none | — |
+| prometheus-community/prometheus-operator-crds@29.0.0 | 1 | live-parity | live |
+| prometheus-community/prometheus-operator-crds@31.0.1 | 3 | hook-and-secret-lifecycle | generated-facts; crds |
 | prometheus-community/prometheus-pushgateway@3.6.0 | 2 | target-facts-and-lifecycle | stateful-storage; live |
 | prometheus-community/prometheus@29.8.0 | 3 | hook-and-secret-lifecycle | generated-facts; stateful-storage; live |
 | prometheus-community/prometheus@29.9.0 | 1 | live-parity | live |

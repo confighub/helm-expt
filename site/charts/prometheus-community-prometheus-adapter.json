@@ -8,10 +8,95 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-adapter.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-adapter.html",
   "counts": {
-    "versions": 1,
-    "bases": 3
+    "versions": 2,
+    "bases": 7
   },
   "versions": [
+    {
+      "version": "5.4.3",
+      "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-adapter-5-4-3.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3@sha256:d4b9944f071a11d252e4c6c0f44fa3cb39f5747cce105f3f46fd24c53fa569fe",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-adapter:v5.4.3 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "prometheus-community-prometheus-adapter-5-4-3-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-default.json"
+          },
+          "objectCount": 11,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+            "objectSetDigest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          }
+        },
+        {
+          "base": "apiservice-v1-capability",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability.json"
+          },
+          "objectCount": 11,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+            "objectSetDigest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          }
+        },
+        {
+          "base": "cluster-metrics-readonly",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly.json"
+          },
+          "objectCount": 11,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/cluster-metrics-readonly/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4",
+            "objectSetDigest": "sha256:a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training.json"
+          },
+          "objectCount": 14,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91",
+            "objectSetDigest": "sha256:9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+          }
+        }
+      ]
+    },
     {
       "version": "5.3.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/prometheus-community-prometheus-adapter-5-3-0.html",
@@ -80,7 +165,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "5.3.0",
+        "base": "default",
+        "listing": "prometheus-community-prometheus-adapter-5-3-0-default"
+      },
+      "to": {
+        "version": "5.4.3",
+        "base": "default",
+        "listing": "prometheus-community-prometheus-adapter-5-4-3-default"
+      },
+      "added": 5,
+      "removed": 5,
+      "changed": 6,
+      "unchanged": 0,
+      "line": "From 5.3.0 to 5.4.3 on the default base, 6 of 11 objects change, 5 are added and 5 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

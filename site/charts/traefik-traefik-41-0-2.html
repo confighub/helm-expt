@@ -820,8 +820,8 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <p>These are the steps that plain objects cannot carry. ConfigHub stores them and does not carry them out. The words in italics say what the Catalog knows about each.</p>
         <ul class="entry-inputs-list"><li><strong>When you deliver.</strong> CRD ordering declaration for the 25 gateway and traefik CRDs. Who: selected destination actor. <em>Written down. Not run by the Catalog.</em></li></ul>
         
-        
-        <p><strong>Test the plain objects yourself.</strong> <a href="../sh/traefik-traefik-41-0-2/default/try-objects.sh">This script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/traefik-traefik-41-0-2/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the plain objects.</strong> <a href="../sh/traefik-traefik-41-0-2/default/try-objects.sh">A second script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -1065,7 +1065,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
-        <li>The plain-objects script applies the objects and ends. It does not wait for the workloads to start. The script does not run the steps the plan names for an upgrade or a delete.</li>
+        <li>The plain-objects script applies the objects and ends. It does not wait for the workloads to start. Neither script runs the steps the plan names for an upgrade or a delete.</li>
       </ul>
     </section>
   </main>

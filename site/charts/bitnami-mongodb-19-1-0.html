@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=bitnami%2Fmongodb&current=19.1.0&base=existing-secret-replicaset">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./bitnami-mongodb.html">See every version of bitnami/mongodb and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./bitnami-mongodb-20-0-23.html">20.0.23</a> · <a href="./bitnami-mongodb-19-1-0.html"><strong>19.1.0</strong></a> · <a href="./bitnami-mongodb-19-0-9.html">19.0.9</a> · <a href="./bitnami-mongodb-19-0-7.html">19.0.7</a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./bitnami-mongodb-20-0-26.html">20.0.26</a> · <a href="./bitnami-mongodb-20-0-23.html">20.0.23</a> · <a href="./bitnami-mongodb-19-1-0.html"><strong>19.1.0</strong></a> · <a href="./bitnami-mongodb-19-0-9.html">19.0.9</a> · <a href="./bitnami-mongodb-19-0-7.html">19.0.7</a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -819,7 +819,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-bitnami-mongodb-19-1-0-existing-secret-replicaset" data-entry-plan="bitnami-mongodb-19-1-0-existing-secret-replicaset" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/bitnami-mongodb-19-1-0/existing-secret-replicaset/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         <p><strong>Compared with plain Helm.</strong> The Catalog installed this base beside plain Helm on two local clusters, and the two matched. <a href="https://github.com/confighub/helm-expt/blob/main/runs/live-kind-parity/bitnami-mongodb-existing-secret-replicaset/receipt.yaml">Read the receipt</a>.</p>
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -840,7 +840,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, static-passwords. The Catalog holds 3 other versions, 19.0.7, 19.0.9 and 20.0.23.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, static-passwords. The Catalog holds 4 other versions, 19.0.7, 19.0.9, 20.0.23 and 20.0.26.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the static-passwords base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o bitnami-mongodb-19-1-0-static-passwords.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mongodb/19.1.0/revisions/static-passwords/r001/rendered/release-objects.yaml
 
@@ -910,7 +910,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
         <details class="entry-inputs" id="plan-bitnami-mongodb-19-1-0-static-passwords" data-entry-plan="bitnami-mongodb-19-1-0-static-passwords">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/bitnami-mongodb-19-1-0/static-passwords/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         <p><strong>Compared with plain Helm.</strong> The Catalog installed this base beside plain Helm on two local clusters, and the two matched. <a href="https://github.com/confighub/helm-expt/blob/main/runs/live-kind-parity/bitnami-mongodb-static-passwords/receipt.yaml">Read the receipt</a>.</p>
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -931,7 +931,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret-replicaset. The Catalog holds 3 other versions, 19.0.7, 19.0.9 and 20.0.23.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret-replicaset. The Catalog holds 4 other versions, 19.0.7, 19.0.9, 20.0.23 and 20.0.26.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the existing-secret-replicaset base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o bitnami-mongodb-19-1-0-existing-secret-replicaset.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/mongodb/19.1.0/revisions/existing-secret-replicaset/r001/rendered/release-objects.yaml
 
@@ -1163,6 +1163,7 @@ b39a69abcab4c663d77a1176895385b5c864766a5ac19b16953d3cfd4597adcd  bitnami-mongod
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog publishes no plain objects for this entry, because its verdict is unsafe-to-flatten. It has no plain-objects test.</li>
       </ul>
     </section>

@@ -48,18 +48,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "needs-useful-variant"
-    userStatus: "proof-grade-needs-user-shaped-variant"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "1/1"
       inConfigHub: "1/1"
       localLive: "1/1"
       gitopsLive: "1/1"
       liveParity: "1/1"
-    featureSummary: "crds"
-    hardGap: "-"
-    nextAction: "add at least one user-shaped variant before catalog promotion"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/prometheus-community/prometheus-operator-crds/29.0.0"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v29.0.0@sha256:2d19b5fa9d5085952ddda6abf6387e6edca4c1fce88ef21ef733d6f7d9c50cbd"

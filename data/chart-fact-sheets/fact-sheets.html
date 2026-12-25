@@ -21,7 +21,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 </style></head><body>
 <h1>Can I use this chart, and how?</h1>
 <p class="sub">Per-chart fact sheets over 122 catalog charts — <b>support level</b> beside <b>evidence depth</b>, with prerequisites, quirks, the applicable skill, and the cub-scout post-apply check. Generated; do not hand-edit.</p>
-<p class="legend"><span><span class="dot ok"></span>ready to try (18)</span><span><span class="dot warn"></span>needs prerequisites / better base (60)</span><span><span class="dot block"></span>not ready yet (7)</span></p>
+<p class="legend"><span><span class="dot ok"></span>ready to try (18)</span><span><span class="dot warn"></span>needs prerequisites / better base (58)</span><span><span class="dot block"></span>not ready yet (7)</span></p>
 <table>
 <thead><tr><th>Chart</th><th>Status</th><th>Support (claim)</th><th>Evidence depth</th><th>Base</th><th>You provide/decide</th><th>Quirks &amp; disposition</th><th>Skill</th><th>Post-apply check (cub-scout)</th></tr></thead>
 <tbody>
@@ -378,7 +378,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>argo-cd/argocd-image-updater</b><br><span class="v">1.5.0</span></td>
+<td><b>argo-cd/argocd-image-updater</b><br><span class="v">1.5.1</span></td>
 <td><span class="pill warn">Needs a better base</span></td>
 <td>not-yet-user-ready</td>
 <td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
@@ -389,7 +389,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>aws-ebs-csi-driver/aws-ebs-csi-driver</b><br><span class="v">2.68.1</span></td>
+<td><b>aws-ebs-csi-driver/aws-ebs-csi-driver</b><br><span class="v">2.69.0</span></td>
 <td><span class="pill warn">Needs a better base</span></td>
 <td>not-yet-user-ready</td>
 <td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
@@ -400,7 +400,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>bitnami/memcached</b><br><span class="v">8.8.8</span></td>
+<td><b>bitnami/memcached</b><br><span class="v">8.8.10</span></td>
 <td><span class="pill warn">Needs a better base</span></td>
 <td>not-yet-user-ready</td>
 <td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
@@ -708,18 +708,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>nvidia/cluster-readiness-engine</b><br><span class="v">v0.6.0</span></td>
-<td><span class="pill warn">Needs a better base</span></td>
-<td>not-yet-user-ready</td>
-<td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
-<td><code>default</code></td>
-<td>your wanted install shape, until a reviewed base exists</td>
-<td>none-flagged — exact rendered objects with render parity and receipts</td>
-<td>none ()</td>
-<td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
-</tr>
-<tr class="warn">
-<td><b>nvidia/k8s-nim-operator</b><br><span class="v">3.1.2</span></td>
+<td><b>nvidia/k8s-nim-operator</b><br><span class="v">3.1.4</span></td>
 <td><span class="pill warn">Needs a better base</span></td>
 <td>not-yet-user-ready</td>
 <td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
@@ -782,17 +771,6 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td>your wanted install shape, until a reviewed base exists</td>
 <td>tpl;capabilities — exact rendered objects with render parity and receipts</td>
 <td>none ()</td>
-<td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
-</tr>
-<tr class="warn">
-<td><b>prometheus-community/prometheus-operator-crds</b><br><span class="v">29.0.0</span></td>
-<td><span class="pill warn">Needs a better base</span></td>
-<td>not-yet-user-ready</td>
-<td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 1/1, live parity 1/1)</td>
-<td><code>default</code></td>
-<td>a CRD ownership choice (crds vs no-crds base); target facts at variant time; your wanted install shape, until a reviewed base exists</td>
-<td>crds;generated-facts — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; cluster lookups lifted into declared target facts</td>
-<td>hook-and-secret-lifecycle (docs/skills/hook-and-secret-lifecycle.md; docs/skills/target-facts-and-lifecycle.md; docs/skills/large-app-evidence-funnel.md; docs/skills/live-parity.md)</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
@@ -1016,7 +994,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>aws-controllers-k8s/eks-chart</b><br><span class="v">1.16.3</span></td>
+<td><b>aws-controllers-k8s/eks-chart</b><br><span class="v">1.29.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
@@ -1082,7 +1060,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>dra-driver-nvidia/dra-driver-nvidia-gpu</b><br><span class="v">0.5.0</span></td>
+<td><b>dra-driver-nvidia/dra-driver-nvidia-gpu</b><br><span class="v">0.5.1</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)</td>
@@ -1181,10 +1159,10 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics</b><br><span class="v">1.19.2</span></td>
+<td><b>k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics</b><br><span class="v">1.21.3</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
-<td class="ev">not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)</td>
+<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>nothing beyond a cluster and namespace</td>
 <td>none-flagged — exact rendered objects with render parity and receipts</td>
@@ -1192,7 +1170,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>kai-scheduler/kai-scheduler</b><br><span class="v">v0.16.9</span></td>
+<td><b>kai-scheduler/kai-scheduler</b><br><span class="v">v0.18.8</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
@@ -1225,10 +1203,10 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>kubeflow/kubeflow-trainer</b><br><span class="v">2.2.0</span></td>
+<td><b>kubeflow/kubeflow-trainer</b><br><span class="v">2.4.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
-<td class="ev">not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)</td>
+<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>nothing beyond a cluster and namespace</td>
 <td>none-flagged — exact rendered objects with render parity and receipts</td>
@@ -1247,10 +1225,10 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>node-feature-discovery/node-feature-discovery</b><br><span class="v">0.19.0</span></td>
+<td><b>node-feature-discovery/node-feature-discovery</b><br><span class="v">0.20.1</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
-<td class="ev">not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)</td>
+<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>a CRD ownership choice (crds vs no-crds base)</td>
 <td>crds;rbac — exact rendered objects with render parity and receipts; CRD handling split into explicit bases</td>
@@ -1258,7 +1236,18 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>nvidia/gpu-operator</b><br><span class="v">v26.7.1</span></td>
+<td><b>nvidia/cluster-readiness-engine</b><br><span class="v">v0.12.0</span></td>
+<td><span class="pill unknown">works-with-operator-review</span></td>
+<td>review-needed</td>
+<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
+<td><code>default</code></td>
+<td>nothing beyond a cluster and namespace</td>
+<td>none-flagged — exact rendered objects with render parity and receipts</td>
+<td>none ()</td>
+<td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
+</tr>
+<tr class="unknown">
+<td><b>nvidia/gpu-operator</b><br><span class="v">v26.7.3</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 7/7, local live 0/7, live parity 0/7)</td>
@@ -1269,7 +1258,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>nvidia/nodewright</b><br><span class="v">v0.19.0</span></td>
+<td><b>nvidia/nodewright</b><br><span class="v">v0.22.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
@@ -1291,10 +1280,10 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>nvidia/nvsentinel</b><br><span class="v">v1.26.0</span></td>
+<td><b>nvidia/nvsentinel</b><br><span class="v">v1.36.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
-<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
+<td class="ev">not-in-current-catalog-lane (render parity 3/3, local live 0/3, live parity 0/3)</td>
 <td><code>default</code></td>
 <td>nothing beyond a cluster and namespace</td>
 <td>none-flagged — exact rendered objects with render parity and receipts</td>
@@ -1335,14 +1324,25 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>prometheus-community/prometheus-adapter</b><br><span class="v">5.3.0</span></td>
+<td><b>prometheus-community/prometheus-adapter</b><br><span class="v">5.4.3</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
-<td class="ev">proof-grade-compatible-base-needs-standard-lanes (render parity 3/3, local live 1/3, live parity 1/3)</td>
-<td><code>apiservice-v1-capability</code></td>
+<td class="ev">not-in-current-catalog-lane (render parity 4/4, local live 0/4, live parity 0/4)</td>
+<td><code>default</code></td>
 <td>nothing beyond a cluster and namespace</td>
-<td>extension-slots;tpl;capabilities;rbac — exact rendered objects with render parity and receipts; extension slots routed to reviewed bases</td>
-<td>live-parity (docs/skills/live-parity.md)</td>
+<td>tpl;capabilities;rbac — exact rendered objects with render parity and receipts</td>
+<td>none ()</td>
+<td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
+</tr>
+<tr class="unknown">
+<td><b>prometheus-community/prometheus-operator-crds</b><br><span class="v">31.0.1</span></td>
+<td><span class="pill unknown">works-with-operator-review</span></td>
+<td>review-needed</td>
+<td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
+<td><code>default</code></td>
+<td>a CRD ownership choice (crds vs no-crds base); target facts at variant time</td>
+<td>crds;generated-facts — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; cluster lookups lifted into declared target facts</td>
+<td>hook-and-secret-lifecycle (docs/skills/hook-and-secret-lifecycle.md; docs/skills/target-facts-and-lifecycle.md; docs/skills/large-app-evidence-funnel.md)</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">

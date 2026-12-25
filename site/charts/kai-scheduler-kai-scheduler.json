@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/kai-scheduler-kai-scheduler.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/kai-scheduler-kai-scheduler.html",
   "counts": {
-    "versions": 2,
-    "bases": 4
+    "versions": 3,
+    "bases": 6
   },
   "versions": [
+    {
+      "version": "v0.18.8",
+      "page": "https://confighub.github.io/helm-expt/site/charts/kai-scheduler-kai-scheduler-v0-18-8.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.18.8@sha256:e133b152c618b76d81a6d2b1e49a420a775d29dfa5701d85535beb85dc428dd7",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/kai-scheduler:v0.18.8 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "kai-scheduler-kai-scheduler-v0-18-8-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/kai-scheduler-kai-scheduler-v0-18-8-default.json"
+          },
+          "objectCount": 37,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:70167dbdb61c420ab2548618d5eef940bb2808fe400ff29cdea92bc58aa78763",
+            "objectSetDigest": "sha256:70167dbdb61c420ab2548618d5eef940bb2808fe400ff29cdea92bc58aa78763"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "kai-scheduler-kai-scheduler-v0-18-8-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/kai-scheduler-kai-scheduler-v0-18-8-aicr-eks-training.json"
+          },
+          "objectCount": 37,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": true,
+          "objects": {
+            "path": "recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/kai-scheduler/kai-scheduler/v0.18.8/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df",
+            "objectSetDigest": "sha256:5751d30df5b698cc28b1ffaf6cb876cd919a9f0ff745d3ff9843812f8fdb63df"
+          }
+        }
+      ]
+    },
     {
       "version": "v0.16.9",
       "page": "https://confighub.github.io/helm-expt/site/charts/kai-scheduler-kai-scheduler-v0-16-9.html",
@@ -112,6 +161,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "v0.16.9",
+        "base": "default",
+        "listing": "kai-scheduler-kai-scheduler-v0-16-9-default"
+      },
+      "to": {
+        "version": "v0.18.8",
+        "base": "default",
+        "listing": "kai-scheduler-kai-scheduler-v0-18-8-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 18,
+      "unchanged": 19,
+      "line": "From v0.16.9 to v0.18.8 on the default base, 18 of 37 objects change."
+    },
     {
       "from": {
         "version": "v0.14.1",

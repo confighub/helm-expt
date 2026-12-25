@@ -56,7 +56,7 @@ Some types have no generator, because they are already objects.
 
 | Type of config | Generator | What you choose | What the Catalog keeps | Entries |
 | --- | --- | --- | --- | --- |
-| Helm chart | `helm template` | A version and values | Plain objects, for each preset | 366 |
+| Helm chart | `helm template` | A version and values | Plain objects, for each preset | 419 |
 | NVIDIA AICR recipe | `aicr`, then `helm template` | Five criteria: service, accelerator, OS, intent and platform | Argo CD Applications. Most still name a chart that Argo CD renders later. | 177 |
 | Plain YAML | None | Which file | The objects as they are | 39 |
 | Timoni module | `timoni build` | A version and values | Plain objects | 2 |
@@ -69,7 +69,7 @@ Helm and AICR have the most entries because each is one choice among many. One
 chart version with three presets is three entries, and AICR has one entry for each
 combination of criteria the Catalog keeps. The installer package row counts the one
 entry whose source is a package someone else wrote. The Catalog's own installer
-packages are built from Helm entries: all 366 Helm entries are held in one.
+packages are built from Helm entries: 418 of the 419 Helm entries are held in one.
 
 ## Step 1. Flatten
 
@@ -231,7 +231,7 @@ from, what it has been checked against, and where it is published.
 | Repository | Builds packages for | Takes the objects from | Publishes to | Installed by |
 | --- | --- | --- | --- | --- |
 | `confighub/packages` | Argo CD, Flux and Sveltos from their projects' own install manifests, and a few Helm charts with hardened values, such as Crossplane | Those manifests or that chart, at each upstream release | `ghcr.io/confighub/packages` | Name: `cub package install argocd` |
-| This Catalog | Software installed from a Helm chart: 124 charts, 192 chart versions | The chart, flattened once per preset | `ghcr.io/confighub/workshop-packages` | Full address: `cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1` |
+| This Catalog | Software installed from a Helm chart: 124 charts, 214 chart versions | The chart, flattened once per preset | `ghcr.io/confighub/workshop-packages` | Full address: `cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.21.1` |
 
 `cub package install <name>` looks a bare name up in
 `ghcr.io/confighub/packages`. A package there has been run against ConfigHub's

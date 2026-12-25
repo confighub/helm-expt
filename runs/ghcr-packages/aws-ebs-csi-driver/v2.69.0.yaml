@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "aws-ebs-csi-driver"
+spec:
+  chart: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+  version: "2.69.0"
+  packagePath: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0"
+  tag: "v2.69.0"
+  reference: "ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver@sha256:1c702bf5853606777d6287fefddf4481834851d7dbb9aa17085fb12742b84514"
+  manifestDigest: "sha256:1c702bf5853606777d6287fefddf4481834851d7dbb9aa17085fb12742b84514"
+  layerDigest: "sha256:988b8248d56adef6fedc5668afb86757d8ae7d5e288335fe4cc44a1378b1e902"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:1c702bf5853606777d6287fefddf4481834851d7dbb9aa17085fb12742b84514"
+  observedAt: "2026-12-25T11:39:05.268Z"
+status:
+  result: "pass"

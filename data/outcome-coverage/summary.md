@@ -7,7 +7,7 @@ the status per chart, base variant, derived variant, and Helm feature.
 ## Aggregate Status
 
 ```text
-charts with model support:           186/214
+charts with model support:           208/214
 variant-rich charts:                 144/214
 chart/base rows:                     418
 complete core lane rows:             126/418

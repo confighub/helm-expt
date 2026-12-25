@@ -1,0 +1,363 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "nvidia-cluster-readiness-engine-v0.12.0"
+  chart: "nvidia/cluster-readiness-engine"
+  version: "v0.12.0"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "nvidia/cluster-readiness-engine"
+    version: "v0.12.0"
+    appVersion: "v0.12.0"
+    sourceLock: "recipes/nvidia/cluster-readiness-engine/v0.12.0/source-lock.yaml"
+    dependencyLock: "recipes/nvidia/cluster-readiness-engine/v0.12.0/dependency-lock.yaml"
+    repository: "oci://ghcr.io/nvidia"
+    packageSHA256: "94045095818d2fe27477f7403f091515cbb52f438dee2a83f2840ac21be661d6"
+  recipe:
+    path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/nvidia/cluster-readiness-engine/v0.12.0/helm-plan.yaml"
+    chartDossier: "recipes/nvidia/cluster-readiness-engine/v0.12.0/chart-dossier.yaml"
+    controlPoints: "recipes/nvidia/cluster-readiness-engine/v0.12.0/control-points.yaml"
+    valueModel: "recipes/nvidia/cluster-readiness-engine/v0.12.0/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/nvidia/cluster-readiness-engine/v0.12.0/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "catalog-coverage"
+      - "crd-lifecycle"
+      - "dependency-lock"
+      - "lifecycle-policy"
+      - "source-lock"
+      - "target-facts"
+  catalogStatus:
+    path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "aicr-eks-training"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "none-recorded"
+    hardGap: "-"
+    nextAction: "review chart analysis and create a recipe candidate"
+  installerPackage:
+    path: "packages/nvidia/cluster-readiness-engine/v0.12.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0"
+    manifestDigest: "sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+    layerDigest: "sha256:a2b461dd9a4a23604afb881a9182efcdd3a5990d19a9f5a3cb8b001dc5f2bd45"
+    publicationReceipt: "runs/ghcr-packages/cluster-readiness-engine/v0.12.0.yaml"
+    name: "cluster-readiness-engine"
+    tag: "v0.12.0"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/cluster-readiness-engine@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d"
+    installer: "packages/nvidia/cluster-readiness-engine/v0.12.0/installer.yaml"
+    receipt: "recipes/nvidia/cluster-readiness-engine/v0.12.0/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "d521d3988f6e523ee8175f550ed4a6fac58ad4f0385a5f1e30c41184694d1bf8"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/nvidia/cluster-readiness-engine/v0.12.0/bases/default"
+        default: true
+        description: "cluster-readiness-engine chart defaults variant rendered from nvidia/cluster-readiness-engine@v0.12.0"
+      -
+        name: "aicr-eks-training"
+        path: "packages/nvidia/cluster-readiness-engine/v0.12.0/bases/aicr-eks-training"
+        default: false
+        description: "cluster-readiness-engine AICR EKS training values variant rendered from nvidia/cluster-readiness-engine@v0.12.0"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/nvidia/cluster-readiness-engine/v0.12.0/variants/default/variant.yaml"
+      namespace: "nvcre"
+      releaseName: "nvcre"
+      valuesProfile: "recipes/nvidia/cluster-readiness-engine/v0.12.0/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "bandwidthmeasurements.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "certifications.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "goodputmeasurements.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "jobs.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "logprofiles.nvcre.nvidia.com"
+            purpose: "CRD included in this base; it must be established before Kubernetes accepts the four rendered LogProfile objects"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "workflows.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "workloadruns.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "servicemonitors.monitoring.coreos.com"
+            purpose: "Prometheus Operator ServiceMonitor CRD required before Kubernetes accepts the rendered ServiceMonitor object; the chart does not ship it"
+            sourcePath: "../../../prometheus-community/kube-prometheus-stack/88.6.3/revisions/default/r001/rendered/release-objects.yaml"
+            sourceVariant: "prometheus-community/kube-prometheus-stack@88.6.3/default"
+      targetFactSummary: "required CRD bandwidthmeasurements.nvcre.nvidia.com; required CRD certifications.nvcre.nvidia.com; required CRD goodputmeasurements.nvcre.nvidia.com; required CRD jobs.nvcre.nvidia.com; required CRD logprofiles.nvcre.nvidia.com; required CRD workflows.nvcre.nvidia.com; required CRD workloadruns.nvcre.nvidia.com; required CRD servicemonitors.monitoring.coreos.com"
+      packageBase:
+        name: "default"
+        path: "packages/nvidia/cluster-readiness-engine/v0.12.0/bases/default"
+        default: true
+        description: "cluster-readiness-engine chart defaults variant rendered from nvidia/cluster-readiness-engine@v0.12.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d --base default --work-dir <tmp> --non-interactive --namespace nvcre"
+        helmReleaseObjectCount: 45
+        cubInstallObjectCountIncludingSupport: 46
+        semanticObjectMatches: "45/45"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||nvcre"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/variant-revision.yaml"
+          digest: "5c0fe8b1068d7bf3d59fdbb90b6e3d377edac9d1fc80bca48e0547f6c39090ce"
+          renderedObjectSetSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+          renderedObjects: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 45
+          helmObjectCount: 45
+          cubInstallObjectCountIncludingSupport: 46
+          semanticObjectMatches: "45/45"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "226d6831797c815b92329b5303831c85be85ddeb01ff1e96f2ed9b61f2f69ab3"
+    -
+      name: "aicr-eks-training"
+      variant: "recipes/nvidia/cluster-readiness-engine/v0.12.0/variants/aicr-eks-training/variant.yaml"
+      namespace: "nvcre"
+      releaseName: "nvcre"
+      valuesProfile: "recipes/nvidia/cluster-readiness-engine/v0.12.0/effective-values-aicr-eks-training.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "bandwidthmeasurements.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "certifications.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "goodputmeasurements.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "jobs.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "logprofiles.nvcre.nvidia.com"
+            purpose: "CRD included in this base; it must be established before Kubernetes accepts the four rendered LogProfile objects"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "workflows.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "workloadruns.nvcre.nvidia.com"
+            purpose: "CRD included in this base and applied before the controller that reconciles it"
+            sourceVariant: "aicr-eks-training"
+      targetFactSummary: "required CRD bandwidthmeasurements.nvcre.nvidia.com; required CRD certifications.nvcre.nvidia.com; required CRD goodputmeasurements.nvcre.nvidia.com; required CRD jobs.nvcre.nvidia.com; required CRD logprofiles.nvcre.nvidia.com; required CRD workflows.nvcre.nvidia.com; required CRD workloadruns.nvcre.nvidia.com"
+      packageBase:
+        name: "aicr-eks-training"
+        path: "packages/nvidia/cluster-readiness-engine/v0.12.0/bases/aicr-eks-training"
+        default: false
+        description: "cluster-readiness-engine AICR EKS training values variant rendered from nvidia/cluster-readiness-engine@v0.12.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cluster-readiness-engine:v0.12.0@sha256:2c4d8771f08c36e8797092a54aac04dc3cf47c4a6b10e5fe533b0da2e5172b3d --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace nvcre"
+        helmReleaseObjectCount: 44
+        cubInstallObjectCountIncludingSupport: 45
+        semanticObjectMatches: "44/44"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||nvcre"
+      revisions:
+        -
+          name: "aicr-eks-training-r001"
+          revision: "r001"
+          variantRevision: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/variant-revision.yaml"
+          digest: "440f783cf1baf5c3d05b48438fe8936a93cd83a00f214cca75a3339c8847ad4f"
+          renderedObjectSetSHA256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+          renderedObjects: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+          objectCount: 44
+          helmObjectCount: 44
+          cubInstallObjectCountIncludingSupport: 45
+          semanticObjectMatches: "44/44"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/nvidia/cluster-readiness-engine/v0.12.0/revisions/aicr-eks-training/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "8e3fdb1a6d41c6dc48fc78b5d0f37a0be9a20b173a0f6c935c823d35f5e071dc"

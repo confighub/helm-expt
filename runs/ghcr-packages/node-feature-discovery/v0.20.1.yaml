@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "node-feature-discovery"
+spec:
+  chart: "node-feature-discovery/node-feature-discovery"
+  version: "0.20.1"
+  packagePath: "packages/node-feature-discovery/node-feature-discovery/0.20.1"
+  tag: "v0.20.1"
+  reference: "ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.20.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/node-feature-discovery@sha256:4ddcfd1521fa1aa264f61c3095ade0cf5d254b67e6b5ec63b293394f27a7ab1f"
+  manifestDigest: "sha256:4ddcfd1521fa1aa264f61c3095ade0cf5d254b67e6b5ec63b293394f27a7ab1f"
+  layerDigest: "sha256:422726c86b7f6d129e1a16ac2c668ff4ece16c1fce6831972414c3d148def563"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/node-feature-discovery:v0.20.1 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:4ddcfd1521fa1aa264f61c3095ade0cf5d254b67e6b5ec63b293394f27a7ab1f"
+  observedAt: "2026-12-25T11:39:12.488Z"
+status:
+  result: "pass"

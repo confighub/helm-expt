@@ -8,8 +8,8 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager.html",
   "counts": {
-    "versions": 4,
-    "bases": 9
+    "versions": 5,
+    "bases": 13
   },
   "versions": [
     {
@@ -178,6 +178,91 @@
       ]
     },
     {
+      "version": "v1.20.5",
+      "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager-v1-20-5.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.5@sha256:a28645f0cb7496f6d69c4538e1cf09f813280af88ada827dcb0dc58de5d75898",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cert-manager:v1.20.5 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-20-5-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-default.json"
+          },
+          "objectCount": 48,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.20.5/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.20.5/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c",
+            "objectSetDigest": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c"
+          }
+        },
+        {
+          "base": "crds-enabled",
+          "default": false,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-20-5-crds-enabled",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-crds-enabled.json"
+          },
+          "objectCount": 48,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.20.5/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.20.5/revisions/crds-enabled/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c",
+            "objectSetDigest": "sha256:496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-20-5-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-no-crds.json"
+          },
+          "objectCount": 42,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.20.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.20.5/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:e2fcf8ba75c33990b6670108e22572c418db0b117d1444a16264de48b1221a81",
+            "objectSetDigest": "sha256:e2fcf8ba75c33990b6670108e22572c418db0b117d1444a16264de48b1221a81"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "jetstack-cert-manager-v1-20-5-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/jetstack-cert-manager-v1-20-5-aicr-eks-training.json"
+          },
+          "objectCount": 49,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.20.5/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:8e3a2398fb504a7fc706193d8edf53beb4883c167cf060c2e6acd1212a4eff53",
+            "objectSetDigest": "sha256:8e3a2398fb504a7fc706193d8edf53beb4883c167cf060c2e6acd1212a4eff53"
+          }
+        }
+      ]
+    },
+    {
       "version": "v1.20.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/jetstack-cert-manager-v1-20-2.html",
       "defaultBase": "default",
@@ -264,9 +349,9 @@
     },
     {
       "from": {
-        "version": "v1.20.2",
+        "version": "v1.20.5",
         "base": "default",
-        "listing": "jetstack-cert-manager-v1-20-2-default"
+        "listing": "jetstack-cert-manager-v1-20-5-default"
       },
       "to": {
         "version": "v1.21.0",
@@ -274,10 +359,27 @@
         "listing": "jetstack-cert-manager-v1-21-0-default"
       },
       "added": 0,
-      "removed": 2,
+      "removed": 8,
       "changed": 40,
       "unchanged": 0,
-      "line": "From v1.20.2 to v1.21.0 on the default base, 40 of 42 objects change and 2 are removed."
+      "line": "From v1.20.5 to v1.21.0 on the default base, 40 of 48 objects change and 8 are removed."
+    },
+    {
+      "from": {
+        "version": "v1.20.2",
+        "base": "default",
+        "listing": "jetstack-cert-manager-v1-20-2-default"
+      },
+      "to": {
+        "version": "v1.20.5",
+        "base": "default",
+        "listing": "jetstack-cert-manager-v1-20-5-default"
+      },
+      "added": 6,
+      "removed": 0,
+      "changed": 42,
+      "unchanged": 0,
+      "line": "From v1.20.2 to v1.20.5 on the default base, 42 of 42 objects change and 6 are added."
     }
   ],
   "compare": {

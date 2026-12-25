@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bitnami/memcached Helm chart · ConfigHub Workshop</title>
-  <meta name="description" content="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
+  <meta name="description" content="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/bitnami-memcached.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="bitnami/memcached Helm chart · ConfigHub Workshop">
-  <meta property="og:description" content="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
+  <meta property="og:description" content="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/charts/bitnami-memcached.html">
   <style>
@@ -728,7 +728,7 @@
     .cw-mobile-nav { display: block; }
   }</style>
 </head>
-<body data-chart-page="bitnami/memcached" data-chart-description="The ConfigHub Workshop Catalog holds two versions and 2 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
+<body data-chart-page="bitnami/memcached" data-chart-description="The ConfigHub Workshop Catalog holds three versions and 3 bases of the Helm chart bitnami/memcached. See what changes between them, then use one in ConfigHub.">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
@@ -756,19 +756,19 @@
   <header>
     
     <h1>Find, compare and use bitnami/memcached</h1>
-    <p class="lead">The Catalog holds two versions of the Helm chart bitnami/memcached, with 2 bases across them. The newest is 8.8.8. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
+    <p class="lead">The Catalog holds three versions of the Helm chart bitnami/memcached, with 3 bases across them. The newest is 8.8.10. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
     <p data-chart-what>Filed under Databases and messaging. Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.</p>
-    <p data-chart-run-state>The Catalog pre-rendered all 2 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
+    <p data-chart-run-state>The Catalog pre-rendered all 3 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p><a href="#versions">Pick a version</a> · <a href="#see-what-changes">See what changes</a> · <a href="./index.html">Back to the Catalog</a></p>
     <p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>bitnami/memcached</code> 8.8.8, pre-rendered as 5 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install memcached into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.8 --space memcached --namespace default</code></p>
+      <p><strong>What it is.</strong> <code>bitnami/memcached</code> 8.8.10, pre-rendered as 5 Kubernetes objects in its <code>default</code> preset.</p>
+      <p><strong>Install memcached into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.10 --space memcached --namespace memcached</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
-      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
       
       <p><strong>Which to use.</strong> Package to install into ConfigHub; YAML to read or apply by hand.</p>
@@ -778,8 +778,23 @@
       <h2 id="versions">Pick a version and a preset</h2>
       <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
       <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
+      <article class="chart-version" data-chart-version="8.8.10">
+        <h3 id="version-8-8-10">8.8.10 <span class="status good">newest</span></h3>
+        <p>One rendered preset. The installer package has a reserved reference and is not published yet. <a href="./bitnami-memcached-8-8-10.html">Open version detail page for 8.8.10</a>.</p>
+        <div class="card"><table>
+        <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
+        <tbody><tr><td>default <span class="status">default</span></td><td>5</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/bitnami/memcached/8.8.10/effective-values.yaml">Values</a> · <a href="../listings/bitnami-memcached-8-8-10-default.json">JSON</a></td></tr></tbody>
+      </table></div>
+      <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+        td { overflow-wrap: break-word; }
+        td code, td a { overflow-wrap: anywhere; }
+        th { color: var(--muted); font-weight: 600; }
+      </style>
+      </article>
       <article class="chart-version" data-chart-version="8.8.8">
-        <h3 id="version-8-8-8">8.8.8 <span class="status good">newest</span></h3>
+        <h3 id="version-8-8-8">8.8.8</h3>
         <p>One rendered preset. The installer package has a reserved reference and is not published yet. <a href="./bitnami-memcached-8-8-8.html">Open version detail page for 8.8.8</a>.</p>
         <div class="card"><table>
         <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
@@ -816,12 +831,12 @@
       <form class="chart-compare-control" data-compare-control hidden>
         <fieldset>
           <legend>Before</legend>
-          <label>Version <select name="from-version"><option value="8.8.8">8.8.8</option><option value="8.5.5" selected>8.5.5</option></select></label>
+          <label>Version <select name="from-version"><option value="8.8.10">8.8.10</option><option value="8.8.8" selected>8.8.8</option><option value="8.5.5">8.5.5</option></select></label>
           <label>Base <select name="from-base"><option value="default" selected>default (default)</option></select></label>
         </fieldset>
         <fieldset>
           <legend>After</legend>
-          <label>Version <select name="to-version"><option value="8.8.8" selected>8.8.8</option><option value="8.5.5">8.5.5</option></select></label>
+          <label>Version <select name="to-version"><option value="8.8.10" selected>8.8.10</option><option value="8.8.8">8.8.8</option><option value="8.5.5">8.5.5</option></select></label>
           <label>Base <select name="to-base"><option value="default" selected>default (default)</option></select></label>
         </fieldset>
         <button class="button primary" type="submit">Compare</button>
@@ -831,24 +846,25 @@
       <h3 id="compare-command">Run the same diff yourself</h3>
       <p>These commands fetch the same two files and compare them on your machine, with no account. They follow the pair you choose above. <code>cub plugin install confighub/cub-workshop@v0.6.61</code> adds <code>cub config diff</code>.</p>
       <div data-compare-command><pre class="terminal-body"><code><span class="term-comment"># fetch the first retained file</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-5-5-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.5.5/revisions/default/r001/rendered/release-objects.yaml
-
-<span class="term-comment"># fetch the second retained file</span>
 <span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-8-8-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml
 
+<span class="term-comment"># fetch the second retained file</span>
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-8-10-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml
+
 <span class="term-comment"># check the bytes against the two listings</span>
-<span class="term-prompt">$</span> shasum -a 256 bitnami-memcached-8-5-5-default.yaml bitnami-memcached-8-8-8-default.yaml
-8cd477e08d9fdd2d56df7832f901d773af4f4313a405330180d7068cd7751558  bitnami-memcached-8-5-5-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 bitnami-memcached-8-8-8-default.yaml bitnami-memcached-8-8-10-default.yaml
 c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcached-8-8-8-default.yaml
+7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41  bitnami-memcached-8-8-10-default.yaml
 
 <span class="term-comment"># count what changes</span>
-<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-5-5-default.yaml bitnami-memcached-8-8-8-default.yaml --summary
+<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-8-8-default.yaml bitnami-memcached-8-8-10-default.yaml --summary
 
 <span class="term-comment"># list every changed field</span>
-<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-5-5-default.yaml bitnami-memcached-8-8-8-default.yaml</code></pre></div>
+<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-8-8-default.yaml bitnami-memcached-8-8-10-default.yaml</code></pre></div>
       <h3 id="stored-summaries">Read one line for each version step</h3>
       <p>These lines are the only diff content this page stores. Each one was computed when the site was generated, by the same code, on the default base of both versions.</p>
       <ul class="chart-summaries">
+        <li data-chart-summary="8.8.8/default 8.8.10/default">From 8.8.8 to 8.8.10 on the default base, none of the 5 objects changes, 5 are added and 5 are removed. <a href="?from=8.8.8%2Fdefault&amp;to=8.8.10%2Fdefault#see-what-changes" data-compare-from="8.8.8/default" data-compare-to="8.8.10/default">Compute this diff</a>.</li>
         <li data-chart-summary="8.5.5/default 8.8.8/default">From 8.5.5 to 8.8.8 on the default base, 5 of 5 objects change. <a href="?from=8.5.5%2Fdefault&amp;to=8.8.8%2Fdefault#see-what-changes" data-compare-from="8.5.5/default" data-compare-to="8.8.8/default">Compute this diff</a>.</li>
       </ul>
     </section>
@@ -858,18 +874,18 @@ c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcac
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
       <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
-      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 8.8.8, the newest version, on its default base.</p>
-      <div data-entry-steps="bitnami-memcached-8-8-8-default">
-        <details class="entry-inputs" data-entry-inputs="bitnami-memcached-8-8-8-default" open>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 8.8.10, the newest version, on its default base.</p>
+      <div data-entry-steps="bitnami-memcached-8-8-10-default">
+        <details class="entry-inputs" data-entry-inputs="bitnami-memcached-8-8-10-default" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
-        <ul class="entry-inputs-list"><li><code>chart</code> is <code>bitnami/memcached</code></li><li><code>version</code> is <code>8.8.8</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/bitnami/memcached/8.8.8/effective-values.yaml</code></li><li><code>namespace</code> is <code>default</code></li><li><code>releaseName</code> is <code>memcached</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
+        <ul class="entry-inputs-list"><li><code>chart</code> is <code>bitnami/memcached</code></li><li><code>version</code> is <code>8.8.10</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/bitnami/memcached/8.8.10/effective-values.yaml</code></li><li><code>namespace</code> is <code>memcached</code></li><li><code>releaseName</code> is <code>memcached</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
         <p><strong>Yours to supply or check.</strong> The listing records no input for the destination. The Catalog has not ruled one out for your cluster.</p>
       </details>
-        <span id="plan"></span><details class="entry-inputs" id="plan-bitnami-memcached-8-8-8-default" data-entry-plan="bitnami-memcached-8-8-8-default" open>
+        <span id="plan"></span><details class="entry-inputs" id="plan-bitnami-memcached-8-8-10-default" data-entry-plan="bitnami-memcached-8-8-10-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        <p><strong>Test the install steps yourself.</strong> <a href="../sh/bitnami-memcached-8-8-8/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/bitnami-memcached-8-8-10/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -880,23 +896,23 @@ c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcac
           <p>An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record.</p>
           <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
   <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-8-8-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-8-10-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.10/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the listing</span>
-<span class="term-prompt">$</span> shasum -a 256 bitnami-memcached-8-8-8-default.yaml
-c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcached-8-8-8-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 bitnami-memcached-8-8-10-default.yaml
+7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41  bitnami-memcached-8-8-10-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.8@sha256:ebc18e5b5a64ba4562497849c507925f418cec73d8b1694a1c25fd189efc42a3 --base default --work-dir ./bitnami-memcached-8-8-8-default --non-interactive --namespace default</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.10@sha256:16f91c4b9ead0dd99a188b2da43f8924b55201a91f65fdbb434d6c79f884b066 --base default --work-dir ./bitnami-memcached-8-8-10-default --non-interactive --namespace memcached</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds one other version, 8.5.5.</p>
-          <pre class="terminal-body"><code><span class="term-comment"># fetch the default base at version 8.5.5</span>
-<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-5-5-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.5.5/revisions/default/r001/rendered/release-objects.yaml
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds 2 other versions, 8.5.5 and 8.8.8.</p>
+          <pre class="terminal-body"><code><span class="term-comment"># fetch the default base at version 8.8.8</span>
+<span class="term-prompt">$</span> curl -fsSL -o bitnami-memcached-8-8-8-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/bitnami/memcached/8.8.8/revisions/default/r001/rendered/release-objects.yaml
 
-<span class="term-comment"># list what changed from 8.5.5 to 8.8.8</span>
-<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-5-5-default.yaml bitnami-memcached-8-8-8-default.yaml --summary</code></pre>
+<span class="term-comment"># list what changed from 8.8.8 to 8.8.10</span>
+<span class="term-prompt">$</span> cub config diff bitnami-memcached-8-8-8-default.yaml bitnami-memcached-8-8-10-default.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
@@ -909,10 +925,10 @@ c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcac
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.8@sha256:ebc18e5b5a64ba4562497849c507925f418cec73d8b1694a1c25fd189efc42a3 --base default --space &lt;your-space&gt; --namespace default --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.10@sha256:16f91c4b9ead0dd99a188b2da43f8924b55201a91f65fdbb434d6c79f884b066 --base default --space &lt;your-space&gt; --namespace memcached --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
-<span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-memcached-8-8-8-default --space &lt;your-space&gt; --component &lt;your-component&gt;
+<span class="term-prompt">$</span> cub installer upload --work-dir ./bitnami-memcached-8-8-10-default --space &lt;your-space&gt; --component &lt;your-component&gt;
 
 <span class="term-comment"># list the Units the upload created</span>
 <span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
@@ -944,12 +960,13 @@ c3b0ef45cbfe0e7f71ab944fbd49cb6f0fbc6b79120214a3265ffe9caa65783d  bitnami-memcac
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/bitnami-memcached-8-8-8-default.json">bitnami-memcached-8-8-8-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/bitnami-memcached-8-8-10-default.json">bitnami-memcached-8-8-10-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
     <section aria-labelledby="other-bases" class="chart-other-bases">
       <h2 id="other-bases">Use another version or base</h2>
       <p>Every other base carries the same five steps, with its own states and commands, on the page of its version.</p>
       <ul>
+        <li><a href="./bitnami-memcached-8-8-8.html#use-in-confighub">The same five steps on the page for 8.8.8</a> cover the base default.</li>
         <li><a href="./bitnami-memcached-8-5-5.html#use-in-confighub">The same five steps on the page for 8.5.5</a> cover the base default.</li>
       </ul>
     </section>

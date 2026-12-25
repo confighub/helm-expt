@@ -14009,10 +14009,22 @@ function buildPresetScripts(catalog) {
     content: aicrCpuStarterTryScript(SITE_BASE_URL),
   }];
   const seen = new Set();
-  for (const entry of catalog.catalogEntries) {
-    const rows = catalog.masterCatalogMatrix
-      .filter((row) => row.chart === entry.chart && row.version === entry.version)
-      .sort(compareMatrixRows);
+  // An older version keeps its scripts when a newer one becomes the current
+  // version. Its package stays published, its page stays on the site, and
+  // people have copied the script's address.
+  const current = new Set(catalog.catalogEntries.map((entry) => `${entry.chart}|${entry.version}`));
+  const olderVersions = catalog.installerOciPackages
+    .filter((row) => row.ghcr_status === "published-signed" && !current.has(`${row.chart}|${row.version}`))
+    .map((row) => ({ ...row, namespace: listingNamespace(entryStepsForChartPage(chartPageFileName(row), row.default_base)[0]) }));
+  for (const entry of [...catalog.catalogEntries, ...olderVersions]) {
+    // The matrix covers current versions. An older version's bases come from
+    // its package row.
+    const rows = current.has(`${entry.chart}|${entry.version}`)
+      ? catalog.masterCatalogMatrix
+        .filter((row) => row.chart === entry.chart && row.version === entry.version)
+        .sort(compareMatrixRows)
+      : String(entry.bases ?? "").split(";").filter(Boolean)
+        .map((variant) => ({ row_kind: "base", chart: entry.chart, version: entry.version, variant }));
     for (const row of rows) {
       const dir = presetScriptDir(entry, row);
       if (!dir || seen.has(dir)) continue;

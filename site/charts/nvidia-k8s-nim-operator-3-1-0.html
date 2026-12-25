@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=nvidia%2Fk8s-nim-operator&current=3.1.0&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./nvidia-k8s-nim-operator.html">See every version of nvidia/k8s-nim-operator and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./nvidia-k8s-nim-operator-3-1-2.html">3.1.2</a> · <a href="./nvidia-k8s-nim-operator-3-1-0.html"><strong>3.1.0</strong></a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./nvidia-k8s-nim-operator-3-1-4.html">3.1.4</a> · <a href="./nvidia-k8s-nim-operator-3-1-2.html">3.1.2</a> · <a href="./nvidia-k8s-nim-operator-3-1-0.html"><strong>3.1.0</strong></a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -823,8 +823,8 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <p>These are the steps that plain objects cannot carry. ConfigHub stores them and does not carry them out. The words in italics say what the Catalog knows about each.</p>
         <ul class="entry-inputs-list"><li><strong>When you deliver.</strong> Apply the 9 CustomResourceDefinition objects first, server-side. Wait until every named definition reports the Established condition. Who: whatever applies the objects. <em>Written down. Not run by the Catalog.</em></li><li><strong>Around an upgrade.</strong> Before an upgrade, move the CRDs to the new version. Helm does not upgrade CRDs from a chart's crds directory, so the chart ships this Job. Who: delivery workflow. <em>Written down. Not run by the Catalog.</em></li></ul>
         
-        
-        <p><strong>Test the plain objects yourself.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/default/try-objects.sh">This script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the plain objects.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/default/try-objects.sh">A second script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -841,7 +841,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, aicr-eks-inference. The Catalog holds one other version, 3.1.2.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, aicr-eks-inference. The Catalog holds 2 other versions, 3.1.2 and 3.1.4.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the aicr-eks-inference base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o nvidia-k8s-nim-operator-3-1-0-aicr-eks-inference.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/k8s-nim-operator/3.1.0/revisions/aicr-eks-inference/r001/rendered/release-objects.yaml
 
@@ -917,8 +917,8 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <p>These are the steps that plain objects cannot carry. ConfigHub stores them and does not carry them out. The words in italics say what the Catalog knows about each.</p>
         <ul class="entry-inputs-list"><li><strong>When you deliver.</strong> Apply the 9 CustomResourceDefinition objects first, server-side. Wait until every named definition reports the Established condition. Who: whatever applies the objects. <em>Written down. Not run by the Catalog.</em></li><li><strong>Around an upgrade.</strong> Before an upgrade, move the CRDs to the new version. Helm does not upgrade CRDs from a chart's crds directory, so the chart ships this Job. Who: delivery workflow. <em>Written down. Not run by the Catalog.</em></li><li><strong>Once the destination is known.</strong> The base holds a webhook configuration with no CA bundle and the cert-manager objects that ask for its certificate. Nothing in the bundle issues that certificate. Who: cert-manager running on the target. <em>Written down. Not run by the Catalog.</em></li></ul>
         
-        
-        <p><strong>Test the plain objects yourself.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/aicr-eks-inference/try-objects.sh">This script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/aicr-eks-inference/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the plain objects.</strong> <a href="../sh/nvidia-k8s-nim-operator-3-1-0/aicr-eks-inference/try-objects.sh">A second script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -935,7 +935,7 @@ ef6956d9cec1d29fa5955d22d5e5df9db12fa1a122613c7da358e0edcd19dbf8  nvidia-k8s-nim
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds one other version, 3.1.2.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, default. The Catalog holds 2 other versions, 3.1.2 and 3.1.4.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o nvidia-k8s-nim-operator-3-1-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/k8s-nim-operator/3.1.0/revisions/default/r001/rendered/release-objects.yaml
 
@@ -1138,7 +1138,7 @@ ef6956d9cec1d29fa5955d22d5e5df9db12fa1a122613c7da358e0edcd19dbf8  nvidia-k8s-nim
       </style>
       <p>A committed receipt records the package on GitHub's registry at manifest <code>sha256:263730dd9bd0def4d13539aab07e1feea79492cdad875fa1fa7f44281a0d2b97</code>, pulled with no credentials and signed by the publish workflow. The earlier location's publication receipt binds this package path and OCI ref to layer <code>sha256:0d487bab6f732bb5176775d222e9006c47ed58a35d72548acece8e98ab7d1efd</code> and manifest <code>sha256:51b150bffea022e1cf3b6a21db9d9443b7c3067ee5fd9ce3fbdf96bbef9712b3</code>, and records an inspect-result digest.</p>
       <p>You can check a pull yourself: the inspect command under Try This Chart prints the package's manifest and layer digests, and they must equal the receipted values above. If they differ, do not use the pulled package.</p>
-      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./nvidia-k8s-nim-operator-3-1-2.html">3.1.2 evidence page</a>.</p>
+      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./nvidia-k8s-nim-operator-3-1-4.html">3.1.4 evidence page</a>.</p>
     </section>
 
     <section aria-labelledby="retained-requirements">
@@ -1169,8 +1169,8 @@ ef6956d9cec1d29fa5955d22d5e5df9db12fa1a122613c7da358e0edcd19dbf8  nvidia-k8s-nim
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
-        <li><strong>default.</strong> The plain-objects script applies the objects and ends. It does not wait for the workloads to start. The script does not run the steps the plan names for an upgrade or a delete. A cluster with no GPUs shows that the objects apply. It does not show the workload using a GPU.</li>
-        <li><strong>aicr-eks-inference.</strong> The plain-objects script stops before it applies anything. One step of the plan is yours to do first, and it prints it. When you run it again it applies the objects and ends. It does not wait for the workloads to start. The file uses 2 kinds that it does not define. The script stops when the cluster does not serve them. The script does not run the steps the plan names for an upgrade or a delete. A cluster with no GPUs shows that the objects apply. It does not show the workload using a GPU.</li>
+        <li><strong>default.</strong> The plain-objects script applies the objects and ends. It does not wait for the workloads to start. Neither script runs the steps the plan names for an upgrade or a delete. A cluster with no GPUs shows that the objects apply. It does not show the workload using a GPU.</li>
+        <li><strong>aicr-eks-inference.</strong> The plain-objects script stops before it applies anything. One step of the plan is yours to do first, and it prints it. When you run it again it applies the objects and ends. It does not wait for the workloads to start. The file uses 2 kinds that it does not define. The script stops when the cluster does not serve them. Neither script runs the steps the plan names for an upgrade or a delete. A cluster with no GPUs shows that the objects apply. It does not show the workload using a GPU.</li>
       </ul>
     </section>
   </main>

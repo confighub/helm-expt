@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -531,6 +531,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-default.yaml k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-aicr-eks-training-v0-20-0.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version 1.21.3",
+          "command": "curl -fsSL -o k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 1.19.2 to 1.21.3",
+          "command": "cub config diff k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-19-2-default.yaml k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default.yaml --summary"
         }
       ],
       "siblings": [
@@ -547,6 +555,20 @@
           "version": "1.19.2",
           "base": "aicr-eks-training-v1-0-0",
           "relation": "other-base"
+        },
+        {
+          "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0",
+          "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-aicr-eks-training-v1-5-0.json",
+          "version": "1.21.3",
+          "base": "aicr-eks-training-v1-5-0",
+          "relation": "other-version"
+        },
+        {
+          "id": "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1-21-3-default.json",
+          "version": "1.21.3",
+          "base": "default",
+          "relation": "other-version"
         }
       ]
     },

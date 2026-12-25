@@ -1,0 +1,222 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "bitnami-postgresql-18.12.33"
+  chart: "bitnami/postgresql"
+  version: "18.12.33"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "bitnami/postgresql"
+    version: "18.12.33"
+    appVersion: "18.7.0"
+    sourceLock: "recipes/bitnami/postgresql/18.12.33/source-lock.yaml"
+    dependencyLock: "recipes/bitnami/postgresql/18.12.33/dependency-lock.yaml"
+    repository: "https://charts.bitnami.com/bitnami"
+    packageSHA256: "577817e572f590aa8f25de2175f3b43b2e7574810fada86e92712e92d9eff41d"
+  recipe:
+    path: "recipes/bitnami/postgresql/18.12.33/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/bitnami/postgresql/18.12.33/helm-plan.yaml"
+    chartDossier: "recipes/bitnami/postgresql/18.12.33/chart-dossier.yaml"
+    controlPoints: "recipes/bitnami/postgresql/18.12.33/control-points.yaml"
+    valueModel: "recipes/bitnami/postgresql/18.12.33/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/bitnami/postgresql/18.12.33/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "dependency-lock"
+      - "generated-facts"
+      - "hook-policy"
+      - "image-digest"
+      - "installer-support-object"
+      - "pvc-policy"
+      - "source-lock"
+      - "stateful-workload"
+      - "target-facts"
+      - "tpl"
+  catalogStatus:
+    path: "recipes/bitnami/postgresql/18.12.33/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "static-passwords"
+      - "existing-secret"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
+  installerPackage:
+    path: "packages/bitnami/postgresql/18.12.33"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33"
+    manifestDigest: "sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+    layerDigest: "sha256:8a8447f8c2149d3d5c709d4b63b0442e61f456fc0dd4052b096b79b11b762f99"
+    publicationReceipt: "runs/ghcr-packages/postgresql/v18.12.33.yaml"
+    name: "postgresql"
+    tag: "v18.12.33"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/postgresql@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d"
+    installer: "packages/bitnami/postgresql/18.12.33/installer.yaml"
+    receipt: "recipes/bitnami/postgresql/18.12.33/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "79dc63272a6796ca6f404eee193f3095b3dc37ea14dd4c79a735c1c17ac0ec4d"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "static-passwords"
+        path: "packages/bitnami/postgresql/18.12.33/bases/static-passwords"
+        default: true
+        description: "postgresql generated passwords variant rendered from bitnami/postgresql@18.12.33"
+      -
+        name: "existing-secret"
+        path: "packages/bitnami/postgresql/18.12.33/bases/existing-secret"
+        default: false
+        description: "postgresql existing Secret variant rendered from bitnami/postgresql@18.12.33"
+  variants:
+    -
+      name: "static-passwords"
+      variant: "recipes/bitnami/postgresql/18.12.33/variants/static-passwords/variant.yaml"
+      namespace: "postgresql"
+      releaseName: "postgresql"
+      valuesProfile: "recipes/bitnami/postgresql/18.12.33/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "static-passwords"
+        path: "packages/bitnami/postgresql/18.12.33/bases/static-passwords"
+        default: true
+        description: "postgresql generated passwords variant rendered from bitnami/postgresql@18.12.33"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d --base static-passwords --work-dir <tmp> --non-interactive --namespace postgresql"
+        helmReleaseObjectCount: 7
+        cubInstallObjectCountIncludingSupport: 8
+        semanticObjectMatches: "7/7"
+        separatedSecretCount: 1
+        allowedCubOnlyObjects:
+          - "v1|Namespace||postgresql"
+      revisions:
+        -
+          name: "static-passwords-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/variant-revision.yaml"
+          digest: "a708242e1404ffcf70c54b269771a1ee2ba39aa7a3719d0422f7ca36b7953982"
+          renderedObjectSetSHA256: "d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+          renderedObjects: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/rendered/object-inventory.yaml"
+          objectCount: 7
+          helmObjectCount: 7
+          cubInstallObjectCountIncludingSupport: 8
+          semanticObjectMatches: "7/7"
+          separatedSecretFiles: 1
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/static-passwords/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d2d01d54817a464d8c772cd41f7fcbd10d97b270bc105137704f6d6bc4e10d20"
+    -
+      name: "existing-secret"
+      variant: "recipes/bitnami/postgresql/18.12.33/variants/existing-secret/variant.yaml"
+      namespace: "postgresql"
+      releaseName: "postgresql"
+      valuesProfile: "recipes/bitnami/postgresql/18.12.33/effective-values-existing-secret.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredSecrets:
+          -
+            keys:
+              - "postgres-password"
+            name: "postgresql-auth"
+            namespace: "postgresql"
+            purpose: "PostgreSQL administrator password"
+      targetFactSummary: "required Secret postgresql/postgresql-auth keys postgres-password"
+      packageBase:
+        name: "existing-secret"
+        path: "packages/bitnami/postgresql/18.12.33/bases/existing-secret"
+        default: false
+        description: "postgresql existing Secret variant rendered from bitnami/postgresql@18.12.33"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.33@sha256:334b0a6f48d9b04ae43cc0930447e04a601d81451c32605066747529b63e345d --base existing-secret --work-dir <tmp> --non-interactive --namespace postgresql"
+        helmReleaseObjectCount: 6
+        cubInstallObjectCountIncludingSupport: 7
+        semanticObjectMatches: "6/6"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||postgresql"
+      revisions:
+        -
+          name: "existing-secret-r001"
+          revision: "r001"
+          variantRevision: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/variant-revision.yaml"
+          digest: "c17241e54924d2ed79b4db2de540be0bc6d7b5f9d163fee1f852b3ef56ff77a2"
+          renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+          renderedObjects: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/rendered/object-inventory.yaml"
+          objectCount: 6
+          helmObjectCount: 6
+          cubInstallObjectCountIncludingSupport: 7
+          semanticObjectMatches: "6/6"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/bitnami/postgresql/18.12.33/revisions/existing-secret/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "d6f56f4741584707643a6fa7d8c48bdb4fc4c6e9447b95d5862d13aa752e9dd9"

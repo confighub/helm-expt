@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=aws-ebs-csi-driver%2Faws-ebs-csi-driver&current=2.60.1&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./aws-ebs-csi-driver-aws-ebs-csi-driver.html">See every version of aws-ebs-csi-driver/aws-ebs-csi-driver and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1.html">2.68.1</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1.html"><strong>2.60.1</strong></a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0.html">2.59.0</a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.html">2.69.0</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1.html">2.68.1</a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1.html"><strong>2.60.1</strong></a> · <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0.html">2.59.0</a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -818,8 +818,8 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1-default" data-entry-plan="aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
-        <p><strong>Test the plain objects yourself.</strong> <a href="../sh/aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1/default/try-objects.sh">This script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the plain objects.</strong> <a href="../sh/aws-ebs-csi-driver-aws-ebs-csi-driver-2-60-1/default/try-objects.sh">A second script</a> tests the retained objects themselves with <code>kubectl</code>, and it needs no <code>cub</code> and no account. The Catalog has no recorded run of this script.</p>
         
         <p><strong>Compared with plain Helm.</strong> The Catalog tried this base beside plain Helm on two local clusters. The result is recorded as blocked, with the reason "parity: semantic object diff". <a href="https://github.com/confighub/helm-expt/blob/main/runs/live-kind-parity/aws-ebs-csi-driver-aws-ebs-csi-driver-default/receipt.yaml">Read the receipt</a>.</p>
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -836,7 +836,7 @@ ae9f0b30339870e7bab818ea4eb299e5393416b5efd5053dd5800017373bb3a7  aws-ebs-csi-dr
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds 2 other versions, 2.59.0 and 2.68.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. The Catalog holds 3 other versions, 2.59.0, 2.68.1 and 2.69.0.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base at version 2.59.0</span>
 <span class="term-prompt">$</span> curl -fsSL -o aws-ebs-csi-driver-aws-ebs-csi-driver-2-59-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/default/r001/rendered/release-objects.yaml
 
@@ -1020,7 +1020,7 @@ ae9f0b30339870e7bab818ea4eb299e5393416b5efd5053dd5800017373bb3a7  aws-ebs-csi-dr
       </style>
       <p>A committed receipt records the package on GitHub's registry at manifest <code>sha256:f73bc079d243a235e5b03ef0559a644c6080ca6ffb85a4452ee16f344b6ab24a</code>, pulled with no credentials and signed by the publish workflow. The earlier location's publication receipt binds this package path and OCI ref to layer <code>sha256:60ae07d553b41aa92ef3a8663e9275e18077166c3e6e0fad824acfc8d5b21ff6</code> and manifest <code>sha256:aa07d92ad91345ba7401a70b82dfdf9d2c9ca22ade4de23db3b370c77a3b88a0</code>, and records an inspect-result digest.</p>
       <p>You can check a pull yourself: the inspect command under Try This Chart prints the package's manifest and layer digests, and they must equal the receipted values above. If they differ, do not use the pulled package.</p>
-      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-68-1.html">2.68.1 evidence page</a>.</p>
+      <p><strong>No version-specific runtime result is claimed here.</strong> The component row's readiness, caveats, and live evidence describe only its bold version. For that separate evidence, open the <a href="./aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.html">2.69.0 evidence page</a>.</p>
     </section>
 
     <section aria-labelledby="retained-requirements">
@@ -1051,7 +1051,7 @@ ae9f0b30339870e7bab818ea4eb299e5393416b5efd5053dd5800017373bb3a7  aws-ebs-csi-dr
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
-        <li>The plain-objects script applies the objects and ends. It does not wait for the workloads to start. The script does not run the steps the plan names for an upgrade or a delete.</li>
+        <li>The plain-objects script applies the objects and ends. It does not wait for the workloads to start. Neither script runs the steps the plan names for an upgrade or a delete.</li>
       </ul>
     </section>
   </main>

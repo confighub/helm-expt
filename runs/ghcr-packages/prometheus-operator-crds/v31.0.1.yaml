@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "prometheus-operator-crds"
+spec:
+  chart: "prometheus-community/prometheus-operator-crds"
+  version: "31.0.1"
+  packagePath: "packages/prometheus-community/prometheus-operator-crds/31.0.1"
+  tag: "v31.0.1"
+  reference: "ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/prometheus-operator-crds@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+  manifestDigest: "sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+  layerDigest: "sha256:10af53251adc9fdf2cd4b9121e87d52212a5caebd302f764353186a4d77d5780"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+  observedAt: "2026-12-25T11:39:15.772Z"
+status:
+  result: "pass"

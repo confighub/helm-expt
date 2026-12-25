@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "nodewright"
+spec:
+  chart: "nvidia/nodewright"
+  version: "v0.22.0"
+  packagePath: "packages/nvidia/nodewright/v0.22.0"
+  tag: "v0.22.0"
+  reference: "ghcr.io/confighub/workshop-packages/nodewright:v0.22.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/nodewright@sha256:e2fc4848cc309fb710ffbbed147219f30d8ec1c1fb9017088af4aff4a0b6852e"
+  manifestDigest: "sha256:e2fc4848cc309fb710ffbbed147219f30d8ec1c1fb9017088af4aff4a0b6852e"
+  layerDigest: "sha256:82dc13057b5993fa9ab7bfaa02354937d2f54666f39092dd0afa056c145ccebd"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:v0.22.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e2fc4848cc309fb710ffbbed147219f30d8ec1c1fb9017088af4aff4a0b6852e"
+  observedAt: "2026-12-25T11:39:12.196Z"
+status:
+  result: "pass"

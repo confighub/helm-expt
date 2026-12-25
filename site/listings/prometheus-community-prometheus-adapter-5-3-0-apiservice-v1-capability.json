@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7e34f771ecea263206ccb25c4038ba3f03edaf93c669e61cdcceeec8e83497d9",
+      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability.yaml",
-      "sha256": "sha256:452fbf8c973c8af258cc4cf2a1b3fee43c2a2cc081df0f965409a42027b08d3a",
+      "sha256": "sha256:3bacb50db3b549b500447f644d26639b5004d9ae0e28a95ebe75448e67e71039",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -292,8 +292,8 @@
         "declared": "yes"
       },
       "lifecycle_observation": {
-        "status": "not_checked",
-        "declared": "todo"
+        "status": "not_applicable",
+        "declared": "n/a"
       },
       "gitops_oci_live": {
         "status": "checked",
@@ -504,6 +504,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability.yaml prometheus-community-prometheus-adapter-5-3-0-default.yaml --summary"
+        },
+        {
+          "comment": "fetch the apiservice-v1-capability base at version 5.4.3",
+          "command": "curl -fsSL -o prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/prometheus-community/prometheus-adapter/5.4.3/revisions/apiservice-v1-capability/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 5.3.0 to 5.4.3",
+          "command": "cub config diff prometheus-community-prometheus-adapter-5-3-0-apiservice-v1-capability.yaml prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability.yaml --summary"
         }
       ],
       "siblings": [
@@ -520,6 +528,34 @@
           "version": "5.3.0",
           "base": "default",
           "relation": "other-base"
+        },
+        {
+          "id": "prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training",
+          "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-aicr-eks-training.json",
+          "version": "5.4.3",
+          "base": "aicr-eks-training",
+          "relation": "other-version"
+        },
+        {
+          "id": "prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability",
+          "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-apiservice-v1-capability.json",
+          "version": "5.4.3",
+          "base": "apiservice-v1-capability",
+          "relation": "other-version"
+        },
+        {
+          "id": "prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly",
+          "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-cluster-metrics-readonly.json",
+          "version": "5.4.3",
+          "base": "cluster-metrics-readonly",
+          "relation": "other-version"
+        },
+        {
+          "id": "prometheus-community-prometheus-adapter-5-4-3-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/prometheus-community-prometheus-adapter-5-4-3-default.json",
+          "version": "5.4.3",
+          "base": "default",
+          "relation": "other-version"
         }
       ]
     },

@@ -17,12 +17,12 @@ receipts. It does not run live lanes.
 ## Summary
 
 ~~~text
-variants surveyed: 221
-secret rows: 104
-variant dispositions: not-applicable=150, staged=30, delivered=24, needs-lane-support=9, delivered-and-staged=4, observed=4
-secret dispositions: staged=51, delivered=34, needs-lane-support=14, observed=5
-secret roles: user-credential-material=59, kubernetes-lifecycle-state=30, secret-material-review=15
-lifecycle secrets still needing lane support: 14
+variants surveyed: 222
+secret rows: 102
+variant dispositions: not-applicable=152, staged=30, delivered=24, needs-lane-support=8, delivered-and-staged=4, observed=4
+secret dispositions: staged=51, delivered=34, needs-lane-support=12, observed=5
+secret roles: user-credential-material=59, kubernetes-lifecycle-state=28, secret-material-review=15
+lifecycle secrets still needing lane support: 12
 ~~~
 
 ## Reading Rule
@@ -50,12 +50,10 @@ lifecycle secrets still needing lane support: 14
 | `elastic/eck-operator@3.4.0` | `no-crds` | `default/elastic-operator-webhook-cert` | [recipes/elastic/eck-operator/3.4.0/revisions/no-crds/r001/rendered/release-objects.yaml](../../recipes/elastic/eck-operator/3.4.0/revisions/no-crds/r001/rendered/release-objects.yaml) |
 | `gatekeeper/gatekeeper@3.22.2` | `no-crds` | `default/gatekeeper-webhook-server-cert` | [recipes/gatekeeper/gatekeeper/3.22.2/revisions/no-crds/r001/rendered/release-objects.yaml](../../recipes/gatekeeper/gatekeeper/3.22.2/revisions/no-crds/r001/rendered/release-objects.yaml) |
 | `hashicorp/consul@2.0.0` | `secure-mesh-existing-secrets` | `consul/consul-consul-auth-method` | [recipes/hashicorp/consul/2.0.0/revisions/secure-mesh-existing-secrets/r001/rendered/release-objects.yaml](../../recipes/hashicorp/consul/2.0.0/revisions/secure-mesh-existing-secrets/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `aicr-eks-training-v0-20-0` | `kubeflow/jobset-webhook-server-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `aicr-eks-training-v0-20-0` | `kubeflow/kubeflow-trainer-webhook-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v0-20-0/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `aicr-eks-training-v1-0-0` | `kubeflow/jobset-webhook-server-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `aicr-eks-training-v1-0-0` | `kubeflow/kubeflow-trainer-webhook-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/aicr-eks-training-v1-0-0/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `default` | `kubeflow/jobset-webhook-server-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml) |
-| `kubeflow/kubeflow-trainer@2.2.0` | `default` | `kubeflow/kubeflow-trainer-webhook-cert` | [recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.2.0/revisions/default/r001/rendered/release-objects.yaml) |
+| `kubeflow/kubeflow-trainer@2.4.0` | `aicr-eks-training-v1-5-0` | `kubeflow/jobset-webhook-server-cert` | [recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml) |
+| `kubeflow/kubeflow-trainer@2.4.0` | `aicr-eks-training-v1-5-0` | `kubeflow/kubeflow-trainer-webhook-cert` | [recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/aicr-eks-training-v1-5-0/r001/rendered/release-objects.yaml) |
+| `kubeflow/kubeflow-trainer@2.4.0` | `default` | `kubeflow/jobset-webhook-server-cert` | [recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml) |
+| `kubeflow/kubeflow-trainer@2.4.0` | `default` | `kubeflow/kubeflow-trainer-webhook-cert` | [recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml](../../recipes/kubeflow/kubeflow-trainer/2.4.0/revisions/default/r001/rendered/release-objects.yaml) |
 
 Machine-readable forms:
 

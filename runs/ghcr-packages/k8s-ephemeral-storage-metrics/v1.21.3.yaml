@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "k8s-ephemeral-storage-metrics"
+spec:
+  chart: "k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics"
+  version: "1.21.3"
+  packagePath: "packages/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3"
+  tag: "v1.21.3"
+  reference: "ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.21.3"
+  immutableReference: "ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics@sha256:377a8896d9c44971a57f62df3bb2124dcca256be96ea84e924e2c72a988ab754"
+  manifestDigest: "sha256:377a8896d9c44971a57f62df3bb2124dcca256be96ea84e924e2c72a988ab754"
+  layerDigest: "sha256:16c0a4eca135882a71e8e0c405675203d67f5f58f32c95c76abe3e443e831189"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:v1.21.3 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:377a8896d9c44971a57f62df3bb2124dcca256be96ea84e924e2c72a988ab754"
+  observedAt: "2026-12-25T11:39:08.565Z"
+status:
+  result: "pass"

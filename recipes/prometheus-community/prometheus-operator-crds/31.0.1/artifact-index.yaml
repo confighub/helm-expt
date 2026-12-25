@@ -1,0 +1,412 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "prometheus-community-prometheus-operator-crds-31.0.1"
+  chart: "prometheus-community/prometheus-operator-crds"
+  version: "31.0.1"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "prometheus-community/prometheus-operator-crds"
+    version: "31.0.1"
+    appVersion: "v0.93.1"
+    sourceLock: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/source-lock.yaml"
+    dependencyLock: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/dependency-lock.yaml"
+    repository: "https://prometheus-community.github.io/helm-charts"
+    packageSHA256: "105a22a9f9aee1a42d367e1ffe7d613716087b74b341c2b184fb3492e565e1cc"
+  recipe:
+    path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/helm-plan.yaml"
+    chartDossier: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/chart-dossier.yaml"
+    controlPoints: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/control-points.yaml"
+    valueModel: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "catalog-coverage"
+      - "crd-lifecycle"
+      - "dependency-lock"
+      - "lifecycle-policy"
+      - "source-lock"
+      - "target-facts"
+  catalogStatus:
+    path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "aicr-eks-training"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "crds"
+    hardGap: "-"
+    nextAction: "review source/current-version drift and refresh recipe if needed"
+  installerPackage:
+    path: "packages/prometheus-community/prometheus-operator-crds/31.0.1"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1"
+    manifestDigest: "sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+    layerDigest: "sha256:10af53251adc9fdf2cd4b9121e87d52212a5caebd302f764353186a4d77d5780"
+    publicationReceipt: "runs/ghcr-packages/prometheus-operator-crds/v31.0.1.yaml"
+    name: "prometheus-operator-crds"
+    tag: "v31.0.1"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/prometheus-operator-crds@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42"
+    installer: "packages/prometheus-community/prometheus-operator-crds/31.0.1/installer.yaml"
+    receipt: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "a70127257df7fb8d34ce6138afe7bb1a1e4555a7b375ac09d59b32ba15a2096d"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/prometheus-community/prometheus-operator-crds/31.0.1/bases/default"
+        default: true
+        description: "prometheus-operator-crds chart defaults variant rendered from prometheus-community/prometheus-operator-crds@31.0.1"
+      -
+        name: "aicr-eks-training"
+        path: "packages/prometheus-community/prometheus-operator-crds/31.0.1/bases/aicr-eks-training"
+        default: false
+        description: "prometheus-operator-crds AICR v1.5.0 EKS training values variant rendered from prometheus-community/prometheus-operator-crds@31.0.1"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/variants/default/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-operator-crds"
+      valuesProfile: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "alertmanagerconfigs.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "alertmanagers.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "podmonitors.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "probes.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheusagents.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheuses.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheusrules.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "scrapeconfigs.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "servicemonitors.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "thanosrulers.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "default"
+      targetFactSummary: "required CRD alertmanagerconfigs.monitoring.coreos.com; required CRD alertmanagers.monitoring.coreos.com; required CRD podmonitors.monitoring.coreos.com; required CRD probes.monitoring.coreos.com; required CRD prometheusagents.monitoring.coreos.com; required CRD prometheuses.monitoring.coreos.com; required CRD prometheusrules.monitoring.coreos.com; required CRD scrapeconfigs.monitoring.coreos.com; required CRD servicemonitors.monitoring.coreos.com; required CRD thanosrulers.monitoring.coreos.com"
+      packageBase:
+        name: "default"
+        path: "packages/prometheus-community/prometheus-operator-crds/31.0.1/bases/default"
+        default: true
+        description: "prometheus-operator-crds chart defaults variant rendered from prometheus-community/prometheus-operator-crds@31.0.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42 --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 10
+        cubInstallObjectCountIncludingSupport: 11
+        semanticObjectMatches: "10/10"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/variant-revision.yaml"
+          digest: "bb839d353314415d9c5ec39b6ffbe94e5e35ec473a71c1abf27a54724534ac88"
+          renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+          renderedObjects: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 10
+          helmObjectCount: 10
+          cubInstallObjectCountIncludingSupport: 11
+          semanticObjectMatches: "10/10"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+    -
+      name: "aicr-eks-training"
+      variant: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/variants/aicr-eks-training/variant.yaml"
+      namespace: "monitoring"
+      releaseName: "prometheus-operator-crds"
+      valuesProfile: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/effective-values-aicr-eks-training.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.31.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredCRDs:
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "alertmanagerconfigs.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "alertmanagers.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "podmonitors.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "probes.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheusagents.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheuses.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "prometheusrules.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "scrapeconfigs.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "servicemonitors.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+          -
+            applyMode: "server-side"
+            deliveryLanes:
+              - "regularHelm"
+              - "cubInstallerApply"
+              - "configHubKubectlApply"
+              - "configHubOciArgo"
+            name: "thanosrulers.monitoring.coreos.com"
+            purpose: "CRD included in this base; the entry exists to install it"
+            sourceVariant: "aicr-eks-training"
+      targetFactSummary: "required CRD alertmanagerconfigs.monitoring.coreos.com; required CRD alertmanagers.monitoring.coreos.com; required CRD podmonitors.monitoring.coreos.com; required CRD probes.monitoring.coreos.com; required CRD prometheusagents.monitoring.coreos.com; required CRD prometheuses.monitoring.coreos.com; required CRD prometheusrules.monitoring.coreos.com; required CRD scrapeconfigs.monitoring.coreos.com; required CRD servicemonitors.monitoring.coreos.com; required CRD thanosrulers.monitoring.coreos.com"
+      packageBase:
+        name: "aicr-eks-training"
+        path: "packages/prometheus-community/prometheus-operator-crds/31.0.1/bases/aicr-eks-training"
+        default: false
+        description: "prometheus-operator-crds AICR v1.5.0 EKS training values variant rendered from prometheus-community/prometheus-operator-crds@31.0.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/prometheus-operator-crds:v31.0.1@sha256:70acf5889a6e2c6e593c5065b3afc9bee3a0144ebe4c4ac50e89487d38818d42 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace monitoring"
+        helmReleaseObjectCount: 10
+        cubInstallObjectCountIncludingSupport: 11
+        semanticObjectMatches: "10/10"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||monitoring"
+      revisions:
+        -
+          name: "aicr-eks-training-r001"
+          revision: "r001"
+          variantRevision: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/variant-revision.yaml"
+          digest: "1d08ed2e5b4399385829ea4753e556df262fde7b77faeab6032ad124248b0574"
+          renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+          renderedObjects: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/rendered/object-inventory.yaml"
+          objectCount: 10
+          helmObjectCount: 10
+          cubInstallObjectCountIncludingSupport: 11
+          semanticObjectMatches: "10/10"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/prometheus-community/prometheus-operator-crds/31.0.1/revisions/aicr-eks-training/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"

@@ -1,0 +1,71 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogLiteralBundlePlan"
+metadata:
+  name: "nvidia-gpu-operator-v26-7-3-aicr-eks-training"
+spec:
+  catalogEntry: "nvidia-gpu-operator-v26-7-3-aicr-eks-training"
+  source:
+    kind: "helm-chart"
+    charts:
+      -
+        repository: "nvidia"
+        name: "gpu-operator"
+        version: "v26.7.3"
+    base: "aicr-eks-training"
+    revision: "r001"
+    installerPackage: "oci://ghcr.io/confighub/workshop-packages/gpu-operator:v26.7.3@sha256:4478cd1043b412287f054eedb270cacb738579501976b0c4ec8a157b27a04384"
+  verdict:
+    lane: "flatten-with-routes"
+    status: "decided"
+    record: "recipes/nvidia/gpu-operator/v26.7.3/publication/flattening-safety-verdict-aicr-eks-training.yaml"
+  bundle:
+    contentsKind: "rendered-config"
+    artifactType: "application/vnd.confighub.config.bundle.v1"
+    reference: "europe-west1-docker.pkg.dev/nth-fort-499605-q5/helm-expt/bundles/catalog-nvidia-gpu-operator-v26-7-3-aicr-eks-training:r001"
+    manifestDigest: "sha256:bec4bab298ef83deb0224e704d6f377351d2dab612bb99f718f1e8234ca10ac2"
+    layerDigest: "sha256:33015e9a86fd488c118972bbaa5b1e8586c7e1b423b07ae67897a0744d74a371"
+    layerBytes: 319531
+    layerMediaType: "application/vnd.oci.image.layer.v1.tar+gzip"
+    objectCount: 13
+    objectSetSha256: "sha256:f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+    files:
+      -
+        path: "packages/nvidia/gpu-operator/v26.7.3/bases/aicr-eks-training/upstream.yaml"
+        stagedAs: "upstream.yaml"
+        role: "rendered object set"
+        sha256: "f492568f32c8a4068b73026dd5f7efe5fd53f71ffa703be5746871a8975df8a6"
+        bytes: 303658
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-aicr-eks-training/routes/crd-ordering.yaml"
+        stagedAs: "routes/crd-ordering.yaml"
+        role: "route: crd-ordering"
+        sha256: "ff73e351dfe81fce8383c9d9485b86fde12c7d5e2b8e769621164654bb26aa1e"
+        bytes: 2789
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-aicr-eks-training/routes/lifecycle-actions.yaml"
+        stagedAs: "routes/lifecycle-actions.yaml"
+        role: "route: lifecycle-actions"
+        sha256: "a25a7672abae79005dcf735c2bc103b496fb224907507c4480a0aec09508a22b"
+        bytes: 3921
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-aicr-eks-training/requirements/target-requirements.yaml"
+        stagedAs: "requirements/target-requirements.yaml"
+        role: "requirement: target"
+        sha256: "61627d49326820b6f3fe08972ecd4db27cc07c950852cbed5451e99b05d9bd6a"
+        bytes: 2316
+      -
+        path: "data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-aicr-eks-training/space-guide.md"
+        stagedAs: "README.md"
+        role: "space-guide"
+        sha256: "016f1b55b128c9ff71cbc7dca6b99100ff40ed1782c672d282eb58d1693fa82b"
+        bytes: 1592
+    reproducible: true
+  contents:
+    statement: "The artifact holds the retained render of one base, its route files, its requirements file and its guide. It holds no container image, no Helm hook object and no Secret."
+    containerImages: false
+    helmHookObjects: false
+    secretObjects: 0
+  publication:
+    receipt: "runs/catalog-literal-bundles/nvidia-gpu-operator-v26-7-3-aicr-eks-training/publication-receipt.yaml"
+    rule: "The base is published only when that receipt is tracked and its digests equal the ones in this file. This file does not say whether it is."
+    publisher: "scripts/publish-nvidia-literal-bundles.mjs"

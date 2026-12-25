@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/nvidia-nodewright.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nodewright.html",
   "counts": {
-    "versions": 2,
-    "bases": 4
+    "versions": 3,
+    "bases": 6
   },
   "versions": [
+    {
+      "version": "v0.22.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nodewright-v0-22-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/nodewright:v0.22.0@sha256:e2fc4848cc309fb710ffbbed147219f30d8ec1c1fb9017088af4aff4a0b6852e",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/nodewright:v0.22.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "nvidia-nodewright-v0-22-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nodewright-v0-22-0-default.json"
+          },
+          "objectCount": 20,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/nodewright/v0.22.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/nodewright/v0.22.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:6aa64d69e8ad50dd1113737f2f62f34614bfb644555b4b5f2da334c2d05f161f",
+            "objectSetDigest": "sha256:6aa64d69e8ad50dd1113737f2f62f34614bfb644555b4b5f2da334c2d05f161f"
+          }
+        },
+        {
+          "base": "aicr-eks-training",
+          "default": false,
+          "listing": {
+            "id": "nvidia-nodewright-v0-22-0-aicr-eks-training",
+            "url": "https://confighub.github.io/helm-expt/site/listings/nvidia-nodewright-v0-22-0-aicr-eks-training.json"
+          },
+          "objectCount": 20,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/nvidia/nodewright/v0.22.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/nvidia/nodewright/v0.22.0/revisions/aicr-eks-training/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:b7bdde5dda434fb624ad998cff9839c6df78c666fd945b7d6a5bd79b1c5af484",
+            "objectSetDigest": "sha256:b7bdde5dda434fb624ad998cff9839c6df78c666fd945b7d6a5bd79b1c5af484"
+          }
+        }
+      ]
+    },
     {
       "version": "v0.19.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/nvidia-nodewright-v0-19-0.html",
@@ -112,6 +161,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "v0.19.0",
+        "base": "default",
+        "listing": "nvidia-nodewright-v0-19-0-default"
+      },
+      "to": {
+        "version": "v0.22.0",
+        "base": "default",
+        "listing": "nvidia-nodewright-v0-22-0-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 17,
+      "unchanged": 3,
+      "line": "From v0.19.0 to v0.22.0 on the default base, 17 of 20 objects change."
+    },
     {
       "from": {
         "version": "v0.17.1",

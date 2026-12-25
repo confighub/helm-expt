@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "kubeflow-trainer"
+spec:
+  chart: "kubeflow/kubeflow-trainer"
+  version: "2.4.0"
+  packagePath: "packages/kubeflow/kubeflow-trainer/2.4.0"
+  tag: "v2.4.0"
+  reference: "ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.4.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/kubeflow-trainer@sha256:0c52248e4ee9c506bded57a5347cbab3a56a85a332ed698edf915cb67632df6a"
+  manifestDigest: "sha256:0c52248e4ee9c506bded57a5347cbab3a56a85a332ed698edf915cb67632df6a"
+  layerDigest: "sha256:0f2851d71da89eeed870d4ed8def251d7f84aff2d1f4ba29514047c50bfe2a3b"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/kubeflow-trainer:v2.4.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:0c52248e4ee9c506bded57a5347cbab3a56a85a332ed698edf915cb67632df6a"
+  observedAt: "2026-12-25T11:39:10.994Z"
+status:
+  result: "pass"

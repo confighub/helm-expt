@@ -736,7 +736,7 @@
     <p><a class="button primary" href="../promote.html?chart=jetstack%2Fcert-manager&current=v1.21.3&base=default">Plan an upgrade or promotion</a></p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p class="chart-page-link"><a href="./jetstack-cert-manager.html">See every version of jetstack/cert-manager and what changes between them</a>.</p><p class="chart-guide-links"><strong>Guides.</strong> <a href="../example-cert-manager.html">Open the worked cert-manager YAML walkthrough</a> to inspect all 40 rendered objects, startupcheck hook Jobs, and 6 CRDs. <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
-    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./jetstack-cert-manager-v1-21-3.html"><strong>v1.21.3</strong></a> · <a href="./jetstack-cert-manager-v1-21-1.html">v1.21.1</a> · <a href="./jetstack-cert-manager-v1-21-0.html">v1.21.0</a> · <a href="./jetstack-cert-manager-v1-20-2.html">v1.20.2</a></p>
+    <p><a href="./index.html">Back to the Component Catalog</a> · component versions: <a href="./jetstack-cert-manager-v1-21-3.html"><strong>v1.21.3</strong></a> · <a href="./jetstack-cert-manager-v1-21-1.html">v1.21.1</a> · <a href="./jetstack-cert-manager-v1-21-0.html">v1.21.0</a> · <a href="./jetstack-cert-manager-v1-20-5.html">v1.20.5</a> · <a href="./jetstack-cert-manager-v1-20-2.html">v1.20.2</a></p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
@@ -817,7 +817,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <span id="plan"></span><details class="entry-inputs" id="plan-jetstack-cert-manager-v1-21-3-default" data-entry-plan="jetstack-cert-manager-v1-21-3-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/jetstack-cert-manager-v1-21-3/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -838,7 +838,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, crds-enabled and no-crds. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, crds-enabled and no-crds. The Catalog holds 4 other versions, v1.20.2, v1.20.5, v1.21.0 and v1.21.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the crds-enabled base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-crds-enabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/crds-enabled/r001/rendered/release-objects.yaml
 
@@ -908,7 +908,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <details class="entry-inputs" id="plan-jetstack-cert-manager-v1-21-3-crds-enabled" data-entry-plan="jetstack-cert-manager-v1-21-3-crds-enabled">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/jetstack-cert-manager-v1-21-3/crds-enabled/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -929,7 +929,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, default and no-crds. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, default and no-crds. The Catalog holds 4 other versions, v1.20.2, v1.20.5, v1.21.0 and v1.21.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml
 
@@ -1001,7 +1001,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         <details class="entry-inputs" id="plan-jetstack-cert-manager-v1-21-3-no-crds" data-entry-plan="jetstack-cert-manager-v1-21-3-no-crds">
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/jetstack-cert-manager-v1-21-3/no-crds/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
@@ -1022,18 +1022,18 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, crds-enabled and default. The Catalog holds 3 other versions, v1.20.2, v1.21.0 and v1.21.1.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has 2 other bases in the Catalog, crds-enabled and default. The Catalog holds 4 other versions, v1.20.2, v1.20.5, v1.21.0 and v1.21.1.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the default base of the same version</span>
 <span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-3-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.3/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># list what differs between the two bases</span>
 <span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-3-no-crds.yaml jetstack-cert-manager-v1-21-3-default.yaml --summary
 
-<span class="term-comment"># fetch the crds-enabled base at version v1.21.1</span>
-<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-21-1-crds-enabled.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.21.1/revisions/crds-enabled/r001/rendered/release-objects.yaml
+<span class="term-comment"># fetch the no-crds base at version v1.20.5</span>
+<span class="term-prompt">$</span> curl -fsSL -o jetstack-cert-manager-v1-20-5-no-crds.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/jetstack/cert-manager/v1.20.5/revisions/no-crds/r001/rendered/release-objects.yaml
 
-<span class="term-comment"># list what changed from v1.21.1 to v1.21.3</span>
-<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-21-1-crds-enabled.yaml jetstack-cert-manager-v1-21-3-no-crds.yaml --summary</code></pre>
+<span class="term-comment"># list what changed from v1.20.5 to v1.21.3</span>
+<span class="term-prompt">$</span> cub config diff jetstack-cert-manager-v1-20-5-no-crds.yaml jetstack-cert-manager-v1-21-3-no-crds.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
@@ -1243,6 +1243,7 @@ cub check --format json --output cub-check.json &lt;work-dir&gt;/out/manifests</
   <section class="technical-notes" aria-labelledby="technical-notes">
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
+        <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
         <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>
