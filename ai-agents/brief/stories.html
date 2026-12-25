@@ -175,12 +175,12 @@
   <p class="lead">Jump straight to the problem you are dealing with right now — no need to read in order. Every scenario opens a runnable walkthrough with interactive commands, an agent prompt, and a short video. (Stable IDs stay in URLs and <code>stories.md</code> for coding agents.)</p>
 
   <div class="agent-strip">
-    <p class="agent-strip-text"><strong>Play any story live in 60 seconds (works even if <code>cub</code> isn't installed yet · zero impact on your repo):</strong> runs <code>cub agent story 3-agents</code> (or any story <code>1..36</code>, starter, <code>--with STACK</code>, <code>--in nono|coder:WS|daytona:SB</code>, or <code>--cli</code>) — or ask your AI in plain English.</p>
+    <p class="agent-strip-text"><strong>Try any story live in 60s (original repo is NEVER modified):</strong> run on a <strong>synthetic <code>/tmp</code> sample app</strong> (<code>cub agent story 3-agents</code> — never reads your repo) or <strong>rehearse on a secret-free <code>/tmp</code> copy of your own repo</strong> (<code>--from-repo .</code> — excludes <code>.env*</code> &amp; secrets). Ready for real work? <code>cub agent setup</code> (Zero Hub Space outside Git) → <code>cub agent push --cloud</code> (teams &amp; Enterprise).</p>
     <div class="agent-actions">
-      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy CLI (zero-install)</button>
-      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story live in an isolated /tmp scratch repo (ask before installing cub if it is not on PATH yet, or run /cub:story 3-agents if already installed).">Copy chat prompt</button>
+      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy: Sample App (60s)</button>
+      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents --from-repo .">Copy: Rehearse on My Repo</button>
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story live in an isolated /tmp scratch repo (ask before installing cub if not on PATH yet).">Copy chat prompt</button>
       <a class="btn-mono btn-ghost" href="stories.md">stories.md ↗</a>
-      <a class="btn-mono btn-ghost" href="../docs/examples/walkthroughs/README.html">All walkthroughs →</a>
     </div>
   </div>
 

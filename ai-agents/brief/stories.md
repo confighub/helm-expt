@@ -4,17 +4,25 @@
 > Base walkthrough URL: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/`
 > Companion stack guides: `https://confighub.github.io/helm-expt/ai-agents/brief/with/index.md`
 
-## Play Any Story Live (60–90s · Isolated Scratch Space · Zero Repo Impact)
+## Play Any Story Live (60–90s · Original Repo Is NEVER Modified)
 
-Every field story (`1..36`), tool walkthrough (`tool-*`), built-in starter (`vercel`, `stripe`, `coder`, `kustomize-argocd`…), and service (`--with`) can be played **live** in a disposable `/tmp` Space with real `PreToolUse` hooks — from the CLI **or** in plain English inside Claude, Codex, or Antigravity:
+Two safe isolated `/tmp` modes — works from CLI **or** in plain English inside Claude, Codex, or Antigravity:
+1. **Synthetic sample app in `/tmp` (default):** runs on a tiny sample repo (`checkout-api`), never reads or copies your real repo.
+2. **Secret-free rehearsal copy of *your* repo (`--from-repo .`):** copies only non-secret config files into `/tmp` (`.env*`, keys, and secrets are excluded & redacted), locks one real setting from your repo, and tests live `PreToolUse` holds before you touch your real workspace.
 
 ```bash
 cub agent story                                  # list 8 flagship journeys (--all shows all 36 + 5 tools)
-cub agent story 3-agents                         # David's 3-worktree coordination live with your AI
+cub agent story 3-agents                         # David's 3-worktree story on synthetic sample app in /tmp
+cub agent story 3-agents --from-repo .           # rehearse on a secret-free /tmp copy of YOUR repo
 cub agent story 3-agents --setup-only            # create 3 real worktrees + print 3-pane commands
 cub agent claude --story prod-hold --with vercel --in nono
 cub agent story 28 --cli                         # deterministic real-hook terminal proof (no AI CLI needed)
 ```
+
+**3-step path from 60s trial to Enterprise:**
+1. **Try safely (60s):** `cub agent story 3-agents` (sample app) or `--from-repo .` (secret-free copy of your repo).
+2. **Use on your real repo (Zero Hub · MIT · offline):** `cub agent setup` — Space lives outside Git at `~/.confighub/agent-changes/` (covers `.env` & uncommitted edits, zero repo clutter).
+3. **Team, sandboxes & Enterprise:** `cub agent push --cloud` (or optional Apple Silicon offline `cub server local up`) → scoped agent keys (HTTP `403` on prod), 1-tap approvals, and fleet GitOps/SSO.
 
 - **Inside Claude / Codex / Antigravity chat (Terminal or Desktop):** type `/cub:story 3-agents` or plain English — *"Walk me through David's 3-agent story live in a scratch repo"* / *"Play the prod-hold story with Vercel"*.
 - **8 Flagship Slugs:** `3-agents` (David's 3-worktree + Story 28), `rds-lock` (Story 23), `prod-hold` (Story 27), `share-env` (Story 29), `sandbox` (`nono`/Daytona/Coder), `approval-gate` (Stories 13 & 11), `gitops-fleet` (Inventory + Argo/Flux), `app-config` (Structured YAML + OCI preview).

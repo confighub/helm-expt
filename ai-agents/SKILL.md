@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.92`)
+# ConfigHub Agent Skill (`v0.99.93`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.92`)
+## Client Capabilities (`v0.99.93`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.92`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.93`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
 - **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `SKILL.md` + 9 `/cub:*` commands across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
   ```sh
@@ -70,7 +70,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.92`, ~7 MB, `S
 ---
 
 ## Step 2: 2-Second Self-Test + 60-Second Live AI-Led Story
-0. **Instant offline proof or AI-led story:** run `cub agent test` (2-second offline hold self-test, 0 repo files touched) or `cub agent story 3-agents` (or `/cub:story 3-agents` in chat — plays David's 3-worktree coordination story live in an isolated `/tmp` Space; supports all 36 field stories, 18 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, and `--cli`). Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
+0. **Instant offline proof or AI-led story (original repo is NEVER modified):** run `cub agent test` (2-second offline hold self-test) or `cub agent story 3-agents` (synthetic `/tmp` sample app — add `--from-repo .` to rehearse on a secret-free `/tmp` copy of your own repo excluding `.env*` & secrets; works with all 36 field stories, 18 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, `--cli`, or `/cub:story 3-agents` in chat). Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
 3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Every command echoes `❯ cub ...` on stdout. Inspect anytime with `/cub:why` or `cub agent changes`.

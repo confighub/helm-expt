@@ -55,7 +55,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: confighubai/confighub-mini-plugin/review@v0</code></pre></div>
-<p><code>@v0</code> follows every 0.x release. To stay on one release, use a version such as <code>@v0.99.92</code>.</p></li>
+<p><code>@v0</code> follows every 0.x release. To stay on one release, use a version such as <code>@v0.99.93</code>.</p></li>
 <li><strong>Where the &quot;Why&quot; column comes from:</strong> Out of the box (zero developer install), the review reads your PR's commit messages (either a <code>Reasons:</code> block or the commit subject line). To attach live AI-session intent automatically, developers can install the MIT <code>&lt;7 MB</code> plugin and opt in with <code>CUB_MINI_RECORD_IN_REPO=1</code> (which writes redacted, secret-scrubbed decision lines to <code>.confighub/agent-changes.jsonl</code> in the repo — best for private team repos; for public repos or one-off PRs, run <code>cub agent changes --export-md diff.md</code> and paste the redacted card into the PR body). Whenever any row shows <code>no record</code>, the PR comment includes a discreet one-line hint showing teammates how to attach reasons.</li>
 <li>Open a pull request. The review comments on it.</li>
 </ol>
