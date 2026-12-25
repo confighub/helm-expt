@@ -16,16 +16,16 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-127 of 210 charts have at least one applicable skill. A chart
+129 of 214 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
 | --- | ---: |
 | [Live Parity](../../docs/skills/live-parity.md) | 97 |
 | [Target Facts And Lifecycle](../../docs/skills/target-facts-and-lifecycle.md) | 58 |
-| [Hook And Secret Lifecycle](../../docs/skills/hook-and-secret-lifecycle.md) | 49 |
-| [Large App Evidence Funnel](../../docs/skills/large-app-evidence-funnel.md) | 37 |
-| [Serious Chart Playbooks](../../docs/skills/serious-chart-playbooks.md) | 27 |
+| [Hook And Secret Lifecycle](../../docs/skills/hook-and-secret-lifecycle.md) | 50 |
+| [Large App Evidence Funnel](../../docs/skills/large-app-evidence-funnel.md) | 39 |
+| [Serious Chart Playbooks](../../docs/skills/serious-chart-playbooks.md) | 29 |
 
 ## How To Read One Row
 
@@ -149,6 +149,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | jaegertracing/jaeger@4.8.0 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; live |
 | jetstack/cert-manager-csi-driver@v0.14.0 | 1 | live-parity | live |
 | jetstack/cert-manager@v1.20.2 | 3 | serious-chart-playbooks | named-serious; live |
+| jetstack/cert-manager@v1.20.5 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/cert-manager@v1.21.0 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/cert-manager@v1.21.1 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/cert-manager@v1.21.3 | 2 | serious-chart-playbooks | named-serious |
@@ -221,14 +222,17 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | prometheus-community/kube-prometheus-stack@87.15.1 | 3 | serious-chart-playbooks | named-serious; hooks:2 |
 | prometheus-community/kube-prometheus-stack@87.19.2 | 3 | serious-chart-playbooks | named-serious; hooks:2 |
 | prometheus-community/kube-prometheus-stack@88.6.3 | 3 | serious-chart-playbooks | named-serious; hooks:2 |
+| prometheus-community/kube-prometheus-stack@88.6.5 | 3 | serious-chart-playbooks | named-serious; hooks:2 |
 | prometheus-community/kube-state-metrics@7.4.0 | 3 | hook-and-secret-lifecycle | generated-facts; stateful-storage; live |
 | prometheus-community/prometheus-adapter@5.3.0 | 1 | live-parity | live |
+| prometheus-community/prometheus-adapter@5.4.3 | 0 | none | — |
 | prometheus-community/prometheus-blackbox-exporter@11.10.0 | 1 | live-parity | live |
 | prometheus-community/prometheus-blackbox-exporter@11.15.1 | 0 | none | — |
 | prometheus-community/prometheus-blackbox-exporter@11.18.0 | 0 | none | — |
 | prometheus-community/prometheus-node-exporter@4.55.0 | 3 | hook-and-secret-lifecycle | generated-facts; live |
 | prometheus-community/prometheus-operator-crds@28.0.1 | 0 | none | — |
 | prometheus-community/prometheus-operator-crds@29.0.0 | 4 | hook-and-secret-lifecycle | generated-facts; crds; live |
+| prometheus-community/prometheus-operator-crds@31.0.1 | 0 | none | — |
 | prometheus-community/prometheus-pushgateway@3.6.0 | 2 | target-facts-and-lifecycle | stateful-storage; live |
 | prometheus-community/prometheus@29.8.0 | 3 | hook-and-secret-lifecycle | generated-facts; stateful-storage; live |
 | prometheus-community/prometheus@29.9.0 | 1 | live-parity | live |

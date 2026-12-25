@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "prometheus-adapter-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+    objectCount: 14
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 15
+    uploadedManifestFiles: 15
+    separatedSecretFiles: 0
+    semanticObjectMatches: "14/14"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||monitoring"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run aicr-nested-charts-coverage:compare"

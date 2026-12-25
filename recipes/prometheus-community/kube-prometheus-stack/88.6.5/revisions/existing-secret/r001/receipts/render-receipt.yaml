@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "kube-prometheus-stack-existing-secret-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "882dfc41e46047eb05c306bb2e48832027f88a4b173251cf3054a6944faa70ff"
+    dependencyLockSHA256: "751ad5e9458ace233f392c9a9b75965a2b8a3405779f43dad1d5ef98ee79fd11"
+    effectiveValuesSHA256: "861a1d0162f440cbce814e13a1157708539134d792c29dbf94dae82f5f8320c6"
+  outputs:
+    renderedObjectSetSHA256: "5e38bcfc5cdce0ea210dd1913c86ed5481e3d47b8f58ee12e8e20556d937af12"
+    renderedObjectInventorySHA256: "79074f198c6f80dab38a05badc2091e22cc2278426482fc9634cb1e4e077080f"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 124
+    renderedSecretCount: 1
+    secretCountSeparatedByCubInstall: 1

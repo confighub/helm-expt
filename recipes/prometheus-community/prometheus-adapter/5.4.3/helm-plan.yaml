@@ -1,0 +1,48 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  readiness:
+    status: "packaged-with-controls"
+    chart: "prometheus-community/prometheus-adapter"
+    version: "5.4.3"
+    variants:
+      - "default"
+      - "apiservice-v1-capability"
+      - "cluster-metrics-readonly"
+      - "aicr-eks-training"
+    helmObjectsByVariant:
+      default: 11
+      apiservice-v1-capability: 11
+      cluster-metrics-readonly: 11
+      aicr-eks-training: 14
+    cubInstallObjectsByVariant:
+      default: 12
+      apiservice-v1-capability: 12
+      cluster-metrics-readonly: 12
+      aicr-eks-training: 15
+    helmMatchByVariant:
+      default: "11/11"
+      apiservice-v1-capability: "11/11"
+      cluster-metrics-readonly: "11/11"
+      aicr-eks-training: "14/14"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish and sign the package, then complete target-specific live qualification before production"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/apiservice-v1-capability/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/apiservice-v1-capability/r001/receipts/render-receipt.yaml"
+    - "revisions/apiservice-v1-capability/r001/receipts/scan-receipt.yaml"
+    - "revisions/apiservice-v1-capability/r001/receipts/install-gate.yaml"
+    - "revisions/cluster-metrics-readonly/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/cluster-metrics-readonly/r001/receipts/render-receipt.yaml"
+    - "revisions/cluster-metrics-readonly/r001/receipts/scan-receipt.yaml"
+    - "revisions/cluster-metrics-readonly/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/install-gate.yaml"

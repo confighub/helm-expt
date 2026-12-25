@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "kube-prometheus-stack-aicr-eks-training-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for aicr-eks-training"
+    - "CRD install/upgrade behavior needs explicit lifecycle policy before production"
+    - "Metrics are kept for 24 hours in an emptyDir, so a retention and storage decision is needed before production"
+    - "Cluster-scoped RBAC needs production review"
+    - "omits the Prometheus Operator CRDs, which the AICR bundle installs first from prometheus-operator-crds 31.0.1, and turns the admission webhook off, so no admission Secret and no setup Job is needed"

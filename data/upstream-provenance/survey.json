@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-25T00:38:34.435Z",
+  "observedAt": "2026-12-25T03:45:17.741Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -1271,6 +1271,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/jetstack/cert-manager/v1.20.5/source-lock.yaml",
+      "repositoryURL": "https://charts.jetstack.io",
+      "chart": "cert-manager",
+      "version": "v1.20.5",
+      "sourceType": "HelmChart",
+      "tarball": "https://charts.jetstack.io/charts/cert-manager-v1.20.5.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/jetstack/cert-manager/v1.21.0/source-lock.yaml",
       "repositoryURL": "https://charts.jetstack.io",
       "chart": "cert-manager",
@@ -2101,6 +2113,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/prometheus-community/kube-prometheus-stack/88.6.5/source-lock.yaml",
+      "repositoryURL": "https://prometheus-community.github.io/helm-charts",
+      "chart": "kube-prometheus-stack",
+      "version": "88.6.5",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/prometheus-community/helm-charts/releases/download/kube-prometheus-stack-88.6.5/kube-prometheus-stack-88.6.5.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/prometheus-community/kube-state-metrics/7.4.0/source-lock.yaml",
       "repositoryURL": "https://prometheus-community.github.io/helm-charts",
       "chart": "kube-state-metrics",
@@ -2119,6 +2143,18 @@
       "version": "5.3.0",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-adapter-5.3.0/prometheus-adapter-5.3.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/prometheus-community/prometheus-adapter/5.4.3/source-lock.yaml",
+      "repositoryURL": "https://prometheus-community.github.io/helm-charts",
+      "chart": "prometheus-adapter",
+      "version": "5.4.3",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-adapter-5.4.3/prometheus-adapter-5.4.3.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",
@@ -2191,6 +2227,18 @@
       "version": "29.0.0",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-operator-crds-29.0.0/prometheus-operator-crds-29.0.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/prometheus-community/prometheus-operator-crds/31.0.1/source-lock.yaml",
+      "repositoryURL": "https://prometheus-community.github.io/helm-charts",
+      "chart": "prometheus-operator-crds",
+      "version": "31.0.1",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-operator-crds-31.0.1/prometheus-operator-crds-31.0.1.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",

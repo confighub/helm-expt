@@ -1,0 +1,79 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "prometheus-community-prometheus-operator-crds-31.0.1"
+spec:
+  chart:
+    name: "prometheus-operator-crds"
+    repository: "prometheus-community"
+    version: "31.0.1"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/prometheus-community/prometheus-operator-crds/31.0.1 -o <tmp>/prometheus-operator-crds-31.0.1.tgz"
+    sha256: "a70127257df7fb8d34ce6138afe7bb1a1e4555a7b375ac09d59b32ba15a2096d"
+  package:
+    name: "prometheus-community-prometheus-operator-crds"
+    path: "packages/prometheus-community/prometheus-operator-crds/31.0.1"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "db6b388f529bb51264cff9c5b327b1b753d6b0b42d69b0471ac15553251fbc9f"
+        bytes: 334
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+        bytes: 4509379
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "f8d60ae509b18ce2adfd512535d7b07880cb5a53b433b203c2b9835aa0390937"
+        bytes: 4509379
+      -
+        path: "collector/target-facts.sh"
+        sha256: "a61ec59b0b0ada3d7e13fa50e05c94042b125064e370b5cb922c3736790b7cc6"
+        bytes: 9402
+      -
+        path: "installer.yaml"
+        sha256: "65e4252d6db7d6442de2737eccda74b068778dc7869ddc546259a2ecf8001762"
+        bytes: 5618
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "5ac102a93d98ecebaaffaffbdbee86a0323b90f91fd540553571cfa6534711e9"
+        bytes: 4168426
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "81a6f6d0ae89c19c763f4052e7185a16fcf868585344c12c8b68a51c606c1193"
+        bytes: 4168416
+    version: "v31.0.1"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+      base: "default"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-operator-crds/31.0.1 --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+      cubInstallObjectCountIncludingSupport: 11
+      helmReleaseObjectCount: 10
+      semanticObjectMatches: "10/10"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-operator-crds/31.0.1 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace monitoring"
+      cubInstallObjectCountIncludingSupport: 11
+      helmReleaseObjectCount: 10
+      semanticObjectMatches: "10/10"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

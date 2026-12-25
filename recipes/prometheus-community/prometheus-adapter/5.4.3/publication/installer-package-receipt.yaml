@@ -1,0 +1,107 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  chart:
+    repository: "prometheus-community"
+    name: "prometheus-adapter"
+    version: "5.4.3"
+  package:
+    path: "packages/prometheus-community/prometheus-adapter/5.4.3"
+    name: "prometheus-community-prometheus-adapter"
+    version: "v5.4.3"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "d99cdd16f5137e28387b3898ac38a5436e35525aadbe47db97439ea1402a0009"
+        bytes: 307
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+        bytes: 14890
+      -
+        path: "bases/apiservice-v1-capability/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/apiservice-v1-capability/upstream.yaml"
+        sha256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+        bytes: 11711
+      -
+        path: "bases/cluster-metrics-readonly/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/cluster-metrics-readonly/upstream.yaml"
+        sha256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+        bytes: 11711
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+        bytes: 11711
+      -
+        path: "installer.yaml"
+        sha256: "caa0c1ada7d32faf20b347e4ad49aa32460972246b9e501cd0746c9855a19d26"
+        bytes: 2596
+  deterministicBundle:
+    command: "cub installer package packages/prometheus-community/prometheus-adapter/5.4.3 -o <tmp>/prometheus-adapter-5.4.3.tgz"
+    sha256: "d2a2a3761df098ed8fed559030f8e154c1c49c39e206f0a8e2bb7b4cc241ae5d"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-adapter/5.4.3 --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "apiservice-v1-capability"
+      base: "apiservice-v1-capability"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-adapter/5.4.3 --base apiservice-v1-capability --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "cluster-metrics-readonly"
+      base: "cluster-metrics-readonly"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-adapter/5.4.3 --base cluster-metrics-readonly --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "aicr-eks-training"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/prometheus-community/prometheus-adapter/5.4.3 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 14
+      cubInstallObjectCountIncludingSupport: 15
+      semanticObjectMatches: "14/14"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"

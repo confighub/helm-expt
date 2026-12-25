@@ -143,8 +143,32 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     candidate: "kube-prometheus-stack",
     ...hooks,
   }),
+  // AICR v1.5.0 pins 88.6.5. It is declared with the hand-written proof, so it keeps the bases and the admission-webhook
+  // setup route of 88.6.3, whose hook image it shares. The repository index lists this URL and this digest for it.
+  entry("prometheus-community", "kube-prometheus-stack", "88.6.5", "https://github.com/prometheus-community/helm-charts/releases/download/kube-prometheus-stack-88.6.5/kube-prometheus-stack-88.6.5.tgz", "059635123b23ca91ed4d8e4101989d88a9d1f728d9200f83d575d9febd1c634f", "kube-prometheus-stack-proof.mjs", {
+    lifecycle: "generate-kps-packaged-lifecycle.mjs",
+    lifecycleArgs: [],
+    // The route is not live qualified, so its README says so. The recipe itself is not an offline candidate.
+    lifecycleEnv: { HELM_EXPT_PROOF_OFFLINE_CANDIDATE: "1" },
+  }),
   entry("prometheus-community", "prometheus-operator-crds", "28.0.1", "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-operator-crds-28.0.1/prometheus-operator-crds-28.0.1.tgz", "bc011e24c1e053955c11b0648cf73a4204bf0f8883d9427d7c50f4553dfd0129", generic, {
     candidate: "prometheus-operator-crds",
+    targetFacts: true,
+  }),
+  // AICR v1.5.0 pins 31.0.1. The repository index lists this URL and this digest for it. The retained v1.5.0 bundle
+  // supplies the values of its AICR base.
+  entry("prometheus-community", "prometheus-operator-crds", "31.0.1", "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-operator-crds-31.0.1/prometheus-operator-crds-31.0.1.tgz", "105a22a9f9aee1a42d367e1ffe7d613716087b74b341c2b184fb3492e565e1cc", generic, {
+    candidate: "prometheus-operator-crds",
+    targetFacts: true,
+  }),
+  // AICR v1.5.0 pins 5.4.3. The repository index lists this URL and this digest for it. The retained v1.5.0 bundle
+  // supplies the values of its AICR base.
+  entry("prometheus-community", "prometheus-adapter", "5.4.3", "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-adapter-5.4.3/prometheus-adapter-5.4.3.tgz", "52c0e217395a76e5d06aa5e867a841682032ebaff9d7d32c4bb7a92d2366ef3d", generic, {
+    candidate: "prometheus-adapter",
+  }),
+  // AICR v1.5.0 pins 1.20.5, declared with the hand-written proof the other Catalog versions of cert-manager use. The
+  // repository index lists this URL and this digest for v1.20.5.
+  entry("jetstack", "cert-manager", "v1.20.5", "https://charts.jetstack.io/charts/cert-manager-v1.20.5.tgz", "1cd093ea8b069bd136acfdc8d20002096e880ce0944854e78b4448cfb7aa8a15", "cert-manager-proof.mjs", {
     targetFacts: true,
   }),
 ]);

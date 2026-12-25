@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "cert-manager-no-crds-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "e2fcf8ba75c33990b6670108e22572c418db0b117d1444a16264de48b1221a81"
+    objectCount: 42
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 43
+    uploadedManifestFiles: 43
+    separatedSecretFiles: 0
+    semanticObjectMatches: "42/42"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||cert-manager"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run cert-manager:compare"

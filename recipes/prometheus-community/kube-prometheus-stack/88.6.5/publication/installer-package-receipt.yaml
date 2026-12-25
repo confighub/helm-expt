@@ -1,0 +1,147 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack-88.6.5"
+spec:
+  chart:
+    repository: "prometheus-community"
+    name: "kube-prometheus-stack"
+    version: "88.6.5"
+  package:
+    path: "packages/prometheus-community/kube-prometheus-stack/88.6.5"
+    name: "kube-prometheus-stack-kube-prometheus-stack"
+    version: "v88.6.5"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "22718461d36d414b2bf2dc3259a914f14c114fa35a4c05c01d4f94532feebf72"
+        bytes: 1255
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "c886dc8867bf136836751d4236e286ccbfa2462c418b90e6c215c1b67b3107e3"
+        bytes: 15711
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "92731cae632d46b6c61e8451623a7614367d8d6fa7d87ba0dc86fd7da7e67edc"
+        bytes: 5167314
+      -
+        path: "bases/existing-secret/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/existing-secret/upstream.yaml"
+        sha256: "5e38bcfc5cdce0ea210dd1913c86ed5481e3d47b8f58ee12e8e20556d937af12"
+        bytes: 5166680
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "2ebec42fc72f9fd9c4a2fd3e4f1b2df65370c86abcb9c2c79da81e10cfe81608"
+        bytes: 658807
+      -
+        path: "collector/target-facts.sh"
+        sha256: "9015506b394e4a1aec0e467f33a62ece0af4139f55fd9558cd435fcfcdeaf210"
+        bytes: 24839
+      -
+        path: "installer.yaml"
+        sha256: "52c4ca01122b1c89a8e133dd08a272ef4b478a75c2abce3d2d505a5b57264c88"
+        bytes: 14099
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/README.md"
+        sha256: "164a87919b88bc82ed5b16789cdec4f8daf1181bfb99d1e26ddc7f63c2fb75e6"
+        bytes: 1234
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/admission-create-job.yaml"
+        sha256: "3cb72b9ab609d5aac4b120217c8274f444f2f9e48f08b60599297e1afe65cdca"
+        bytes: 2323
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/admission-patch-job.yaml"
+        sha256: "9ae3d071ebe5555fc47915a8248182a7b1dbd76aef4eabbeadcf38b26e04e497"
+        bytes: 2322
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+        sha256: "3edfaae043cb98bfabd49be7b6dcaaec0131299abbfaec0b0d1ce0b96fc2bf3a"
+        bytes: 3875825
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/finish.sh"
+        sha256: "572bcfaac5685fb8834cb8fb17d28f98b6bae7dc9f36a835f1e85cd7f70054da"
+        bytes: 3709
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/generation-receipt.yaml"
+        sha256: "6a4ec8f1d30de8a35331c599cca1122b52f4eef39b18188a9f36bf30b03c7fdd"
+        bytes: 3149
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/hook-support.yaml"
+        sha256: "4ce89e61ab574b353e28a25c1acee961be87945abfe3949fd3f85be3afb395b5"
+        bytes: 4633
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/lifecycle-actions.yaml"
+        sha256: "972a60d04c7f17a454e9b30448bcc6ba2842ee075ea9a1d695ab50682a160359"
+        bytes: 2915
+      -
+        path: "prerequisites/kube-prometheus-stack-lifecycle/prepare.sh"
+        sha256: "077463aa641c68d10a688b63f183d3c64922091455ad985b38ef3fdffe34e2fb"
+        bytes: 1663
+  deterministicBundle:
+    command: "cub installer package packages/prometheus-community/kube-prometheus-stack/88.6.5 -o <tmp>/kube-prometheus-stack-88.6.5.tgz"
+    sha256: "738d45bc98cba3a002fcf03f95558452c0d9f41f571fbf9846396acc67d12fed"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/prometheus-community/kube-prometheus-stack/88.6.5 --base default --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 125
+      cubInstallObjectCountIncludingSupport: 126
+      semanticObjectMatches: "125/125"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "no-crds"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/prometheus-community/kube-prometheus-stack/88.6.5 --base no-crds --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 115
+      cubInstallObjectCountIncludingSupport: 116
+      semanticObjectMatches: "115/115"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "existing-secret"
+      base: "existing-secret"
+      command: "cub installer setup --pull packages/prometheus-community/kube-prometheus-stack/88.6.5 --base existing-secret --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 124
+      cubInstallObjectCountIncludingSupport: 125
+      semanticObjectMatches: "124/124"
+      separatedSecretCount: 1
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"
+    -
+      variant: "aicr-eks-training"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/prometheus-community/kube-prometheus-stack/88.6.5 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace monitoring"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      allowedCubOnlyObjects:
+        - "v1|Namespace||monitoring"

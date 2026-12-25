@@ -1,0 +1,26 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Recipe"
+metadata:
+  name: "prometheus-community-prometheus-adapter"
+  version: "5.4.3"
+spec:
+  chartRef:
+    sourceLock: "source-lock.yaml"
+    dependencyLock: "dependency-lock.yaml"
+  importMode: "render-and-vendor"
+  currentExecutableFixture:
+    installerPackage: "../../../../packages/prometheus-community/prometheus-adapter/5.4.3"
+    setupCommand:
+      - "cub"
+      - "installer"
+      - "setup"
+      - "--pull"
+      - "../../../../packages/prometheus-community/prometheus-adapter/5.4.3"
+      - "--non-interactive"
+      - "--namespace"
+      - "monitoring"
+  variants:
+    - "variants/default/variant.yaml"
+    - "variants/apiservice-v1-capability/variant.yaml"
+    - "variants/cluster-metrics-readonly/variant.yaml"
+    - "variants/aicr-eks-training/variant.yaml"

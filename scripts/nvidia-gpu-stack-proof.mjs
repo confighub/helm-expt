@@ -518,6 +518,8 @@ const defaultVariant = {
   expectedSecretCount: expected.secrets ?? 0,
   crds: expected.crds,
   podMonitor: true,
+  // API versions the render is told the cluster has, for a chart that writes a removed API version without them.
+  ...(expected.defaultBase?.apiVersions ? { apiVersions: expected.defaultBase.apiVersions } : {}),
   // A base that renders no custom resource and no CRD needs no CRD on the target.
   ...targetFactsFor(selected.requiredCRDs("default", chartVersion), selected.requiredSecrets?.("default", chartVersion)),
   targetFactNote: byVersion(selected.targetFactNote),
@@ -756,6 +758,7 @@ runProofCli({
       "networking.k8s.io",
       "policy",
       "apiextensions.k8s.io",
+      "apiregistration.k8s.io",
       "admissionregistration.k8s.io",
       "storage.k8s.io",
       "scheduling.k8s.io",

@@ -1,0 +1,48 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "jetstack-cert-manager-v1.20.5"
+spec:
+  readiness:
+    status: "usable-with-controls"
+    chart: "jetstack/cert-manager"
+    version: "v1.20.5"
+    variants:
+      - "default"
+      - "crds-enabled"
+      - "no-crds"
+      - "aicr-eks-training"
+    helmObjectsByVariant:
+      default: 48
+      crds-enabled: 48
+      no-crds: 42
+      aicr-eks-training: 49
+    cubInstallObjectsByVariant:
+      default: 49
+      crds-enabled: 49
+      no-crds: 43
+      aicr-eks-training: 50
+    helmMatchByVariant:
+      default: "48/48"
+      crds-enabled: "48/48"
+      no-crds: "42/42"
+      aicr-eks-training: "49/49"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish only after CRD lifecycle/upgrade policy, webhook observation policy, hook policy, and cluster RBAC review are satisfied"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/crds-enabled/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/crds-enabled/r001/receipts/render-receipt.yaml"
+    - "revisions/crds-enabled/r001/receipts/scan-receipt.yaml"
+    - "revisions/crds-enabled/r001/receipts/install-gate.yaml"
+    - "revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/render-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/scan-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/install-gate.yaml"

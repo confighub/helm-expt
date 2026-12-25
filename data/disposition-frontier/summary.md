@@ -18,29 +18,29 @@ proposes; it does not mutate `base-outcomes`. Nearest views:
 ## Headline
 
 ```text
-lane cells:                 2424
-recorded disposition:       1378  (56.8%)
-+ derived blocked:          11
-+ derived n/a (K covered):  86
-= verified disposition:     1475  (60.8%)
-genuine todo (named next):  206
-un-dispositioned gap:       743
+lane cells:                 2508
+recorded disposition:       1392  (55.5%)
++ derived blocked:          14
++ derived n/a (K covered):  91
+= verified disposition:     1497  (59.7%)
+genuine todo (named next):  220
+un-dispositioned gap:       791
 ```
 
-**Distance to 99%:** 949 cells are not yet a
-non-todo verified disposition (39.2% of cells).
+**Distance to 99%:** 1011 cells are not yet a
+non-todo verified disposition (40.3% of cells).
 Every one carries a named next action below — none is a silent gap.
 
 ## By lane
 
 | Lane | Cells | Verified disposition | Genuine todo | Un-dispositioned |
 | --- | ---: | ---: | ---: | ---: |
-| R render_parity | 404 | 404 | 0 | 0 |
-| C in_confighub | 404 | 198 | 206 | 0 |
-| L local_live | 404 | 199 | 0 | 205 |
-| G gitops_oci_live | 404 | 199 | 0 | 205 |
-| P live_helm_vs_confighub_parity | 404 | 199 | 0 | 205 |
-| K two_cluster_kind_parity | 404 | 276 | 0 | 128 |
+| R render_parity | 418 | 418 | 0 | 0 |
+| C in_confighub | 418 | 198 | 220 | 0 |
+| L local_live | 418 | 199 | 0 | 219 |
+| G gitops_oci_live | 418 | 199 | 0 | 219 |
+| P live_helm_vs_confighub_parity | 418 | 199 | 0 | 219 |
+| K two_cluster_kind_parity | 418 | 284 | 0 | 134 |
 
 ## The work to 99%, by next action
 
@@ -122,6 +122,10 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for ingress-nginx/ingress-nginx@4.15.1-r1 admission-disabled (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for ingress-nginx/ingress-nginx@4.15.1-r1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for ingress-nginx/ingress-nginx@4.15.1-r1 internal-clusterip (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.20.5 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.20.5 crds-enabled (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.20.5 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.20.5 no-crds (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.21.0 crds-enabled (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.21.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for jetstack/cert-manager@v1.21.1 crds-enabled (loop's bitnami/prometheus-community/elastic candidate pipeline) |
@@ -244,10 +248,20 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.3 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.3 existing-secret (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.3 no-crds (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.5 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.5 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.5 existing-secret (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/kube-prometheus-stack@88.6.5 no-crds (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-adapter@5.4.3 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-adapter@5.4.3 apiservice-v1-capability (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-adapter@5.4.3 cluster-metrics-readonly (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-adapter@5.4.3 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-blackbox-exporter@11.15.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-blackbox-exporter@11.18.0 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-operator-crds@28.0.1 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-operator-crds@28.0.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-operator-crds@31.0.1 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for prometheus-community/prometheus-operator-crds@31.0.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for stakater/reloader@2.2.14 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for stakater/reloader@2.2.16 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for traefik/traefik@41.0.2 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |

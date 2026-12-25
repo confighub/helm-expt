@@ -1,0 +1,116 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Variant"
+metadata:
+  name: "aicr-eks-training"
+spec:
+  recipe: "../../recipe.yaml"
+  namespace: "monitoring"
+  releaseName: "kube-prometheus-stack"
+  valuesProfile: "../../effective-values-aicr-eks-training.yaml"
+  capabilityProfile:
+    kubeVersion: "1.30.0"
+    apiVersions:
+      []
+  hookPolicy: "no-hooks"
+  targetFacts:
+    requiredCRDs:
+      -
+        name: "alertmanagerconfigs.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "alertmanagers.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "podmonitors.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "probes.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "prometheusagents.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "prometheuses.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "prometheusrules.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "scrapeconfigs.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "servicemonitors.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"
+      -
+        name: "thanosrulers.monitoring.coreos.com"
+        sourceVariant: "default"
+        purpose: "Prometheus Operator CRD managed outside this aicr-eks-training preset"
+        deliveryLanes:
+          - "regularHelm"
+          - "cubInstallerApply"
+          - "configHubKubectlApply"
+          - "configHubOciArgo"
+        suggestedSource: "package://prerequisites/kube-prometheus-stack-lifecycle/default-crds.yaml"

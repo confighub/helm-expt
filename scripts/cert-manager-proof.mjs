@@ -9,7 +9,9 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { aicrRetainedBundleValues } from "./lib/aicr-retained-bundle-values.mjs";
 import { compareVersions } from "./lib/ghcr-packages.mjs";
+import { takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { runProofCli } from "./lib/proof-kit.mjs";
 import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 import { identityFor, parseDocs, readYaml, repoRoot, sha256 } from "./lib/proof-common.mjs";
@@ -27,6 +29,7 @@ const chart = {
 
 const versionExpectations = {
   "v1.20.2": { defaultObjects: 42, crdsObjects: 48 },
+  "v1.20.5": { defaultObjects: 48, crdsObjects: 48, noCrdsObjects: 42, aicrObjects: 49 },
   "v1.21.0": { defaultObjects: 40, crdsObjects: 46 },
   "v1.21.1": { defaultObjects: 40, crdsObjects: 46 },
   "v1.21.3": { defaultObjects: 46, crdsObjects: 46, noCrdsObjects: 40 },
@@ -38,8 +41,11 @@ const expected = reviewedExpectations("cert-manager", chart.version, versionExpe
 // controller starts, reports Healthy, and cannot reconcile a Certificate. The
 // no-crds base keeps the chart's own default for clusters that already have
 // the CRDs; crds-enabled stays, the same as default, so an install that chose
-// it keeps upgrading. Earlier versions keep the layout they were published with.
-const crdsInDefault = compareVersions(chart.version, "v1.21.3") >= 0;
+// it keeps upgrading. Earlier versions keep the layout they were published
+// with. v1.20.5 is an earlier version built after v1.21.3, so it has the new layout.
+const crdsInDefault = compareVersions(chart.version, "v1.21.3") >= 0 || chart.version === "v1.20.5";
+// AICR v1.5.0 pins v1.20.5.
+const aicr = chart.version === "v1.20.5" ? aicrRetainedBundleValues({ component: "006-cert-manager", application: "cert-manager", chart }) : null;
 
 const certManagerCRDs = [
   "challenges.acme.cert-manager.io",
@@ -137,6 +143,25 @@ function verifyV121DefaultLifecycleContract() {
 verifyV121DefaultLifecycleContract();
 verifyV121PassingAttempt();
 
+// The two webhook configurations name the Secret that holds the webhook's CA as
+// <namespace>/<name> in an annotation, which set-namespace does not rewrite.
+// cert-manager's CA injector finds no CA in the wrong namespace, and the API
+// server then refuses every cert-manager resource. The versions published
+// before the namespace step do not take it.
+const webhookSecretStep = {
+  description: "The webhook configurations read their CA from the install namespace.",
+  invocations: [
+    {
+      name: "set-yq",
+      args: ['.metadata.annotations["cert-manager.io/inject-ca-from-secret"] |= sub("^[^/]+/"; "{{ .Namespace }}/")'],
+    },
+  ],
+  toolchain: "Kubernetes/YAML",
+  whereResource:
+    "ConfigHub.ResourceType IN ('admissionregistration.k8s.io/v1/MutatingWebhookConfiguration', 'admissionregistration.k8s.io/v1/ValidatingWebhookConfiguration')",
+};
+const takesWebhookStep = takesNamespaceStep(chart.repository, chart.name, chart.version);
+
 const crdsEnabledValues = `crds:
   enabled: true
 `;
@@ -186,6 +211,33 @@ const variants = crdsInDefault
         targetFacts: { requiredCRDs: requiredCRDsFrom("default") },
         targetFactNote: "requires the six cert-manager CRDs to be installed before applying webhook objects, for clusters that manage them outside this package; excludes the Helm startup API check hook Job from the rendered revision",
       },
+      ...(aicr
+        ? [
+            {
+              name: "aicr-eks-training",
+              base: "aicr-eks-training",
+              displayName: `AICR ${aicr.release} EKS training values`,
+              valuesFile: "effective-values-aicr-eks-training.yaml",
+              valuesText: aicr.valuesText,
+              valuesSummary: `the values the AICR ${aicr.release} EKS training bundle supplies (${aicr.valuesPath}): the CRDs and a ServiceMonitor on, resource requests and limits set, and every pod tolerating every taint`,
+              expectedObjectCount: expected.aicrObjects,
+              expectedCRDCount: 6,
+              targetFacts: {
+                requiredCRDs: [
+                  {
+                    name: "servicemonitors.monitoring.coreos.com",
+                    sourcePath: "../../../prometheus-community/prometheus-operator-crds/31.0.1/revisions/default/r001/rendered/release-objects.yaml",
+                    sourceVariant: "prometheus-community/prometheus-operator-crds@31.0.1/default",
+                    purpose: "Prometheus Operator ServiceMonitor CRD required before Kubernetes accepts the rendered ServiceMonitor; the AICR bundle installs it first from this chart version",
+                    deliveryLanes: ["regularHelm", "cubInstallerApply", "configHubKubectlApply", "configHubOciArgo"],
+                    applyMode: "server-side",
+                  },
+                ],
+              },
+              targetFactNote: "renders the six cert-manager CRDs and a ServiceMonitor, which needs the Prometheus Operator ServiceMonitor CRD on the target; excludes the Helm startup API check hook Job from the rendered revision",
+            },
+          ]
+        : []),
     ]
   : [
       {
@@ -263,6 +315,7 @@ runProofCli({
   scanPolicy,
   // single cub-only support object (the created Namespace)
   supportObjects: ["v1|Namespace||cert-manager"],
+  ...(takesWebhookStep ? { packageTransformers: [webhookSecretStep], groupNamespaceRestores: true } : {}),
   expectedDependencyCount: 0,
   valueModel: {
     checkedValues: [
@@ -286,6 +339,17 @@ runProofCli({
               disposition: "crds-excluded",
               reason: "chart defaults do not render cert-manager CRDs; the cluster must already have them",
             },
+            ...(aicr
+              ? [
+                  {
+                    path: "<aicr-eks-training values>",
+                    variant: "aicr-eks-training",
+                    disposition: "variant-axis",
+                    reason: `the values the AICR ${aicr.release} EKS training bundle supplies (${aicr.valuesPath})`,
+                    note: "compared with the default base they add a ServiceMonitor and change the three Deployments: resource requests and limits, and a toleration for every taint",
+                  },
+                ]
+              : []),
           ]
         : [
             {
@@ -369,6 +433,11 @@ runProofCli({
             "The default variant sets crds.enabled so the six cert-manager CRDs are rendered; the chart's own default leaves them out.",
             "crds-enabled variant renders the same objects as default and is kept so installs that chose it keep upgrading.",
             "no-crds variant keeps the chart's own default and records the six CRDs as target facts.",
+            ...(aicr
+              ? [
+                  `aicr-eks-training renders ${expected.aicrObjects} objects with the values the AICR ${aicr.release} EKS training bundle supplies. ${aicr.note}`,
+                ]
+              : []),
           ]
         : [
             "Default chart does not render CRDs because crds.enabled defaults to false.",
@@ -463,6 +532,10 @@ runProofCli({
     check(controlPoints.spec.points?.some((point) => point.category === "admission-webhook"), "admission-webhook control point missing");
     for (const variant of variants) {
       const { identities, scan } = perVariant.get(variant.name);
+      if (variant.name === "aicr-eks-training") {
+        aicr.verify({ valuesText: variant.valuesText });
+        check(identities.includes("monitoring.coreos.com/v1|ServiceMonitor|cert-manager|cert-manager"), "aicr-eks-training ServiceMonitor missing");
+      }
       const crdIdentities = identities.filter((identity) => identity.startsWith("apiextensions.k8s.io/v1|CustomResourceDefinition|"));
       check(crdIdentities.length === variant.expectedCRDCount, `${variant.name} CRD count mismatch`);
       check(identities.includes("apps/v1|Deployment|cert-manager|cert-manager"), `${variant.name} controller Deployment missing`);

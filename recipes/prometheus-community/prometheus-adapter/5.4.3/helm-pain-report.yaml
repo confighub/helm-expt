@@ -1,0 +1,101 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPainReport"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3"
+spec:
+  chart:
+    name: "prometheus-community/prometheus-adapter"
+    version: "5.4.3"
+    source: "https://prometheus-community.github.io/helm-charts"
+    digest: "52c0e217395a76e5d06aa5e867a841682032ebaff9d7d32c4bb7a92d2366ef3d"
+  supportedScopeStatus: "no-unhandled-pain-points-for-supported-scopes"
+  supportedScopes:
+    []
+  supportedVariants:
+    []
+  productionReadiness: "not-reviewed-for-production"
+  notes:
+    - "This package is the exact prometheus-adapter@5.4.3 chart, locked by archive URL and SHA-256."
+    - "With chart defaults prometheus-adapter@5.4.3 renders 11 objects as release prometheus-adapter in namespace monitoring: the adapter Deployment, its Service, ServiceAccount and ConfigMap, two ClusterRoles, three ClusterRoleBindings, a RoleBinding in kube-system and the custom metrics APIService. It renders no Secret, no CRD and no Helm hook."
+    - "The chart writes its APIService as apiregistration.k8s.io/v1 only when the render is told the cluster serves it, and as v1beta1 otherwise. Kubernetes stopped serving v1beta1 in 1.22, so every base is rendered with apiregistration.k8s.io/v1. The 5.3.0 default base holds v1beta1."
+    - "The apiservice-v1-capability base renders 11 objects with chart defaults, the same as the default base; kept so an install that chose this base in 5.3.0 keeps upgrading."
+    - "The cluster-metrics-readonly base renders 11 objects with chart defaults, the same as the default base; kept so an install that chose this base in 5.3.0 keeps upgrading."
+    - "The aicr-eks-training base renders 14 objects with the values the AICR v1.5.0 EKS training bundle supplies (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0/argocd-helm-bundle/018-prometheus-adapter/values.yaml): the chart's default rules replaced by six custom metrics and three external metrics for GPUs, the Prometheus address set to http://kube-prometheus-prometheus, the custom metrics role narrowed to six named pod metrics, resource requests and limits set, and the pod tolerating every taint. The AICR v1.5.0 bundle holds these values and no render of this component, so this base is bound to the bundle's checksum list and its Application pin and is not compared with an AICR render."
+    - "The chart's one .Capabilities check is that API version. It contains no lookup, no generated credential, no keep annotation, no Namespace template and no subchart."
+    - "The retained root proves exact source bytes, deterministic rendering, and deterministic ConfigHub installer packaging. It does not claim publication, live convergence, or production support."
+  painPoints:
+    -
+      id: "source-lock"
+      detectedPainPoint: "source-lock requires source-lock.yaml"
+      evidence:
+        - "source-lock.yaml"
+      configHubHome: "source-lock"
+      disposition: "absorbed-into-recipe"
+      linkedReceipt: "source-lock.yaml"
+      supportedVariantStatus: "handled"
+    -
+      id: "dependency-lock"
+      detectedPainPoint: "dependency-lock requires dependency-lock.yaml"
+      evidence:
+        - "dependency-lock.yaml"
+      configHubHome: "dependency-lock"
+      disposition: "absorbed-into-recipe"
+      linkedReceipt: "dependency-lock.yaml"
+      supportedVariantStatus: "handled"
+    -
+      id: "capability-profile"
+      detectedPainPoint: "capability-profile is detected in this chart and mapped to a ConfigHub control point"
+      evidence:
+        - "control-points.yaml"
+      configHubHome: "capability-profile"
+      disposition: "handled-by-capability-profile"
+      linkedReceipt: "revisions/default/r001/receipts/render-receipt.yaml"
+      supportedVariantStatus: "handled"
+    -
+      id: "lifecycle-policy"
+      detectedPainPoint: "no base's render contains a Helm hook object, with or without --no-hooks"
+      evidence:
+        - "no-hooks"
+      configHubHome: "lifecycle-policy"
+      disposition: "handled-by-lifecycle-policy"
+      linkedReceipt: "revisions/default/r001/receipts/install-gate.yaml"
+      supportedVariantStatus: "handled"
+    -
+      id: "target-facts"
+      detectedPainPoint: "the target must already run a Prometheus at the address the values name, http://prometheus.default.svc by chart default, and no other server may already hold the custom metrics API"
+      evidence:
+        - "control-points.yaml"
+      configHubHome: "target-fact-requirement"
+      disposition: "handled-by-target-fact-values"
+      linkedReceipt: "value-model.yaml"
+      supportedVariantStatus: "review-required"
+    -
+      id: "catalog-coverage"
+      detectedPainPoint: "exact source and deterministic package are retained; publication, live qualification and production support remain separate gates"
+      evidence:
+        - "control-points.yaml"
+      configHubHome: "recipe"
+      disposition: "needs-operator-decision"
+      linkedReceipt: "revisions/default/r001/receipts/install-gate.yaml"
+      supportedVariantStatus: "packaged-with-controls"
+    -
+      id: "scan-gate"
+      detectedPainPoint: "Current scan gate is warn-production-blocked"
+      evidence:
+        - "helm-plan.yaml"
+        - "scan receipts"
+        - "install gates"
+      configHubHome: "scan-gate"
+      disposition: "handled-by-scan-or-gate"
+      linkedReceipt: "revisions/default/r001/receipts/install-gate.yaml"
+      supportedVariantStatus: "warn-production-blocked"
+    -
+      id: "value-model-diagnostics"
+      detectedPainPoint: "Helm values can be unknown, dead, misspelled, shadowed, or ignored unless the values model records the analysis boundary."
+      evidence:
+        - "value-model.yaml"
+      configHubHome: "value-model"
+      disposition: "absorbed-into-value-model"
+      linkedReceipt: "value-model.yaml"
+      supportedVariantStatus: "unknown=not-exhaustively-checked-by-aicr-nested-charts-coverage-proof; dead=not-exhaustively-checked-by-aicr-nested-charts-coverage-proof; ignored=not-exhaustively-checked-by-aicr-nested-charts-coverage-proof"
+  answerForSkepticalHelmUser: "prometheus-community/prometheus-adapter@5.4.3 maps its detected Helm pain to 8 ConfigHub control areas: source-lock, dependency-lock, capability-profile, lifecycle-policy, target-fact-requirement, recipe, scan-gate, value-model. No supported scopes are declared; production readiness remains not-reviewed-for-production."

@@ -1,0 +1,48 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmPlan"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack-88.6.5"
+spec:
+  readiness:
+    status: "usable-with-controls"
+    chart: "prometheus-community/kube-prometheus-stack"
+    version: "88.6.5"
+    variants:
+      - "default"
+      - "no-crds"
+      - "existing-secret"
+      - "aicr-eks-training"
+    helmObjectsByVariant:
+      default: 125
+      no-crds: 115
+      existing-secret: 124
+      aicr-eks-training: 11
+    cubInstallObjectsByVariant:
+      default: 126
+      no-crds: 116
+      existing-secret: 125
+      aicr-eks-training: 12
+    helmMatchByVariant:
+      default: "125/125"
+      no-crds: "115/115"
+      existing-secret: "124/124"
+      aicr-eks-training: "11/11"
+    scanGate: "warn-production-blocked"
+    nextAction: "publish only after CRD lifecycle/upgrade policy, webhook observation policy, generated Grafana credential policy, dependency lock review, and cluster RBAC review are satisfied"
+  receipts:
+    - "revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/default/r001/receipts/render-receipt.yaml"
+    - "revisions/default/r001/receipts/scan-receipt.yaml"
+    - "revisions/default/r001/receipts/install-gate.yaml"
+    - "revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/render-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/scan-receipt.yaml"
+    - "revisions/no-crds/r001/receipts/install-gate.yaml"
+    - "revisions/existing-secret/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/existing-secret/r001/receipts/render-receipt.yaml"
+    - "revisions/existing-secret/r001/receipts/scan-receipt.yaml"
+    - "revisions/existing-secret/r001/receipts/install-gate.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/helm-equivalence-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/render-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/scan-receipt.yaml"
+    - "revisions/aicr-eks-training/r001/receipts/install-gate.yaml"

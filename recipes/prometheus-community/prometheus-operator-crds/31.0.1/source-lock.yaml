@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "prometheus-community-prometheus-operator-crds-31.0.1"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "prometheus-community"
+  repositoryURL: "https://prometheus-community.github.io/helm-charts"
+  chart: "prometheus-operator-crds"
+  version: "31.0.1"
+  appVersion: "v0.93.1"
+  packageSHA256: "105a22a9f9aee1a42d367e1ffe7d613716087b74b341c2b184fb3492e565e1cc"
+  packageBytes: 457676
+  exactArtifact:
+    url: "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-operator-crds-31.0.1/prometheus-operator-crds-31.0.1.tgz"
+    sha256: "105a22a9f9aee1a42d367e1ffe7d613716087b74b341c2b184fb3492e565e1cc"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

@@ -1,0 +1,75 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3-default-r001"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "a8e6754ad9389b3f5c447ca911bdb36ffaaed99e4e1407873737e1d13a1c55e4"
+  objectCount: 11
+  objects:
+    -
+      apiVersion: "apiregistration.k8s.io/v1"
+      identity: "apiregistration.k8s.io/v1|APIService||v1beta1.custom.metrics.k8s.io"
+      kind: "APIService"
+      name: "v1beta1.custom.metrics.k8s.io"
+      namespace: ""
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|monitoring|prometheus-adapter"
+      kind: "Deployment"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-hpa-controller"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-hpa-controller"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-resource-reader"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-resource-reader"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-system-auth-delegator"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-system-auth-delegator"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-resource-reader"
+      kind: "ClusterRole"
+      name: "prometheus-adapter-resource-reader"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-server-resources"
+      kind: "ClusterRole"
+      name: "prometheus-adapter-server-resources"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|RoleBinding|kube-system|prometheus-adapter-auth-reader"
+      kind: "RoleBinding"
+      name: "prometheus-adapter-auth-reader"
+      namespace: "kube-system"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|monitoring|prometheus-adapter"
+      kind: "ConfigMap"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|monitoring|prometheus-adapter"
+      kind: "ServiceAccount"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|monitoring|prometheus-adapter"
+      kind: "Service"
+      name: "prometheus-adapter"
+      namespace: "monitoring"

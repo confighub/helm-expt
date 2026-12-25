@@ -1,0 +1,93 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "prometheus-community-prometheus-adapter-5.4.3-aicr-eks-training-r001"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "9b4c5008a6df2f11d127c5e50837eb6fc694e58250697b87f4283ba1eb7bbe91"
+  objectCount: 14
+  objects:
+    -
+      apiVersion: "apiregistration.k8s.io/v1"
+      identity: "apiregistration.k8s.io/v1|APIService||v1beta1.custom.metrics.k8s.io"
+      kind: "APIService"
+      name: "v1beta1.custom.metrics.k8s.io"
+      namespace: ""
+    -
+      apiVersion: "apiregistration.k8s.io/v1"
+      identity: "apiregistration.k8s.io/v1|APIService||v1beta1.external.metrics.k8s.io"
+      kind: "APIService"
+      name: "v1beta1.external.metrics.k8s.io"
+      namespace: ""
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|monitoring|prometheus-adapter"
+      kind: "Deployment"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-hpa-controller"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-hpa-controller"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-hpa-controller-external-metrics"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-hpa-controller-external-metrics"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-resource-reader"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-resource-reader"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||prometheus-adapter-system-auth-delegator"
+      kind: "ClusterRoleBinding"
+      name: "prometheus-adapter-system-auth-delegator"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-external-metrics"
+      kind: "ClusterRole"
+      name: "prometheus-adapter-external-metrics"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-resource-reader"
+      kind: "ClusterRole"
+      name: "prometheus-adapter-resource-reader"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||prometheus-adapter-server-resources"
+      kind: "ClusterRole"
+      name: "prometheus-adapter-server-resources"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|RoleBinding|kube-system|prometheus-adapter-auth-reader"
+      kind: "RoleBinding"
+      name: "prometheus-adapter-auth-reader"
+      namespace: "kube-system"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|monitoring|prometheus-adapter"
+      kind: "ConfigMap"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|monitoring|prometheus-adapter"
+      kind: "ServiceAccount"
+      name: "prometheus-adapter"
+      namespace: "monitoring"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|monitoring|prometheus-adapter"
+      kind: "Service"
+      name: "prometheus-adapter"
+      namespace: "monitoring"

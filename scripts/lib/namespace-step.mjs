@@ -42,7 +42,11 @@ export function namespaceStep() {
 // election Roles are in kube-system. Each such object gets a step after
 // set-namespace that puts it back. The subjects of a RoleBinding put back
 // this way still follow the install namespace, where the ServiceAccount is.
-export function namespaceTransformers(ref, namespace, renderedYamls) {
+//
+// `groupRestores` puts the objects of one kind that go back to one namespace
+// in a single step. It is asked for by the declaration, because a published
+// package keeps the steps it was built with.
+export function namespaceTransformers(ref, namespace, renderedYamls, { groupRestores = false } = {}) {
   const elsewhere = new Map();
   const home = new Set();
   for (const yaml of renderedYamls) {
@@ -56,14 +60,24 @@ export function namespaceTransformers(ref, namespace, renderedYamls) {
       }
     }
   }
-  const restores = [...elsewhere.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)).map(([key, object]) => {
+  const kept = [...elsewhere.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)).map(([key, object]) => {
     check(!home.has(key), `${ref} renders ${object.kind} ${object.name} into ${namespace} and into ${object.namespace}; its package needs a hand-written namespace step`);
     check(!/['"\\]/.test(`${object.name}${object.namespace}`), `${ref} renders ${object.kind} ${object.name} with a quote in its name or namespace`);
+    return object;
+  });
+  const groups = new Map();
+  for (const object of kept) {
+    const group = groupRestores ? `${object.type}|${object.namespace}` : `${object.type}|${object.namespace}|${object.name}`;
+    groups.set(group, [...(groups.get(group) ?? []), object]);
+  }
+  const restores = [...groups.values()].map((objects) => {
+    const [{ type, kind, namespace: ownNamespace }] = objects;
+    const names = objects.map((object) => object.name);
     return {
-      description: `${object.kind} ${object.name} stays in ${object.namespace}.`,
-      invocations: [{ name: "set-yq", args: [`.metadata.namespace = "${object.namespace}"`] }],
+      description: names.length === 1 ? `${kind} ${names[0]} stays in ${ownNamespace}.` : `${kind} objects ${names.join(", ")} stay in ${ownNamespace}.`,
+      invocations: [{ name: "set-yq", args: [`.metadata.namespace = "${ownNamespace}"`] }],
       toolchain: "Kubernetes/YAML",
-      whereResource: `ConfigHub.ResourceType = '${object.type}' AND ConfigHub.ResourceNameWithoutScope = '${object.name}'`,
+      whereResource: `ConfigHub.ResourceType = '${type}' AND ConfigHub.ResourceNameWithoutScope ${names.length === 1 ? `= '${names[0]}'` : `IN (${names.map((name) => `'${name}'`).join(", ")})`}`,
     };
   });
   const ebsPolicy = ebsNodePolicyNamespaceTransformer(ref, namespace, renderedYamls);

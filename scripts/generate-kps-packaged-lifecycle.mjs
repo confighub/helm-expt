@@ -26,8 +26,8 @@ import {
   writeYaml,
 } from "./lib/proof-common.mjs";
 
-const rootSupportedVersions = ["85.3.3", "86.1.0", "88.6.3"];
-const candidateSupportedVersions = ["87.15.1", "87.19.2", "88.6.3"];
+const rootSupportedVersions = ["85.3.3", "86.1.0", "88.6.3", "88.6.5"];
+const candidateSupportedVersions = ["87.15.1", "87.19.2", "88.6.3", "88.6.5"];
 const proofOutputRoot = process.env.HELM_EXPT_PROOF_OUTPUT_ROOT
   ? join(repoRoot, process.env.HELM_EXPT_PROOF_OUTPUT_ROOT)
   : repoRoot;
@@ -82,6 +82,10 @@ const hasExistingSecretBase = candidateSupportedVersions.includes(version);
 const lifecycleBaseNames = minimalCandidate ? ["minimal"] : hasExistingSecretBase
   ? ["default", "no-crds", "existing-secret"]
   : ["default", "no-crds"];
+// Bases whose values turn the admission webhooks off. They need the platform's
+// CRDs and no webhook setup, and the record says so: a reader that finds no row
+// for a base would otherwise take the default base's webhook actions.
+const crdOnlyBaseNames = !minimalCandidate && version === "88.6.5" ? ["aicr-eks-training"] : [];
 const versionSlug = version.replaceAll(".", "-");
 const release = "kube-prometheus-stack";
 const namespace = "monitoring";
@@ -122,7 +126,7 @@ const maintainedTemplateRoot = join(
 );
 const createJobName = "kube-prometheus-stack-admission-create";
 const patchJobName = "kube-prometheus-stack-admission-patch";
-const hookImage = version === "88.6.3"
+const hookImage = ["88.6.3", "88.6.5"].includes(version)
   ? {
       source: "ghcr.io/jkroepke/kube-webhook-certgen:1.8.8",
       pinned: "ghcr.io/jkroepke/kube-webhook-certgen@sha256:cd85a621724cd9043a5b46a784578fa159437712f920166389fce830554e1c44",
@@ -340,6 +344,11 @@ function materializeMaintainedFiles() {
         ...structuredClone(defaultBase),
         name: "existing-secret",
       });
+      const platformCrds = actions.spec.bases.find((base) => base.name === "no-crds")?.actions?.[0];
+      check(minimalCandidate || Boolean(platformCrds), "maintained lifecycle actions are missing the no-crds CRD action");
+      for (const name of crdOnlyBaseNames) {
+        actions.spec.bases.push({ actions: [structuredClone(platformCrds)], name });
+      }
       writeYaml(destination, actions);
     }
   }
@@ -454,11 +463,22 @@ function verify() {
   );
   const bases = actions.spec?.bases ?? [];
   check(
-    sameSet(bases.map((base) => base.name), lifecycleBaseNames),
+    sameSet(bases.map((base) => base.name), [...lifecycleBaseNames, ...crdOnlyBaseNames]),
     "the packaged lifecycle action bases changed",
   );
   for (const base of bases) {
     const actionRows = base.actions ?? [];
+    if (crdOnlyBaseNames.includes(base.name)) {
+      check(
+        actionRows.length === 1
+          && actionRows[0].phase === "pre-apply"
+          && actionRows[0].automatic === false
+          && Boolean(actionRows[0].source)
+          && !actionRows[0].script,
+        `${base.name} must record the CRD action only`,
+      );
+      continue;
+    }
     check(actionRows.length === 3, `${base.name} must record three ordered actions`);
     check(
       actionRows[0].phase === "pre-apply"

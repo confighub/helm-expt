@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "cert-manager-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "496027e3eaf25ffb02228c729e38645a5d7c6401b5ea2e09a449d2928c2d8f5c"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for default"
+    - "CRD install/upgrade behavior needs explicit lifecycle policy before production"
+    - "Admission webhook availability needs a fresh observation receipt after apply"
+    - "Helm startup API check hook Job needs explicit lifecycle policy before production"
+    - "Cluster-scoped RBAC needs production review"
+    - "renders the six cert-manager CRDs with the controller, so a first install on an empty cluster can reconcile Certificates; excludes the Helm startup API check hook Job from the rendered revision"

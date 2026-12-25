@@ -10,8 +10,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { aicrRetainedBundleValues } from "./lib/aicr-retained-bundle-values.mjs";
 import { runProofCli } from "./lib/proof-kit.mjs";
 import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
+import { takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { identityFor, repoRoot } from "./lib/proof-common.mjs";
 
 // Keep the candidate's connection checks in the existing chart self-test gate.
@@ -66,9 +68,14 @@ const versionExpectations = {
   "87.15.1": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124 },
   "87.19.2": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124 },
   "88.6.3": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124 },
+  "88.6.5": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124, aicrObjects: 11 },
 };
 const expected = reviewedExpectations("kube-prometheus-stack", chart.version, versionExpectations, import.meta.url);
-const hasExistingSecretBase = ["87.15.1", "87.19.2", "88.6.3"].includes(chart.version);
+// AICR v1.5.0 pins 88.6.5.
+const aicr = chart.version === "88.6.5"
+  ? aicrRetainedBundleValues({ component: "007-kube-prometheus-stack", application: "kube-prometheus-stack", chart })
+  : null;
+const hasExistingSecretBase = ["87.15.1", "87.19.2", "88.6.3", "88.6.5"].includes(chart.version);
 
 const prometheusOperatorCRDs = [
   "alertmanagerconfigs.monitoring.coreos.com",
@@ -86,13 +93,51 @@ const prometheusOperatorCRDs = [
 const packagedLifecycleRoot =
   "prerequisites/kube-prometheus-stack-lifecycle";
 
-function packagedCRDs({ forceConflicts }) {
+// Fields that hold the install namespace and that set-namespace does not
+// rewrite. The kit puts these steps after set-namespace and checks the result
+// against what Helm renders into another namespace. The versions published
+// before the namespace step do not take them.
+//
+// They are one step and not five because the installer reads every object in
+// the package again for each step, and the ten CRDs make that slow: a setup
+// with eleven steps took over a minute, against two seconds with none.
+const inInstallNamespace = {
+  selector: String.raw`sub("namespace=\"monitoring\""; "namespace=\"{{ .Namespace }}\"")`,
+  address: String.raw`sub("\.monitoring:"; ".{{ .Namespace }}:")`,
+};
+const namespaceFieldSteps = [
+  {
+    description:
+      "Alerting rules, ServiceMonitors, the Prometheus and Alertmanager resources and Grafana's data sources name the install namespace.",
+    invocations: [
+      {
+        name: "set-yq",
+        args: [
+          [
+            `(select(.kind == "PrometheusRule") | .spec.groups[].rules[].expr) |= ${inInstallNamespace.selector}`,
+            `(select(.kind == "PrometheusRule") | .spec.groups[].rules[] | select(.annotations.description != null) | .annotations.description) |= ${inInstallNamespace.selector}`,
+            `(select(.kind == "ServiceMonitor" and .spec.namespaceSelector.matchNames != null) | .spec.namespaceSelector.matchNames[] | select(. == "monitoring")) = "{{ .Namespace }}"`,
+            `(select((.kind == "Alertmanager" or .kind == "Prometheus") and .spec.externalUrl != null) | .spec.externalUrl) |= ${inInstallNamespace.address}`,
+            `(select(.kind == "Prometheus" and .spec.alerting.alertmanagers != null) | .spec.alerting.alertmanagers[].namespace) = "{{ .Namespace }}"`,
+            `(select(.kind == "ConfigMap" and .metadata.name == "kube-prometheus-stack-grafana-datasource") | .data["datasource.yaml"]) |= ${inInstallNamespace.address}`,
+          ].join(" | "),
+        ],
+      },
+    ],
+    toolchain: "Kubernetes/YAML",
+    whereResource:
+      "ConfigHub.ResourceType IN ('monitoring.coreos.com/v1/PrometheusRule', 'monitoring.coreos.com/v1/ServiceMonitor', 'monitoring.coreos.com/v1/Alertmanager', 'monitoring.coreos.com/v1/Prometheus', 'v1/ConfigMap')",
+  },
+];
+const setsNamespace = takesNamespaceStep(chart.repository, chart.name, chart.version);
+
+function packagedCRDs({ forceConflicts, preset = "no-crds" }) {
   return prometheusOperatorCRDs.map((name) => ({
     name,
     sourceVariant: "default",
     purpose: forceConflicts
       ? "Prometheus Operator CRD included in this preset and applied before dependent objects"
-      : "Prometheus Operator CRD managed outside this no-crds preset",
+      : `Prometheus Operator CRD managed outside this ${preset} preset`,
     deliveryLanes: [
       "regularHelm",
       "cubInstallerApply",
@@ -202,6 +247,24 @@ grafana:
             ],
           },
           targetFactNote: "references target-owned Grafana credentials, includes Prometheus Operator CRDs, and preserves the packaged admission-webhook setup route",
+        },
+      ]
+    : []),
+  ...(aicr
+    ? [
+        {
+          name: "aicr-eks-training",
+          base: "aicr-eks-training",
+          displayName: `AICR ${aicr.release} EKS training values`,
+          valuesFile: "effective-values-aicr-eks-training.yaml",
+          valuesText: aicr.valuesText,
+          valuesSummary: `the values the AICR ${aicr.release} EKS training bundle supplies (${aicr.valuesPath}): the operator and one Prometheus, with Grafana, Alertmanager, the exporters, the default rules, the CRDs and the admission webhook all off`,
+          expectedObjectCount: expected.aicrObjects,
+          expectedCRDCount: 0,
+          expectedSecretCount: 0,
+          targetFacts: { requiredCRDs: packagedCRDs({ forceConflicts: false, preset: "aicr-eks-training" }) },
+          targetFactNote:
+            "omits the Prometheus Operator CRDs, which the AICR bundle installs first from prometheus-operator-crds 31.0.1, and turns the admission webhook off, so no admission Secret and no setup Job is needed",
         },
       ]
     : []),
@@ -377,6 +440,21 @@ function kubePrometheusProductionReadinessPlan(ctx) {
             "cluster RBAC and security acceptance or hardened base",
           ],
         },
+        ...(aicr
+          ? {
+              aicrEksTraining: {
+                useWhen: `The cluster runs the monitoring part of the AICR ${aicr.release} EKS training bundle.`,
+                includesCRDs: false,
+                requiredTargetFacts: ["10 Prometheus Operator CRDs already present and schema-compatible"],
+                requiredBeforeProduction: [
+                  "CRD ownership receipt",
+                  "a retention and storage decision, because metrics are kept for 24 hours in an emptyDir",
+                  "a decision on which metrics to keep, because the default scrape class keeps four named metrics and drops the rest",
+                  "cluster RBAC and security acceptance or hardened base",
+                ],
+              },
+            }
+          : {}),
       },
       quirkControls: [
         {
@@ -431,6 +509,7 @@ runProofCli({
   ],
   // single cub-only support object (the created Namespace)
   supportObjects: ["v1|Namespace||monitoring"],
+  ...(setsNamespace ? { packageTransformers: namespaceFieldSteps, groupNamespaceRestores: true } : {}),
   expectedDependencyCount: 5,
   recordChartLockDigest: true,
   dependencyLockChart: "prometheus-community/kube-prometheus-stack",
@@ -455,9 +534,9 @@ ${minimalCandidate
     ? "- `minimal` is an offline-candidate Prometheus Operator platform base with no bundled sample application.\n"
     : `- \`default\` includes the ten Prometheus Operator CRDs.
 - \`no-crds\` leaves CRD ownership with the platform.
-${["87.15.1", "87.19.2", "88.6.3"].includes(ctx.chart.version) ? "- `existing-secret` includes CRDs and references target-owned Grafana admin credentials.\n" : ""}`}
+${hasExistingSecretBase ? "- `existing-secret` includes CRDs and references target-owned Grafana admin credentials.\n" : ""}${aicr ? `- \`aicr-eks-training\` is the operator and one Prometheus with the AICR ${aicr.release} EKS training values. It holds no CRDs and needs no admission-webhook setup. The cluster must have the ten CRDs first; the package carries them in \`${packagedLifecycleRoot}/default-crds.yaml\`.\n` : ""}`}
 
-${variants.length === 1 ? "The preset carries" : variants.length === 2 ? "Both presets carry" : "All three presets carry"} the chart's real admission-webhook setup work. The package
+${variants.length === 1 ? "The preset carries" : variants.length === 2 ? "Both presets carry" : aicr ? "The first three presets carry" : "All three presets carry"} the chart's real admission-webhook setup work. The package
 includes the CRDs, the certificate creation and webhook patch Jobs, their
 temporary RBAC, direct scripts, and a lifecycle action record under
 \`${packagedLifecycleRoot}/\`.
@@ -499,6 +578,17 @@ route file to the locked upstream chart.
               variant: "existing-secret",
               disposition: "target-secret-reference",
               reason: "matches Kubara's reference-based Grafana credential custody without rendering the admin credential Secret",
+            },
+          ]
+        : []),
+      ...(aicr
+        ? [
+            {
+              path: "<aicr-eks-training values>",
+              variant: "aicr-eks-training",
+              disposition: "variant-axis",
+              reason: `the values the AICR ${aicr.release} EKS training bundle supplies (${aicr.valuesPath})`,
+              note: "these values turn off Grafana, Alertmanager, the exporters, the default rules, the CRDs and the admission webhook, so the rows for all bases below describe chart features this base does not render",
             },
           ]
         : []),
@@ -574,6 +664,7 @@ route file to the locked upstream chart.
         "no-crds": 0,
         ...(hasExistingSecretBase ? { "existing-secret": 10 } : {}),
         ...(minimalCandidate ? { minimal: 10 } : {}),
+        ...(aicr ? { "aicr-eks-training": 0 } : {}),
       },
       note: "CRDs are ordinary rendered objects in the default variant; no-crds records those same CRDs as target prerequisites.",
     },
@@ -617,6 +708,13 @@ route file to the locked upstream chart.
       ...(hasExistingSecretBase
         ? ["existing-secret mirrors Kubara's Grafana credential reference and does not render the Grafana admin Secret."]
         : []),
+      ...(aicr
+        ? [
+            `aicr-eks-training renders ${expected.aicrObjects} objects with the values the AICR ${aicr.release} EKS training bundle supplies: the operator, one Prometheus, their RBAC and Services, and one ServiceMonitor. ${aicr.note}`,
+            "aicr-eks-training names its objects kube-prometheus-*, while the other bases name them kube-prometheus-stack-*, so moving an install between them replaces its objects.",
+            "In aicr-eks-training, Prometheus reads ServiceMonitors and PodMonitors only from the namespaces gpu-operator and monitoring, and keeps only four named metrics by default. The values name those namespaces, so they stay the same when the package is installed into another one.",
+          ]
+        : []),
       "Chart declares CRD, kube-state-metrics, node-exporter, Grafana, and windows-exporter dependencies and records them in dependency-lock.yaml.",
       "Config-only delivery stages the kube-prometheus-stack-admission TLS Secret as a target fact; regular Helm creates that material through hook lifecycle.",
       "Admission webhook readiness must still be observed after apply because rendered objects plus staged Secret do not prove webhook health.",
@@ -657,6 +755,9 @@ route file to the locked upstream chart.
       ...(hasExistingSecretBase
         ? ["the existing-secret variant records monitoring/grafana-admin-credentials as a target fact instead of rendering admin credentials;"]
         : []),
+      ...(aicr
+        ? [`the aicr-eks-training variant renders the values bytes the AICR ${aicr.release} bundle's checksum list records;`]
+        : []),
       "CRD lifecycle, admission webhook, generated Grafana credential, umbrella dependency, and cluster RBAC risks are visible as scan/gate findings instead of hidden Helm behavior.",
     ],
   },
@@ -665,8 +766,10 @@ route file to the locked upstream chart.
     reasons: [
       `Helm equivalence passed for ${variant.name}`,
       "CRD install/upgrade behavior needs explicit lifecycle policy before production",
-      "Admission webhook availability needs a fresh observation receipt after apply",
-      ...(variant.name === "minimal"
+      ...(variant.name === "aicr-eks-training" ? [] : ["Admission webhook availability needs a fresh observation receipt after apply"]),
+      ...(variant.name === "aicr-eks-training"
+        ? ["Metrics are kept for 24 hours in an emptyDir, so a retention and storage decision is needed before production"]
+        : variant.name === "minimal"
         ? ["Application ServiceMonitor selection and scrape readiness remain separate composition and runtime acceptance work"]
         : ["Grafana admin password binding must be owned by generated-fact policy before production"]),
       "Cluster-scoped RBAC needs production review",
@@ -759,6 +862,13 @@ route file to the locked upstream chart.
       const secretIdentities = identities.filter((identity) => identity.startsWith("v1|Secret|"));
       check(crdIdentities.length === variant.expectedCRDCount, `${variant.name} CRD count mismatch`);
       check(secretIdentities.length === variant.expectedSecretCount, `${variant.name} Secret count mismatch`);
+      if (variant.name === "aicr-eks-training") {
+        aicr.verify({ valuesText: variant.valuesText });
+        check(identities.includes("apps/v1|Deployment|monitoring|kube-prometheus-operator"), "aicr-eks-training operator Deployment missing");
+        check(identities.includes("monitoring.coreos.com/v1|Prometheus|monitoring|kube-prometheus-prometheus"), "aicr-eks-training Prometheus custom resource missing");
+        check(!identities.some((identity) => identity.includes("WebhookConfiguration|")), "aicr-eks-training must render no admission webhook, because no setup route is packaged for it");
+        continue;
+      }
       check(identities.includes("apps/v1|Deployment|monitoring|kube-prometheus-stack-operator"), `${variant.name} operator Deployment missing`);
       if (variant.name === "minimal") {
         check(!identities.includes("apps/v1|Deployment|monitoring|kube-prometheus-stack-grafana"), "minimal must not render the Grafana Deployment");

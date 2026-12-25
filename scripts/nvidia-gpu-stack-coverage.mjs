@@ -115,7 +115,7 @@ function run(item, flag) {
 function lifecycle(item, flag) {
   const result = spawnSync(process.execPath, [join("scripts", item.lifecycle), flag, ...(item.lifecycleArgs ?? ["--chart", item.chart]), "--version", item.version], {
     cwd: repoRoot,
-    env: env(item),
+    env: { ...env(item), ...item.lifecycleEnv },
     stdio: "inherit",
   });
   check(result.status === 0, `${item.canonicalIdentity}@${item.version}: lifecycle ${flag} failed`);

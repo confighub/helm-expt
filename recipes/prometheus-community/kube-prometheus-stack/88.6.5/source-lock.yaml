@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "kube-prometheus-stack-kube-prometheus-stack-88.6.5"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "prometheus-community"
+  repositoryURL: "https://prometheus-community.github.io/helm-charts"
+  chart: "kube-prometheus-stack"
+  version: "88.6.5"
+  appVersion: "v0.93.1"
+  packageSHA256: "059635123b23ca91ed4d8e4101989d88a9d1f728d9200f83d575d9febd1c634f"
+  packageBytes: 897579
+  exactArtifact:
+    url: "https://github.com/prometheus-community/helm-charts/releases/download/kube-prometheus-stack-88.6.5/kube-prometheus-stack-88.6.5.tgz"
+    sha256: "059635123b23ca91ed4d8e4101989d88a9d1f728d9200f83d575d9febd1c634f"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"
