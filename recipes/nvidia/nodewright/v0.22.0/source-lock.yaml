@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "nvidia-nodewright-v0.22.0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "nvidia"
+  repositoryURL: "oci://ghcr.io/nvidia/nodewright/charts"
+  chart: "nodewright"
+  version: "v0.22.0"
+  appVersion: "v0.22.0"
+  packageSHA256: "188787dfb31d827651f8d3698650862e36c107ca55a18081914fa32eca4cd0a1"
+  packageBytes: 67032
+  exactArtifact:
+    url: "oci://ghcr.io/nvidia/nodewright/charts/nodewright:v0.22.0"
+    sha256: "188787dfb31d827651f8d3698650862e36c107ca55a18081914fa32eca4cd0a1"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

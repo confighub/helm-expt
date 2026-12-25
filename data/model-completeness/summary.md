@@ -14,25 +14,25 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 201
+charts: 203
 supported (Level 2, all 6): 186
-not yet supported: 15
-variant-rich (enhancement, >1 variant): 132
+not yet supported: 17
+variant-rich (enhancement, >1 variant): 134
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 201/201
-- `behaviorally_complete`: 195/201
-- `readable`: 192/201
-- `usable`: 201/201
-- `verifiable`: 201/201
-- `honestly_scoped`: 201/201
-- _enhancement_ `variant_complete`: 132/201  (not a support criterion)
+- `render_equivalent`: 203/203
+- `behaviorally_complete`: 197/203
+- `readable`: 192/203
+- `usable`: 203/203
+- `verifiable`: 203/203
+- `honestly_scoped`: 203/203
+- _enhancement_ `variant_complete`: 134/203  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
-- `readable`: 9
+- `readable`: 11
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
@@ -47,6 +47,7 @@ variant-rich (enhancement, >1 variant): 132
 | `bitnami/mongodb@20.0.26` | 5/6 | readable |
 | `bitnami/nginx@25.2.22` | 5/6 | readable |
 | `bitnami/postgresql@18.12.33` | 5/6 | readable |
+| `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |
@@ -54,6 +55,7 @@ variant-rich (enhancement, >1 variant): 132
 | `external-secrets/external-secrets@2.8.0` | 5/6 | behaviorally_complete |
 | `jetstack/cert-manager@v1.20.2` | 5/6 | behaviorally_complete |
 | `k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3` | 5/6 | readable |
+| `nvidia/nodewright@v0.22.0` | 5/6 | readable |
 
 ## Notes
 

@@ -15,8 +15,8 @@ Surveyed **2026-12-24**. For each retained chart, the upstream repository index 
 
 ## The answer
 
-**50 of 201 retained charts** publish a Helm provenance file, which is
-25% of the catalog. 93 publish none, and 58 could not be asked, mostly
+**50 of 203 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 93 publish none, and 60 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -90,14 +90,14 @@ never done it.
 | oci://ghcr.io/kai-scheduler/kai-scheduler | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/kubeflow/charts | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia | 5 | 0 | OCI-hosted, no provenance convention |
-| oci://ghcr.io/nvidia/nodewright/charts | 2 | 0 | OCI-hosted, no provenance convention |
+| oci://ghcr.io/nvidia/nodewright/charts | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/aws-controllers-k8s | 4 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/karpenter | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/nginx | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/rabbitmq | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/redis | 1 | 0 | OCI-hosted, no provenance convention |
-| oci://registry.k8s.io/dra-driver-nvidia/charts | 2 | 0 | OCI-hosted, no provenance convention |
+| oci://registry.k8s.io/dra-driver-nvidia/charts | 3 | 0 | OCI-hosted, no provenance convention |
 
 ## The charts that could carry a provenance claim today
 
@@ -167,7 +167,7 @@ check at the point they pull the chart.
 ## Why the rest could not be asked
 
 - **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
-- **22** sit in an OCI repository, which has no index and no provenance convention.
+- **24** sit in an OCI repository, which has no index and no provenance convention.
 - **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.

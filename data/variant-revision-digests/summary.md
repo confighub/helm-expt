@@ -9,8 +9,8 @@ describes the files it points at.
 ## Summary
 
 ~~~text
-revisions: 380
-attached: 310
+revisions: 385
+attached: 315
 stale: 0
 frozen by the release baseline: 26
 absent: 44

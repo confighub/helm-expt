@@ -1,0 +1,107 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "nvidia-nodewright-v0.22.0"
+spec:
+  chart:
+    name: "nodewright"
+    repository: "nvidia"
+    version: "v0.22.0"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/nvidia/nodewright/v0.22.0 -o <tmp>/nodewright-v0.22.0.tgz"
+    sha256: "60724bc06bb48f08cd66ffc2366d59692614f8fd847dfe1c2c3f8b6ca467536e"
+  package:
+    name: "nvidia-nodewright"
+    path: "packages/nvidia/nodewright/v0.22.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "398380f9e6ede36a76f3ce35be015b6b1f8b25bad87627e1afb18f488a5552a8"
+        bytes: 267
+      -
+        path: "bases/aicr-eks-training/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/aicr-eks-training/upstream.yaml"
+        sha256: "b7bdde5dda434fb624ad998cff9839c6df78c666fd945b7d6a5bd79b1c5af484"
+        bytes: 144774
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "6aa64d69e8ad50dd1113737f2f62f34614bfb644555b4b5f2da334c2d05f161f"
+        bytes: 144494
+      -
+        path: "collector/target-facts.sh"
+        sha256: "50eb0988278b28bf4869cc680f1d2de2c8f01e74d7033097f93fb2671738a4c8"
+        bytes: 5418
+      -
+        path: "installer.yaml"
+        sha256: "8d7157686948cd1066119b3527b14459551117272ceb046bafdc4bf43a05fd58"
+        bytes: 3198
+      -
+        path: "prerequisites/nodewright-lifecycle/README.md"
+        sha256: "7cd5e915010ee9a4d9e232f2121c976b2382cb3cb12c1ca734981c2c993a1f5a"
+        bytes: 1334
+      -
+        path: "prerequisites/nodewright-lifecycle/aicr-eks-training/pre-delete.yaml"
+        sha256: "adf1ef508f39a000655cf53b50be54519ccfcac13cb20498ad86e095c5fae06d"
+        bytes: 7250
+      -
+        path: "prerequisites/nodewright-lifecycle/aicr-eks-training/pre-upgrade.yaml"
+        sha256: "a916a79c4af8fe17a490a5ebd196dd51293a80bbe6abf6080f15fc92c411ed33"
+        bytes: 6712
+      -
+        path: "prerequisites/nodewright-lifecycle/default/pre-delete.yaml"
+        sha256: "13d194e5c4e48cb0f484da6979943c19b8ae2778ad3bab256a0344202ba5ea85"
+        bytes: 7136
+      -
+        path: "prerequisites/nodewright-lifecycle/default/pre-upgrade.yaml"
+        sha256: "2605394ca352d10012925323b18ea6565d06d507f099c0cc62a44d42df737ef6"
+        bytes: 6619
+      -
+        path: "prerequisites/nodewright-lifecycle/generation-receipt.yaml"
+        sha256: "5c949c8aba62b4da64346dd4cba9473a4a49ee5b6dc5833930c38a076aca6080"
+        bytes: 3088
+      -
+        path: "prerequisites/nodewright-lifecycle/lifecycle-actions.yaml"
+        sha256: "dcccaceb8c996ccf865ff7d6915a0a5ca14df884931609cf74c89549e52ddace"
+        bytes: 4887
+      -
+        path: "prerequisites/target-facts/aicr-eks-training-crds.yaml"
+        sha256: "7153d574f9d7443a761789baa5b0d333bb0e59f4ffda93f940a68d5af05a2610"
+        bytes: 114443
+      -
+        path: "prerequisites/target-facts/default-crds.yaml"
+        sha256: "e01ccc7ba5f734dcfd246b7303195d832d99e3dd8b62d9317cc77b8db560435c"
+        bytes: 114421
+    version: "v0.22.0"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nodewright"
+      base: "default"
+      command: "cub installer setup --pull packages/nvidia/nodewright/v0.22.0 --base default --work-dir <tmp> --non-interactive --namespace nodewright"
+      cubInstallObjectCountIncludingSupport: 21
+      helmReleaseObjectCount: 20
+      semanticObjectMatches: "20/20"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nodewright"
+      base: "aicr-eks-training"
+      command: "cub installer setup --pull packages/nvidia/nodewright/v0.22.0 --base aicr-eks-training --work-dir <tmp> --non-interactive --namespace nodewright"
+      cubInstallObjectCountIncludingSupport: 21
+      helmReleaseObjectCount: 20
+      semanticObjectMatches: "20/20"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "aicr-eks-training"

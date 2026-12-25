@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "nodewright-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "852f71c804d5c22bb159f66f4ad8b78ade8f4e4c19c3825b545394097f35d725"
+    dependencyLockSHA256: "565a5413e5ebba456e27863d2a90cd306a9f89c92907cd37098acdca27fc8e87"
+    effectiveValuesSHA256: "4cd73f9e11b5efe97d6d4115408fc7792450cfe23aa7973314e7e483120983b8"
+  outputs:
+    renderedObjectSetSHA256: "6aa64d69e8ad50dd1113737f2f62f34614bfb644555b4b5f2da334c2d05f161f"
+    renderedObjectInventorySHA256: "1a6e3ba666ce800376aa84208e8073323f84b7b0f56fe6f136bf802183d79e75"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 20
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0
