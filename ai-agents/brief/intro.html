@@ -440,13 +440,15 @@
     <h2>Sandbox = disposable compute. Space = durable context.</h2>
     <p>Worktrees, containers, <code>nono</code>, Coder workspaces, and Daytona sandboxes are meant to be destroyed freely. A <strong>ConfigHub Space</strong> outlives them — holding your structured settings, decision reasons, field locks, and connected stack metadata from laptop to fleet.</p>
 
+    <p><strong>Where the Space lives in Zero Hub (outside Git):</strong> Git is <em>not</em> the backup source of truth for your Space. Your config files stay in your workspace while your Space context (reasons, <code>locks.json</code>, <code>connections.json</code>, undo snapshots) lives locally outside Git at <code>~/.confighub/agent-changes/</code> — shared across sibling Git worktrees via <code>--git-common-dir</code>, covering git-ignored <code>.env</code> and uncommitted edits with zero repo clutter (only opt-in <code>confighub.starter.yaml</code> or <code>CUB_MINI_RECORD_IN_REPO=1</code> ever writes into Git). When a second machine or cloud sandbox joins, <code>cub agent push --cloud</code> moves that exact Space to Cloud Hub.</p>
+
     <ul class="tier-list">
       <li><span class="tier-tag">Zero Hub (MIT)</span>Free offline CLI &amp; hooks — local Space, holds, locks, <code>--in</code> sandboxes, <code>starter --save</code>/<code>apply</code>, PR notes, memory-only sharing. Want to try the full Hub API &amp; <code>ChangeOrder</code>s locally without SaaS? Evolve Zero Hub offline via optional <strong>Local Hub</strong> (<code>cub server local up</code>, Apple Silicon Mac).</li>
       <li><span class="tier-tag">Cloud Hub (Teams)</span>Paid team plan (<code>cub auth login</code>) — shared HTTPS Spaces across machines &amp; sandboxes (survives <code>coder delete</code>), scoped Ed25519 agent keys, server-enforced HTTP <code>403</code> prod walls, 1-tap Web/Slack approvals.</li>
       <li><span class="tier-tag">Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
     </ul>
 
-    <p>The plugin adds just <strong>two public extras</strong> to classic <code>cub</code>: <code>cub agent</code> (the free Agents Tier) and <code>cub bundle</code> (immutable OCI Config Bundles). Keep Git, <code>CLAUDE.md</code>, Vault/Doppler/ESO, and your sandbox tool — ConfigHub adds the durable config layer underneath.</p>
+    <p>On the CLI, <strong><code>cub agent</code></strong> is the single primary Agents Tier noun added to classic <code>cub</code> (plus <code>cub bundle</code> as a narrow K8s 1.36+ Image Volumes preview). Keep Git, <code>CLAUDE.md</code>, Vault/Doppler/ESO, and your sandbox tool — ConfigHub adds the durable config layer underneath.</p>
 
     <p class="more-links">Read more: <a href="capabilities.html">Full tiers, 5 Operations Factory primitives &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>)</p>
   </section>

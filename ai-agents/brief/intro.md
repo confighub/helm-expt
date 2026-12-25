@@ -29,6 +29,8 @@ When a second machine, a teammate, or a production fleet joins, you do not rewri
 
 Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable configuration context that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
 
+**Where the Space lives in Zero Hub (outside Git):** Git is *not* used as the backup source of truth for your Space. Your config files stay right in your workspace while your durable Space context — change reasons, `locks.json`, `connections.json`, and undo snapshots — lives locally outside Git at `~/.confighub/agent-changes/` (shared across sibling Git worktrees via `--git-common-dir`, covering git-ignored `.env` and uncommitted edits with zero repo clutter; only opt-in `confighub.starter.yaml` or `CUB_MINI_RECORD_IN_REPO=1` ever touches Git). When a second machine or cloud sandbox joins, `cub agent push --cloud` promotes that exact Space to Cloud Hub (or optional offline Local Hub via `cub server local up`).
+
 | Tier | Mode | License / Plan | What runs | What you get |
 |---|---|---|---|---|
 | **Zero Hub** *(+ optional offline **Local Hub**)* | **Agents Tier** *(solo laptop)* | Free · MIT OSS (+ free solo Local Hub) | Local CLI & hooks (<7 MB, offline) — or evolve locally via `cub server local up` (Apple Silicon Mac, no SaaS) | Durable local Space, pre-write holds, locks, `--in` sandboxes, `starter --save`/`apply`, PR notes, in-memory test handoffs — plus optional offline Hub API/previews/`ChangeOrder`s via Local Hub |
