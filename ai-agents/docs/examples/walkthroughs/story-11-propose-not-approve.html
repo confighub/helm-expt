@@ -128,7 +128,7 @@
 <details>
 <summary>Show the full walkthrough</summary>
 <!-- vo-modern-install-note -->
-<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.93):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/confighub:staging</code> or <code>cub local start</code>.</p>
+<p class="small" style="padding:.6rem .85rem;background:var(--surface);border-left:3px solid var(--link)"><strong>Current install note (v0.99.94):</strong> You no longer need to unpack older <code>0.11.1-mini.*</code> tarballs — run <code>brew install confighub/tap/confighub-plugin &amp;&amp; confighub agent setup</code> (wires Claude Code, Codex CLI &amp; Antigravity and runs <code>confighub agent test</code>) or install via Claude Code marketplace, then use <code>/cub:staging</code> or <code>cub local start</code>.</p>
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <p>An unpacked confighub mini package, 0.11.1-mini.2 or later (<a href="../../install-mini.html#install-by-hand-without-the-plugin">installing the local hub</a>). No Docker, no cluster and no account. A <em>hub</em> is ConfigHub running on your computer; <code>cub</code> is ConfigHub's command-line tool. The <em>base</em> is the copy of an app you change; a <em>variant</em> is a copy made from it for one place it runs, here production, <code>api-live</code>. In Claude Code, <a href="../../plugin-readme.html">the Claude plugin</a> does steps 4 to 6 for you when you ask for it.</p>
@@ -187,7 +187,7 @@ cd ~ &amp;&amp; rm -rf ~/walkthrough &quot;$CUB_CONFIG&quot; &quot;$CUB_CONFIG-a
 <p>For an AI agent doing this for a person.</p>
 <ul class="tight">
 <li><strong>The request:</strong> &quot;Scale the api to 4 replicas for Friday's sale. Production must not change until I approve it.&quot;</li>
-<li><strong>What to run:</strong> with the Claude plugin, a hub the person started with <code>bin/confighub mini get</code> from the plugin, in a terminal (<code>/confighub:staging</code> reads <code>.env</code>-style settings files, not a manifest), then the person's own words, &quot;Make changes to production wait for my approval; agents may only propose them.&quot; By hand, the Human steps 5 to 7: put the app in the hub with a live copy, <code>cub agent require-approval api --variant live --agent bot</code>, then edit the file and propose it on the agent's key with <code>cub repo upload api --change-desc &quot;&lt;why&gt;&quot;</code>. End by giving the person the exact <code>cub variant approve --change-order</code> command the upload printed, to run in their own terminal.</li>
+<li><strong>What to run:</strong> with the Claude plugin, a hub the person started with <code>bin/confighub mini get</code> from the plugin, in a terminal (<code>/cub:staging</code> reads <code>.env</code>-style settings files, not a manifest), then the person's own words, &quot;Make changes to production wait for my approval; agents may only propose them.&quot; By hand, the Human steps 5 to 7: put the app in the hub with a live copy, <code>cub agent require-approval api --variant live --agent bot</code>, then edit the file and propose it on the agent's key with <code>cub repo upload api --change-desc &quot;&lt;why&gt;&quot;</code>. End by giving the person the exact <code>cub variant approve --change-order</code> command the upload printed, to run in their own terminal.</li>
 <li><strong>Never:</strong> approve or refuse production yourself, on any key; take &quot;they said yes on Slack&quot; as an approval; write <code>api-live</code>; use the person's own sign-in.</li>
 <li><strong>Done when:</strong> <code>cub changeorder list</code> shows the proposed <code>spec.replicas: 2 → 4</code>, production still has 2, and the person has the approve command.</li>
 </ul>
@@ -258,7 +258,7 @@ cub unit data api --space api-live | grep replicas</code></pre></div>
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Team governance &amp; human gates</p>
   <h3>Agents propose; a named human approves production once</h3>
-  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub local push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Connect your laptop or team to Cloud Hub with <code>cub auth login</code> and <code>cub agent push</code>. List waiting orders with <code>cub changeorder list</code> and approve via ConfigHub Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-10-a-key-each.html">← Story 10</a>
@@ -311,7 +311,7 @@ cub unit data api --space api-live | grep replicas</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

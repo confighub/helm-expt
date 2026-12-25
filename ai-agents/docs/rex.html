@@ -275,14 +275,14 @@
     <li><strong>Step 2 (Zero <code>handoff.md</code> decay):</strong> Claude sets <code>DB_HOST=localhost:5432</code> &amp; <code>RATE_LIMIT=600</code> (saved with exact verbatim prompt in 18 ms), then hits quota mid-flight.</li>
     <li><strong>Steps 2 &amp; 4 (Cold rollover caught in 19 ms):</strong> Codex opens cold on the same folder and tries resetting <code>.env</code> — blocked deterministically with Claude's exact quote, then updates only <code>STRIPE_TIMEOUT=30s</code>.</li>
     <li><strong>Step 5 (Shared across native tools):</strong> Antigravity stays synced on the same 7 MB binary and <code>~/.confighub/agent-changes</code> ledger.</li>
-    <li><strong>Seamless upgrade when ready:</strong> <code>confighub repo adopt &amp;&amp; cub local push</code> installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod in one tap.</li>
+    <li><strong>Seamless upgrade when ready:</strong> <code>confighub repo adopt &amp;&amp; cub agent push</code> installs real <code>cub</code> + <code>server</code> plugin, auto-carries Claude's "why", opens <code>ChangeOrder co-43</code>, and approves prod in one tap.</li>
   </ol>
 
   <h3 id="quota-rollover-timing">Demo 2 Timing Flow (Quota Rollover · Zero Hub → Cloud Hub)</h3>
   <figure class="rx-tl-stage">
     <svg class="rx-tl-svg" viewBox="0 0 1000 390" role="img" aria-labelledby="rx-tl2-title rx-tl2-desc">
       <title id="rx-tl2-title">Timeline showing seamless quota rollover from Claude Code to Codex and Antigravity, then one-command upgrade to Cloud Hub</title>
-      <desc id="rx-tl2-desc">At 14:02 Claude Code sets a local dev DB and RATE_LIMIT=600, saves the verbatim reason in ~/.confighub/agent-changes, and hits quota mid-flight with no handoff file. At 14:06 Codex CLI opens cold on the same folder and tries resetting .env. ConfigHub checks Claude's 14:02 record, stops the overwrite in 19 ms, and sends the verbatim reason. At 14:07 Codex keeps Claude's settings, writes only STRIPE_TIMEOUT=30s, and Antigravity stays synced. At 14:09 cub local push carries the history to hub.confighub.com for one-tap production approval.</desc>
+      <desc id="rx-tl2-desc">At 14:02 Claude Code sets a local dev DB and RATE_LIMIT=600, saves the verbatim reason in ~/.confighub/agent-changes, and hits quota mid-flight with no handoff file. At 14:06 Codex CLI opens cold on the same folder and tries resetting .env. ConfigHub checks Claude's 14:02 record, stops the overwrite in 19 ms, and sends the verbatim reason. At 14:07 Codex keeps Claude's settings, writes only STRIPE_TIMEOUT=30s, and Antigravity stays synced. At 14:09 cub agent push carries the history to hub.confighub.com for one-tap production approval.</desc>
 
       <rect class="rx-tl-win" x="4" y="4" width="992" height="382" rx="12"/>
       <text class="rx-tl-spine-lbl" x="500" y="42" text-anchor="middle">SHARED LEDGER · CLAUDE → CODEX → AGY (STEPS 2,4,5)</text>
@@ -364,7 +364,7 @@
       <li><span class="rx-tl-tag rx-tl-tag-warn">14:02 · CLAUDE HITS QUOTA (STEP 2)</span><p>Claude sets dev DB &amp; <code>RATE_LIMIT=600</code> (saved in 18 ms), then stops mid-flight with no <code>handoff.md</code>.</p></li>
       <li><span class="rx-tl-tag rx-tl-tag-warn">14:06 · CODEX CAUGHT IN 19 MS (STEP 4)</span><p>Codex opens cold on the same folder and tries resetting <code>.env</code> — blocked with Claude's exact quote.</p></li>
       <li><span class="rx-tl-tag rx-tl-tag-ok">14:07 · ROLLED OVER (STEP 5)</span><p>Codex keeps Claude's settings, writes only <code>STRIPE_TIMEOUT=30s</code>, and Antigravity stays synced.</p></li>
-      <li><span class="rx-tl-tag rx-tl-tag-accent">14:09 · CLOUD LIVE</span><p><code>confighub repo adopt &amp;&amp; cub local push</code> carries the history straight to <code>hub.confighub.com</code> for one-tap approval.</p></li>
+      <li><span class="rx-tl-tag rx-tl-tag-accent">14:09 · CLOUD LIVE</span><p><code>confighub repo adopt &amp;&amp; cub agent push</code> carries the history straight to <code>hub.confighub.com</code> for one-tap approval.</p></li>
     </ol>
   </figure>
   <p class="rx-tl-summary">No <code>handoff.md</code>, no git commit, and zero <code>cub</code> required to survive a mid-flight quota hit — and one command carries the full history straight into <code>hub.confighub.com</code>.</p>
@@ -524,8 +524,8 @@
   <!-- INSTALL + NOW READ MORE                                            -->
   <!-- ================================================================== -->
   <h2 id="setup">Install Plugin (Zero Hub mode) — one command</h2>
-  <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
-  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.63</code>) — zero extra setup, zero servers required locally. Inspect active agent identity anytime with <code>cub agent status</code>; upgrade to Cloud Hub with <code>confighub repo adopt &amp;&amp; cub local push</code>.</p>
+  <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre></div>
+  <p class="small muted">Works automatically in Rex, Ghostty, Kitty, and Zellij (<code>v0.99.63</code>) — zero extra setup, zero servers required locally. Inspect active agent identity anytime with <code>cub agent status</code>; upgrade to Cloud Hub with <code>confighub repo adopt &amp;&amp; cub agent push</code>.</p>
 
   <hr>
 
@@ -537,7 +537,7 @@
       <li><strong>Android &amp; iPhone browser approvals:</strong> Open <a href="https://hub.confighub.com"><code>hub.confighub.com</code></a> (or <code>cub server local open</code>) in Android Chrome, iOS Safari, or desktop — no mobile app required. Rex's own mobile companion app is currently iOS/iPadOS only.</li>
       <li><strong>Terminal approval:</strong> Run <code>cub changeorder list</code> to see pending ChangeOrders, then <code>cub variant approve --change-order</code> (or <code>--tui</code> / <code>--gui</code> / <code>--web</code>).</li>
       <li><strong>One-command scoped agent launch:</strong> <code>cub agent run claude --agent bot</code> (or <code>cub agent run codex --agent bot</code>).</li>
-      <li><strong>One-command Local → Cloud promotion:</strong> <code>cub local push</code> copies your Local Hub apps to <code>hub.confighub.com</code> and links both hubs automatically.</li>
+      <li><strong>One-command Local → Cloud promotion:</strong> <code>cub agent push</code> copies your Local Hub apps to <code>hub.confighub.com</code> and links both hubs automatically.</li>
     </ul>
   </details>
 

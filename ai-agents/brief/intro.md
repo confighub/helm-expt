@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.93` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.94` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -48,12 +48,13 @@ Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `re
 
 | Tool you already use | What it owns | What ConfigHub adds underneath |
 |---|---|---|
-| **Git** | Committed source code & PR history | Uncommitted config *why*, cross-worktree decision memory, live environment diffs |
-| **`CLAUDE.md` / prompts** | Soft guidelines (probabilistic, lost on compaction) | Deterministic ~6–19 ms pre-write holds, field locks, server-enforced guards |
-| **1Password / Vault / Doppler / ESO** | Secret *values* | Structured operational config, intent, locks, and human prod approvals (zero plaintext secrets stored) |
-| **Coder / Daytona / `nono` / worktrees** | Disposable compute isolation | Durable **Space** that survives container teardown and coordinates parallel agents |
+| **Git** | Committed source code & PR history | Uncommitted config *why*, cross-worktree operational memory, live environment diffs |
+| **Entire / `CLAUDE.md` / prompts** | Session transcripts & soft guidelines | Deterministic ~6–19 ms pre-write holds, field locks, server-enforced guards (joined on `session_id`, never co-located) |
+| **1Password / Vault / Doppler / ESO** | Secret *values* | Structured operational memory, locks, and human prod approvals (zero plaintext secrets stored) |
+| **Coder / Daytona / `nono` / Cloudflare Artifacts** | Disposable compute & zero-copy Git forks | Durable **Space** enforcing operational authority across every disposable sandbox or fork |
+| **Temporal / Hatchet** | Durable execution (*where did step 47 stop?*) | Revision-specific operational authority (*is this change still permitted?* — refuses stale approvals when head moves) |
 
-*Read more:* [Capabilities, Tiers, 5 Operations Factory Primitives & Limits (`capabilities.md`)](capabilities.md) · [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent & OSC 7501 spec (`spec.md`)](spec.md)
+*Read more:* [Capabilities, Tiers, 6-Context Authority Boundary, Inner/Outer Loops & Limits (`capabilities.md`)](capabilities.md) · [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent & OSC 7501 spec (`spec.md`)](spec.md) · **Try the Operations Factory cold-handoff proof live:** `cub agent story cold-handoff`
 
 ---
 

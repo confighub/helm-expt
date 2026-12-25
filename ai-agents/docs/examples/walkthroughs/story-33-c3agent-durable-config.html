@@ -80,15 +80,15 @@
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
         <pre data-wt-pre><span class="wt-prompt">$</span> .claude/settings.json
-<span class="wt-prompt">$</span> confighub@confighub</pre>
-        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Add .claude/settings.json enabling confighub@confighub with CUB_MINI_MODE=team (step 1)</p>
+<span class="wt-prompt">$</span> cub@confighub</pre>
+        <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note>Add .claude/settings.json enabling cub@confighub with CUB_MINI_MODE=team (step 1)</p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
         <span data-wt-agent>&quot;Enable the ConfigHub plugin in .claude/settings.json with CUB_MINI_MODE=team for this repo.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Try on existing c3agent image", "lines": [".claude/settings.json", "confighub@confighub"], "cmd": ".claude/settings.json\nconfighub@confighub", "note": "Add .claude/settings.json enabling confighub@confighub with CUB_MINI_MODE=team (step 1)", "agent": "\"Enable the ConfigHub plugin in .claude/settings.json with CUB_MINI_MODE=team for this repo.\""}, {"label": "Test Monday → Thursday undo guard", "lines": [".env"], "cmd": ".env", "note": "Change .env in session 1, then try to revert it in a fresh session (step 2)", "agent": "\"Check why TIMEOUT changed before reverting .env.\""}, {"label": "Inspect config history anytime", "lines": ["cub agent changes", "/confighub:why TIMEOUT"], "cmd": "cub agent changes\n/confighub:why TIMEOUT", "note": "Run cub agent changes or /confighub:why TIMEOUT (step 3)", "agent": "\"Show every recorded config change and reason in this workstream.\""}, {"label": "Optional: add hard prod approvals", "lines": ["cub", "cub variant approve --change-order"], "cmd": "cub\ncub variant approve --change-order", "note": "Give the pod a scoped non-prod cub key; human runs cub variant approve --change-order (step 4)", "agent": "\"Propose the production change to ConfigHub and show the cub variant approve --change-order command.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Try on existing c3agent image", "lines": [".claude/settings.json", "cub@confighub"], "cmd": ".claude/settings.json\ncub@confighub", "note": "Add .claude/settings.json enabling cub@confighub with CUB_MINI_MODE=team (step 1)", "agent": "\"Enable the ConfigHub plugin in .claude/settings.json with CUB_MINI_MODE=team for this repo.\""}, {"label": "Test Monday → Thursday undo guard", "lines": [".env"], "cmd": ".env", "note": "Change .env in session 1, then try to revert it in a fresh session (step 2)", "agent": "\"Check why TIMEOUT changed before reverting .env.\""}, {"label": "Inspect config history anytime", "lines": ["cub agent changes", "/cub:why TIMEOUT"], "cmd": "cub agent changes\n/cub:why TIMEOUT", "note": "Run cub agent changes or /cub:why TIMEOUT (step 3)", "agent": "\"Show every recorded config change and reason in this workstream.\""}, {"label": "Optional: add hard prod approvals", "lines": ["cub", "cub variant approve --change-order"], "cmd": "cub\ncub variant approve --change-order", "note": "Give the pod a scoped non-prod cub key; human runs cub variant approve --change-order (step 4)", "agent": "\"Propose the production change to ConfigHub and show the cub variant approve --change-order command.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -116,9 +116,9 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Try on existing <code>c3agent</code> image</td><td>Add <code>.claude/settings.json</code> enabling <code>confighub@confighub</code> with <code>CUB_MINI_MODE=team</code> (step 1)</td><td>&quot;Enable the ConfigHub plugin in <code>.claude/settings.json</code> with <code>CUB_MINI_MODE=team</code> for this repo.&quot;</td></tr>
+<tr><td>Try on existing <code>c3agent</code> image</td><td>Add <code>.claude/settings.json</code> enabling <code>cub@confighub</code> with <code>CUB_MINI_MODE=team</code> (step 1)</td><td>&quot;Enable the ConfigHub plugin in <code>.claude/settings.json</code> with <code>CUB_MINI_MODE=team</code> for this repo.&quot;</td></tr>
 <tr><td>Test Monday → Thursday undo guard</td><td>Change <code>.env</code> in session 1, then try to revert it in a fresh session (step 2)</td><td>&quot;Check why <code>TIMEOUT</code> changed before reverting <code>.env</code>.&quot;</td></tr>
-<tr><td>Inspect config history anytime</td><td>Run <code>cub agent changes</code> or <code>/confighub:why TIMEOUT</code> (step 3)</td><td>&quot;Show every recorded config change and reason in this workstream.&quot;</td></tr>
+<tr><td>Inspect config history anytime</td><td>Run <code>cub agent changes</code> or <code>/cub:why TIMEOUT</code> (step 3)</td><td>&quot;Show every recorded config change and reason in this workstream.&quot;</td></tr>
 <tr><td>Optional: add hard prod approvals</td><td>Give the pod a scoped non-prod <code>cub</code> key; human runs <code>cub variant approve --change-order</code> (step 4)</td><td>&quot;Propose the production change to ConfigHub and show the <code>cub variant approve --change-order</code> command.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -151,7 +151,7 @@ cat &gt; .claude/settings.json &lt;&lt;'EOF'
       &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; }
     }
   },
-  &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true },
+  &quot;enabledPlugins&quot;: { &quot;cub@confighub&quot;: true },
   &quot;env&quot;: {
     &quot;CUB_MINI_MODE&quot;: &quot;team&quot;,
     &quot;CUB_MINI_RECORD_IN_REPO&quot;: &quot;1&quot;
@@ -218,7 +218,7 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
   <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Push local history to Cloud Hub with <code>cub agent push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-32-grafana-dashboards-oci.html">← Story 32</a>
@@ -271,7 +271,7 @@ test -f .claude/settings.json &amp;&amp; test -f .env &amp;&amp; echo &quot;c3ag
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

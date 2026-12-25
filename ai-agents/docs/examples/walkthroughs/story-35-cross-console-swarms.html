@@ -60,7 +60,7 @@
   </div>
   <div class="wt-card wt-card-cmd">
     <span class="wt-card-k">First command</span>
-    <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code>
+    <code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code>
   </div>
 </div>
 <div class="wt-stage-box" data-wt-stage>
@@ -78,7 +78,7 @@
     <div class="wt-step-grid">
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
-        <pre data-wt-pre><span class="wt-prompt">$</span> claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</pre>
+        <pre data-wt-pre><span class="wt-prompt">$</span> claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</pre>
         <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
@@ -86,7 +86,7 @@
         <span data-wt-agent>&quot;Install the ConfigHub plugin in Claude Code.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Install once for Claude Code", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub", "note": "", "agent": "\"Install the ConfigHub plugin in Claude Code.\""}, {"label": "Install once for Google Antigravity", "lines": ["plugins/confighub", "~/.gemini/config/plugins/confighub"], "cmd": "plugins/confighub\n~/.gemini/config/plugins/confighub", "note": "Drop or symlink plugins/confighub into ~/.gemini/config/plugins/confighub (step 1)", "agent": "\"Install the ConfigHub native plugin into ~/.gemini/config/plugins/confighub so Antigravity loads hooks.json automatically.\""}, {"label": "Share memory across sibling worktrees", "lines": [".env"], "cmd": ".env", "note": "Worker A (Antigravity) edits .env in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact…", "agent": "\"Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's .env edit.\""}, {"label": "Halt every worker across all consoles", "lines": ["cub agent halt", "touch ~/.confighub/halt"], "cmd": "cub agent halt\ntouch ~/.confighub/halt", "note": "cub agent halt (or touch ~/.confighub/halt) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)", "agent": "\"Verify cub agent halt immediately blocks the next tool call across all hooked consoles.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Install once for Claude Code", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub", "note": "", "agent": "\"Install the ConfigHub plugin in Claude Code.\""}, {"label": "Install once for Google Antigravity", "lines": ["plugins/confighub", "~/.gemini/config/plugins/confighub"], "cmd": "plugins/confighub\n~/.gemini/config/plugins/confighub", "note": "Drop or symlink plugins/confighub into ~/.gemini/config/plugins/confighub (step 1)", "agent": "\"Install the ConfigHub native plugin into ~/.gemini/config/plugins/confighub so Antigravity loads hooks.json automatically.\""}, {"label": "Share memory across sibling worktrees", "lines": [".env"], "cmd": ".env", "note": "Worker A (Antigravity) edits .env in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact…", "agent": "\"Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's .env edit.\""}, {"label": "Halt every worker across all consoles", "lines": ["cub agent halt", "touch ~/.confighub/halt"], "cmd": "cub agent halt\ntouch ~/.confighub/halt", "note": "cub agent halt (or touch ~/.confighub/halt) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)", "agent": "\"Verify cub agent halt immediately blocks the next tool call across all hooked consoles.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -114,7 +114,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Install once for Claude Code</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code> (step 1)</td><td>&quot;Install the ConfigHub plugin in Claude Code.&quot;</td></tr>
+<tr><td>Install once for Claude Code</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code> (step 1)</td><td>&quot;Install the ConfigHub plugin in Claude Code.&quot;</td></tr>
 <tr><td>Install once for Google Antigravity</td><td>Drop or symlink <code>plugins/confighub</code> into <code>~/.gemini/config/plugins/confighub</code> (step 1)</td><td>&quot;Install the ConfigHub native plugin into <code>~/.gemini/config/plugins/confighub</code> so Antigravity loads <code>hooks.json</code> automatically.&quot;</td></tr>
 <tr><td>Share memory across sibling worktrees</td><td>Worker A (Antigravity) edits <code>.env</code> in worktree 1; Worker B (Claude Code or Antigravity) tries to revert it in worktree 2 and is held with Worker A's exact reason (steps 2–3)</td><td>&quot;Run a two-worktree swarm smoke test showing Worker B is blocked from silently undoing Worker A's <code>.env</code> edit.&quot;</td></tr>
 <tr><td>Halt every worker across all consoles</td><td><code>cub agent halt</code> (or <code>touch ~/.confighub/halt</code>) denies the very next tool call in Claude Code, Codex, and Antigravity (step 4)</td><td>&quot;Verify <code>cub agent halt</code> immediately blocks the next tool call across all hooked consoles.&quot;</td></tr>
@@ -137,7 +137,7 @@
 <ul class="tight">
 <li><p><strong>Claude Code:</strong></p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub</code></pre></div></li>
+claude plugin install cub@confighub</code></pre></div></li>
 <li><p><strong>Google Antigravity (<code>agy</code>):</strong> place <code>plugins/confighub</code> at <code>~/.gemini/config/plugins/confighub</code> (Antigravity automatically discovers root <code>plugin.json</code>, <code>hooks.json</code>, and <code>skills/</code>):</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p ~/.gemini/config/plugins
 ln -sfn /path/to/confighub-mini-plugin/plugins/confighub ~/.gemini/config/plugins/confighub</code></pre></div></li>
@@ -203,7 +203,7 @@ rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
   <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Push local history to Cloud Hub with <code>cub agent push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-34-google-ax-durable-config.html">← Google AX Sandboxes</a>
@@ -256,7 +256,7 @@ rm -f &quot;$CUB_MINI_HALT_FILE&quot;</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

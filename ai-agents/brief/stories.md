@@ -11,9 +11,10 @@ Two safe isolated `/tmp` modes — works from CLI **or** in plain English inside
 2. **Secret-free rehearsal copy of *your* repo (`--from-repo .`):** copies only non-secret config files into `/tmp` (`.env*`, keys, and secrets are excluded & redacted), locks one real setting from your repo, and tests live `PreToolUse` holds before you touch your real workspace.
 
 ```bash
-cub agent story                                  # list 8 flagship journeys (--all shows all 36 + 5 tools)
+cub agent story                                  # list 9 flagship journeys (--all shows all 36 + 5 tools)
 cub agent story 3-agents                         # David's 3-worktree story on synthetic sample app in /tmp
 cub agent story 3-agents --from-repo .           # rehearse on a secret-free /tmp copy of YOUR repo
+cub agent story cold-handoff                     # AI Ops Factory: kill agent mid-upgrade + mutate prod + cold handoff
 cub agent story 3-agents --setup-only            # create 3 real worktrees + print 3-pane commands
 cub agent claude --story prod-hold --with vercel --in nono
 cub agent story 28 --cli                         # deterministic real-hook terminal proof (no AI CLI needed)
@@ -25,7 +26,7 @@ cub agent story 28 --cli                         # deterministic real-hook termi
 3. **Team, sandboxes & Enterprise:** `cub agent push --cloud` (or optional Apple Silicon offline `cub server local up`) → scoped agent keys (HTTP `403` on prod), 1-tap approvals, and fleet GitOps/SSO.
 
 - **Inside Claude / Codex / Antigravity chat (Terminal or Desktop):** type `/cub:story 3-agents` or plain English — *"Walk me through David's 3-agent story live in a scratch repo"* / *"Play the prod-hold story with Vercel"*.
-- **8 Flagship Slugs:** `3-agents` (David's 3-worktree + Story 28), `rds-lock` (Story 23), `prod-hold` (Story 27), `share-env` (Story 29), `sandbox` (`nono`/Daytona/Coder), `approval-gate` (Stories 13 & 11), `gitops-fleet` (Inventory + Argo/Flux), `app-config` (Structured YAML + OCI preview).
+- **9 Flagship Slugs:** `3-agents` (David's 3-worktree + Story 28), `cold-handoff` (AI Operations Factory: kill agent mid-upgrade + mutate prod + cold handoff + Outer Loop), `rds-lock` (Story 23), `prod-hold` (Story 27), `share-env` (Story 29), `sandbox` (`nono`/Daytona/Coder), `approval-gate` (Stories 13 & 11), `gitops-fleet` (Inventory + Argo/Flux), `app-config` (Structured YAML + OCI preview).
 
 ## Stage 1 · Plugin (Zero Hub mode — MIT, offline, 10-second install)
 1. **Story 23 — Theo's first app** (`story-23-theo-first-app.html`): Records prompt + reason on every config edit from file #1 (`cub agent why`).
@@ -42,7 +43,7 @@ cub agent story 28 --cli                         # deterministic real-hook termi
 10. **Story 26 — Staging in your own app** (`story-26-staging-in-your-own-app.html`): Adopts an existing repo as-is (`cub repo adopt`) without rewriting app files.
 11. **Story 20 — Noor's staging** (`story-20-noors-staging.html`): Agent tunes staging memory freely while production waits for approval.
 12. **Story 30 — Structured YAML -> ConfigMap** (`story-30-yaml-configmap.html`): Graduates past `.env` to typed `AppConfig/YAML` mounted at `/etc/<app>/` with rolling updates.
-13. **Stories 3 & 4 — Hub per run & Preview branch** (`story-03-a-hub-per-agent-run.html`, `story-04-preview-a-change.html`): Forks disposable prod previews (`cub env preview`), verifies live in Argo CD, deletes cleanly.
+13. **Stories 3 & 4 — Hub per run & Preview branch** (`story-03-a-hub-per-agent-run.html`, `story-04-preview-a-change.html`): Forks disposable prod previews (`cub agent preview`), verifies live in Argo CD, deletes cleanly.
 14. **Stories 2 & 7 — Keep changes & Next version** (`story-02-keep-your-changes.html`, `story-07-next-version.html`): Takes ~100 upstream updates months later while keeping every intentional local override and reason via 3-way base merge.
 15. **Stories 18 & 21 — Fits pattern & Sized by load** (`story-18-dev-intent.html`, `story-21-ana-sized.html`): Measures CPU/memory under load, proposes new limits with evidence, enforces policy triggers.
 16. **Stories 25 & 8 — Alice ships, Bob hardens & Agent config** (`story-25-alice-bob-hardened.html`, `story-08-agent-config.html`): Turns reviewer fixes or shared AI prompt/model settings into a versioned base every linked app inherits.

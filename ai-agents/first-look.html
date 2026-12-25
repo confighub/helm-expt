@@ -228,7 +228,7 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub CLI &amp; hooks to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT v0.99.93 · Zero-install prompt first, or local CLI hooks offline — no MCP server required)</p>
+        <p class="setup-title">Add ConfigHub CLI &amp; hooks to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT v0.99.94 · Zero-install prompt first, or local CLI hooks offline — no MCP server required)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true" aria-label="Claude Code">Claude Code</button><span class="sr-sep"> · </span>
           <button type="button" data-set-client="codex" aria-pressed="false" aria-label="Codex CLI">Codex CLI</button><span class="sr-sep"> · </span>
@@ -239,10 +239,10 @@ footer > a:first-child { font-weight: 650; }
       <div class="only-claude">
         <div class="snip">
           <span class="prompt-label">Terminal (one-time install)</span>
-          <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
+          <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre>
         </div>
         <p class="small" style="margin:.45rem 0 0"><strong>Privacy-first defaults:</strong> earlier local Claude Code transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand lookup or <code>=1</code> for a one-time 30-day scan; set <code>CUB_MINI_MODE=team</code> for strict prod holds). Add <code>--scope project</code> for one repo only. Prefer letting your agent run an idempotent setup? Point it at <a href="mini.md"><code>mini.md</code> →</a> · <a href="docs/security.html">Security review →</a></p>
-        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/confighub:changes</code> anytime for the full record. Already installed? <a href="./#first-prompt">Check your own app</a> or <a href="#build-my-first-app">build your first app</a>.</p>
+        <p class="small" style="margin:.35rem 0 0">Open a fresh Claude Code chat in your project folder—everything below happens inside Claude. Type <code>/cub:changes</code> anytime for the full record. Already installed? <a href="./#first-prompt">Check your own app</a> or <a href="#build-my-first-app">build your first app</a>.</p>
       </div>
 
       <div class="only-codex">
@@ -303,7 +303,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
             <span class="prompt-label">Ask in a fresh session</span>
             <pre><code>Why is the cache on?</code></pre>
           </div>
-          <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/confighub:why cache</code>.</p>
+          <p class="small only-claude">ConfigHub automatically supplies the recorded change and reason to your fresh chat. You can also inspect it directly with <code>/cub:why cache</code>.</p>
           <p class="small only-codex">You can also inspect the record in Terminal with <code>cub agent changes</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code>).</p>
           <p class="small only-agy">Antigravity reads the recorded change and reason from the local hooks automatically (zero <code>cub</code> install needed), or inspect in Terminal with <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent why cache</code> (or <code>cub agent why cache</code> once <code>cub</code> CLI is installed).</p>
         </li>
@@ -327,7 +327,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>✓ recorded</strong></td>
             <td style="padding:.45rem .75rem .45rem 0">Saved to cross-session memory (<code>~/.confighub</code> or hub) — no action needed.</td>
-            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>/confighub:why</code> · <code>/confighub:changes</code></td>
+            <td style="padding:.45rem 0;color:var(--muted);white-space:nowrap"><code>/cub:why</code> · <code>/cub:changes</code></td>
           </tr>
           <tr style="border-top:1px solid var(--line)">
             <td style="padding:.45rem .75rem .45rem 0;white-space:nowrap;font-family:var(--mono)"><strong>⏳ waiting</strong></td>

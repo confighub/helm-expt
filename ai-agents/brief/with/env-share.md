@@ -13,7 +13,7 @@ curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 cub plugin install confighubai/confighub-mini-plugin
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.93`)
+## 1. Security Invariants (Enforced in Go, `v0.99.94`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.

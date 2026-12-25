@@ -102,7 +102,7 @@
       </div>
       <div class="ba-cell ba-cell-after">
         <span class="ba-topic">01 · Preview &amp; team sharing — After</span>
-        Spin up named previews (<code>cub env preview</code>) and share working access via <code>cub env share --mode test --proxy</code> — <strong>zero secrets written to disk or Slack</strong>.
+        Spin up named previews (<code>cub agent preview</code>) and share working access via <code>cub agent share --mode test --proxy</code> — <strong>zero secrets written to disk or Slack</strong>.
       </div>
     </div>
     <div class="ba-row">
@@ -132,14 +132,14 @@
       <span class="num-id">01</span>
       <div class="num-body">
         <h2>App — Easy preview envs without <code>.env</code> chaos</h2>
-        <p>Spin up named staging and feature previews (<code>cub env preview</code>, <code>cub env try</code>) so you and your agents test real configurations side by side without duplicating <code>.env</code> files or waiting on Git PR ceremony.</p>
+        <p>Spin up named staging and feature previews (<code>cub agent preview</code>, <code>cub env try</code>) so you and your agents test real configurations side by side without duplicating <code>.env</code> files or waiting on Git PR ceremony.</p>
       </div>
     </li>
     <li>
       <span class="num-id">02</span>
       <div class="num-body">
         <h2>Access — Safe read-only staging data, zero secrets on disk</h2>
-        <p>Give agents and teammates working access to staging APIs and databases via <code>cub env share --mode test --proxy</code> — headers are injected in memory only, with zero raw keys written to disk or pasted in Slack.</p>
+        <p>Give agents and teammates working access to staging APIs and databases via <code>cub agent share --mode test --proxy</code> — headers are injected in memory only, with zero raw keys written to disk or pasted in Slack.</p>
       </div>
     </li>
     <li>
@@ -160,7 +160,7 @@
       <span class="num-id">05</span>
       <div class="num-body">
         <h2>Team upgrade — Zero Hub offline on Day 1, Cloud Hub in one command</h2>
-        <p>No server, no account, and no <code>cub</code> install required on Day 1. When teammates, remote sandboxes, or 50-cluster fleets arrive, run <code>cub local push</code> to move the exact app, field locks, and history straight into <a href="https://hub.confighub.com">Cloud Hub</a> (with an optional offline Local Hub detour on Apple Silicon Macs).</p>
+        <p>No server, no account, and no <code>cub</code> install required on Day 1. When teammates, remote sandboxes, or 50-cluster fleets arrive, run <code>cub agent push</code> to move the exact app, field locks, and history straight into <a href="https://hub.confighub.com">Cloud Hub</a> (with an optional offline Local Hub detour on Apple Silicon Macs).</p>
       </div>
     </li>
   </ol>
@@ -169,7 +169,7 @@
     <p class="box-kicker">How it works — and why it beats prompt rules or plain Git</p>
     <h3>Three deterministic layers — zero prompt bloat</h3>
     <p><strong>1. Local CLI hooks &amp; shared ledger (~19 ms, no MCP server):</strong> Start with a zero-install read-only check, then register native <code>PreToolUse</code> / <code>PostToolUse</code> CLI hooks that record every config edit (value, actor, plain-English reason) into <code>.agent-config-record</code>. Parallel agents coordinate through those shared config signals — only conflicting writes or direct prod CLIs pause, while normal code edits pass straight through with zero added tokens.</p>
-    <p><strong>2. In-memory staging proxy &amp; preview slots:</strong> <code>cub env preview</code> isolates variants locally, and <code>cub env share --mode test --proxy</code> forwards staging requests without ever writing raw credentials to disk.</p>
+    <p><strong>2. In-memory staging proxy &amp; preview slots:</strong> <code>cub agent preview</code> isolates variants locally, and <code>cub agent share --mode test --proxy</code> forwards staging requests without ever writing raw credentials to disk.</p>
     <p><strong>3. Hub governance when teams arrive:</strong> Promoting to <a href="https://hub.confighub.com">Cloud Hub</a> adds server-enforced <code>ServiceAccount</code> RBAC (HTTP <code>403</code> on agent self-approval), atomic <code>ChangeSet</code>s, and immutable digest-pinned OCI delivery across fleets.</p>
   </div>
 

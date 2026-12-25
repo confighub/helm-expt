@@ -87,7 +87,7 @@
         <span data-wt-agent>&quot;Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.&quot;</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Wire the repo", "lines": [".claude/settings.json", "AGENTS.md"], "cmd": ".claude/settings.json\nAGENTS.md", "note": "Copy .claude/settings.json, AGENTS.md, and argocd-with-confighub from examples/gitops-ai/argocd/ (step 1)", "agent": "\"Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.\""}, {"label": "Map & diff envs", "lines": ["/confighub:inventory", "argocd app list"], "cmd": "/confighub:inventory\nargocd app list", "note": "", "agent": "\"Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.\""}, {"label": "Explain a change", "lines": ["/confighub:why resources.limits.memory"], "cmd": "/confighub:why resources.limits.memory", "note": "", "agent": "\"Why did we raise resources.limits.memory in values-prod.yaml?\""}, {"label": "Undo repo setup", "lines": [".claude/settings.json", ".claude/skills/argocd-with-confighub/"], "cmd": ".claude/settings.json\n.claude/skills/argocd-with-confighub/", "note": "Delete .claude/settings.json, .claude/skills/argocd-with-confighub/, AGENTS.md, and .mcp.json (step 5)", "agent": "\"Remove the ConfigHub AI setup files from this repo and leave all Argo CD manifests untouched.\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Wire the repo", "lines": [".claude/settings.json", "AGENTS.md"], "cmd": ".claude/settings.json\nAGENTS.md", "note": "Copy .claude/settings.json, AGENTS.md, and argocd-with-confighub from examples/gitops-ai/argocd/ (step 1)", "agent": "\"Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.\""}, {"label": "Map & diff envs", "lines": ["/cub:inventory", "argocd app list"], "cmd": "/cub:inventory\nargocd app list", "note": "", "agent": "\"Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.\""}, {"label": "Explain a change", "lines": ["/cub:why resources.limits.memory"], "cmd": "/cub:why resources.limits.memory", "note": "", "agent": "\"Why did we raise resources.limits.memory in values-prod.yaml?\""}, {"label": "Undo repo setup", "lines": [".claude/settings.json", ".claude/skills/argocd-with-confighub/"], "cmd": ".claude/settings.json\n.claude/skills/argocd-with-confighub/", "note": "Delete .claude/settings.json, .claude/skills/argocd-with-confighub/, AGENTS.md, and .mcp.json (step 5)", "agent": "\"Remove the ConfigHub AI setup files from this repo and leave all Argo CD manifests untouched.\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -116,8 +116,8 @@
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
 <tr><td>Wire the repo</td><td>Copy <code>.claude/settings.json</code>, <code>AGENTS.md</code>, and <code>argocd-with-confighub</code> from <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> (step 1)</td><td>&quot;Add the Argo CD + ConfigHub repo setup files from examples/gitops-ai/argocd without touching cluster manifests.&quot;</td></tr>
-<tr><td>Map &amp; diff envs</td><td><code>/confighub:inventory</code> and <code>argocd app list</code> (step 3)</td><td>&quot;Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.&quot;</td></tr>
-<tr><td>Explain a change</td><td><code>/confighub:why resources.limits.memory</code> (step 4)</td><td>&quot;Why did we raise resources.limits.memory in values-prod.yaml?&quot;</td></tr>
+<tr><td>Map &amp; diff envs</td><td><code>/cub:inventory</code> and <code>argocd app list</code> (step 3)</td><td>&quot;Map every Argo CD Application and Helm values file in this repo, compare staging vs. prod, and check live health.&quot;</td></tr>
+<tr><td>Explain a change</td><td><code>/cub:why resources.limits.memory</code> (step 4)</td><td>&quot;Why did we raise resources.limits.memory in values-prod.yaml?&quot;</td></tr>
 <tr><td>Undo repo setup</td><td>Delete <code>.claude/settings.json</code>, <code>.claude/skills/argocd-with-confighub/</code>, <code>AGENTS.md</code>, and <code>.mcp.json</code> (step 5)</td><td>&quot;Remove the ConfigHub AI setup files from this repo and leave all Argo CD manifests untouched.&quot;</td></tr>
 </tbody>
 </table></div>
@@ -132,7 +132,7 @@
 <p>An Argo CD GitOps repository (Helm <code>values-*.yaml</code> or Kustomize), Git, and Claude Code or Codex CLI. Optional: <code>argocd</code> CLI or <code>argocd-mcp</code> (with <code>ARGOCD_BASE_URL</code> and <code>ARGOCD_API_TOKEN</code> kept in your shell environment, never in Git).</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li>Copy the starter files from <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> into your Argo CD repository (every teammate who clones it gets prompted once to trust <code>confighub@confighub</code> for that repo).
+<li>Copy the starter files from <a href="../gitops-ai/argocd/README.html"><code>examples/gitops-ai/argocd/</code></a> into your Argo CD repository (every teammate who clones it gets prompted once to trust <code>cub@confighub</code> for that repo).
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>mkdir -p .claude/skills/argocd-with-confighub
 cp examples/gitops-ai/argocd/.claude/settings.json .claude/settings.json
 cp examples/gitops-ai/argocd/AGENTS.md AGENTS.md
@@ -141,7 +141,7 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>cp examples/gitops-ai/argocd/.mcp.json .mcp.json</code></pre></div></li>
 <li>Run read-only inventory before changing anything (zero hub and zero cluster credentials needed) to map every <code>Application</code>, <code>ApplicationSet</code>, layered Helm values file, and Kustomize overlay.
 <div class="snip snip-output"><pre><code>./plugins/confighub/bin/confighub mini inventory --dir .</code></pre></div></li>
-<li>Edit a non-production staging value in Claude Code and verify <code>/confighub:why</code> (or <code>mini changes --why</code>) keeps the reason across sessions; pair with <code>argocd app diff</code> for live cluster status.
+<li>Edit a non-production staging value in Claude Code and verify <code>/cub:why</code> (or <code>mini changes --why</code>) keeps the reason across sessions; pair with <code>argocd app diff</code> for live cluster status.
 <div class="snip snip-output"><pre><code>./plugins/confighub/bin/confighub mini changes --why ORDER_LIMIT --dir .</code></pre></div></li>
 <li>For Kustomize apps on Argo CD 3.1+, step up to the <a href="starter-kustomize-argocd.html">Kustomize + Argo CD OCI walkthrough</a>; for 40+ Helm releases, follow the <a href="../../your-own-chart.html">3-stage Helm architecture</a>. To undo this repo setup at any time, remove only the AI files.
 <div class="snip snip-output"><pre><code>rm -rf .claude/settings.json .claude/skills/argocd-with-confighub AGENTS.md .mcp.json</code></pre></div></li>
@@ -152,7 +152,7 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
 <p>When working inside an Argo CD repository with <a href="../gitops-ai/argocd/AGENTS.html"><code>AGENTS.md</code></a> and <code>argocd-with-confighub</code>:</p>
 <ul class="tight">
 <li><strong>Use Argo CD CLI / Argo CD MCP</strong> for live <code>Application</code> sync status, health, and cluster diffs.</li>
-<li><strong>Use ConfigHub</strong> (<code>/confighub:inventory</code>, <code>/confighub:why</code>, <code>cub repo upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
+<li><strong>Use ConfigHub</strong> (<code>/cub:inventory</code>, <code>/cub:why</code>, <code>cub repo upload --change-desc</code>) for repo mapping, cross-environment diffs, change history, and Kustomize production proposals.</li>
 <li><strong>Never</strong> run <code>argocd app sync</code> on production, <code>cub variant approve --change-order</code>, <code>cub repo deploy-from-hub</code>, or <code>kubectl apply</code> yourself. Always hand the exact printed <code>cub variant approve --change-order BASE/ORDER</code> command to the person.</li>
 </ul>
 <h2 id="testing">Testing</h2>
@@ -235,7 +235,7 @@ cp examples/gitops-ai/argocd/skills/argocd-with-confighub/SKILL.md .claude/skill
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

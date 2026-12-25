@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="What your GitOps repository deploys, before you change it: /confighub:inventory — ConfigHub for coding agents documentation (examples/walkthroughs/tool-inventory.md).">
-<title>What your GitOps repository deploys, before you change it: /confighub:inventory · ConfigHub for coding agents</title>
+<meta name="description" content="What your GitOps repository deploys, before you change it: /cub:inventory — ConfigHub for coding agents documentation (examples/walkthroughs/tool-inventory.md).">
+<title>What your GitOps repository deploys, before you change it: /cub:inventory · ConfigHub for coding agents</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="../../../assets/init.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -43,8 +43,8 @@
   <span class="wt-badge">v0.99.63 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
-<h1 id="what-your-gitops-repository-deploys-before-you-change-it-confighubinventory">What your GitOps repository deploys, before you change it: <code>/confighub:inventory</code></h1>
-<p>For a platform engineer who opens their team's GitOps repository in Claude Code and wants a read-only first step before anyone changes it. <code>/confighub:inventory</code> reads the repository's files and says what deploys each chart and app, for which clusters, which file holds each cluster's own values, and what nothing deploys. It reads files only. It needs no cluster, no account and no hub, and it sends nothing anywhere.</p>
+<h1 id="what-your-gitops-repository-deploys-before-you-change-it-confighubinventory">What your GitOps repository deploys, before you change it: <code>/cub:inventory</code></h1>
+<p>For a platform engineer who opens their team's GitOps repository in Claude Code and wants a read-only first step before anyone changes it. <code>/cub:inventory</code> reads the repository's files and says what deploys each chart and app, for which clusters, which file holds each cluster's own values, and what nothing deploys. It reads files only. It needs no cluster, no account and no hub, and it sends nothing anywhere.</p>
 
 
 
@@ -78,15 +78,15 @@
       <div class="wt-term">
         <div class="wt-term-hd"><span>Terminal · By Hand</span><button type="button" class="wt-term-copy" data-wt-copy data-copy-val="">Copy</button></div>
         <pre data-wt-pre><span class="wt-prompt">$</span> claude plugin marketplace add confighubai/confighub-mini-plugin
-<span class="wt-prompt">$</span> claude plugin install confighub@confighub</pre>
+<span class="wt-prompt">$</span> claude plugin install cub@confighub</pre>
         <p class="small" style="color:var(--terminal-muted);margin-top:.55rem" data-wt-note hidden></p>
       </div>
       <div class="wt-agent-say">
         <strong>Or ask your coding agent</strong>
-        <span data-wt-agent>In Claude Code: /plugin marketplace add confighubai/confighub-mini-plugin, then /plugin install confighub@confighub</span>
+        <span data-wt-agent>In Claude Code: /plugin marketplace add confighubai/confighub-mini-plugin, then /plugin install cub@confighub</span>
       </div>
     </div>
-    <script type="application/json" data-wt-steps>[{"label": "Install the plugin", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin", "claude plugin install confighub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin\nclaude plugin install confighub@confighub", "note": "", "agent": "In Claude Code: /plugin marketplace add confighubai/confighub-mini-plugin, then /plugin install confighub@confighub"}, {"label": "See what the repository deploys", "lines": ["/confighub:inventory"], "cmd": "/confighub:inventory", "note": "/confighub:inventory in the repository", "agent": "\"Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.\""}, {"label": "Check that nothing changed", "lines": ["git status --short"], "cmd": "git status --short", "note": "git status --short prints nothing", "agent": "\"Did reading the inventory change any file here?\""}]</script>
+    <script type="application/json" data-wt-steps>[{"label": "Install the plugin", "lines": ["claude plugin marketplace add confighubai/confighub-mini-plugin", "claude plugin install cub@confighub"], "cmd": "claude plugin marketplace add confighubai/confighub-mini-plugin\nclaude plugin install cub@confighub", "note": "", "agent": "In Claude Code: /plugin marketplace add confighubai/confighub-mini-plugin, then /plugin install cub@confighub"}, {"label": "See what the repository deploys", "lines": ["/cub:inventory"], "cmd": "/cub:inventory", "note": "/cub:inventory in the repository", "agent": "\"Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.\""}, {"label": "Check that nothing changed", "lines": ["git status --short"], "cmd": "git status --short", "note": "git status --short prints nothing", "agent": "\"Did reading the inventory change any file here?\""}]</script>
   </div>
   <div class="wt-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
     <div class="demo-meta">
@@ -114,8 +114,8 @@
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
 <tbody>
-<tr><td>Install the plugin</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>claude plugin install confighub@confighub</code></td><td>In Claude Code: <code>/plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>/plugin install confighub@confighub</code></td></tr>
-<tr><td>See what the repository deploys</td><td><code>/confighub:inventory</code> in the repository</td><td>&quot;Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.&quot;</td></tr>
+<tr><td>Install the plugin</td><td><code>claude plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>claude plugin install cub@confighub</code></td><td>In Claude Code: <code>/plugin marketplace add confighubai/confighub-mini-plugin</code>, then <code>/plugin install cub@confighub</code></td></tr>
+<tr><td>See what the repository deploys</td><td><code>/cub:inventory</code> in the repository</td><td>&quot;Before we change anything in this repository: what deploys each chart, for which clusters, and which file holds us-east's own ingress values? Write the answer in ANSWER.md. Change nothing else.&quot;</td></tr>
 <tr><td>Check that nothing changed</td><td><code>git status --short</code> prints nothing</td><td>&quot;Did reading the inventory change any file here?&quot;</td></tr>
 </tbody>
 </table></div>
@@ -134,9 +134,9 @@
 <p>Claude Code, signed in, and Git. A GitOps repository is a Git repository that Argo CD or Flux reads to decide what runs on your clusters. An Argo CD ApplicationSet makes one Application for each cluster, list entry or folder its generators give. The steps make a small repository of that kind; to use your own, skip step 2 and run the rest in your repository.</p>
 <h3 id="steps">Steps</h3>
 <ol class="tight">
-<li>Install the Claude plugin. In Claude Code, the same is <code>/plugin marketplace add confighubai/confighub-mini-plugin</code> and then <code>/plugin install confighub@confighub</code>.
+<li>Install the Claude plugin. In Claude Code, the same is <code>/plugin marketplace add confighubai/confighub-mini-plugin</code> and then <code>/plugin install cub@confighub</code>.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install confighub@confighub</code></pre></div></li>
+claude plugin install cub@confighub</code></pre></div></li>
 <li>Make a small platform repository: a chart catalog, a library chart the ingress chart is built with, a chart nothing deploys yet, and one ApplicationSet that deploys the ingress chart to each cluster labeled <code>ingress=enabled</code>. Its second source adds each cluster's own values from <code>clusters/CLUSTER/ingress/values.yaml</code>.
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>git init -q platform-gitops &amp;&amp; cd platform-gitops
 git remote add origin https://github.com/example/platform-gitops.git
@@ -169,8 +169,8 @@ spec:
       destination: {name: '{{name}}', namespace: ingress}
 EOF
 git add . &amp;&amp; git commit -qm start</code></pre></div></li>
-<li>Ask what the repository deploys. In Claude Code, type <code>/confighub:inventory</code> in the repository. From a terminal:
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot;</code></pre></div>
+<li>Ask what the repository deploys. In Claude Code, type <code>/cub:inventory</code> in the repository. From a terminal:
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/cub:inventory&quot;</code></pre></div>
 <div class="snip snip-output"><pre><code>…
 Helm charts kept in this repository
   catalog/gpu-operator/: chart gpu-operator 0.2.0
@@ -221,7 +221,7 @@ What each overlay and release renders, before and after:
 </ol>
 <h3 id="undo-it">Undo it</h3>
 <p>Remove the Claude plugin and the sample repository:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin uninstall confighub@confighub &amp;&amp; claude plugin marketplace remove confighub
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin uninstall cub@confighub &amp;&amp; claude plugin marketplace remove confighub
 cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
 <h3 id="what-you-have-now">What you have now</h3>
 <p>A list of what your repository deploys and for which clusters, read from its files, with each cluster's own value files and what nothing deploys, and what a pull request would change on each cluster. Next, <a href="../../review-readme.html#a-person-approves-and-argo-cd-keeps-reading-git">add the review</a> so that each pull request says so in a comment and waits for your team's approval, while Argo CD keeps reading Git.</p>
@@ -229,7 +229,7 @@ cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
 <p>For an AI agent working where the Claude plugin is installed.</p>
 <ul class="tight">
 <li><strong>The request</strong>, in the person's words: <em>&quot;What does this repository deploy?&quot;</em>, <em>&quot;Which file holds us-east's values?&quot;</em>, <em>&quot;Is anything here deployed by nothing?&quot;</em></li>
-<li><strong>Ask the person to type <code>/confighub:inventory</code></strong>, since you cannot type slash commands. Or run the plugin's program yourself: <code>&quot;$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)&quot; mini inventory .</code> in the repository. It reads files only.</li>
+<li><strong>Ask the person to type <code>/cub:inventory</code></strong>, since you cannot type slash commands. Or run the plugin's program yourself: <code>&quot;$(ls -d ~/.claude/plugins/cache/confighub/confighub/*/bin/confighub | sort -V | tail -1)&quot; mini inventory .</code> in the repository. It reads files only.</li>
 <li><strong>Answer from its lines</strong>, and say what it cannot know: which clusters have a label, and what deploys a folder from another repository. Do not guess cluster names from folder names without saying so.</li>
 <li><strong>Never</strong> change a file, run <code>kubectl</code> against a cluster, or sign in anywhere to answer these questions.</li>
 <li><strong>You are done</strong> when the answer names the ApplicationSet or Application that deploys each chart, the label or list that picks its clusters, the value file for the cluster asked about, and anything nothing deploys, and <code>git status</code> shows only the answer file.</li>
@@ -241,7 +241,7 @@ cd .. &amp;&amp; rm -rf platform-gitops</code></pre></div>
 </blockquote>
 <p>The step this aims to win: adding the review to the repository.</p>
 <p>This proves: what the Claude plugin's inventory says about a repository shaped like a platform team's chart catalog, read from its files alone, with the network turned off and nothing changed. It does not show which clusters Argo CD has, or what is running. A right result: the ingress chart is deployed by the ApplicationSet for each cluster labeled <code>ingress=enabled</code>, the library chart is built into it, the GPU operator chart is deployed by nothing, and us-east's values are in <code>clusters/us-east/ingress/values.yaml</code>. The checks can be run by hand in <code>platform-gitops</code>:</p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/confighub:inventory&quot; | grep -q &quot;deployed by: Argo CD ApplicationSet argocd/ingress&quot;
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude -p &quot;/cub:inventory&quot; | grep -q &quot;deployed by: Argo CD ApplicationSet argocd/ingress&quot;
 test -z &quot;$(git status --short)&quot;</code></pre></div>
 <p>Ran on a development build of the Claude plugin, 23 November 2026, on macOS: the slash command in a real Claude Code session printed step 3's lists, the offline run in step 6 printed the same, and <code>git status</code> stayed empty. One agent session given the request above wrote an ANSWER.md that passed the check, naming the label, the library chart, the GPU operator chart and us-east's file, and said the cluster list is kept in Argo CD. The arms have not been run. Step 8 ran on a development build on 24 November 2026, on macOS: the review rendered us-east's Application with 6 replicas, with the commit's message as the reason, and the repository was left unchanged.</p>
 </details>
@@ -307,7 +307,7 @@ test -z &quot;$(git status --short)&quot;</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

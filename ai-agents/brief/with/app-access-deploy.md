@@ -47,7 +47,7 @@ Run your app against isolated staging settings or spin up named feature previews
 
 ```bash
 # Run locally with durable staging config
-cub env preview --staging
+cub agent preview --staging
 
 # Create a named preview copy (dynamic preview slots for agents or features)
 cub env try myapp partner-certifier
@@ -83,12 +83,12 @@ cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy openai=OPENAI_API_KEY
 ```
 
-*(Built-in `--proxy` presets in `v0.99.93`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
+*(Built-in `--proxy` presets in `v0.99.94`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
 
 Teammate joins in one command (secrets stay strictly in memory, never written to `.env`):
 
 ```bash
-cub env join "<invite-url>" -- npm run dev
+cub agent join "<invite-url>" -- npm run dev
 ```
 
 ### B. Live: Approval-gated data bindings
@@ -129,7 +129,7 @@ When a teammate needs shared access, multi-person approvals, RBAC, or you gradua
 
 ```bash
 cub auth login
-cub local push
+cub agent push
 ```
 
 ## Clean Scope Boundary

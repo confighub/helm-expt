@@ -12,7 +12,7 @@ Inspect the repository root before proposing changes:
 - Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` (JSONC lock protection supported), `netlify.toml`
 - Managed services in `.env` / `.env.example` / `.env.local` (inspect filenames only during Step 0 — never read secret values): `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
 
-## 1b. Canonical Zero Hub Start (`v0.99.93`)
+## 1b. Canonical Zero Hub Start (`v0.99.94`)
 
 ```bash
 cub agent starter vercel --space shop-staging   # or: cub agent connect vercel stripe
@@ -61,7 +61,7 @@ jobs:
 
 ### B. 1-File Non-Secret Starter (`confighub.starter.yaml`)
 ```bash
-cub repo starter-export --out confighub.starter.yaml
+cub agent starter --save --out confighub.starter.yaml
 ```
 Automatically strips every detected credential while preserving non-secret settings and recorded reasons.
 

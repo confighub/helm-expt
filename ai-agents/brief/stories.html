@@ -179,6 +179,7 @@
     <div class="agent-actions">
       <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents">Copy: Sample App (60s)</button>
       <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story 3-agents --from-repo .">Copy: Rehearse on My Repo</button>
+      <button class="btn-mono" type="button" data-copy-prompt="(command -v cub &gt;/dev/null || curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh) &amp;&amp; export PATH=&quot;$HOME/.local/bin:$PATH&quot; &amp;&amp; cub agent story cold-handoff">Copy: Ops Factory Cold Handoff</button>
       <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/stories.md and walk me through David's 3-agent ConfigHub story live in an isolated /tmp scratch repo (ask before installing cub if not on PATH yet).">Copy chat prompt</button>
       <a class="btn-mono btn-ghost" href="stories.md">stories.md ↗</a>
     </div>
@@ -227,7 +228,13 @@
       </tr>
     </thead>
     <tbody id="storyBody">
-      <!-- Local Safety (Zero Hub) -->
+      <!-- Local Safety & Operations Factory (Zero -> Cloud) -->
+      <tr data-stage="cloud" data-tags="swarms fleet cloud" data-story-id="cold-handoff" data-keywords="cold handoff kill agent mid upgrade mutate prod temporal rule later outer loop operational memory operations factory">
+        <td><span class="stage-tag stage-cloud">Zero → Ops Factory</span></td>
+        <td><a href="capabilities.html#authority">Kill an agent mid-fleet-upgrade, mutate prod, hand to a cold agent</a></td>
+        <td>Zero chat history survives: Cold Agent B reconstructs operational memory, preserves eu-west-1's exception, refuses stale <code>rev-2</code> approval, and promotes the lesson into an Outer-Loop rule.</td>
+        <td><code>cub agent story cold-handoff</code></td>
+      </tr>
       <tr data-stage="zero" data-tags="safety" data-story-id="share-pr-note" data-keywords="pull request pr review comment colleague reviewer share what worked share my app late orders support queue late_order_hours export-md markdown diff">
         <td><span class="stage-tag stage-zero">Zero Hub</span></td>
         <td><a href="#share-what-worked">Share why a setting changed in a pull request</a></td>
@@ -262,13 +269,13 @@
         <td><span class="stage-tag stage-zero">Zero Hub</span></td>
         <td><a href="../docs/examples/walkthroughs/story-29-share-working-env.html">Share working staging without Slack <code>.env</code></a></td>
         <td>Hand a teammate a capped in-memory proxy or encrypted test keys — zero raw secrets pasted in chat.</td>
-        <td><code>cub env share</code></td>
+        <td><code>cub agent share</code></td>
       </tr>
       <tr data-stage="local" data-tags="staging" data-story-id="app-access-deploy" data-keywords="try a change late orders support queue late_order_hours test data test payments connect company data who can see this share my app preview stripe supabase resend staging access">
         <td><span class="stage-tag stage-local">Local / Cloud</span></td>
         <td><a href="with/app-access-deploy.html">Connect test services &amp; test payments in a safe preview</a></td>
         <td>Wire Stripe test mode, Supabase, and real staging data (<a href="with/vercel-stripe.html">Vercel + Stripe guide</a>) to compare changes beside your working app while live waits for approval.</td>
-        <td><code>cub env preview</code></td>
+        <td><code>cub agent preview</code></td>
       </tr>
       <tr data-stage="zero" data-tags="safety fleet" data-story-id="tool-inventory" data-keywords="git gitops inventory helm kustomize argo flux read-only">
         <td><span class="stage-tag stage-zero">Zero Hub</span></td>
@@ -330,7 +337,7 @@
         <td><span class="stage-tag stage-local">Local / Cloud</span></td>
         <td><a href="../docs/examples/walkthroughs/story-03-a-hub-per-agent-run.html">Disposable hub per run</a> · <a href="../docs/examples/walkthroughs/story-04-preview-a-change.html">Branch preview</a></td>
         <td>Fork an isolated preview of prod for a risky agent run, see it live in Argo CD, then tear it down cleanly.</td>
-        <td><code>cub env preview</code></td>
+        <td><code>cub agent preview</code></td>
       </tr>
       <tr data-stage="local" data-tags="staging fleet" data-story-id="story-02 story-07">
         <td><span class="stage-tag stage-local">Local / Cloud</span></td>
@@ -424,7 +431,7 @@
   <section id="share-what-worked" class="share-band" aria-labelledby="share-what-worked-heading">
     <p class="box-kicker">Share the reason · Pull request review</p>
     <h2 id="share-what-worked-heading">Share what worked — zero install for your reviewer</h2>
-    <p class="share-lead">A colleague reviewing your pull request does not need ConfigHub installed or an account. Paste a short, reviewed note explaining what a proposed setting change would undo and what to verify before merging. <strong>What sharing permits:</strong> a PR note shares only the text you inspect; a temporary <code>cub env share --mode test --proxy</code> invite gives a developer capped, revocable test-API access to run your branch (not your raw keys, and not per-viewer production SSO).</p>
+    <p class="share-lead">A colleague reviewing your pull request does not need ConfigHub installed or an account. Paste a short, reviewed note explaining what a proposed setting change would undo and what to verify before merging. <strong>What sharing permits:</strong> a PR note shares only the text you inspect; a temporary <code>cub agent share --mode test --proxy</code> invite gives a developer capped, revocable test-API access to run your branch (not your raw keys, and not per-viewer production SSO).</p>
 
     <div class="pr-note-card" id="reviewer-formats" data-format-tabs>
       <div class="pr-note-hd">

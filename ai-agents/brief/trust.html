@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.93</code>)</h2>
+  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.94</code>)</h2>
   <p class="section-sub">Run <code>confighub agent test</code> right after installing to verify wired hooks and both Claude <code>Edit</code> &amp; Codex <code>apply_patch</code> pre-write holds in a disposable temp folder (0 repo files touched) — or run the live 2-chat test below with zero servers, no MCP server, and no accounts required.</p>
 
   <div class="prompt-pair">
@@ -207,7 +207,7 @@
       <span class="num-id">03</span>
       <div class="num-body">
         <h2>Three-layer boundary: Core is not Vault, an LLM gateway, or a kernel sandbox</h2>
-        <p>ConfigHub Core stores non-secret config, wiring, and approvals only — pair it with <code>vault://</code> / <code>1password://</code> / Secret Manager, LiteLLM, or <code>nono</code>. Normal Plugin (Zero Hub mode) hooks make zero outbound network calls; only when you explicitly run <code>cub env share</code> does the CLI contact the opt-in stateless relay (<code>https://confighub-env-relay.fly.dev</code> by default, or your own self-hosted <code>agentauth-server</code> via <code>--server</code> — see <a href="../auth.md"><code>auth.md</code></a>). <a href="../docs/limits.html">Full limits doc →</a></p>
+        <p>ConfigHub Core stores non-secret config, wiring, and approvals only — pair it with <code>vault://</code> / <code>1password://</code> / Secret Manager, LiteLLM, or <code>nono</code>. Normal Plugin (Zero Hub mode) hooks make zero outbound network calls; only when you explicitly run <code>cub agent share</code> does the CLI contact the opt-in stateless relay (<code>https://confighub-env-relay.fly.dev</code> by default, or your own self-hosted <code>agentauth-server</code> via <code>--server</code> — see <a href="../auth.md"><code>auth.md</code></a>). <a href="../docs/limits.html">Full limits doc →</a></p>
       </div>
     </li>
   </ul>

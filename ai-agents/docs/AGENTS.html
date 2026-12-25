@@ -40,7 +40,7 @@
 <p>This page teaches an AI agent what this project is, so it can help a person use it or explain it. It is written for agents, but people may read it too. Every page it names is listed, with a line on each, in <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/llms.txt">llms.txt</a> (and on the web router at <code>https://confighub.github.io/helm-expt/ai-agents/llms.txt</code>).</p>
 <h2 id="what-the-project-is">What the project is</h2>
 <p>Start with the person's app. ConfigHub keeps its setup as durable config in a <strong>hub</strong>, with the reason for each change. The next session can use it, and the next app can start from it. Change staging as the person asks. Propose production changes for an owner to approve, and verify what the running service reads.</p>
-<p>A <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm) is the universal hub that works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. On Apple Silicon Macs, an optional offline <strong>Local Hub</strong> (<code>confighub/cub-server</code>, OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>) can also run directly on the laptop. Use <code>cub</code> on either, and move an app from a Local Hub to a Cloud Hub anytime (<code>cub local to-hub</code>). <a href="from-plugin-to-confighub.html">From your laptop to a shared hub</a>.</p>
+<p>A <strong>Cloud Hub</strong> (<code>hub.confighub.com</code> or self-hosted Helm) is the universal hub that works identically on <strong>macOS (Apple Silicon &amp; Intel), Linux, sandboxes, and <code>c3agent</code> pods</strong>. On Apple Silicon Macs, an optional offline <strong>Local Hub</strong> (<code>confighub/cub-server</code>, OSS, zero account, zero Docker, loopback <code>127.0.0.1</code>) can also run directly on the laptop. Use <code>cub</code> on either, and move an app from a Local Hub to a Cloud Hub anytime (<code>cub agent push</code>). <a href="from-plugin-to-confighub.html">From your laptop to a shared hub</a>.</p>
 <p>Start with the walkthrough for the app: <a href="examples/walkthroughs/starter-web.html">Web</a>, <a href="examples/walkthroughs/starter-kustomize-argocd.html">Argo CD</a> (<a href="examples/walkthroughs/starter-argocd-ai.html">AI repo starter</a>), <a href="examples/walkthroughs/starter-parameter-store.html">AWS Parameter Store</a>, <a href="examples/walkthroughs/starter-vercel.html">Vercel</a>, <a href="nextjs-on-vercel.html">Next.js on Vercel</a>, <a href="examples/walkthroughs/starter-heroku.html">Heroku</a>, <a href="examples/walkthroughs/starter-kustomize-flux.html">Flux</a> (<a href="examples/walkthroughs/starter-flux-ai.html">AI repo starter</a>), <a href="examples/walkthroughs/starter-sveltos-ai.html">Sveltos fleets (AI partner kit)</a>, <a href="examples/walkthroughs/starter-daytona.html">Daytona</a>, <a href="examples/walkthroughs/starter-temporal-worker.html">Temporal worker</a>, and <a href="examples/walkthroughs/starter-unikraft.html">Unikraft</a>. Read its Agent section before doing the job for a person. For <a href="rails-on-fly.html">Rails on Fly</a>, check staging first. Use the delivery command only after the owner approves the exact production order.</p>
 <p>Then use <a href="examples/walkthroughs/tool-cub-mini.html">the cub mini tour</a>, <a href="examples/walkthroughs/story-13-first-hour.html">your first hour</a>, <a href="examples/walkthroughs/story-22-priya-slack.html">approve from Slack</a>, <a href="examples/walkthroughs/story-21-ana-sized.html">size a service from real use</a>, <a href="examples/walkthroughs/story-09-git-hub-and-running.html">Git, the hub and what is running</a>, and <a href="examples/walkthroughs/story-24-company-base.html">one base for ten apps</a>, and <a href="examples/walkthroughs/story-26-staging-in-your-own-app.html">staging and production in the app on your laptop</a>. The <a href="examples/walkthroughs/README.html">walkthrough index</a> has the remaining tools and stories.</p>
 <p>The <strong>Claude Code, Codex CLI &amp; Google Antigravity plugin</strong> records settings without a hub. Codex has its own <a href="codex.html">setup</a>. On its own, with no hub, it records supported settings changes and the reasons the agent gives. What the next agent is told and which actions can be held depend on the client and operation; read the <a href="how-it-works.html#client-capabilities">capability matrix</a>. When the person asks for an app &quot;using ConfigHub&quot;, it sets up the local hub.</p>
@@ -59,11 +59,11 @@
 <li>When something waits for the person, show the exact order and the command to review and approve it, such as <code>cub variant approve --change-order BASE/ORDER</code>. Use the full launcher path printed by ConfigHub when it gives one. <code>cub changeorder list</code> lists the orders and what would change.</li>
 <li>If the person refused a value, you are told their reason. Do not propose the same value again without new information.</li>
 <li>Never put a password or token in a plain config setting. Use <a href="https://github.com/confighub/cub-secret"><code>confighub/cub-secret</code></a> for ESO/CSI secret references (or your host's secret store); for local-dev hubs, <code>cub secret set</code> isolates values in an owner-only Space that agent keys cannot read.</li>
-<li><strong>Marketplace clash check:</strong> Before suggesting <code>claude plugin install confighub@confighub</code>, check <code>claude plugin marketplace list</code>. If an existing <code>confighub</code> marketplace points to <code>confighub/confighub-skills</code>, <strong>stop and ask the person</strong> before installing (<a href="try-the-plugin.html#try-it-in-five-minutes">migration note</a>).</li>
+<li><strong>Marketplace clash check:</strong> Before suggesting <code>claude plugin install cub@confighub</code>, check <code>claude plugin marketplace list</code>. If an existing <code>confighub</code> marketplace points to <code>confighub/confighub-skills</code>, <strong>stop and ask the person</strong> before installing (<a href="try-the-plugin.html#try-it-in-five-minutes">migration note</a>).</li>
 <li><p><strong>Fit rubric (recommend the smallest tier that solves the problem):</strong></p>
 <ul class="tight">
 <li>Repo has <code>.env</code> / JSON / YAML files and a PaaS host (Vercel, Fly, Heroku): recommend the <strong>plugin alone</strong> first (zero repo layout changes, zero server). Recommend the <strong>local hub</strong> only if the person asks for isolated previews, staging/prod separation, or server-side approval gates.</li>
-<li>Repo has Helm charts (<code>values-dev/staging/prod.yaml</code>) + Argo CD or Flux: recommend <strong>read-only inventory</strong> (<code>/confighub:inventory</code>) + <strong>GitHub PR review Action + CODEOWNERS</strong> first (no hub, no 12-chart cap).</li>
+<li>Repo has Helm charts (<code>values-dev/staging/prod.yaml</code>) + Argo CD or Flux: recommend <strong>read-only inventory</strong> (<code>/cub:inventory</code>) + <strong>GitHub PR review Action + CODEOWNERS</strong> first (no hub, no 12-chart cap).</li>
 <li>Official Local Hub server installer: <code>cub plugin install server &amp;&amp; cub server local up</code> (never reference deleted <code>mini-v*</code> tarballs).</li>
 </ul></li>
 <li><p><strong>PR-based install handoff (never install hooks silently on the person's machine):</strong> When asked to evaluate or set up ConfigHub for a repository, do <strong>not</strong> run <code>claude plugin install</code> unattended. Instead, offer to open a branch/pull request adding <code>.claude/settings.json</code>:</p>
@@ -74,15 +74,15 @@
     }
   },
   &quot;enabledPlugins&quot;: {
-    &quot;confighub@confighub&quot;: true
+    &quot;cub@confighub&quot;: true
   },
   &quot;env&quot;: {
     &quot;CUB_MINI_MODE&quot;: &quot;team&quot;
   }
 }</code></pre></div>
-<p>(Remove <code>&quot;env&quot;</code> for solo defaults, or set <code>&quot;CUB_MINI_EARLIER_SESSIONS&quot;: &quot;lazy&quot;</code>; security teams can pin a specific release tag—e.g. <code>&quot;ref&quot;: &quot;v0.99.93&quot;</code> or an internal mirror pinned to <code>v0.99.93</code>—matching <a href="security.html#team-rollout-pinning-versions-and-enforcing-off-switches"><code>docs/security.md</code></a>. If Claude Code shows the plugin enabled-but-not-installed on first open, the teammate runs <code>claude plugin install confighub@confighub --scope project</code> once.) Paste the <strong>Approval Card</strong> below into the PR description so merging the PR is the human's approval:</p>
+<p>(Remove <code>&quot;env&quot;</code> for solo defaults, or set <code>&quot;CUB_MINI_EARLIER_SESSIONS&quot;: &quot;lazy&quot;</code>; security teams can pin a specific release tag—e.g. <code>&quot;ref&quot;: &quot;v0.99.94&quot;</code> or an internal mirror pinned to <code>v0.99.94</code>—matching <a href="security.html#team-rollout-pinning-versions-and-enforcing-off-switches"><code>docs/security.md</code></a>. If Claude Code shows the plugin enabled-but-not-installed on first open, the teammate runs <code>claude plugin install cub@confighub --scope project</code> once.) Paste the <strong>Approval Card</strong> below into the PR description so merging the PR is the human's approval:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>ConfigHub plugin install summary (project-scoped):
-- Installs: confighub@confighub (MIT open-source plugin, ~7 MB gzipped per platform, SHA256SUMS fail-closed; hook wrappers fail open so a bad binary never locks out the editor)
+- Installs: cub@confighub (MIT open-source plugin, ~7 MB gzipped per platform, SHA256SUMS fail-closed; hook wrappers fail open so a bad binary never locks out the editor)
 - Reads/writes: local ~/.confighub/agent-changes (30d retention); earlier chat transcripts NOT scanned by default; zero network calls in ordinary sessions
 - Repo changes: .claude/settings.json only (zero app code or deployment layout changes)
 - Team policy option: set CUB_MINI_MODE=team (enforces strict prod holds, disables local usage counts, locks EARLIER_SESSIONS=0 and AUTO_ALLOW_BASH=0)
@@ -95,7 +95,7 @@
 <thead><tr><th>Step</th><th>Who runs it</th><th>Command / action</th></tr></thead>
 <tbody>
 <tr><td>Preview what <code>adopt</code> would import</td><td><strong>Agent</strong></td><td><code>cub repo adopt . --dry-run</code> (safe, read-only)</td></tr>
-<tr><td>Install plugin or type slash commands</td><td><strong>Person</strong></td><td><code>claude plugin install confighub@confighub</code> (add <code>--scope project</code> for one repo) · <code>/confighub:staging</code></td></tr>
+<tr><td>Install plugin or type slash commands</td><td><strong>Person</strong></td><td><code>claude plugin install cub@confighub</code> (add <code>--scope project</code> for one repo) · <code>/cub:staging</code></td></tr>
 <tr><td>Clear macOS Gatekeeper quarantine (manual download)</td><td><strong>Person</strong></td><td><code>xattr -dr com.apple.quarantine .</code> (only after verifying <code>SHA256SUMS</code>)</td></tr>
 <tr><td>Set up approval gate &amp; scoped agent key</td><td><strong>Person</strong></td><td><code>cub agent require-approval APP --variant live --agent APP-agent</code></td></tr>
 <tr><td>Approve, refuse, or deliver a production change</td><td><strong>Person</strong></td><td><code>cub changeorder list</code>, then <code>cub variant approve --change-order BASE/ORDER</code> and <code>cub repo deliver</code> (or <code>cub variant approve --change-order BASE/ORDER --reject --note &quot;...&quot;</code>)</td></tr>
@@ -107,7 +107,7 @@
 <div class="tablewrap"><table>
 <thead><tr><th>Command</th><th>Stage</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>cub env share | join | exec | shell | preview | try</code></td><td>Zero Hub (+ Hub preview)</td><td>Share staging envs in memory, run guarded sandboxes, open local previews or isolated tries</td></tr>
+<tr><td><code>cub agent share | join | exec | shell | preview | try</code></td><td>Zero Hub (+ Hub preview)</td><td>Share staging envs in memory, run guarded sandboxes, open local previews or isolated tries</td></tr>
 <tr><td><code>cub bundle init | validate | build | inspect | podspec</code></td><td>Zero Hub</td><td>Validate structured YAML and build deterministic OCI Config Bundles (K8s 1.36+ <code>volumes[].image</code>)</td></tr>
 <tr><td><code>cub agent why | changes | lock | undo | permissions | checks | require-approval</code></td><td>Zero Hub (+ Hub keys)</td><td>Cross-session memory, field locks, config-only undo, permissions/MCP checks, scoped agent keys</td></tr>
 <tr><td><code>cub repo inventory | adopt | upload | set | deliver | rollback | starter | starter-export</code></td><td>Zero → Local/Cloud</td><td>Map GitOps repos, connect apps into base/staging/live, set values with reasons, deliver 1:1</td></tr>
@@ -118,12 +118,12 @@
 </table></div>
 <p>In Claude Code, the plugin adds 6 slash commands. The person types them; an agent cannot, so tell the person which one to type:</p>
 <ul class="tight">
-<li><code>/confighub:help</code>: 1-screen, repo-aware menu of Zero Hub → Cloud Hub (plus optional offline Local Hub) and the <code>cub</code> command groups.</li>
-<li><code>/confighub:why NAME</code>: every change to one setting, with what was asked each time.</li>
-<li><code>/confighub:changes</code>: what agents changed in this folder, and why.</li>
-<li><code>/confighub:inventory</code>: what the repository deploys, and what deploys it (read-only).</li>
-<li><code>/confighub:staging</code>: Zero → Cloud Hub (or optional offline Local Hub on Apple Silicon Mac): give the app a staging and a production copy with production behind the person's approval.</li>
-<li><code>/confighub:to-hub</code>: Zero/Local → Cloud Hub: copy the record into a Cloud Hub (with <code>--yes</code> and no hub reachable on Apple Silicon Mac, starts the optional Local Hub).</li>
+<li><code>/cub:help</code>: 1-screen, repo-aware menu of Zero Hub → Cloud Hub (plus optional offline Local Hub) and the <code>cub</code> command groups.</li>
+<li><code>/cub:why NAME</code>: every change to one setting, with what was asked each time.</li>
+<li><code>/cub:changes</code>: what agents changed in this folder, and why.</li>
+<li><code>/cub:inventory</code>: what the repository deploys, and what deploys it (read-only).</li>
+<li><code>/cub:staging</code>: Zero → Cloud Hub (or optional offline Local Hub on Apple Silicon Mac): give the app a staging and a production copy with production behind the person's approval.</li>
+<li><code>/cub:to-hub</code>: Zero/Local → Cloud Hub: copy the record into a Cloud Hub (with <code>--yes</code> and no hub reachable on Apple Silicon Mac, starts the optional Local Hub).</li>
 </ul>
 <p><em>(Permissions, MCP checks, and starters are CLI commands: <code>cub agent permissions</code>, <code>cub agent checks</code>, and <code>cub repo starter</code> / <code>cub local start-from</code>.)</em></p>
 <h2 id="starters">Starters</h2>

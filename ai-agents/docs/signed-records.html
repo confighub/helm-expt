@@ -51,7 +51,7 @@
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>NOT  session s1: 1 entry after the last signature was never signed: the first is entry 8 of entries.jsonl, turn 2 (a change to k8s/api.yaml: Deployment/api/spec.replicas 6 to 20); written in after the record was signed, or left by a hook stopped before it could sign
 NOT  session s1: removed: the folder's list of signatures has 7 signatures of it, the last at 11 November 12:01, and its record is gone</code></pre></div>
 <p>Two cases are marked <code>--</code> and do not fail the check. An entry from the last minute that is not signed yet is an unfinished write; after a minute it is marked <code>NOT</code>. A session with no signatures at all, made with <code>CUB_MINI_SIGN=0</code> or written in as a file, is marked <code>--</code> too.</p>
-<p><code>cub agent changes</code>, <code>/confighub:why</code> and the review show only entries a signature covers. <code>cub agent changes</code> says what it leaves out, in a line that starts <code>Not shown:</code>.</p>
+<p><code>cub agent changes</code>, <code>/cub:why</code> and the review show only entries a signature covers. <code>cub agent changes</code> says what it leaves out, in a line that starts <code>Not shown:</code>.</p>
 <p><strong>In the pull-request review.</strong> The <a href="review-readme.html">review</a> comment opens with one line: <code>Records in the repository: 1 signed and unchanged.</code> If a record in the repository was changed after it was signed, the review names it there, in bold.</p>
 <h2 id="checking-with-standard-tools">Checking with standard tools</h2>
 <p>The signatures use open formats, so you can check them without the Claude plugin:</p>

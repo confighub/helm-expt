@@ -438,7 +438,7 @@ body.present .slide.active { display: flex; }
         <h3>Every change has a clear owner and reason</h3>
         <p>Instead of guessing who changed a setting or digging through Slack, you see the exact person, AI tool, and explanation — plus quiet PR config diffs that stay silent on code-only PRs.</p>
         <h3>Stop pasting <code>.env</code> in Slack</h3>
-        <p>Share staging settings plus capped, expiring OpenAI or Stripe-test proxies in memory (<code>cub env share --proxy</code>), or upgrade to Cloud Hub so teams and cloud sandboxes stay synced permanently.</p>
+        <p>Share staging settings plus capped, expiring OpenAI or Stripe-test proxies in memory (<code>cub agent share --proxy</code>), or upgrade to Cloud Hub so teams and cloud sandboxes stay synced permanently.</p>
       </div>
     </div>
     <div class="ft">
@@ -653,7 +653,7 @@ body.present .slide.active { display: flex; }
       <tbody>
         <tr>
           <td>01 · ZERO HUB</td>
-          <td>Offline 19 ms hooks, pre-write undo hold, field locks, OSC 7501 Rex alerts, <code>cub env share --proxy</code>, OCI bundles (<code>cub bundle</code>), quiet PR Action.</td>
+          <td>Offline 19 ms hooks, pre-write undo hold, field locks, OSC 7501 Rex alerts, <code>cub agent share --proxy</code>, OCI bundles (<code>cub bundle</code>), quiet PR Action.</td>
           <td>Native hooks for Cursor/Windsurf (CLI + PR Action + <code>AGENTS.md</code> work today).</td>
         </tr>
         <tr>
@@ -709,13 +709,13 @@ body.present .slide.active { display: flex; }
         </tr>
         <tr>
           <td>3 · Share</td>
-          <td><code>cub env share app --mode test --proxy openai=OPENAI_API_KEY</code></td>
+          <td><code>cub agent share app --mode test --proxy openai=OPENAI_API_KEY</code></td>
           <td>In-memory teammate &amp; sandbox onboarding with zero raw API keys on disk or in Slack</td>
           <td>ZERO SIGNUP</td>
         </tr>
         <tr>
           <td>4 · Scale</td>
-          <td><code>cub auth login &amp;&amp; cub local push</code> (or <code>cub agent push --yes --apply-guards</code>)</td>
+          <td><code>cub auth login &amp;&amp; cub agent push</code> (or <code>cub agent push --yes --apply-guards</code>)</td>
           <td>Team Cloud Hub, Web GUI 1-tap approvals, scoped ServiceAccounts, 50-cluster Helm/OCI ops</td>
           <td>CLOUD HUB</td>
         </tr>

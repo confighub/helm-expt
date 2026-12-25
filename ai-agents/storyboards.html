@@ -1050,7 +1050,7 @@
       <div class="cmd-left">
         <span class="cmd-tag">BEHIND THE SCENES</span>
         <span class="cmd-prompt">$</span>
-        <code class="cmd-code" id="cmdCode">cub env share</code>
+        <code class="cmd-code" id="cmdCode">cub agent share</code>
       </div>
       <button type="button" class="cmd-copy" id="cmdCopyBtn">Copy</button>
     </section>
@@ -1081,7 +1081,7 @@
         ],
         nodes: {
           alice_app:   { col: 0, name: "shop · staging", defaultRows: ["EDGE_CACHE=1", "STRIPE_KEY=sk_live_9821..."] },
-          alice_cli:   { col: 0, name: "cub env share", defaultRows: ["X25519 sealed-box", "Owner approval required"] },
+          alice_cli:   { col: 0, name: "cub agent share", defaultRows: ["X25519 sealed-box", "Owner approval required"] },
           ch_guard:    { col: 1, name: "Secret & Policy Gate", defaultRows: ["Blocks sk_live_ / prod keys", "HTTP 422 fail-closed"] },
           ch_relay:    { col: 1, name: "One-Time /env/ Relay", defaultRows: ["Zero plaintext at rest", "Wipes after 1 pickup"] },
           ch_proxy:    { col: 1, name: "Tier 3 API Proxy", defaultRows: ["Short-lived ch_proxy_ token", "Request cap + instant revoke"] },
@@ -1097,7 +1097,7 @@
             title: "Alice wants Bob to reproduce a staging bug",
             takeaway: "<strong>THE GOAL</strong> Give Bob a working staging environment + API access in 10 seconds without pasting a single secret or writing a .env file to his disk.",
             cta: "Try sharing with a live key →",
-            cmd: "cub env share shop --variant staging",
+            cmd: "cub agent share shop --variant staging",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0", cls: "good" },
@@ -1138,14 +1138,14 @@
             title: "Live secret attempt is blocked fail-closed (HTTP 422)",
             takeaway: "<strong>GUARDRAIL</strong> ConfigHub inspects secret patterns before sealing. Live production keys (sk_live_, sk-proj-, sk-ant-) are rejected with HTTP 422.",
             cta: "Share safe staging + test key →",
-            cmd: "cub env share shop --include-test-key STRIPE_LIVE_KEY",
+            cmd: "cub agent share shop --include-test-key STRIPE_LIVE_KEY",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0 (BLOCKED)", cls: "good" },
               { label: "Proxy Requests", val: "0 / 2", cls: "" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub env share shop --include-test-key STRIPE_LIVE_KEY" },
+              { cls: "term-cmd", text: "$ cub agent share shop --include-test-key STRIPE_LIVE_KEY" },
               { cls: "term-err", text: "HTTP 422 Unprocessable Entity" },
               { cls: "term-err", text: "BLOCKED: STRIPE_LIVE_KEY matches live secret pattern (sk_live_*)" },
               { cls: "term-warn", text: "Hint: use --mode test with sk_test_* or --proxy for live APIs." }
@@ -1179,15 +1179,15 @@
             live: "SEALED · WAITING FOR BOB",
             title: "Alice creates a one-time sealed staging invite",
             takeaway: "<strong>ZERO TRUST RELAY</strong> Non-secret config + test key are sealed with X25519. The relay only sees ciphertext and holds it for one pickup.",
-            cta: "Bob runs cub env join →",
-            cmd: "cub env share shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --approve-wait",
+            cta: "Bob runs cub agent join →",
+            cmd: "cub agent share shop --variant staging --mode test --include-test-key STRIPE_TEST_KEY --approve-wait",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Live Secrets Leaked", val: "0", cls: "good" },
               { label: "Invite Pickups Left", val: "1", cls: "" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub env share shop --variant staging --mode test \\" },
+              { cls: "term-cmd", text: "$ cub agent share shop --variant staging --mode test \\" },
               { cls: "term-cmd", text: "    --include-test-key STRIPE_TEST_KEY --approve-wait" },
               { cls: "term-ok",  text: "Invite ready: https://hub.confighub.com/env/CH-948E-B336" },
               { cls: "term-dim", text: "Waiting for Bob to join & Alice to approve..." }
@@ -1221,14 +1221,14 @@
             title: "Bob runs his app in RAM — zero .env files written to disk",
             takeaway: "<strong>DISK_ENV_COUNT = 0</strong> ConfigHub decrypts staging vars straight into the child process memory and wipes the relay invite immediately.",
             cta: "Need live OpenAI API? Use Tier 3 Proxy →",
-            cmd: "cub env join https://hub.confighub.com/env/CH-948E-B336 --as bob@laptop -- npm run dev",
+            cmd: "cub agent join https://hub.confighub.com/env/CH-948E-B336 --as bob@laptop -- npm run dev",
             counters: [
               { label: "Disk .env Files", val: "0", cls: "good" },
               { label: "Relay Ciphertext", val: "WIPED", cls: "good" },
               { label: "Bob's App", val: "RUNNING", cls: "good" }
             ],
             term: [
-              { cls: "term-cmd", text: "$ cub env join .../env/CH-948E-B336 --as bob@laptop -- npm run dev" },
+              { cls: "term-cmd", text: "$ cub agent join .../env/CH-948E-B336 --as bob@laptop -- npm run dev" },
               { cls: "term-ok",  text: "✓ Alice approved bob@laptop · relay invite wiped" },
               { cls: "term-ok",  text: "EDGE_CACHE=true   STRIPE_TEST_KEY=sk_test_42... (RAM only)" },
               { cls: "term-ok",  text: "DISK_ENV_COUNT=0  (0 .env files created on Bob's laptop)" }
@@ -1263,7 +1263,7 @@
             title: "Bob calls OpenAI via a capped ch_proxy_ token — never sees the real key",
             takeaway: "<strong>DELEGATED ACCESS</strong> Alice proxies OPENAI_API_KEY with --max-requests 2. Bob gets a temporary ch_proxy_ token; the real key never leaves Alice's side.",
             cta: "Try a 3rd request (Watch instant revoke) →",
-            cmd: "cub env share shop --proxy openai=OPENAI_API_KEY --max-requests 2",
+            cmd: "cub agent share shop --proxy openai=OPENAI_API_KEY --max-requests 2",
             counters: [
               { label: "Real Key Exposed", val: "NO", cls: "good" },
               { label: "Proxy Requests", val: "2 / 2", cls: "good" },
@@ -1614,7 +1614,7 @@
             title: "Install the open-source Claude Code plugin in 2 commands",
             takeaway: "<strong>INSTANT SAFETY</strong> Zero cloud signup required locally. ConfigHub attaches PreToolUse hooks and starts tracking config changes with reasons.",
             cta: "Claude tries writing to Fly.io prod →",
-            cmd: "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install confighub@confighub",
+            cmd: "claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub",
             counters: [
               { label: "Prod Writes Blocked", val: "0", cls: "good" },
               { label: "Git Files Touched", val: "0", cls: "good" },
@@ -1622,8 +1622,8 @@
             ],
             term: [
               { cls: "term-cmd", text: "$ claude plugin marketplace add confighubai/confighub-mini-plugin" },
-              { cls: "term-cmd", text: "$ claude plugin install confighub@confighub" },
-              { cls: "term-ok",  text: "✓ Installed confighub@confighub (PreToolUse + PostToolUse active)" },
+              { cls: "term-cmd", text: "$ claude plugin install cub@confighub" },
+              { cls: "term-ok",  text: "✓ Installed cub@confighub (PreToolUse + PostToolUse active)" },
               { cls: "term-dim", text: "# Local journal already tracks replicas & RATE_LIMIT with reasons." }
             ],
             nodeStates: {

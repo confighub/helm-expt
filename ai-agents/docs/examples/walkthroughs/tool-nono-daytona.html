@@ -203,7 +203,7 @@ confighub mini lock --unlock STRIPE_MODE</code></pre></div>
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Persistent config across ephemeral sandboxes</p>
   <h3>Running short-lived sandboxes in CI, Daytona, or Unikraft?</h3>
-  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub local push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
+  <p>Promote captured config to a Local Hub or Cloud Hub with <code>cub agent push</code> and launch agents with <code>cub agent run claude|codex|agy --test</code> so sandboxes hold only scoped staging credentials.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="tool-inventory.html">← Tool · inventory</a>
@@ -256,7 +256,7 @@ confighub mini lock --unlock STRIPE_MODE</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

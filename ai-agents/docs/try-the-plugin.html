@@ -37,14 +37,14 @@
     <a class="small" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/try-the-plugin.md">Source on GitHub →</a>
   </div>
 <h1 id="try-the-plugin-on-its-own-watch-it-catch-claude-in-60-seconds">Try the plugin on its own (Watch It Catch Claude in 60 seconds)</h1>
-<p>The plugin runs offline on your machine (~20 ms hooks, zero servers, zero accounts) so every chat remembers <em>why</em> a setting changed, a second session cannot silently undo an earlier session's uncommitted edit, direct production commands wait across same-turn retries, and <code>cub agent undo</code> reverts only config edits. When you are ready for staging/prod separation and human production approvals across macOS, Linux, sandboxes, or <code>c3agent</code> pods, connect to a Cloud Hub (<code>/confighub:to-hub</code> or <code>cub auth login</code>) — or use the optional offline Local Hub (<code>/confighub:staging</code>) on Apple Silicon Macs.</p>
+<p>The plugin runs offline on your machine (~20 ms hooks, zero servers, zero accounts) so every chat remembers <em>why</em> a setting changed, a second session cannot silently undo an earlier session's uncommitted edit, direct production commands wait across same-turn retries, and <code>cub agent undo</code> reverts only config edits. When you are ready for staging/prod separation and human production approvals across macOS, Linux, sandboxes, or <code>c3agent</code> pods, connect to a Cloud Hub (<code>/cub:to-hub</code> or <code>cub auth login</code>) — or use the optional offline Local Hub (<code>/cub:staging</code>) on Apple Silicon Macs.</p>
 <p>Already in your own app? Ask <strong>“What does ConfigHub remember about a setting we changed here, and why?”</strong> Starting from an empty folder? <a href="journeys/new-app.html">Build &amp; deploy your first app</a> · <a href="journeys/existing-app.html">Bring your own app</a> · <a href="learn.html">Learn step by step</a>.</p>
 <h2 id="try-it-in-five-minutes">Try it in five minutes</h2>
 <p><strong>Watch it catch Claude in 60 seconds.</strong> Session 1 sets a launch value without committing; fresh Session 2 tries to reset it and gets stopped by <code>PreToolUse</code> before writing the file.</p>
 <ol class="tight">
 <li><strong>Install the plugin</strong> (skip if already installed):
 <p><strong>Claude Code:</strong></p>
-<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre></div>
+<div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre></div>
 <p><em>(Using <strong>Codex CLI</strong>? Follow the <a href="codex.html#set-it-up">pinned Codex setup</a> and approve <code>/hooks</code> instead.)</em></p>
 <p>If Claude Code says the marketplace’s “network source differs,” run <code>claude plugin marketplace list</code>. If <code>confighub</code> points to the older skills repository, follow its <a href="https://github.com/confighub/confighub-skills#moving-an-older-installation">one-time migration</a>, then retry the install.</p></li>
 <li><strong>Create a small test folder</strong> (uses <code>app-config.json</code> so Claude Code's <code>.env</code> permission prompt never interrupts first run; <code>.env.local</code> works too):
@@ -57,13 +57,13 @@
 <p>Before writing <code>app-config.json</code>, the <code>PreToolUse</code> hook refuses the edit and quotes Session 1's prompt (<code>100 → 600</code> for Saturday's sale). Even if the agent retries in the same turn, the hold stays in place until you explicitly confirm in your next message.</p></li>
 <li><p><strong>Inspect why and try config-only undo:</strong></p>
 <ul class="tight">
-<li><strong>In Claude Code:</strong> run <code>/confighub:why RATE_LIMIT</code> (or ask <code>Why is RATE_LIMIT set to 600?</code>)</li>
+<li><strong>In Claude Code:</strong> run <code>/cub:why RATE_LIMIT</code> (or ask <code>Why is RATE_LIMIT set to 600?</code>)</li>
 <li><strong>In Terminal:</strong> run <code>cub agent why RATE_LIMIT</code> (or <code>~/.codex/confighub/bin/confighub agent changes</code> on Codex)</li>
 <li><strong>Revert only config edits:</strong> preview with <code>cub agent undo --dry-run</code>, then run <code>cub agent undo</code> to restore <code>RATE_LIMIT</code> without touching code.</li>
 </ul></li>
 </ol>
 <h3 id="what-you-should-see">What you should see</h3>
-<p>Without any Git commit, both the <code>PreToolUse</code> hold and <code>/confighub:why RATE_LIMIT</code> recover the prior value (<code>100 → 600</code>) and your exact reason:</p>
+<p>Without any Git commit, both the <code>PreToolUse</code> hold and <code>/cub:why RATE_LIMIT</code> recover the prior value (<code>100 → 600</code>) and your exact reason:</p>
 <div class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><pre><code>app-config.json · RATE_LIMIT (600 in the file now)
   100 → 600
   asked: &quot;Raise RATE_LIMIT from 100 to 600 in app-config.json for Saturday's sale. Don't commit.&quot;</code></pre></div>
@@ -107,17 +107,17 @@
   &quot;extraKnownMarketplaces&quot;: {
     &quot;confighub&quot;: { &quot;source&quot;: { &quot;source&quot;: &quot;github&quot;, &quot;repo&quot;: &quot;confighubai/confighub-mini-plugin&quot; } }
   },
-  &quot;enabledPlugins&quot;: { &quot;confighub@confighub&quot;: true }
+  &quot;enabledPlugins&quot;: { &quot;cub@confighub&quot;: true }
 }</code></pre></div>
-<p>If <code>/plugin</code> reports the plugin is enabled but not yet installed, run <code>claude plugin install confighub@confighub --scope project</code> once.</p>
+<p>If <code>/plugin</code> reports the plugin is enabled but not yet installed, run <code>claude plugin install cub@confighub --scope project</code> once.</p>
 </details>
 <h2 id="share-what-worked-zero-account-zero-pressure">Share what worked (zero account, zero pressure)</h2>
 <p>Everything below works locally with <strong>no ConfigHub account required</strong>:</p>
 <ul class="tight">
 <li><strong>Paste a redacted diff card into Slack, Linear, or a PR:</strong> Run <code>cub agent changes --export-md diff.md</code> (or <code>--export-html diff.html</code>) after fixing a bug or tuning settings so teammates see <em>what</em> changed and <em>why</em> without leaking credentials.</li>
 <li><strong>Share the setup via Git (1-file PR + Approval Card):</strong> Commit <code>.claude/settings.json</code> (optionally with <code>&quot;env&quot;: {&quot;CUB_MINI_MODE&quot;: &quot;team&quot;}</code>) so teammates who clone the repo get prompted once to enable the plugin — zero surprise global installs.</li>
-<li><strong>Export a hardened app as a 1-file MIT starter:</strong> Run <code>cub repo starter-export --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a reusable YAML starter in Git.</li>
-<li><strong>Share a working staging env without pasting <code>.env</code> in Slack:</strong> Zero-knowledge <code>cub env share</code> / <code>cub env join</code> loads staging settings + X25519-sealed test keys straight into a teammate's or sandbox's process memory — <strong>no recipient account ever required</strong>, pointing <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional — hosted relay endpoint not yet live on confighub.com)</em>. See <a href="ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">In CI or a sandbox</a>.</li>
+<li><strong>Export a hardened app as a 1-file MIT starter:</strong> Run <code>cub agent starter --save --out starter.yaml</code> to strip credentials, keep every recorded tuning reason, and commit or share a reusable YAML starter in Git.</li>
+<li><strong>Share a working staging env without pasting <code>.env</code> in Slack:</strong> Zero-knowledge <code>cub agent share</code> / <code>cub agent join</code> loads staging settings + X25519-sealed test keys straight into a teammate's or sandbox's process memory — <strong>no recipient account ever required</strong>, pointing <code>--server</code> at a self-hosted hub or optionally <code>confighub.com</code> <em>(Provisional — hosted relay endpoint not yet live on confighub.com)</em>. See <a href="ci-and-sandboxes.html#share-a-working-staging-env-without-pasting-env-in-slack">In CI or a sandbox</a>.</li>
 </ul>
 <h2 id="when-you-want-more-than-a-local-record">When you want more than a local record</h2>
 <p>A record informs you and your agents, but an agent running with your credentials can still touch production. Add a <strong>hub</strong> when you want hard environment boundaries:</p>

@@ -57,4 +57,4 @@ end)
 1. Confirm OSC 7501 is not disabled: `echo "${CUB_MINI_OSC7501:-1}"` (should print `1`).
 2. Confirm active-session marker exists: `ls -la ~/.confighub/active-session/`.
 3. Confirm status reports current harness: `cub agent status --json`.
-4. To promote local history to shared Cloud Hub later: run `cub local push`.
+4. To promote local history to shared Cloud Hub later: run `cub agent push`.

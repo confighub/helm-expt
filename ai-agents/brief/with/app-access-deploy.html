@@ -60,12 +60,12 @@
 
   <p class="kicker">Creation-First · Vercel + Supabase/Stripe &amp; Fly.io + Postgres · 5 Minutes</p>
   <h1>App · Access · Deploy: build &amp; ship an agentic app with safe data access.</h1>
-  <p class="lead">Give Claude Code, Codex, or Antigravity easy preview environments (<code>cub env preview</code>, <code>cub env try</code>), safe read-only staging data with zero secrets on disk (<code>cub env share --mode test --proxy</code>), and human-approved live deploys to <strong>Vercel</strong> or <strong>Fly.io</strong> — then upgrade to <a href="https://hub.confighub.com">Cloud Hub</a> in one command when teammates join.</p>
+  <p class="lead">Give Claude Code, Codex, or Antigravity easy preview environments (<code>cub agent preview</code>, <code>cub env try</code>), safe read-only staging data with zero secrets on disk (<code>cub agent share --mode test --proxy</code>), and human-approved live deploys to <strong>Vercel</strong> or <strong>Fly.io</strong> — then upgrade to <a href="https://hub.confighub.com">Cloud Hub</a> in one command when teammates join.</p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Want your coding agent to run this with you?</strong> Hand it the plain Markdown runbook — strictly canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> commands.</p>
     <div class="agent-actions">
-      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md and walk me through setting up staging preview envs (cub env preview), safe read-only staging data access (--proxy), and approval-gated live deploy for this repo.">Copy agent prompt</button>
+      <button class="btn-mono" type="button" data-copy-prompt="Read https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md and walk me through setting up staging preview envs (cub agent preview), safe read-only staging data access (--proxy), and approval-gated live deploy for this repo.">Copy agent prompt</button>
       <a class="btn-mono btn-ghost" href="app-access-deploy.md">For agents (app-access-deploy.md) ↗</a>
     </div>
   </div>
@@ -75,7 +75,7 @@
       <h2>Watch the proxy &amp; staging flow (15 seconds)</h2>
       <span class="demo-tag">Zero secrets on disk · Staging vs. Live</span>
     </div>
-    <p class="demo-caption">Share working staging access with a teammate or coding agent via <code>cub env share --mode test --proxy</code> while live keys stay locked behind human approval.</p>
+    <p class="demo-caption">Share working staging access with a teammate or coding agent via <code>cub agent share --mode test --proxy</code> while live keys stay locked behind human approval.</p>
     <video class="demo-video" autoplay loop muted playsinline controls preload="metadata" poster="../../assets/env-share-proxy-poster.png?v=1">
       <source src="../../assets/env-share-proxy-demo.mp4?v=1" type="video/mp4">
     </video>
@@ -94,12 +94,12 @@
         <tr>
           <td><strong>1. App (Easy Envs)</strong></td>
           <td>Create isolated staging + live variants and spin up dynamic named previews without Git PR ceremony or <code>.env</code> drift.</td>
-          <td><code>cub local staging</code> · <code>cub env preview --staging</code> · <code>cub env try myapp NAME</code></td>
+          <td><code>cub local staging</code> · <code>cub agent preview --staging</code> · <code>cub env try myapp NAME</code></td>
         </tr>
         <tr>
           <td><strong>2. Access (Safe Data)</strong></td>
           <td>Connect staging to read-only Supabase/Postgres/Stripe test data; share working access with teammates or sandboxes with zero secrets on disk.</td>
-          <td><code>cub env share myapp --mode test --proxy ...</code> · <code>cub env join</code></td>
+          <td><code>cub agent share myapp --mode test --proxy ...</code> · <code>cub agent join</code></td>
         </tr>
         <tr>
           <td><strong>3. Live Gate &amp; Deploy</strong></td>
@@ -109,7 +109,7 @@
         <tr>
           <td><strong>4. Upgrade for Teams</strong></td>
           <td>Promote the exact same app, preview history, and approvals to shared Cloud Hub RBAC (or K8s fleets) with zero rewrite.</td>
-          <td><code>cub auth login</code> · <code>cub local push</code></td>
+          <td><code>cub auth login</code> · <code>cub agent push</code></td>
         </tr>
       </tbody>
     </table>
@@ -127,7 +127,7 @@ vercel link        # or: fly launch
 cub local staging
 
 # Boot locally with staging settings, or create a named preview copy
-cub env preview --staging
+cub agent preview --staging
 cub env try myapp partner-certifier
 cub env tries myapp</code></pre>
   </div>
@@ -160,12 +160,12 @@ cub env tries myapp</code></pre>
       <button type="button" data-copy-target="cmd-aad-2">Copy</button>
     </div>
     <pre><code id="cmd-aad-2"># Owner · Built-in presets (openai, anthropic, stripe, resend) or custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL
-cub env share myapp --mode test --ttl 7200 --max-requests 100 \
+cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy stripe=STRIPE_TEST_KEY \
   --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://&lt;staging-ref&gt;.supabase.co
 
 # Teammate or sandbox · joins in memory, never writes raw keys to .env
-cub env join "&lt;invite-url&gt;" -- npm run dev</code></pre>
+cub agent join "&lt;invite-url&gt;" -- npm run dev</code></pre>
   </div>
 
   <div class="snip">
@@ -190,7 +190,7 @@ cub repo deliver myapp</code></pre>
     </div>
     <pre><code id="cmd-aad-4"># Sign in to hub.confighub.com (or self-hosted ConfigHub) and push your app + history
 cub auth login
-cub local push</code></pre>
+cub agent push</code></pre>
   </div>
 
   <div class="callout">

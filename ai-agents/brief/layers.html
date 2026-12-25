@@ -46,7 +46,7 @@
     Read-only tools diagnose the problem. ConfigHub is the <em>governed inner-loop control plane</em> for Agentic Ops — from a solo preview env to 50-cluster fleets.
   </div>
 
-  <p class="lead">Start on Day 1 with a 7 MB MIT binary for staging previews (<code>cub env preview</code>), zero-secret data sharing (<code>cub env share --proxy</code>), and ~19 ms config memory. When teams or fleets arrive, promote into Cloud Hub so post-install writes (live bindings, CVE patches, rightsizing, multi-agent releases) flow through one governed declarative intent store without rip-and-replace.</p>
+  <p class="lead">Start on Day 1 with a 7 MB MIT binary for staging previews (<code>cub agent preview</code>), zero-secret data sharing (<code>cub agent share --proxy</code>), and ~19 ms config memory. When teams or fleets arrive, promote into Cloud Hub so post-install writes (live bindings, CVE patches, rightsizing, multi-agent releases) flow through one governed declarative intent store without rip-and-replace.</p>
 
   <p class="prompt-q">What would you need to see to trust an agent change you didn't watch live?</p>
 
@@ -61,12 +61,12 @@
       <div class="layer-box layer-2">
         <span class="layer-tag">Optional · Local</span>
         <span class="layer-name">Offline Local Hub (Apple Silicon Mac)</span>
-        <span class="layer-desc">Optional zero-Docker local detour via <code>cub local start</code> (<code>confighub/cub-server</code>): staging/prod Variants on <code>127.0.0.1</code> → promote via <code>cub local push</code></span>
+        <span class="layer-desc">Optional zero-Docker local detour via <code>cub local start</code> (<code>confighub/cub-server</code>): staging/prod Variants on <code>127.0.0.1</code> → promote via <code>cub agent push</code></span>
       </div>
       <div class="layer-box layer-1">
         <span class="layer-tag">Zero Hub</span>
         <span class="layer-name">ConfigHub Local CLI &amp; Hooks (MIT, no MCP server)</span>
-        <span class="layer-desc">7 MB MIT binary, ~20 ms <code>PreToolUse</code> holds, Claude + Codex + Antigravity, OSC 7501, <code>cub env share --proxy</code>, OCI bundles</span>
+        <span class="layer-desc">7 MB MIT binary, ~20 ms <code>PreToolUse</code> holds, Claude + Codex + Antigravity, OSC 7501, <code>cub agent share --proxy</code>, OCI bundles</span>
       </div>
     </div>
   </section>

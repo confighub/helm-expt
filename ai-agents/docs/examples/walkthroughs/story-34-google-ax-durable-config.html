@@ -221,7 +221,7 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
 <div class="warm-box">
   <p class="box-kicker">When you're ready for a hub · Cross-machine &amp; cloud sandbox fleets</p>
   <h3>Coordinating agents across laptops, CI, c3agent, or google/ax?</h3>
-  <p>Push local history to Cloud Hub with <code>cub local push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
+  <p>Push local history to Cloud Hub with <code>cub agent push</code> and launch scoped sessions via <code>cub agent run claude|codex|agy</code>. Agents propose freely in staging; production requires human approval in Web GUI or <code>cub variant approve --change-order</code>.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-33-c3agent-durable-config.html">← Story 33</a>
@@ -274,7 +274,7 @@ grep -q &quot;sha256sum -c&quot; workspace-zero-hub.yaml &amp;&amp; grep -q &quo
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

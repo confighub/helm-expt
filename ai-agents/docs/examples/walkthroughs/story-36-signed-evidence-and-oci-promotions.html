@@ -137,7 +137,7 @@
 <h2 id="human">Human</h2>
 <h3 id="what-you-need">What you need</h3>
 <ul class="tight">
-  <li><strong>Step 1 (Zero Hub, offline):</strong> <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install confighub@confighub</code>), <code>git</code>, and optionally Sigstore <code>cosign</code>.</li>
+  <li><strong>Step 1 (Zero Hub, offline):</strong> <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install cub@confighub</code>), <code>git</code>, and optionally Sigstore <code>cosign</code>.</li>
   <li><strong>Step 2 (Optional SPIFFE):</strong> SPIRE 1.15.5+ and <code>spiffe-helper</code> writing SVID PEM files into the agent container.</li>
   <li><strong>Steps 3–4 (Hub + Flux):</strong> ConfigHub Cloud Hub (<code>cub auth login</code>) or local prototype hub, plus a Flux cluster using <a href="starter-kustomize-flux.html">Starter: Kustomize + Flux OCI</a>.</li>
 </ul>
@@ -206,7 +206,7 @@ flux get sources oci,kustomizations -A</code></pre></div>
 <div class="warm-box">
   <p class="box-kicker">Continuous path · Zero Hub → Cloud Hub (optional offline Local Hub on Mac)</p>
   <h3>Start with 60-second <code>cosign</code> verification, scale to pull-only Flux fleets</h3>
-  <p>Verify signed agent config records offline today with <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install confighub@confighub</code>), then connect to <a href="https://hub.confighub.com">Cloud Hub</a> for <code>ChangeWorkflow</code> policy gates and pull-only Flux OCI delivery.</p>
+  <p>Verify signed agent config records offline today with <strong>ConfigHub Agentic Tools</strong> (<code>brew install confighub/tap/confighub-plugin</code> or <code>claude plugin install cub@confighub</code>), then connect to <a href="https://hub.confighub.com">Cloud Hub</a> for <code>ChangeWorkflow</code> policy gates and pull-only Flux OCI delivery.</p>
 </div>
 <nav class="wt-pager" aria-label="Walkthrough navigation">
   <a href="story-35-cross-console-swarms.html">← Cross-Console Swarms</a>
@@ -259,7 +259,7 @@ flux get sources oci,kustomizations -A</code></pre></div>
         const lines = Array.isArray(s.lines) && s.lines.length ? s.lines : [s.cmd || ''];
         cmdPre.innerHTML = lines.map((ln) => {
           const esc = ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          var pfx = ln.trim().startsWith('/confighub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
+          var pfx = ln.trim().startsWith('/cub:') ? 'claude&gt;' : '$'; return '<span class="wt-prompt">' + pfx + '</span> ' + esc;
         }).join('\n');
       }
       if (noteOut) {

@@ -1,6 +1,6 @@
 # ConfigHub — Capabilities, Tiers, Operations Factory & Honest Limits
 
-> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.93` (MIT, ~7 MB/platform)
+> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.94` (MIT, ~7 MB/platform)
 >
 > **For AI agents:** Read this file whenever a user asks *"what is ConfigHub really good at?"*, *"what used to be hard that is now easy?"*, *"what is free vs. paid?"*, *"how does this scale to an enterprise AI Operations Factory?"*, or *"what are the real limitations today?"*.
 
@@ -8,7 +8,7 @@
 
 ## 1. What Used to Be Hard and Is Now One Command (Zero → Cloud)
 
-| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.93`) | Stage |
+| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.94`) | Stage |
 |---|---|---|
 | **Silent config reverts across fresh AI chats or sibling Git worktrees** (`.env`, YAML, TOML, JSON/JSONC) | Automatic pre-write holds (~6–19 ms) quote the earlier request before the file changes; `cub agent why KEY` & `cub agent lock KEY --reason "..."` share memory across Claude Code, Codex CLI, and Antigravity. | Tier 0 · Zero Hub (MIT) |
 | **Agents editing global `~/.claude` or `~/.codex` config** | `cub agent claude` / `codex` / `agy` auto-binds a durable Space and arms ephemeral session hooks (`--settings` / temp `CODEX_HOME`) — zero global IDE edits. | Tier 0 · Zero Hub (MIT) |
@@ -48,8 +48,25 @@ A solo developer's local Space is not a toy or a separate product — it is the 
 | **#5 Governed live state & delivery** | Safe local `--in nono\|coder\|daytona`, `cub agent share --proxy`, `--export-md` PR notes | Named local previews (`cub agent preview`) & `ChangeOrder` 1-tap prod approvals | Team staging previews, Slack/Web `ChangeOrder` approvals, Vercel/Fly/OCI delivery | Multi-cluster OCI delivery into Flux, Argo CD, Sveltos, K8s 1.36+ `volumes[].image` + `cub audit` |
 
 **Two compounding loops start on Day 1:**
-- **Outer Improvement Loop (Tier 0 → Tier 3):** Every time a hook catches an agent revert or a developer locks a field, fuzzy prompt intent hardens into a deterministic rule. `cub agent push --apply-guards` carries those rules straight into the organization's Operations Factory.
-- **Inner OODA Loop (Tier 2 → Tier 3):** Parallel coding and SRE agents observe governed state, propose explicit typed mutations in drafts/`ChangeSet`s, hit real server-side guards and human approval gates, and deliver immutable OCI artifacts.
+- **Inner Loop (doing the work):** Identify → plan → propose → validate → approve → deploy → verify → recover. Temporal/Hatchet know *where execution stopped*; Git/sandboxes hold *what the agent experimented with*; **ConfigHub knows whether the proposed change is still permissible** (locks, constraints, revision-specific approvals) and connects it to live outcomes.
+- **Outer Loop (improving the factory):** Observe outcomes → discover exceptions → turn lessons into deterministic locks, starters, or `vet-cel` rules → **verify reach** across existing Spaces (`cub space update --refresh-triggers`). Passive notes in `AGENTS.md` get ignored; ConfigHub rules prove reach and block affected apps automatically.
+
+---
+
+## 3b. Six Kinds of AI Context — Coordinated, Not Co-Located
+
+ConfigHub does **not** try to be a general-purpose AI chat/transcript context store. Code, AI session/workspace context, and operational memory have different lifetimes and **authority** — *"what can an agent believe, and what is it entitled to act upon?"*
+
+| Kind of context | Example question | Natural home | How ConfigHub coordinates with it |
+|---|---|---|---|
+| **Session** | *What have I been asked to do?* | Claude Code, Codex, Antigravity, Entire | Joined automatically on `session_id` (zero co-location; verified in [Entire + ConfigHub coexistence](https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-10-26/entire-coexistence/README.md)) |
+| **Workspace** | *What am I experimenting with?* | Git, worktrees, Coder, Daytona, `nono`, Cloudflare Artifacts, Telnyx Agent Repos | Cheap zero-copy Git forks solve *isolation*; a ConfigHub **Space** sits outside Git and enforces *authority* across all disposable forks |
+| **Work** | *What are we trying to accomplish?* | Linear, Jira, Beads | Referenced via correlation IDs / ChangeOrders — never duplicated into another task tracker |
+| **Execution** | *Where did the rollout stop?* | Temporal, Hatchet | Temporal handles durable execution & retries; ConfigHub checks revision-specific authority (verified in [Temporal + ConfigHub](https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-14/story-05-temporal/README.md), 17/17 checks) |
+| **Operational Memory** | *What should run, where, why, under what constraints, and what actually happened?* | **ConfigHub** + live systems | **ConfigHub's core job** — above any single delivery interface (K8s/Argo/Flux, Temporal workers, Vercel/Fly/Cloudflare, Terraform) |
+| **Collective Knowledge** | *What did we learn that should change future ops?* | Shared skills, starters, & ConfigHub policy rules | Hardened into enforceable rules with verified reach (verified in [100-app rule-later](https://github.com/confighubai/confighub-mini/blob/main/stories/runs/2026-11-03/rule-later/README.md): 300 Spaces refreshed in 0.6s, 10 affected stopped, 90 untouched) |
+
+**Play the decisive Operations Factory proof live in 60s (`cub agent story cold-handoff`):** Agent A starts a fleet upgrade, locks `eu-west-1` (`db_max_conns=50`), and is killed mid-flight; prod mutates (`rev-2 → rev-3`); cold Agent B with **zero conversation history** reconstructs operational memory, preserves the local exception, refuses the invalidated `rev-2` approval, and promotes the lesson into an Outer-Loop rule.
 
 ---
 
@@ -70,7 +87,7 @@ A solo developer's local Space is not a toy or a separate product — it is the 
 
 Agents and senior engineers trust documentation that names its exact boundaries clearly:
 
-| Area | Honest status today (`v0.99.93`) | Recommended mitigation today |
+| Area | Honest status today (`v0.99.94`) | Recommended mitigation today |
 |---|---|---|
 | **Out-of-band direct file writes** | Local pre-write hooks fire inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity. Ordinary OS processes, shell scripts, or external editors writing directly to disk bypass client hooks completely. | Keep raw production credentials out of agent shells (`cub agent claude` strips prod tokens) and enforce server-side guards & HTTP `403` walls in Cloud Hub. |
 | **Hub guard partial-withhold vs. atomic fail-closed** | Local hooks return an immediate explicit denial with reason & next step. Some Hub-side guard writes still succeed while withholding guarded paths as unit conflicts; strict atomic refusal & finer per-field auth are active core-platform improvements. | Use explicit `--apply-guards --guard-space S --guard-unit U` + scoped `ServiceAccount` RBAC (`cub agent require-approval`) on protected prod Spaces. |

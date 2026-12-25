@@ -13,7 +13,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 
 | # | Journey Stage | Stack / Environment | Detect Signals in Repo / Shell | Agent Runbook URL | Runnable Example |
 |---|---|---|---|---|---|
-| 00 | Flagship (5 min) | **App · Access · Deploy (Vercel + Supabase/Stripe & Fly + Postgres)** | Any web/internal app wanting `cub env preview`, `cub env try`, `--proxy` read-only staging data, and `cub local push` team upgrade | `https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.html` |
+| 00 | Flagship (5 min) | **App · Access · Deploy (Vercel + Supabase/Stripe & Fly + Postgres)** | Any web/internal app wanting `cub agent preview`, `cub env try`, `--proxy` read-only staging data, and `cub agent push` team upgrade | `https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/app-access-deploy.html` |
 | 01 | Day 1 (Web App) | **Vercel / Fly.io / Supabase / Stripe apps** | `.vercel/project.json`, `vercel.json`, `fly.toml`, `STRIPE_*`, `SUPABASE_*`, `.env` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/vercel-stripe.md` | `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/vercel-stripe` |
 | 02 | Day 1 (Solo Dev) | **Rex terminal (OSC 7501)** | `$TERM_PROGRAM=rex`, `~/.config/rex/init.lua`, multi-pane agent runs | `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.md` | `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/rex` |
 | 03 | Week 1 (Team) | **Multi-Agent (Claude + Codex + Antigravity)** | Multiple harnesses, separate git worktrees, CI sandboxes, Cloud Hub | `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.html` |
@@ -23,7 +23,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.html` |
 | 08 | Day 1 → Team (Sandbox) | **Coder workspaces (intra- & cross-sandbox durable Space)** | `coder` CLI, `main.tf` Coder template, `CONFIGHUB_SPACE` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` | `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.93, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.94, MIT)
 
 > **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 1 Consent Card before asking the human to install. Inside Claude Code / Codex / Antigravity, `/cub:why`, `/cub:changes`, `/cub:inventory`, and `/cub:staging` work alongside `cub agent ...` right after `install.sh` (progressive download fetches full `cub` / `cub server` only when you run a Hub command).
 
@@ -48,4 +48,4 @@ cub agent status --json
 - Never bypass `PreToolUse` holds or delete `~/.confighub/` journal files.
 - Never run direct production secret/apply commands (`vercel env add ... production`, `vercel --prod`, `fly secrets set`, `heroku config:set`, `kubectl apply` on prod); propose changes so a human approves once.
 - Never pass live production credentials (`sk_live_*`, `rk_live_*`, `whsec_live_*`, prod `DATABASE_URL`) into `--mode test` commands or `cub agent share`.
-- Never commit secrets; `cub agent changes --export-md diff.md`, `review@v0`, and `cub repo starter-export` redact credentials automatically.
+- Never commit secrets; `cub agent changes --export-md diff.md`, `review@v0`, and `cub agent starter --save` redact credentials automatically.

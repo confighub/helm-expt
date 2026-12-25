@@ -320,7 +320,7 @@ footer p { max-width: none; }
   <main>
     <!-- Step 0: Install -->
     <article class="step-card" id="install" style="margin-top:0">
-      <div class="step-kicker"><span class="step-badge">Before you start</span><span>Zero-install prompt first, or 10-second local CLI &amp; hooks · MIT v0.99.93 (~7 MB · no MCP server required)</span></div>
+      <div class="step-kicker"><span class="step-badge">Before you start</span><span>Zero-install prompt first, or 10-second local CLI &amp; hooks · MIT v0.99.94 (~7 MB · no MCP server required)</span></div>
       <h3>Start with a 1-prompt read-only check, or install the local CLI &amp; hooks</h3>
       <p>Try the <a href="index.html#try-on-my-app">zero-install read-only prompt</a> first, or install the lightweight local CLI hooks offline with zero servers and no account (<a href="docs/security.html">Security review →</a>). Add an optional Local Hub or scale straight to Cloud Hub whenever you need one.</p>
       <div class="beat">
@@ -332,7 +332,7 @@ footer p { max-width: none; }
         </div>
         <div data-client-pane="claude">
           <div class="snip">
-            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install confighub@confighub</code></pre>
+            <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre>
           </div>
           <p class="small" style="margin-top:.45rem">Zero network · MIT · <code>--scope project</code> for 1 repo · 1-command uninstall. Earlier local Claude Code transcripts are <strong>not</strong> scanned by default (opt in with <code>CUB_MINI_EARLIER_SESSIONS=lazy</code> for on-demand lookup or <code>=1</code>; set <code>CUB_MINI_MODE=team</code> for strict prod holds every time).</p>
         </div>
@@ -348,7 +348,7 @@ footer p { max-width: none; }
             <pre><code>[ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
 mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"</code></pre>
           </div>
-          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed local CLI &amp; hooks (<code>v0.99.93</code>, ~7 MB) into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
+          <p class="small" style="margin-top:.45rem">Symlinks the MIT-licensed local CLI &amp; hooks (<code>v0.99.94</code>, ~7 MB) into Google Antigravity — <strong>hooks activate immediately in your next session with zero <code>cub</code> install</strong>. For terminal commands, run <code>"$HOME/confighub-mini-plugin/plugins/confighub/bin/confighub" agent changes</code> (or install <code>cub</code> CLI v0.11+ from <a href="https://docs.confighub.com">docs.confighub.com</a>).</p>
         </div>
         <div data-client-pane="agent" hidden>
           <div class="snip">
@@ -382,7 +382,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           </li>
           <li>Open a <strong>brand-new chat</strong> in the same folder and ask:
             <div class="snip prompt"><pre><code>Why is the cache on?</code></pre></div>
-            <p class="small" style="margin-top:.4rem">Or inspect directly via <code>/confighub:why cache</code> or <code>cub agent why cache</code>.</p>
+            <p class="small" style="margin-top:.4rem">Or inspect directly via <code>/cub:why cache</code> or <code>cub agent why cache</code>.</p>
           </li>
         </ol>
       </div>
@@ -455,7 +455,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <span class="beat-label">Try this</span>
         <ol>
           <li>Inside an app folder (like a tiny <code>greeter</code> app), type:
-            <div class="snip prompt"><pre><code>/confighub:staging</code></pre></div>
+            <div class="snip prompt"><pre><code>/cub:staging</code></pre></div>
             <p class="small" style="margin-top:.35rem">On first use, this starts an optional Local Hub (<code>cub local start</code> via <code>confighub/cub-server</code> — Apple Silicon Mac, ~125 MB, loopback <code>127.0.0.1</code>, no Docker or account; Linux and Intel Macs use Cloud Hub or K8s/kind).</p>
           </li>
           <li>Ask your agent:
@@ -476,7 +476,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
       </div>
 
       <div class="learned">
-        <strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub env preview --staging</code>.)</em>
+        <strong>What you just learned:</strong> This is <strong>durable config</strong>. Your settings now live <em>above</em> individual chats, files on disk, and any single host. Your preview runs on its own local port, tomorrow’s chat still knows where it is and why, and—as you’ll see in Part 3—that same durable config is what lets your settings survive disposable sandboxes and move cleanly when you switch services. <em>(You can also run a preview yourself anytime with <code>cub agent preview --staging</code>.)</em>
       </div>
     </article>
 
@@ -536,7 +536,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <div class="beat">
           <span class="beat-label">Try this</span>
           <ol>
-            <li>Connect your app’s host target: run <code>/confighub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
+            <li>Connect your app’s host target: run <code>/cub:staging</code> in Claude Code (or <code>cub repo adopt . --name APP</code> in your terminal), then follow your platform’s guide (<a href="docs/nextjs-on-vercel.html">Vercel</a> · <a href="docs/rails-on-fly.html">Fly</a> · <a href="docs/heroku.html">Heroku</a> · <a href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft</a>).</li>
             <li>Compare approved config against what is actually running live:
               <div class="snip"><pre><code>cub repo deliver --compare --card</code></pre></div>
             </li>
@@ -558,7 +558,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           <span class="beat-label">Try this</span>
           <ol>
             <li>Run a preview inside a Daytona sandbox with staging’s settings (no production credentials or ConfigHub key inside the sandbox):
-              <div class="snip"><pre><code>cub env preview --staging --daytona SANDBOX</code></pre></div>
+              <div class="snip"><pre><code>cub agent preview --staging --daytona SANDBOX</code></pre></div>
             </li>
             <li>Tear down the sandbox—then inspect your settings back in ConfigHub. The winning value and the reason it worked are still there, ready for your review (<a href="docs/examples/walkthroughs/starter-daytona.html">Daytona guide</a> · <a href="docs/ci-and-sandboxes.html">CI &amp; sandboxes</a>).</li>
           </ol>
@@ -606,11 +606,11 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <div class="beat">
           <span class="beat-label">Five ways to share or grow — Zero Hub until you want Cloud Hub</span>
           <ol>
-            <li><strong>Share what worked offline (Zero Hub):</strong> paste a secret-redacted diff card into Slack or a PR (<code>cub agent changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>cub repo starter-export</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
-            <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/confighub:inventory</code> (or <code>cub repo inventory</code>) before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
+            <li><strong>Share what worked offline (Zero Hub):</strong> paste a secret-redacted diff card into Slack or a PR (<code>cub agent changes --export-md diff.md</code>), export a credential-free 1-file MIT starter (<code>cub agent starter --save</code>), or open a 1-file <code>.claude/settings.json</code> PR with an Approval Card (<a href="stories.html#share-what-worked">Sharing workflows →</a>).</li>
+            <li><strong>Map any unfamiliar GitOps repo (read-only):</strong> run <code>/cub:inventory</code> (or <code>cub repo inventory</code>) before anyone edits a file (<a href="docs/inventory.html">Inventory</a>).</li>
             <li><strong>Show recorded reasons on every GitHub PR:</strong> add the <a href="docs/review-readme.html">GitHub PR review Action</a> so teammates see every changed setting and <em>why</em>—even without a hub.</li>
             <li><strong>Take upstream updates while keeping your overrides:</strong> when a starter or <a href="docs/your-own-chart.html">Helm chart</a> updates, ConfigHub previews incoming changes while preserving your custom values and reasons.</li>
-            <li><strong>Graduate to Cloud Hub (opt-in):</strong> run <code>/confighub:to-hub</code> (or <code>cub local to-hub</code>) to copy local history into a <strong>Cloud Hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html">CLI command reference</a>).</li>
+            <li><strong>Graduate to Cloud Hub (opt-in):</strong> run <code>/cub:to-hub</code> (or <code>cub agent push</code>) to copy local history into a <strong>Cloud Hub</strong> (<a href="docs/self-hosted-helm.html">self-hosted Helm + OIDC/SSO</a> or <a href="https://docs.confighub.com">confighub.com</a>) so the exact same durable config becomes <strong>shared operational truth</strong> across your team and fleet (<a href="docs/cub-mini-and-cub.html">CLI command reference</a>).</li>
           </ol>
         </div>
 
@@ -651,20 +651,20 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
           <table>
             <thead><tr><th>What you want to do</th><th>Command</th></tr></thead>
             <tbody>
-              <tr><td>See everything ConfigHub can do in this repo</td><td><code>/confighub:help</code> <em>(or <code>cub agent card --guide</code>)</em></td></tr>
-              <tr><td>See why a setting changed</td><td><code>/confighub:why SETTING</code> <em>(or <code>cub agent why SETTING</code>)</em></td></tr>
-              <tr><td>Summarize all agent config edits in this folder</td><td><code>/confighub:changes</code> <em>(or <code>cub agent changes</code>)</em></td></tr>
+              <tr><td>See everything ConfigHub can do in this repo</td><td><code>/cub:help</code> <em>(or <code>cub agent card --guide</code>)</em></td></tr>
+              <tr><td>See why a setting changed</td><td><code>/cub:why SETTING</code> <em>(or <code>cub agent why SETTING</code>)</em></td></tr>
+              <tr><td>Summarize all agent config edits in this folder</td><td><code>/cub:changes</code> <em>(or <code>cub agent changes</code>)</em></td></tr>
               <tr><td>Lock a sensitive key against agent edits</td><td><code>cub agent lock KEY --reason "..."</code></td></tr>
               <tr><td>Export a redacted diff card for Slack or a PR (Zero Hub)</td><td><code>cub agent changes --export-md diff.md</code></td></tr>
-              <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>cub repo starter-export --out starter.yaml</code></td></tr>
+              <tr><td>Export non-secret defaults &amp; reasons as a 1-file MIT starter</td><td><code>cub agent starter --save --out starter.yaml</code></td></tr>
               <tr><td>Build &amp; validate an immutable OCI Config Bundle (K8s 1.36+)</td><td><code>cub bundle build config --out dist/app.oci</code> (<a href="docs/examples/walkthroughs/story-31-oci-config-bundles.html">Story 31</a>)</td></tr>
               <tr><td>Undo only config edits (leave code untouched)</td><td><code>cub agent undo --dry-run</code> <em>(or <code>cub agent undo</code>)</em></td></tr>
-              <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/confighub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
+              <tr><td>Add previews, staging, and gated production (Local Hub)</td><td><code>/cub:staging</code> <em>(or <code>cub local start</code>)</em></td></tr>
               <tr><td>Review &amp; approve changes waiting for you</td><td><code>cub changeorder list</code> → <code>cub variant approve --change-order BASE/ORDER</code></td></tr>
               <tr><td>Check live host vs. approved config (1:1 drift)</td><td><code>cub repo deliver --compare --card</code></td></tr>
               <tr><td>Copy &amp; adapt a working setup for a new app</td><td><code>cub local copy APP NEW_APP</code> <em>(or <code>cub repo starter</code>)</em></td></tr>
-              <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/confighub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>
-              <tr><td>Copy local history into a Cloud Hub</td><td><code>/confighub:to-hub</code> <em>(or <code>cub local to-hub</code>)</em></td></tr>
+              <tr><td>Map an unfamiliar GitOps repo (read-only)</td><td><code>/cub:inventory</code> <em>(or <code>cub repo inventory</code>)</em></td></tr>
+              <tr><td>Copy local history into a Cloud Hub</td><td><code>/cub:to-hub</code> <em>(or <code>cub agent push</code>)</em></td></tr>
               <tr><td>Remove everything cleanly</td><td><code>cub local uninstall --delete-data</code> (<a href="docs/journeys/going-back.html">Going back</a>)</td></tr>
             </tbody>
           </table>

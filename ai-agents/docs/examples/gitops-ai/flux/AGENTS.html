@@ -43,14 +43,14 @@
 <thead><tr><th>Question or task</th><th>Use</th><th>Examples</th></tr></thead>
 <tbody>
 <tr><td>Live cluster reconciliation, health, events, suspend/resume</td><td><strong>Flux CLI</strong> or <strong>Flux MCP server</strong> (<code>flux-operator-mcp</code>)</td><td><code>flux get kustomizations -A</code>, <code>flux get helmreleases -A</code>, <code>flux diff kustomization orders</code></td></tr>
-<tr><td>What this repo deploys, which folder maps to which <code>Kustomization</code> or <code>HelmRelease</code>, orphaned manifests</td><td><strong>ConfigHub plugin</strong> (read-only, no hub or cluster access needed)</td><td><code>/confighub:inventory</code>, <code>confighub mini inventory .</code></td></tr>
-<tr><td>Why a value was changed, cross-env diff, change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/confighub:why KEY</code>, <code>/confighub:changes</code>, <code>cub agent changes --why KEY</code></td></tr>
+<tr><td>What this repo deploys, which folder maps to which <code>Kustomization</code> or <code>HelmRelease</code>, orphaned manifests</td><td><strong>ConfigHub plugin</strong> (read-only, no hub or cluster access needed)</td><td><code>/cub:inventory</code>, <code>confighub mini inventory .</code></td></tr>
+<tr><td>Why a value was changed, cross-env diff, change history across sessions</td><td><strong>ConfigHub plugin</strong> or <strong>local/shared hub</strong></td><td><code>/cub:why KEY</code>, <code>/cub:changes</code>, <code>cub agent changes --why KEY</code></td></tr>
 <tr><td>Staging edits &amp; human-gated production releases (Kustomize repos)</td><td><strong>ConfigHub hub</strong> (<code>kustomize-flux</code> starter)</td><td><code>cub repo upload APP --component APP --change-desc &quot;WHY&quot;</code></td></tr>
 </tbody>
 </table></div>
 <h2 id="rules-for-coding-agents">Rules for coding agents</h2>
 <ol class="tight">
-<li><strong>Start read-only.</strong> Before proposing any edit in a Flux repo, run <code>/confighub:inventory</code> (or <code>confighub mini inventory .</code>) to map every <code>Kustomization</code>, <code>HelmRelease</code>, and <code>flux-system</code> folder, and check Flux status (<code>flux get all -A</code> or Flux MCP) if a cluster context is active.</li>
+<li><strong>Start read-only.</strong> Before proposing any edit in a Flux repo, run <code>/cub:inventory</code> (or <code>confighub mini inventory .</code>) to map every <code>Kustomization</code>, <code>HelmRelease</code>, and <code>flux-system</code> folder, and check Flux status (<code>flux get all -A</code> or Flux MCP) if a cluster context is active.</li>
 <li><p><strong>Respect the <code>HelmRelease</code> vs. Kustomize boundary.</strong></p>
 <ul class="tight">
 <li>For <strong><code>HelmRelease</code>-heavy repos</strong>, use ConfigHub read-only (inventory, values diff across environments, PR review comments) and keep Flux reconciling from Git. Do not propose switching a <code>HelmRelease</code> pipeline to rendered OCI delivery unless the person explicitly asks to migrate away from Helm releases.</li>

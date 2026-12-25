@@ -17,7 +17,7 @@ You need **ConfigHub Agentic Tools** (MIT, `v0.99.63`) and `git` for Step 1 (wor
 
 ### What you need
 
-- **Step 1 (Zero Hub, offline):** **ConfigHub Agentic Tools** (`brew install confighub/tap/confighub-plugin` or `claude plugin install confighub@confighub`), `git`, and optionally `cosign`.
+- **Step 1 (Zero Hub, offline):** **ConfigHub Agentic Tools** (`brew install confighub/tap/confighub-plugin` or `claude plugin install cub@confighub`), `git`, and optionally `cosign`.
 - **Step 2 (Optional SPIFFE):** SPIRE 1.15.5+ with `spiffe-helper` writing PEM SVID files.
 - **Steps 3–4 (Hub + Flux):** ConfigHub Cloud Hub (`cub auth login`) and a Flux cluster using `starter-kustomize-flux.md`.
 

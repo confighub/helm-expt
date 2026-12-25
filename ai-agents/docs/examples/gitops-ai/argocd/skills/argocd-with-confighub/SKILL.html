@@ -40,8 +40,8 @@
 <p>Use this skill when working in a Kubernetes GitOps repository deployed by Argo CD.</p>
 <h2 id="1-check-both-sides-before-changing-anything">1. Check both sides before changing anything</h2>
 <ul class="tight">
-<li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/confighub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Application</code>, <code>ApplicationSet</code>, Helm chart/values file, and Kustomize overlay.</li>
-<li><strong>Change history:</strong> Run <code>/confighub:why KEY</code> or <code>cub agent changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
+<li><strong>Repo intent (offline, no cluster needed):</strong> Run <code>/cub:inventory</code> or <code>confighub mini inventory .</code> to map every <code>Application</code>, <code>ApplicationSet</code>, Helm chart/values file, and Kustomize overlay.</li>
+<li><strong>Change history:</strong> Run <code>/cub:why KEY</code> or <code>cub agent changes --why KEY</code> to see why a setting currently has its value before modifying it.</li>
 <li><strong>Cluster state (if connected):</strong> Use the Argo CD MCP server (<code>argocd-mcp</code>) or <code>argocd app get APP</code> / <code>argocd app diff APP</code> to check live sync status and health. Never guess cluster health from Git alone.</li>
 </ul>
 <h2 id="2-choose-the-right-path-for-this-repo">2. Choose the right path for this repo</h2>
