@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-12-11**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-12-24**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**50 of 200 retained charts** publish a Helm provenance file, which is
-25% of the catalog. 92 publish none, and 58 could not be asked, mostly
+**50 of 201 retained charts** publish a Helm provenance file, which is
+25% of the catalog. 93 publish none, and 58 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -57,7 +57,7 @@ never done it.
 | https://helm.runix.net | 1 | 0 | publishes none |
 | https://istio-release.storage.googleapis.com/charts | 2 | 0 | could not be asked |
 | https://jaegertracing.github.io/helm-charts | 2 | 0 | publishes none |
-| https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart | 1 | 0 | publishes none |
+| https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart | 2 | 0 | publishes none |
 | https://kedacore.github.io/charts | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 4 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/descheduler | 1 | 0 | publishes none |
@@ -179,7 +179,7 @@ registry-native signature rather than from this mechanism.
 
 ## When a publisher stops signing
 
-Since the previous survey, 2 chart(s) changed verdict: `gateway` 1.30.0 moved from unsigned to unknown; `istiod` 1.30.0 moved from unsigned to unknown.
+No chart has changed verdict since the previous survey. This is the first record for some of them, and a first record cannot show a change.
 
 A provenance claim that quietly disappears is worse than one never made. Each
 run compares its answers against the previous snapshot and records every chart

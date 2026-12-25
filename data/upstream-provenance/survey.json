@@ -1,22 +1,7 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-11T21:48:58.825Z",
-  "changesSinceLastSurvey": [
-    {
-      "chart": "gateway",
-      "version": "1.30.0",
-      "from": "unsigned",
-      "to": "unknown",
-      "reason": "unreachable"
-    },
-    {
-      "chart": "istiod",
-      "version": "1.30.0",
-      "from": "unsigned",
-      "to": "unknown",
-      "reason": "unreachable"
-    }
-  ],
+  "observedAt": "2026-12-24T12:26:00.918Z",
+  "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
   "charts": [
@@ -1330,6 +1315,18 @@
       "version": "1.19.2",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/jmcgrath207/k8s-ephemeral-storage-metrics/releases/download/1.19.2/k8s-ephemeral-storage-metrics-1.19.2.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3/source-lock.yaml",
+      "repositoryURL": "https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart",
+      "chart": "k8s-ephemeral-storage-metrics",
+      "version": "1.21.3",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/jmcgrath207/k8s-ephemeral-storage-metrics/releases/download/1.21.3/k8s-ephemeral-storage-metrics-1.21.3.tgz",
       "provStatus": 404,
       "provenance": "unsigned",
       "reason": "no-provenance-file",

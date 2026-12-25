@@ -18,29 +18,29 @@ proposes; it does not mutate `base-outcomes`. Nearest views:
 ## Headline
 
 ```text
-lane cells:                 2268
-recorded disposition:       1352  (59.6%)
+lane cells:                 2280
+recorded disposition:       1354  (59.4%)
 + derived blocked:          11
 + derived n/a (K covered):  86
-= verified disposition:     1449  (63.9%)
-genuine todo (named next):  180
-un-dispositioned gap:       639
+= verified disposition:     1451  (63.6%)
+genuine todo (named next):  182
+un-dispositioned gap:       647
 ```
 
-**Distance to 99%:** 819 cells are not yet a
-non-todo verified disposition (36.1% of cells).
+**Distance to 99%:** 829 cells are not yet a
+non-todo verified disposition (36.4% of cells).
 Every one carries a named next action below — none is a silent gap.
 
 ## By lane
 
 | Lane | Cells | Verified disposition | Genuine todo | Un-dispositioned |
 | --- | ---: | ---: | ---: | ---: |
-| R render_parity | 378 | 378 | 0 | 0 |
-| C in_confighub | 378 | 198 | 180 | 0 |
-| L local_live | 378 | 199 | 0 | 179 |
-| G gitops_oci_live | 378 | 199 | 0 | 179 |
-| P live_helm_vs_confighub_parity | 378 | 199 | 0 | 179 |
-| K two_cluster_kind_parity | 378 | 276 | 0 | 102 |
+| R render_parity | 380 | 380 | 0 | 0 |
+| C in_confighub | 380 | 198 | 182 | 0 |
+| L local_live | 380 | 199 | 0 | 181 |
+| G gitops_oci_live | 380 | 199 | 0 | 181 |
+| P live_helm_vs_confighub_parity | 380 | 199 | 0 | 181 |
+| K two_cluster_kind_parity | 380 | 276 | 0 | 104 |
 
 ## The work to 99%, by next action
 
@@ -129,6 +129,8 @@ Each genuine `todo` cell, grouped by what closes it.
 | 1 | run scripts/run-top20-confighub-proof.mjs for k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 aicr-eks-training-v0-20-0 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 aicr-eks-training-v1-0-0 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 aicr-eks-training-v1-5-0 (loop's bitnami/prometheus-community/elastic candidate pipeline) |
+| 1 | run scripts/run-top20-confighub-proof.mjs for k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.14.1 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.14.1 default (loop's bitnami/prometheus-community/elastic candidate pipeline) |
 | 1 | run scripts/run-top20-confighub-proof.mjs for kai-scheduler/kai-scheduler@v0.16.9 aicr-eks-training (loop's bitnami/prometheus-community/elastic candidate pipeline) |

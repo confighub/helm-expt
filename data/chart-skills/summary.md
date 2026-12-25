@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-127 of 200 charts have at least one applicable skill. A chart
+127 of 201 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -153,6 +153,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | jetstack/cert-manager@v1.21.3 | 2 | serious-chart-playbooks | named-serious |
 | jetstack/trust-manager@v0.22.1 | 1 | live-parity | live |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | 0 | none | — |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | 0 | none | — |
 | kai-scheduler/kai-scheduler@v0.14.1 | 0 | none | — |
 | kai-scheduler/kai-scheduler@v0.16.9 | 0 | none | — |
 | karpenter/karpenter@1.14.0 | 4 | serious-chart-playbooks | crds+webhooks; webhooks; crds |

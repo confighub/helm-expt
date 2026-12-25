@@ -23,6 +23,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { runProofCli } from "./lib/proof-kit.mjs";
 import { canonicalObjectMaps, identityFor, parseDocs, readYaml, repoRoot, sha256 } from "./lib/proof-common.mjs";
 import { objectDelta } from "./lib/nvidia-gpu-stack-coverage.mjs";
@@ -479,6 +480,12 @@ runProofCli({
   ...(selected.packageName ? { packageName: selected.packageName } : {}),
   // The installer adds a Namespace object for the release namespace unless the base already holds a Namespace.
   ...(selected.supportObjects ? { supportObjects: selected.supportObjects } : {}),
+  // Steps a candidate writes for fields that hold the install namespace and
+  // that set-namespace does not rewrite. The kit puts them after set-namespace,
+  // and its namespace-move check then holds the package to what Helm renders
+  // into another namespace. A version published before the namespace step has
+  // no such steps and is never rebuilt, so it does not take them.
+  ...(selected.packageTransformers && takesNamespaceStep(chart.repository, chart.name, chart.version) ? { packageTransformers: selected.packageTransformers } : {}),
   ...(selected.lifecycle
     ? { packageExtraPaths: ({ ctx }) => [{ source: `${selected.lifecycle.extras}/${ctx.chart.version}`, destination: selected.lifecycle.root }] }
     : {}),

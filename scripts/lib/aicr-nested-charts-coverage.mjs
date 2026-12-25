@@ -98,6 +98,12 @@ export const AICR_NESTED_CHART_ADDITIONS = Object.freeze([
     candidate: "k8s-ephemeral-storage-metrics",
     targetFacts: true,
   }),
+  // AICR v1.5.0 pins 1.21.3. The repository index lists this URL and this digest for it. The retained v1.5.0 bundle
+  // (examples/aicr/retained-bundles/eks-h100-training-kubeflow-v1-5-0) supplies the values of its AICR base.
+  entry("k8s-ephemeral-storage-metrics", "k8s-ephemeral-storage-metrics", "1.21.3", "https://github.com/jmcgrath207/k8s-ephemeral-storage-metrics/releases/download/1.21.3/k8s-ephemeral-storage-metrics-1.21.3.tgz", "64f916134aeb805b41bc3245beb05384c4637c6e0a37418a4f3830743b07ef8d", generic, {
+    candidate: "k8s-ephemeral-storage-metrics",
+    targetFacts: true,
+  }),
   // Already Catalog entries at another version.
   entry("aws-ebs-csi-driver", "aws-ebs-csi-driver", "2.59.0", "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/releases/download/helm-chart-aws-ebs-csi-driver-2.59.0/aws-ebs-csi-driver-2.59.0.tgz", "adb1961abcced2b66c49d4f64885d63b2fd824310c8d4f99c52c7d2c0193b118", generic, {
     candidate: "aws-ebs-csi-driver",

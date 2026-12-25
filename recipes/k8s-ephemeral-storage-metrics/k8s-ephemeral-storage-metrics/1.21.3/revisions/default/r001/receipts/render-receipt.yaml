@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "k8s-ephemeral-storage-metrics-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "dbc4e21ee3c2b49d373cf5f882bbf9c56957ddd08915313d86995b5393bf9703"
+    dependencyLockSHA256: "a66bb69ae3448613aad7f7d39f9c47f29d634d1c858e3f29f0ded3bd530f9c21"
+    effectiveValuesSHA256: "04687efaa955c8947c51af098b1e14c19b18cb08789da86ced7e05c4c03fbd9d"
+  outputs:
+    renderedObjectSetSHA256: "f6f0397097968d625ac8a42f994262eb5c991a828ceaaca4390bfa173a3dcb5d"
+    renderedObjectInventorySHA256: "24620c78edab5ba8179298e91942de143512ef30413450ea1c256654c311e6ad"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 6
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

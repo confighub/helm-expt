@@ -69,7 +69,7 @@ jaegertracing/jaeger-operator,2.57.0,default,no,,,,yes,3,,customize;prune;ssa-co
 jetstack/cert-manager,v1.21.3,default,no,,,,yes,6,no-crds,customize;prune;ssa-conflict
 jetstack/cert-manager-csi-driver,v0.14.0,default,no,,,,no,0,,customize;prune;ssa-conflict
 jetstack/trust-manager,v0.22.1,default,no,,default,kubectl -n default create secret generic trust-manager-tls --from-literal=tls.crt=<value> --from-literal=tls.key=<value>,yes,3,no-crds,customize;prune;ssa-conflict
-k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics,1.19.2,default,no,,,,yes,1,,customize;prune;ssa-conflict
+k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics,1.21.3,default,no,,,,yes,1,,customize;prune;ssa-conflict
 kai-scheduler/kai-scheduler,v0.16.9,default,no,,,,yes,6,,customize;prune;ssa-conflict
 karpenter/karpenter,1.14.0,default,no,,,,yes,5,,customize;prune;ssa-conflict
 kedacore/keda,2.19.0,default,no,,,,yes,6,no-crds,customize;prune;ssa-conflict

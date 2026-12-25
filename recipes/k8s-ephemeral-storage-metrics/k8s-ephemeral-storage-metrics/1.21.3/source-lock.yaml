@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "k8s-ephemeral-storage-metrics-k8s-ephemeral-storage-metrics-1.21.3"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "k8s-ephemeral-storage-metrics"
+  repositoryURL: "https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart"
+  chart: "k8s-ephemeral-storage-metrics"
+  version: "1.21.3"
+  appVersion: "1.21.3"
+  packageSHA256: "64f916134aeb805b41bc3245beb05384c4637c6e0a37418a4f3830743b07ef8d"
+  packageBytes: 15133
+  exactArtifact:
+    url: "https://github.com/jmcgrath207/k8s-ephemeral-storage-metrics/releases/download/1.21.3/k8s-ephemeral-storage-metrics-1.21.3.tgz"
+    sha256: "64f916134aeb805b41bc3245beb05384c4637c6e0a37418a4f3830743b07ef8d"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

@@ -7,10 +7,11 @@ type: helm
 repository: https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart
 chart: k8s-ephemeral-storage-metrics
 # The newest chart version packaged here.
-version: 1.19.2
+version: 1.21.3
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/k8s-ephemeral-storage-metrics:<tag> --space <space>
 name: k8s-ephemeral-storage-metrics
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 1.19.2, tag: v1.19.2}
+  - {directory: 1.21.3, tag: v1.21.3}

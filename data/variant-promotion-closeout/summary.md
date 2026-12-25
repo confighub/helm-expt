@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 199 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 201 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 180 |
+| `blocked-needs-confighub-proof` | 182 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 180 |
+| `todo` | 182 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,7 +74,7 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (180)
+## Blocked — needs the ConfigHub proof first (182)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
@@ -161,6 +161,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | run the ConfigHub proof lane first |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | run the ConfigHub proof lane first |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | run the ConfigHub proof lane first |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | run the ConfigHub proof lane first |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | run the ConfigHub proof lane first |
 | kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | run the ConfigHub proof lane first |
 | kai-scheduler/kai-scheduler@v0.14.1 | default | run the ConfigHub proof lane first |
 | kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | run the ConfigHub proof lane first |
