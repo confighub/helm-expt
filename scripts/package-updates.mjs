@@ -900,7 +900,9 @@ export function derivedViewGates() {
     // A generator that renders charts, runs the installer, or runs proof
     // declarations rebuilds evidence, not a view, and is never run to refresh
     // one; the guard after the refresh also refuses any change to packages/.
-    if (/["'`](helm|cub)["'`]\s*,\s*\[|["'`]installer["'`]\s*,|join\("scripts", item\.script\)|HELM_EXPT_CHART_VERSION/.test(source)) continue;
+    // An installer call is the word followed by a subcommand: a list that only
+    // names the installer record, as the catalog listings have, is not one.
+    if (/["'`](helm|cub)["'`]\s*,\s*\[|["'`]installer["'`]\s*,(?!\s*["'`]installer-record["'`])|join\("scripts", item\.script\)|HELM_EXPT_CHART_VERSION/.test(source)) continue;
     if (source.includes('"--generate"')) gates.push({ step, script: match[1] });
   }
   return gates;
@@ -1569,6 +1571,14 @@ data:
   for (const needle of ["Merging publishes", "`a/b` | 1.0.0 | 1.1.0", "default: 3 -> 4 **changed**", "`c/d` to 2.0.0", "`e/f` | 1 | 2"]) {
     check(body.includes(needle), `pull request body lacks ${needle}`);
   }
+  // The refresh regenerates the catalog listings, which every recorded receipt
+  // moves, and never a generator that renders charts or builds packages.
+  const refreshed = new Set(derivedViewGates().map((gate) => gate.script));
+  check(refreshed.has("scripts/generate-catalog-listings.mjs"), "the view refresh skips the catalog listings");
+  for (const script of ["scripts/generate-next80-full-proofs.mjs", "scripts/generate-successor-track.mjs", "scripts/sync-installer-target-facts.mjs"]) {
+    check(!refreshed.has(script), `the view refresh would run ${script}, which calls the installer`);
+  }
+
   console.log(`self-test passed: ${charts.length} charts in ${new Set(charts.map((chart) => chart.family)).size} families`);
 }
 
