@@ -59,12 +59,12 @@ ConfigHub does **not** try to be a general-purpose AI chat/transcript context st
 
 | Kind of context | Example question | Natural home | How ConfigHub coordinates with it |
 |---|---|---|---|
-| **Session** | *What have I been asked to do?* | Claude Code, Codex, Antigravity, Entire | Joined automatically on `session_id` (zero co-location; verified in [Entire + ConfigHub coexistence](proofs/entire-coexistence.md)) |
+| **Session** | *What have I been asked to do?* | Claude Code, Codex, Antigravity, Entire | Joined automatically on `session_id` (zero co-location; verified in [Entire + ConfigHub coexistence](proof-entire-coexistence.md)) |
 | **Workspace** | *What am I experimenting with?* | Git, worktrees, Coder, Daytona, `nono`, Cloudflare Artifacts, Telnyx Agent Repos | Cheap zero-copy Git forks solve *isolation*; a ConfigHub **Space** sits outside Git and enforces *authority* across all disposable forks |
 | **Work** | *What are we trying to accomplish?* | Linear, Jira, Beads | Referenced via correlation IDs / ChangeOrders — never duplicated into another task tracker |
-| **Execution** | *Where did the rollout stop?* | Temporal, Hatchet | Temporal handles durable execution & retries; ConfigHub checks revision-specific authority (verified in [Temporal + ConfigHub](proofs/temporal-rollout.md), 17/17 checks) |
+| **Execution** | *Where did the rollout stop?* | Temporal, Hatchet | Temporal handles durable execution & retries; ConfigHub checks revision-specific authority (verified in [Temporal + ConfigHub](proof-temporal-rollout.md), 17/17 checks) |
 | **Operational Memory** | *What should run, where, why, under what constraints, and what actually happened?* | **ConfigHub** + live systems | **ConfigHub's core job** — above any single delivery interface (K8s/Argo/Flux, Temporal workers, Vercel/Fly/Cloudflare, Terraform) |
-| **Collective Knowledge** | *What did we learn that should change future ops?* | Shared skills, starters, & ConfigHub policy rules | Hardened into enforceable rules with verified reach (verified in [100-app rule-later](proofs/rule-later-100-apps.md): 300 Spaces refreshed in 0.6s, 10 affected stopped, 90 untouched) |
+| **Collective Knowledge** | *What did we learn that should change future ops?* | Shared skills, starters, & ConfigHub policy rules | Hardened into enforceable rules with verified reach (verified in [100-app rule-later](proof-rule-later-100-apps.md): 300 Spaces refreshed in 0.6s, 10 affected stopped, 90 untouched) |
 
 **Play the decisive Operations Factory proof live in 60s (`cub agent story cold-handoff`):** Agent A starts a fleet upgrade, locks `eu-west-1` (`db_max_conns=50`), and is killed mid-flight; prod mutates (`rev-2 → rev-3`); cold Agent B with **zero conversation history** reconstructs operational memory, preserves the local exception, refuses the invalidated `rev-2` approval, and promotes the lesson into an Outer-Loop rule.
 

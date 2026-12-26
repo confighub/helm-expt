@@ -40,4 +40,4 @@ You can rehearse the cold-handoff equivalent offline in 60 seconds with Zero Hub
 - Scripted local integration test against a local Temporal development service (not a hosted production workload or Temporal cluster outage).
 - Plain-tools agent comparison and external-user trials remain open.
 
-← Back to [Capabilities & Authority Boundary](../capabilities.md) · [Developer Intro](../intro.md)
+← Back to [Capabilities & Authority Boundary](capabilities.md) · [Developer Intro](intro.md)

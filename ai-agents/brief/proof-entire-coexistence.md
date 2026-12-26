@@ -39,4 +39,4 @@ Both tools already share the exact same join key (`session_id`, matching OpenTel
 - Local-only Entire setup (no remote checkpoint push, no Entire account).
 - Tested on Claude Code; Codex coexistence remains to be tested separately.
 
-← Back to [Capabilities & Authority Boundary](../capabilities.md) · [Developer Intro](../intro.md)
+← Back to [Capabilities & Authority Boundary](capabilities.md) · [Developer Intro](intro.md)

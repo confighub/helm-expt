@@ -44,4 +44,4 @@ Writing a post-mortem bullet in `AGENTS.md` or a wiki does not guarantee existin
 - The rule gates each app's **next** release; currently running workloads keep running until the deployer rolls them forward or takes them down.
 - Single-team Hub where one owner refreshed all Spaces; in multi-team organizations, each team refreshes its own Spaces.
 
-← Back to [Capabilities & Authority Boundary](../capabilities.md) · [Developer Intro](../intro.md)
+← Back to [Capabilities & Authority Boundary](capabilities.md) · [Developer Intro](intro.md)
