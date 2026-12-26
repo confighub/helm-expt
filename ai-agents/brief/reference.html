@@ -61,7 +61,7 @@
     <p><strong>Raw Agent Files:</strong> <a href="../llms.txt"><code>llms.txt</code></a> · <a href="../AGENTS.md"><code>AGENTS.md</code></a> · <a href="../mini.md"><code>mini.md</code></a> · <a href="../auth.md"><code>auth.md</code></a> · <a href="../catalog.json"><code>catalog.json</code></a> · <a href="../../site/llms.txt">Workshop <code>llms.txt</code></a></p>
   </div>
 
-  <h2 class="section-hd" id="slash">Claude Code slash commands (6)</h2>
+  <h2 class="section-hd" id="slash">Claude Code slash commands (9)</h2>
   <div class="table-scroll">
 <table class="tbl-clean">
     <thead>
@@ -69,9 +69,12 @@
     </thead>
     <tbody>
       <tr><td><code>/cub:help</code></td><td>Print a 1-screen, repo-aware menu across Zero Hub (local CLI &amp; hooks), Local Hub, and Cloud Hub (<code>cub agent card --guide</code>).</td></tr>
+      <tr><td><code>/cub:story [SLUG]</code></td><td>Play an interactive AI-led ConfigHub story in an isolated <code>/tmp</code> Space (<code>--from-repo .</code> rehearses a secret-free copy of your repo).</td></tr>
+      <tr><td><code>/cub:card</code></td><td>Show <code>● ConfigHub ON</code> / <code>○ OFF</code> / <code>⛔ HALTED</code> status, active Space, tracked settings, and locks (<code>cub agent card</code>).</td></tr>
+      <tr><td><code>/cub:lock KEY</code></td><td>Lock a setting key name against agent overwrites with a recorded reason (<code>cub agent lock KEY --reason "..."</code>).</td></tr>
       <tr><td><code>/cub:why NAME</code></td><td>Show every recorded change to one setting and its plain-English reason (<code>cub agent why NAME</code>).</td></tr>
       <tr><td><code>/cub:changes</code></td><td>List recorded config edits and the prompts behind them (<code>cub agent changes</code>).</td></tr>
-      <tr><td><code>/cub:inventory</code></td><td>List what the repo deploys and how — read-only, no cluster or hub needed (<code>cub repo inventory</code>).</td></tr>
+      <tr><td><code>/cub:inventory</code></td><td>List what the repo deploys and how — read-only, no cluster or hub needed (<code>cub agent inventory</code>).</td></tr>
       <tr><td><code>/cub:staging</code></td><td>Step up from Zero Hub (local CLI &amp; hooks) to staging, live, and production approvals.</td></tr>
       <tr><td><code>/cub:to-hub</code></td><td>Promote local records and apps up to Cloud Hub (<code>cub agent push</code>).</td></tr>
     </tbody>
@@ -140,7 +143,7 @@
       <tr><td>Unit</td><td>One configuration file or resource inside a Space, tracked by numbered revisions as changes happen.</td></tr>
       <tr><td>Base</td><td>Shared settings an app starts from. Change a default once in the base so staging and live inherit it cleanly.</td></tr>
       <tr><td>Copy (Variant)</td><td>One environment's settings (<code>preview</code>, <code>staging</code>, or <code>live</code>) derived from a base while keeping its own overrides.</td></tr>
-      <tr><td>Starter</td><td>A versioned YAML file of defaults, guardrails, and written reasons that multiple apps stay linked to (<a href="starters.html">17 Starters →</a>).</td></tr>
+      <tr><td>Starter</td><td>A versioned YAML file of defaults, guardrails, and written reasons that multiple apps stay linked to (<a href="starters.html">19 Starters →</a>).</td></tr>
       <tr><td>ChangeSet</td><td>A named batch of Unit revisions grouped together for bulk upload, diff comparison, or atomic rollback.</td></tr>
       <tr><td>Change order</td><td>A proposed change to production created by an agent's scoped key that waits for a named human owner's approval.</td></tr>
     </tbody>
@@ -160,7 +163,7 @@
       <span class="num-id">02</span>
       <div class="num-body">
         <h2>Agent operating contracts</h2>
-        <p><a href="../AGENTS.md"><code>ai-agents/AGENTS.md</code></a> · <a href="../mini.md"><code>mini.md</code></a> · <a href="../auth.md"><code>auth.md</code></a> · <a href="with/index.md"><code>brief/with/index.md</code> (6 walkthroughs)</a></p>
+        <p><a href="../AGENTS.md"><code>ai-agents/AGENTS.md</code></a> · <a href="../mini.md"><code>mini.md</code></a> · <a href="../auth.md"><code>auth.md</code></a> · <a href="with/index.md"><code>brief/with/index.md</code> (9 walkthroughs)</a></p>
       </div>
     </li>
     <li>

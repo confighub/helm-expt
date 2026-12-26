@@ -99,6 +99,7 @@
     </div>
     <pre><code id="cmd-rex-install"># Recommended one-command install (&lt;7 MB MIT, wires Claude + Codex + Antigravity hooks):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
 cub agent starter rex --dry-run
 
 # Or Claude Code marketplace:
@@ -114,7 +115,7 @@ claude plugin install cub@confighub</code></pre>
     <pre><code id="cmd-rex-lua">-- Rex listens for OSC 7501 state=blocked / state=clear automatically.
 -- Optional: forward ConfigHub holds to mobile push notifications.
 rex.on("osc7501", function(pane, ev)
-  if ev.app == "confighub" and ev.state == "blocked" then
+  if ev and ev.app == "confighub" and ev.state == "blocked" then
     rex.notify({
       title = "ConfigHub hold · " .. (pane and pane.title or "agent"),
       body  = ev.msg or "Config write paused for review",
@@ -134,7 +135,7 @@ sleep 3
 printf '\033]7501;state=clear:app=confighub:id=confighub-hold\033\\'
 
 # Spin up 3 sibling Git worktrees in /tmp to watch 3 Rex panes share one ConfigHub Space:
-cub agent story 3-agents --setup-only</code></pre>
+cub agent story 3-agents --setup-only   # or: cub agent story rex</code></pre>
   </div>
 
   <article class="demo-block" style="border-bottom:none;padding-bottom:0;margin-top:2rem">

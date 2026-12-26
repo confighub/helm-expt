@@ -1,9 +1,9 @@
 # ConfigHub CLI, Zero Hub & Local Hub Capability Atlas — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.97` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.98` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 >
-> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.97`.
+> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.98`.
 
 ---
 
@@ -28,7 +28,7 @@ Operational memory lives locally outside Git at `~/.confighub/agent-changes/` (s
 | --- | --- | --- |
 | **Launch agents in a Space / sandbox** | `cub agent claude\|codex\|agy [--space SPACE] [--in nono\|coder:WS\|daytona:SB] [--with STACK] [--story SLUG] [--from-repo .] [--test] [--dry-run]` | Auto-binds a durable Space, arms ephemeral session hooks (zero edits to `~/.claude` or `~/.codex`), strips prod CLI tokens (`VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `CUB_TOKEN`), and refuses `sk_live_*`/`rk_live_*`/`pk_live_*` pre-boot (`--allow-live` overrides). |
 | **Attach stack bindings** | `cub agent connect [STACK...]` (e.g. `vercel stripe fly cloudflare supabase openai argocd flux`) | Saves connected stack metadata into this Space's operational memory. |
-| **18 built-in & repo starters** | `cub agent starter [list\|inspect <NAME>\|<NAME> --dry-run\|--save\|apply]` | Applies 18 secret-free starters (defaults + Space locks + stack). `--save` exports a reusable 1-file `confighub.starter.yaml` (no secrets); `apply` restores it automatically on any clone or sandbox. |
+| **19 built-in & repo starters** | `cub agent starter [list\|inspect <NAME>\|<NAME> --dry-run\|--save\|apply]` | Applies 19 secret-free starters (defaults + Space locks + stack). `--save` exports a reusable 1-file `confighub.starter.yaml` (no secrets); `apply` restores it automatically on any clone or sandbox. |
 | **Play any story live (60s, never touches real repo)** | `cub agent story [list\|--all\|3-agents\|cold-handoff\|rds-lock\|prod-hold\|share-env\|sandbox\|approval-gate\|gitops-fleet\|app-config\|1..36] [--from-repo .] [--with STACK] [--in SANDBOX] [--cli\|--setup-only\|--dry-run]` | Runs on a synthetic `/tmp` sample repo by default, or add `--from-repo .` to rehearse on a **secret-free `/tmp` copy of your own repo** (`.env*` and credentials strictly excluded & inline tokens redacted). `cold-handoff` runs the AI Operations Factory proof (kill agent mid-upgrade + mutate prod + invalidated approval + Outer Loop) offline. |
 | **Run any command in a safe sandbox** | `cub agent sandbox nono\|daytona:SB\|coder:WS [--with STACK] -- CMD` | Runs arbitrary commands inside OS/cloud sandboxes with live-key refusal and Space lock preservation across teardown. |
 | **Recall *why* + compare against Vercel prod** | `cub agent why KEY [--space SPACE] [--card] [--vercel production\|preview\|development]` | Explains every recorded change and prompt behind `KEY`. With `--vercel production` (requires signed-in `vercel` CLI), compares local `.env`/config directly against the linked Vercel project's live setting. |

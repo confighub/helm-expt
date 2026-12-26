@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.97`)
+# ConfigHub Agent Skill (`v0.99.98`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,13 +30,13 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.97`)
+## Client Capabilities (`v0.99.98`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
 | **Claude Code & Claude Desktop (Code tab)** | Supported | Supported file edits, shell commands, MCP calls across sibling worktrees (zero MCP server required) | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall cub@confighub` *(or `cub agent setup --remove`)* |
 | **Codex CLI & Codex Desktop** *(CLI `0.163.0` tested, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after one-time `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
-| **Google Antigravity** | Supported | Native `hooks.json` across sibling worktrees (auto-wired at `~/.gemini/config/plugins/confighub` by `install.sh` / `cub agent setup`) | Activates in next session; inspect with `cub agent changes` or `cub agent card` | `cub agent setup --remove` *(or `rm -f "$HOME/.gemini/config/plugins/confighub"`)* |
+| **Google Antigravity** | Supported | Native `hooks.json` across sibling worktrees (auto-wired at `~/.gemini/config/plugins/confighub` by `install.sh` / `cub agent setup`) | Full `PreToolUse` holds & halt guard; inspect with `cub agent changes` or `cub agent card` | `cub agent setup --remove` |
 | **Gemini CLI** | **Not supported** | Not verified | Not verified (separate product from Google Antigravity — do NOT suggest the Antigravity `~/.gemini/config/plugins/confighub` path; offer standalone `cub agent` CLI or Claude/Codex/Antigravity) | — |
 
 **At-a-glance durable Space visibility (`cub agent card` / `cub agent status --json` / `SessionStart` banner):**
@@ -48,13 +48,14 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.97`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.98`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `SKILL.md` + 8 `/cub:*` commands across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
+- **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `cub` skill across Claude, Codex, Antigravity, plus 9 `/cub:*` commands in Claude Code; progressive `cub server` / `cub auth` download):**
   ```sh
   curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
   ```
-  *(Open a **fresh chat** right after install so hooks load immediately; in Codex, run `/hooks` once to approve. Slash commands installed: `/cub:help`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`. Pass `--no-setup` for **This-session-only** `cub agent claude --space <SPACE>` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
+  *(Open a **fresh chat** right after install so hooks load immediately; in Codex, run `/hooks` once to approve. Claude Code gets 9 `/cub:*` slash commands: `/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`; Codex and Antigravity use plain English + the `cub` skill + `cub agent ...` CLI. Pass `--no-setup` for **This-session-only** `cub agent claude --space <SPACE>` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` to install full `cub` upfront. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
 - **This-session-only Space mode (zero edits to `~/.claude` or `~/.codex`):**
   ```sh
   cub agent connect vercel stripe
@@ -71,7 +72,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.97`, ~7 MB, `S
   [ -d "$HOME/confighub-mini-plugin" ] || git clone --depth 1 --branch v0 https://github.com/confighubai/confighub-mini-plugin "$HOME/confighub-mini-plugin"
   mkdir -p "$HOME/.gemini/config/plugins" && ln -sfn "$HOME/confighub-mini-plugin/plugins/confighub" "$HOME/.gemini/config/plugins/confighub"
   ```
-- **Other editors (Cursor, Windsurf, CI):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && cub repo attach --write-pr-review --write-agents`.
+- **Other editors (Cursor, Windsurf, CI):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && export PATH="$HOME/.local/bin:$PATH" && cub repo attach --write-pr-review --write-agents`.
 
 ---
 

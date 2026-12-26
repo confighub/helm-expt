@@ -60,7 +60,7 @@
 
   <p class="kicker">Creation-First · Vercel + Supabase/Stripe &amp; Fly.io + Postgres · 5 Minutes</p>
   <h1>App · Access · Deploy: build &amp; ship an agentic app with safe data access.</h1>
-  <p class="lead">Give Claude Code, Codex, or Antigravity easy preview environments (<code>cub agent preview</code>, <code>cub env try</code>), safe read-only staging data with zero secrets on disk (<code>cub agent share --mode test --proxy</code>), and human-approved live deploys to <strong>Vercel</strong> or <strong>Fly.io</strong> — then upgrade to <a href="https://hub.confighub.com">Cloud Hub</a> in one command when teammates join.</p>
+  <p class="lead">Give Claude Code, Codex, or Antigravity easy preview environments (<code>cub agent preview</code>, <code>cub agent preview --try</code>), safe read-only staging data with zero secrets on disk (<code>cub agent share --mode test --proxy</code>), and human-approved live deploys to <strong>Vercel</strong> or <strong>Fly.io</strong> — then upgrade to <a href="https://hub.confighub.com">Cloud Hub</a> in one command when teammates join.</p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Want your coding agent to run this with you?</strong> Hand it the plain Markdown runbook — strictly canonical <code>cub &lt;noun&gt; &lt;verb&gt;</code> commands.</p>
@@ -94,7 +94,7 @@
         <tr>
           <td><strong>1. App (Easy Envs)</strong></td>
           <td>Create isolated staging + live variants and spin up dynamic named previews without Git PR ceremony or <code>.env</code> drift.</td>
-          <td><code>cub local staging</code> · <code>cub agent preview --staging</code> · <code>cub env try myapp NAME</code></td>
+          <td><code>cub agent adopt</code> · <code>cub agent preview --staging</code> · <code>cub agent preview --try NAME</code></td>
         </tr>
         <tr>
           <td><strong>2. Access (Safe Data)</strong></td>
@@ -124,12 +124,12 @@
 vercel link        # or: fly launch
 
 # Separate staging from live (or type /cub:staging in Claude Code)
-cub local staging
+cub agent adopt
 
 # Boot locally with staging settings, or create a named preview copy
 cub agent preview --staging
-cub env try myapp partner-certifier
-cub env tries myapp</code></pre>
+cub agent preview --try partner-certifier
+cub agent preview --status</code></pre>
   </div>
 
   <section class="rule-demo" id="sample-cases" aria-labelledby="rule-demo-hd">
@@ -160,12 +160,13 @@ cub env tries myapp</code></pre>
       <button type="button" data-copy-target="cmd-aad-2">Copy</button>
     </div>
     <pre><code id="cmd-aad-2"># Owner · Built-in presets (openai, anthropic, stripe, resend) or custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL
-cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
-  --proxy stripe=STRIPE_TEST_KEY \
-  --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://&lt;staging-ref&gt;.supabase.co
+cub agent share myapp --for reviewer@team --mode test --ttl 7200 --max-requests 100 \
+  --proxy stripe=STRIPE_SECRET_KEY \
+  --proxy custom=SUPABASE_STAGING_ANON_KEY:SUPABASE_URL:https://&lt;staging-ref&gt;.supabase.co \
+  --approve-wait
 
 # Teammate or sandbox · joins in memory, never writes raw keys to .env
-cub agent join "&lt;invite-url&gt;" -- npm run dev</code></pre>
+cub agent join "&lt;invite-url&gt;" --as reviewer@team -- npm run dev</code></pre>
   </div>
 
   <div class="snip">
@@ -180,7 +181,7 @@ cub agent require-approval myapp --variant live --agent claude-dev
 # Owner reviews waiting ChangeOrders, approves once, and delivers 1:1 to host
 cub changeorder list
 cub variant approve --change-order myapp-live/&lt;order-id&gt; --note "Verified in preview"
-cub repo deliver myapp</code></pre>
+cub agent deliver myapp --compare &amp;&amp; cub agent deliver myapp</code></pre>
   </div>
 
   <div class="snip">
