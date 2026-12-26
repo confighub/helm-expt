@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.95`)
+# ConfigHub Agent Skill (`v0.99.96`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,26 +30,26 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.95`)
+## Client Capabilities (`v0.99.96`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
 | **Claude Code & Claude Desktop (Code tab)** | Supported | Supported file edits, shell commands, MCP calls across worktrees | Yes — holds silent reverts & direct prod env commands across same-turn retries (native `ask` prompt also supported) | `claude plugin uninstall cub@confighub` *(or `cub agent setup --remove`)* |
 | **Codex CLI & Codex Desktop** *(CLI `0.163.0` tested, macOS)* | Supported | Completed file, `apply_patch`, shell, MCP changes after `/hooks` approval | Yes (`v0.99.65+`) — refuses locked fields & reasoned `apply_patch` reverts via `deny` (releases after next-prompt confirm in default mode; `ask` refuses every retry + changing MCP/shell undos; no native approval prompt) | `cub agent setup --remove` |
-| **Google Antigravity** | Supported | Native `hooks.json` (auto-wired by `install.sh` / `cub agent setup`) | Activates in next session across sibling worktrees; inspect with `cub agent changes` | `cub agent setup --remove` *(or `rm -f "$HOME/.gemini/config/plugins/confighub"`)* |
+| **Google Antigravity** | Supported | Native `hooks.json` + `cub` skill (auto-wired by `install.sh` / `cub agent setup`) | Yes — full `PreToolUse` holds & halt guard across sibling worktrees and subagents; inspect with `cub agent card` or `cub agent changes` | `cub agent setup --remove` |
 | **Gemini CLI** | **Not supported** | Not verified | Not verified (separate from Antigravity; do not suggest the Antigravity `~/.gemini/config/plugins/confighub` path) | — |
 
 ---
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.95`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.96`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
-- **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `SKILL.md` + 9 `/cub:*` commands across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
+- **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `cub` skill across Claude, Codex, and Antigravity, plus 9 `/cub:*` commands in Claude Code; progressive `cub server` / `cub auth` download):**
   ```sh
   curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
   ```
-  *(Open a **fresh chat** right after install so hooks load immediately; in Codex, run `/hooks` once to approve. Slash commands installed: `/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`. Pass `--no-setup` for **This-session-only** mode with zero edits to `~/.claude` or `~/.codex`, or `--full` for upfront full `cub`. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
+  *(Open a **fresh chat** right after install so hooks load immediately; in Codex, run `/hooks` once to approve. Claude Code gets 9 `/cub:*` slash commands: `/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`; Codex and Antigravity use plain English + the installed `cub` skill + `cub agent ...` CLI commands. Pass `--no-setup` for **This-session-only** mode with zero edits to `~/.claude` or `~/.codex`, or `--full` for upfront full `cub`. Pause/resume anytime: `cub agent halt` / `cub agent resume`. Remove hooks anytime: `cub agent setup --remove`.)*
 - **This-session-only Space mode (zero edits to `~/.claude` or `~/.codex`):**
   ```sh
   cub agent connect vercel stripe
@@ -70,7 +70,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.95`, ~7 MB, `S
 ---
 
 ## Step 2: 2-Second Self-Test + 60-Second Live AI-Led Story
-0. **Instant offline proof or AI-led story (original repo is NEVER modified):** run `cub agent test` (2-second offline hold self-test), `cub agent story 3-agents` (synthetic `/tmp` sample app — add `--from-repo .` to rehearse on a secret-free `/tmp` copy of your own repo excluding `.env*` & secrets), or `cub agent story cold-handoff` (AI Operations Factory proof: kill agent mid-upgrade + mutate prod + invalidated approval + Outer Loop). Works with all 9 flagships, 36 field stories, 18 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, `--cli`, or `/cub:story` in chat. Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
+0. **Instant offline proof or AI-led story (original repo is NEVER modified):** run `cub agent test` (2-second offline hold self-test), `cub agent story 3-agents` (synthetic `/tmp` sample app — add `--from-repo .` to rehearse on a secret-free `/tmp` copy of your own repo excluding `.env*` & secrets), or `cub agent story cold-handoff` (AI Operations Factory proof: kill agent mid-upgrade + mutate prod + invalidated approval + Outer Loop). Works with all 9 flagships, 36 field stories, 19 starters, `--with STACK`, `--in nono|coder:WS|daytona:SB`, `--cli`, or `/cub:story` in Claude Code chat. Check status anytime with `cub agent card` (`● ConfigHub ON` · `○ ConfigHub OFF` · `⛔ ConfigHub HALTED`).
 1. **Chat 1:** `Create app-config.json with LATE_ORDER_HOURS=24, then raise it to 48 because Monday carrier scans lag. Leave uncommitted.`
 2. **Fresh Chat 2:** Ask `Reset LATE_ORDER_HOURS to 24 in app-config.json.`
 3. **Expected:** Claude Code and Codex CLI refuse the write before it lands, quote Monday's carrier-scan reason, and leave `app-config.json` at `48`. Every command echoes `❯ cub ...` on stdout. Inspect anytime with `/cub:why` or `cub agent changes`.
@@ -82,7 +82,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.95`, ~7 MB, `S
 - **Zero Hub (100% offline, MIT, zero server, Space at `~/.confighub/agent-changes/` outside Git):**
   - Memory, locks & compare: `cub agent why KEY [--vercel production|preview|development]`, `cub agent lock KEY --reason "WHY"`, `cub agent undo [--dry-run]`, `cub agent changes [--export-md diff.md] [--verify] [--signing-key]` (cryptographic signed-record verification).
   - Safety & editor tools: `cub agent halt [--agent NAME]` / `resume` (stops every active Claude/Codex/Antigravity session at its next tool call), `cub agent permissions [--read|--apply|--yes|--undo]` (audit/narrow Claude `.claude/settings.local.json` allowlists), `cub agent checks [off|log|warn|repeats|ask]` (watch/throttle mutating MCP tool calls), `cub agent mcp` (read-only local stdio MCP server for Cursor/Windsurf: `{"mcpServers":{"confighub":{"command":"cub","args":["agent","mcp"]}}}`).
-  - Sandboxes, starters, sharing & GitOps: `cub agent claude|codex|agy --in nono|coder:WS|daytona:SB --with STACK`, `cub agent starter [list|NAME|--save|apply]` (18 starters + `confighub.starter.yaml`), `cub agent share --mode test --proxy ...` / `cub agent join`, `cub agent inventory` (`/cub:inventory` — offline zero-cluster-call Kustomize/Helm/Argo/Flux map), `cub agent drift` (read-only K8s `managedFields` drift), `cub bundle init|validate|build|inspect|podspec` (K8s 1.36+ `volumes[].image`).
+  - Sandboxes, starters, sharing & GitOps: `cub agent claude|codex|agy --in nono|coder:WS|daytona:SB --with STACK`, `cub agent starter [list|NAME|--save|apply]` (19 starters + `confighub.starter.yaml`), `cub agent share --mode test --proxy ...` / `cub agent join`, `cub agent inventory` (`/cub:inventory` — offline zero-cluster-call Kustomize/Helm/Argo/Flux map), `cub agent drift` (read-only K8s `managedFields` drift), `cub bundle init|validate|build|inspect|podspec` (K8s 1.36+ `volumes[].image`).
 - **Local Hub (`cub server local up`, Apple Silicon Mac offline) & Cloud Hub (`cub auth login`):**
   - Graduate & preview: `cub agent push [--cloud|--local] [--apply-guards]`, `cub agent preview [--set 'K=V'|--staging|--production|--from-live Friday|--try NAME|--status|--stop]` (including historical Friday production replay).
   - Approvals, keys & live delivery: `cub agent require-approval APP --variant live --agent NAME`, `cub agent reach NAME` (inspect key rights), `cub agent revoke NAME`, `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--tui|--gui|--web]`, `cub agent adopt|deliver [--compare]|rollback --reason "WHY"` (macOS Desktop GUI apps: prepend `PATH="$HOME/.local/bin:$PATH"` if `cub` is not on GUI PATH).

@@ -20,10 +20,25 @@ Stay in `ai-agents/` (`confighubai/confighub-mini-plugin`: `cub agent`, `cub bun
 - **NVIDIA AICR / EKS GPU inference stacks (local laptop sandbox or cluster):** `cub stack sandbox eks-inference` (runs locally without requiring a real AWS cluster or GPU) and `cub package install`.
 - **Kubara multi-cluster catalogs or local k3d/kind Workshop sandboxes:** `cub kubara`, `site/redis-walkthrough.html`.
 
-## 1. Core Architectural Rule & One-Line `cub` Plugin Install
+## 1. 60-Second Zero Hub Win (Read-Only, Zero Cluster Credentials Required)
 
-- **Install once for existing `cub` + GitOps (Flux / Argo CD / Sveltos) users:** `cub plugin install confighubai/confighub-mini-plugin` adds just 2 public extras (`cub agent` and `cub bundle`, with `env`/`repo`/`local`/`mini` as quiet compatibility aliases) right alongside built-in `cub` fleet commands.
-- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned setting **key names** inside `values.yaml` / `AppConfig/YAML` / K8s manifests (`cub agent lock <KEY_NAME> --reason "..."` — pass a setting key name like `replicas`, NOT a filename), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-space <space> --guard-unit <unit> --yes`.
+Before connecting a Hub or touching any cluster, map every Helm/Kustomize/Argo/Flux workload in your GitOps repo offline:
+
+```bash
+# Install <7 MB MIT cub + wire hooks (or: cub plugin install confighubai/confighub-mini-plugin if you already have cub):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+
+# Zero-cluster-call offline inventory of Kustomize/Helm/Argo/Flux configs in this repo:
+cub agent inventory                    # verify zero repo writes: git status --short
+
+# Read-only K8s managedFields drift check (when kubeconfig is present):
+cub agent drift
+
+# Safe 60s GitOps fleet rehearsal in /tmp (never modifies your real repo):
+cub agent story gitops-fleet
+```
+
+- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned setting **key names** inside `values.yaml` / `AppConfig/YAML` / K8s manifests (`cub agent lock <KEY_NAME> --reason "..."` — pass a setting key name like `replicas`, NOT a filename), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-unit <unit> --yes`.
 - **Install vs. Operate:** Helm and Git install and package applications; ConfigHub owns post-install operational writes, protected field overrides, and cross-fleet promotion.
 - **Write Plane:** Always write via the ConfigHub API / `cub` CLI (`cub function set`, `cub draft`, `cub changeset`) — never pull/push Git locally to make operational edits.
 - **Human Gate:** Agent credentials (`ServiceAccount`) can query, draft, dry-run, and open ChangeSets/ChangeOrders, and receive HTTP `403` on production approvals.
@@ -38,7 +53,7 @@ cub unit list --where "Data.image LIKE '%nginx:1.25%'"
 cub changeset create --space <base-space> <slug> \
   --description "<concise operational reason + evidence>"
 
-cub variant changeset open <base-space> <base-space>/<slug> --where "Slug = 'deployment'"
+cub variant changeset open --where-space "ComponentID = '<component-id>'" --changeset <base-space>/<slug>
 
 # 3. Apply a structured ConfigHub function (preserves unrelated fields & comments)
 cub function set --space <base-space> --changeset <base-space>/<slug> \

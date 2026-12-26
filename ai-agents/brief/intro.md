@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.95` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.96` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -73,6 +73,9 @@ When you are ready to install, one command downloads the verified `<7 MB` MIT `c
 ```sh
 # 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+
+# Instant 60-second proof right after install (zero repo files modified):
+cub agent test && cub agent story 3-agents   # or in a fresh Claude chat: /cub:story 3-agents
 
 # 2. Existing cub CLI users
 cub plugin install confighubai/confighub-mini-plugin && cub agent setup
@@ -150,7 +153,7 @@ Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatical
 
 **Local vs. multi-machine sandboxes:** Zero Hub and Local Hub (Apple Silicon Mac only) live on one laptop. When parallel agents run across separate remote Coder or Daytona hosts, push the Space to Cloud Hub (`cub agent push --cloud`) and bind `CONFIGHUB_SPACE` in the workspace template so every sandbox shares the same live locks and history.
 
-*Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [Dev Containers / Codespaces (`examples/attach/devcontainer`)](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer) · [All 17 YAML starters (`starters.md`)](starters.md)
+*Read more:* [Coder workspaces (`with/coder.md`)](with/coder.md) · [`nono` OS sandbox (`with/nono.md`)](with/nono.md) · [Vercel & Stripe (`with/vercel-stripe.md`)](with/vercel-stripe.md) · [Dev Containers / Codespaces (`examples/attach/devcontainer`)](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/devcontainer) · [All 19 YAML starters (`starters.md`)](starters.md)
 
 ---
 

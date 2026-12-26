@@ -77,7 +77,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">STARTERS · 17 YAML + 3 GITOPS AI · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">STARTERS · 19 YAML + 3 GITOPS AI · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -104,10 +104,10 @@
   </div>
 
   <div class="filter-bar" role="tablist" aria-label="Filter starters">
-    <button class="filter-pill is-active" type="button" data-filter="all">All (17)</button>
+    <button class="filter-pill is-active" type="button" data-filter="all">All (19)</button>
     <button class="filter-pill" type="button" data-filter="web">Web &amp; Hosting (4)</button>
     <button class="filter-pill" type="button" data-filter="addons">APIs &amp; Cloud (6)</button>
-    <button class="filter-pill" type="button" data-filter="sandbox">Sandboxes &amp; VMs (4)</button>
+    <button class="filter-pill" type="button" data-filter="sandbox">Sandboxes &amp; Terminals (6)</button>
     <button class="filter-pill" type="button" data-filter="gitops">K8s &amp; GitOps (3)</button>
   </div>
 
@@ -196,7 +196,23 @@
       </div>
     </li>
 
-    <!-- Sandboxes & VMs (4) -->
+    <!-- Sandboxes, Terminals & VMs (6) -->
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; Terminals</span><span class="starter-id">coder</span></div>
+      <p class="starter-desc">Attaches ephemeral Coder workspaces to a durable ConfigHub Space with <code>CODER_SANDBOX_MODE=test</code> and teardown handoff capture.</p>
+      <div class="starter-links">
+        <a href="with/coder.html">Guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/coder.yaml">coder.yaml ↗</a>
+      </div>
+    </li>
+    <li class="starter-row" data-cat="sandbox">
+      <div><span class="starter-cat">Sandboxes &amp; Terminals</span><span class="starter-id">rex</span></div>
+      <p class="starter-desc">Multi-pane parallel coding agents in Rex terminal with native OSC 7501 hold alerts, shared sibling worktree Space, and prod command holds.</p>
+      <div class="starter-links">
+        <a href="with/rex.html">Guide →</a>
+        <a class="yaml-link" href="https://github.com/confighubai/confighub-mini-plugin/blob/main/starters/rex.yaml">rex.yaml ↗</a>
+      </div>
+    </li>
     <li class="starter-row" data-cat="sandbox">
       <div><span class="starter-cat">Sandboxes &amp; VMs</span><span class="starter-id">nono</span></div>
       <p class="starter-desc">Pairs <code>nono</code> kernel confinement with boot-time live-key refusal and automatic <code>NONO_CAPTURE_HANDOFF=true</code> teardown capture.</p>

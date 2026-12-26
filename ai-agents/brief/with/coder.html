@@ -77,7 +77,7 @@ coder@agent-2:~$ claude
   <section class="term-band" aria-label="Intra-sandbox and cross-sandbox model">
     <p class="term-kicker">One Space concept · Works intra-sandbox, cross-sandbox, and on bare laptops</p>
     <div class="term-row"><span class="term-ok"><b>Intra-sandbox</b> (Zero Hub local Space)</span><span class="term-val">Inside one Coder workspace, <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, and YAML edits &amp; locks persist across fresh chats and sibling Git worktrees with zero Hub account.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub agent push --cloud --apply-guards</code> so <code>agent-1</code> and <code>agent-2</code> (or recreated containers after <code>coder delete</code>) share server-enforced guards over HTTPS.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub agent push --cloud --apply-guards</code> and pass an ephemeral proposer <code>CUB_TOKEN</code> (via Coder parameter <code>confighub_agent_token</code>) so <code>agent-1</code> and <code>agent-2</code> — or recreated containers after <code>coder delete</code> — share server-enforced guards over HTTPS.</span></div>
     <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">Run <code>cub agent claude --space shop-staging --in coder:agent-2</code> (or drop <code>--in</code> locally) to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</span></div>
     <div class="term-row"><span class="term-ok"><b>Production wall</b></span><span class="term-val">Each sandbox gets a scoped proposer identity (edit staging, HTTP 403 on prod) — never raw production credentials on disk.</span></div>
   </section>
@@ -86,8 +86,8 @@ coder@agent-2:~$ claude
     <li>
       <span class="num-id">01</span>
       <div class="num-body">
-        <h2>Push the Coder template once</h2>
-        <p>Our runnable template (<a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder"><code>examples/attach/coder/main.tf</code> ↗</a>) downloads the pinned, SHA-256-verified <code>confighub</code> binary (~7 MB, MIT) at container boot, runs <code>confighub agent setup --client all</code> + the 2-second <code>confighub agent test</code> hold check, and exports <code>CONFIGHUB_SPACE</code>.</p>
+        <h2>Push the Coder template once (or commit <code>confighub.starter.yaml</code>)</h2>
+        <p>Our runnable template (<a href="https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder"><code>examples/attach/coder/main.tf</code> ↗</a>) downloads the pinned, SHA-256-verified <code>cub</code> binary (~7 MB, MIT) at container boot, runs <code>cub agent setup --client all --no-test &amp;&amp; cub agent test</code>, and exports <code>CONFIGHUB_SPACE</code> (plus optional ephemeral <code>CUB_TOKEN</code>). You can also run <code>cub agent starter coder --space shop-staging --save</code> to commit a secret-free <code>confighub.starter.yaml</code> so teammates restore defaults &amp; locks on clone.</p>
       </div>
     </li>
     <li>

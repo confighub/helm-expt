@@ -6,14 +6,17 @@ Target: Share non-secret staging config + E2E-sealed test keys or request-capped
 ## 0. One-Command Install (`cub` — `<7 MB` MIT)
 
 ```bash
-# Recommended one-command install (verifies SHA256SUMS, installs `cub`, wires hooks + /cub:*):
+# Recipient-only install (zero IDE hook edits — best for one-off `cub agent join`):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup
+
+# Or full always-on install (wires hooks + /cub:* for Claude, Codex, Antigravity):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 
 # Or if you already have `cub` CLI v0.11+ installed:
 cub plugin install confighubai/confighub-mini-plugin
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.95`)
+## 1. Security Invariants (Enforced in Go, `v0.99.96`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
@@ -43,7 +46,7 @@ cub plugin install confighubai/confighub-mini-plugin
 # (defaults to live stateless relay https://confighub-env-relay.fly.dev; override with --server or CONFIGHUB_ENV_RELAY):
 cub agent share storefront --for reviewer@team --mode test --ttl 7200 --max-requests 50 \
   --proxy openai=OPENAI_API_KEY \
-  --proxy stripe=STRIPE_TEST_KEY \
+  --proxy stripe=STRIPE_SECRET_KEY \
   --approve-wait
 
 # Teammate joins using the exact printed command (works even if their local $USER is "reviewer"):

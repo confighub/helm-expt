@@ -23,9 +23,13 @@ NONO_CAPTURE_HANDOFF=true
 - `NONO_SANDBOX_MODE=test` enforces boot-time live-key refusal (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`).
 - Switching `NONO_SANDBOX_MODE` to `live` is wired to require explicit human production approval.
 
-## 3. Safe Sandbox Boot + Teardown Capture
+## 3. Prerequisites & Safe Sandbox Boot + Teardown Capture
 
 ```bash
+# Prerequisites (install <7 MB MIT cub if not installed yet, and verify nono is on $PATH):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+command -v nono || echo "Install nono OS sandbox first (Seatbelt on macOS / Landlock on Linux)"
+
 # Free OSS Agents Tier shorthands (auto-arms live-key refusal + attaches durable Space):
 cub agent connect vercel stripe            # or `cub agent connect cloudflare`
 cub agent claude --in nono                 # or `cub agent codex --in nono` / `cub agent agy --in nono`
