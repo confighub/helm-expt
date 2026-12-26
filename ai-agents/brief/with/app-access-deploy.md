@@ -31,9 +31,12 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 
 ## 2. APP — Create Staging & Named Preview Envs (No Git PR Ceremony)
 
-Attach your Vercel or Fly app to isolated staging and live variants:
+Connect a Hub once (`cub auth login` for Cloud Hub, or `cub server local up` on Apple Silicon Mac for optional offline Local Hub — `cub` progressively downloads the Hub CLI automatically on first run), then attach your Vercel or Fly app to isolated staging and live variants:
 
 ```bash
+# Connect Cloud Hub (universal) or optional Mac Local Hub (`cub server local up`)
+cub auth login
+
 # Link your host once (choose one)
 vercel link          # Option A: Vercel + Supabase / Stripe
 # or:
@@ -68,7 +71,7 @@ cub agent undo
 ## 3. ACCESS — Read-Only Staging Data vs. Approval-Gated Live Bindings
 
 ### A. Staging: Real test/read-only data, zero secrets on disk
-Bind your staging variant to a **read-only / test Supabase branch, Stripe test key, or staging Postgres role** — never live production credentials.
+Bind your staging variant to a **read-only / test Supabase branch, Stripe test key, or staging Postgres role** — `--mode test` structurally refuses live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`) before they ever leave your laptop.
 
 Share that exact working preview environment with a teammate or isolated agent sandbox (Daytona / `nono`) without pasting `.env` in Slack:
 
@@ -83,7 +86,7 @@ cub agent share myapp --mode test --ttl 7200 --max-requests 100 \
   --proxy openai=OPENAI_API_KEY
 ```
 
-*(Built-in `--proxy` presets in `v0.99.96`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
+*(Built-in `--proxy` presets in `v0.99.97`: `openai`, `anthropic`, `stripe`, `resend`. Use `custom=KEY_ENV:BASE_URL_ENV:UPSTREAM_URL` for any other HTTP API such as a staging Supabase project. A request cap alone does not make a service read-only — pair it with a restricted test/read-only upstream credential.)*
 
 Teammate joins in one command (secrets stay strictly in memory, never written to `.env`):
 

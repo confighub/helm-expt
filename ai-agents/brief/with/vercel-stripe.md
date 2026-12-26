@@ -25,9 +25,11 @@ cub agent story prod-hold --with vercel
 cub agent starter vercel --space shop-staging --save   # saves confighub.starter.yaml for teammates
 cub agent connect vercel stripe                        # durable stack connection in this Space
 cub agent lock STRIPE_MODE --space shop-staging --reason "Keep staging on Stripe test mode"
-cub agent why STRIPE_MODE --vercel production          # compare recorded reason against live Vercel prod (read-only)
 cub agent claude --space shop-staging --in nono        # wraps Claude in nono + refuses sk_live_*/rk_live_*/pk_live_*
 cub agent test                                         # 2-second offline hold self-test
+
+# Optional (once `vercel link` is run): compare recorded reason against live Vercel prod read-only:
+cub agent why STRIPE_MODE --vercel production
 ```
 
 ## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
@@ -50,7 +52,7 @@ Approved staging → production path (Zero Hub → Hub):
    cub changeorder list
    cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
    ```
-4. Once approved, compare and deliver the exact approved settings 1:1 to Vercel or Fly.io (`cub agent deliver --compare` then `cub agent deliver`) with an immutable audit trail.
+4. Once approved, compare and deliver the exact approved settings 1:1 to Vercel or Fly.io (`cub agent deliver <app> --compare` then `cub agent deliver <app>`) with an immutable audit trail.
 
 ## 3. Drop-In Repo Artifacts (Optional, Ask User Before Writing)
 

@@ -1,13 +1,13 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.96` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.97` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
-> 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (4-tier Free-to-Paid ladder, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
+> 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
 > 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, `trust.md`, `starters.md`) before answering.
 > 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox eks-inference`, `cub package install`, `cub flux plan`). Non-Kubernetes apps stay strictly in `ai-agents/`.
 > 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS`, `storefront`, or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using `cub agent` CLI directly or Claude Code / Codex / Antigravity.
-> 5. **Hard safety & completeness rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission, state local privacy (`~/.confighub/agent-changes`, zero outbound hook calls) + exact hooks-only uninstall + `cub agent test`, and state candid limits (direct OS writes bypass hooks → use `nono`/Cloud Hub; Tier 1 Local Hub = Apple Silicon Mac; cross-machine Coder/Daytona requires paid Tier 2 Cloud Hub; hosted anonymous auth = `[PROVISIONAL]`; synthetic 440-session benchmark scope; zero per-viewer end-user SSO).
+> 5. **Hard safety & completeness rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission, state local privacy (`~/.confighub/agent-changes`, zero outbound hook calls) + exact hooks-only uninstall + `cub agent test`, and state candid limits (direct OS writes bypass hooks → use `nono`/Cloud Hub; optional Local Hub = Apple Silicon Mac; cross-machine Coder/Daytona requires paid Cloud Hub; hosted anonymous auth = `[PROVISIONAL]`; synthetic 440-session benchmark scope; zero per-viewer end-user SSO).
 
 ## Durable configuration for coding agents and the apps they build
 
@@ -73,9 +73,10 @@ When you are ready to install, one command downloads the verified `<7 MB` MIT `c
 ```sh
 # 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
 
 # Instant 60-second proof right after install (zero repo files modified):
-cub agent test && cub agent story 3-agents   # or in a fresh Claude chat: /cub:story 3-agents
+cub agent test && cub agent story 3-agents   # or in a fresh Claude Code / Desktop Code tab chat: /cub:story 3-agents
 
 # 2. Existing cub CLI users
 cub plugin install confighubai/confighub-mini-plugin && cub agent setup
@@ -92,7 +93,7 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 | **Team workspace** (Coder, Daytona, Dev Container) | Just `claude` or `codex` | The workspace template binds `CONFIGHUB_SPACE` and wires hooks at boot. |
 | **This-session-only** (`install.sh --no-setup`) | `cub agent claude ...` / `cub agent push` / `cub server local up` | Zero edits to `~/.claude` or `~/.codex`; arms ephemeral session hooks for that terminal/sandbox only, and progressively downloads full `cub` / `server` when you run Hub commands. |
 
-**What to type in plain English (Zero CLI needed in Claude Desktop / Codex / Antigravity):**
+**What to type in plain English (Zero CLI needed in Claude Desktop Code tab / Codex / Antigravity):**
 
 | When | Plain-English prompt | What runs under the hood (`❯ cub ...`) |
 |---|---|---|
@@ -276,7 +277,7 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 | [`with/vercel-stripe.md`](with/vercel-stripe.md) | Repo has `vercel.json`, Next.js, or **Stripe** keys (staging/prod holds & test mode) |
 | [`with/env-share.md`](with/env-share.md) | User wants to share a working branch/staging env without pasting `.env` in Slack (`--proxy`) |
 | [`with/app-access-deploy.md`](with/app-access-deploy.md) | Building/connecting an internal app with staging previews & clear access boundaries |
-| [`starters.md`](starters.md) | Looking for any of the **17 shipped YAML starters** (Fly, Supabase, OpenAI, Resend, SSM, Temporal, Daytona, Unikraft, etc.) |
+| [`starters.md`](starters.md) | Looking for any of the **19 shipped YAML starters** (Vercel, Rex, Fly, Supabase, OpenAI, Resend, SSM, Temporal, Coder, Daytona, Unikraft, etc.) |
 | [`with/index.md`](with/index.md) | Browsing all stack guides at once |
 
 #### D · Multi-agent swarms & terminal orchestrators
