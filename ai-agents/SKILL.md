@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.94`)
+# ConfigHub Agent Skill (`v0.99.95`)
 
 > **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -30,7 +30,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.94`)
+## Client Capabilities (`v0.99.95`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.94`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.95`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
 - **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on hooks + `SKILL.md` + 9 `/cub:*` commands across Claude, Codex, Antigravity; progressive `cub server` / `cub auth` download):**
   ```sh
@@ -82,10 +82,10 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.94`, ~7 MB, `S
 - **Zero Hub (100% offline, MIT, zero server, Space at `~/.confighub/agent-changes/` outside Git):**
   - Memory, locks & compare: `cub agent why KEY [--vercel production|preview|development]`, `cub agent lock KEY --reason "WHY"`, `cub agent undo [--dry-run]`, `cub agent changes [--export-md diff.md] [--verify] [--signing-key]` (cryptographic signed-record verification).
   - Safety & editor tools: `cub agent halt [--agent NAME]` / `resume` (stops every active Claude/Codex/Antigravity session at its next tool call), `cub agent permissions [--read|--apply|--yes|--undo]` (audit/narrow Claude `.claude/settings.local.json` allowlists), `cub agent checks [off|log|warn|repeats|ask]` (watch/throttle mutating MCP tool calls), `cub agent mcp` (read-only local stdio MCP server for Cursor/Windsurf: `{"mcpServers":{"confighub":{"command":"cub","args":["agent","mcp"]}}}`).
-  - Sandboxes, starters, sharing & GitOps: `cub agent claude|codex|agy --in nono|coder:WS|daytona:SB --with STACK`, `cub agent starter [list|NAME|--save|apply]` (18 starters + `confighub.starter.yaml`), `cub agent share --mode test --proxy ...` / `cub agent join`, `cub repo inventory` (`/cub:inventory` — offline zero-cluster-call Kustomize/Helm/Argo/Flux map), `cub bundle init|validate|build|inspect|podspec` (K8s 1.36+ `volumes[].image`).
+  - Sandboxes, starters, sharing & GitOps: `cub agent claude|codex|agy --in nono|coder:WS|daytona:SB --with STACK`, `cub agent starter [list|NAME|--save|apply]` (18 starters + `confighub.starter.yaml`), `cub agent share --mode test --proxy ...` / `cub agent join`, `cub agent inventory` (`/cub:inventory` — offline zero-cluster-call Kustomize/Helm/Argo/Flux map), `cub agent drift` (read-only K8s `managedFields` drift), `cub bundle init|validate|build|inspect|podspec` (K8s 1.36+ `volumes[].image`).
 - **Local Hub (`cub server local up`, Apple Silicon Mac offline) & Cloud Hub (`cub auth login`):**
   - Graduate & preview: `cub agent push [--cloud|--local] [--apply-guards]`, `cub agent preview [--set 'K=V'|--staging|--production|--from-live Friday|--try NAME|--status|--stop]` (including historical Friday production replay).
-  - Approvals, keys & live delivery: `cub agent require-approval APP --variant live --agent NAME`, `cub agent reach NAME` (inspect key rights), `cub agent revoke NAME`, `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--tui|--gui|--web]`, `cub repo adopt|drift|deliver [--compare]|rollback --reason "WHY"`.
+  - Approvals, keys & live delivery: `cub agent require-approval APP --variant live --agent NAME`, `cub agent reach NAME` (inspect key rights), `cub agent revoke NAME`, `cub changeorder list`, `cub variant approve --change-order BASE/ORDER [--tui|--gui|--web]`, `cub agent adopt|deliver [--compare]|rollback --reason "WHY"` (macOS Desktop GUI apps: prepend `PATH="$HOME/.local/bin:$PATH"` if `cub` is not on GUI PATH).
 
 ---
 

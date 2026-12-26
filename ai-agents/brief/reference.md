@@ -1,9 +1,9 @@
 # ConfigHub CLI, Zero Hub & Local Hub Capability Atlas — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.94` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.95` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 >
-> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.94`.
+> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.95`.
 
 ---
 
@@ -14,7 +14,7 @@
 - `/cub:lock KEY --reason "..."` — lock a setting key name against agent overwrites (`cub agent lock`)
 - `/cub:why NAME` — recorded changes & reasons for one setting (`cub agent why NAME`)
 - `/cub:changes` — list recorded config edits & prompts (`cub agent changes --summary --card`)
-- `/cub:inventory` — strictly offline, zero-cluster-call map of Kustomize overlays, Helm releases, and Argo CD / Flux apps (`cub repo inventory`)
+- `/cub:inventory` — strictly offline, zero-cluster-call map of Kustomize overlays, Helm releases, and Argo CD / Flux apps (`cub agent inventory`)
 - `/cub:staging` — attach staging/live separation and production approvals (Cloud Hub or optional Apple Silicon Local Hub)
 - `/cub:to-hub` — promote local Space operational memory, `AppConfig/*`, and field locks to Cloud Hub or Local Hub (`cub agent push`)
 
@@ -41,7 +41,7 @@ Operational memory lives locally outside Git at `~/.confighub/agent-changes/` (s
 | **Watch / throttle mutating MCP tool calls** | `cub agent checks [off\|log\|warn\|repeats\|ask]` | Controls PreToolUse watching on third-party MCP servers: `repeats` holds repeated mutating MCP calls; `ask` pauses for confirmation on every mutating MCP call. |
 | **Read-only local stdio MCP server (Cursor/Windsurf)** | `cub agent mcp` | Zero-server, strictly read-only local stdio MCP server exposing 5 tools (`repo_fit_check`, `config_why`, `config_changes`, `preview_status`, `available_connections`) with zero disk writes and zero secret reads. Cursor/Windsurf JSON: `{"mcpServers":{"confighub":{"command":"cub","args":["agent","mcp"]}}}`. |
 | **Memory-only teammate/sandbox env sharing** | `cub agent share APP --for NAME --mode test --proxy PROVIDER=ENV_VAR [--max-requests 50] [--approve-wait]` → `cub agent join URL --as NAME -- CMD` | Shares non-secret staging settings + capped brokered test proxies or X25519-sealed test keys strictly in process memory — zero `.env` in Slack or on disk, revocable without rotating upstream keys. |
-| **Offline GitOps / Kubernetes repo map** | `cub repo inventory [DIR]` (or `/cub:inventory`) | Strictly offline, zero-cluster-call map of every Kustomize overlay, Helm release, Argo CD Application, Flux Kustomization, and environment diff in the repo. |
+| **Offline GitOps / Kubernetes repo map & drift** | `cub agent inventory [DIR]` (or `/cub:inventory`) · `cub agent drift` | `inventory` maps every Kustomize overlay, Helm release, Argo CD Application, Flux Kustomization, and env diff strictly offline (zero cluster or Hub calls); `drift` prints a read-only Kubernetes `managedFields` drift report. |
 | **K8s 1.36+ OCI Config Bundles (preview)** | `cub bundle init\|validate\|build\|inspect\|podspec` | Validates structured YAML/JSON/TOML (blocking leaked secrets), packs deterministic digest-pinned OCI Image Layouts past etcd's 1 MiB `ConfigMap` cap, and emits PSS-hardened K8s 1.36+ `volumes[].image` PodSpecs. |
 | **Install hooks & 2-second self-test** | `cub agent setup [--remove]` · `cub agent test [--json]` | Wires or cleanly removes hooks + `SKILL.md` + 9 `/cub:*` commands across Claude, Codex, and Antigravity; `test` runs a 2s offline hold self-test touching 0 repo files. |
 
@@ -58,12 +58,13 @@ Operational memory lives locally outside Git at `~/.confighub/agent-changes/` (s
 | **Isolated previews & Friday prod replay** | `cub agent preview [--set 'KEY=VAL' --change-desc "WHY"] [--staging \| --production] [--from-live Friday] [--try NAME] [--status \| --stop]` | Runs the app with staging, approved production, named try, or **historical production settings (`--from-live Friday`)** without modifying repo files. |
 | **Scoped agent keys (propose, never self-approve)** | `cub agent require-approval APP --variant live --agent NAME` · `cub agent reach NAME` · `cub agent revoke NAME` | `require-approval` mints a scoped Ed25519 proposer key (writes staging freely, gets HTTP `403` on prod approval); `reach` inspects every right that key holds in the Hub; `revoke` terminates the key and active sessions immediately. |
 | **Human ChangeOrder approvals (CLI / TUI / GUI / Web)** | `cub changeorder list` · `cub variant approve --change-order BASE/ORDER [--tui \| --gui \| --web [--bind 127.0.0.1:8787]] [--note "WHY"] [--reject]` | Lists pending production proposals and approves/rejects from terminal, interactive TUI, desktop GUI, or local web UI. |
-| **Adopt, deliver 1:1, rollback & compare drift** | `cub repo adopt DIR [--pattern SRC]` · `cub repo upload` · `cub repo set` · `cub repo status APP` · `cub repo drift APP` · `cub repo deliver APP [--compare [--card]] [--staging] [--vercel\|--fly\|--heroku\|--unikraft TARGET]` · `cub repo rollback APP [--change-order BASE/ORDER] --reason "WHY" [--dry-run]` | Adopts existing repos into base/staging/live variants, compares **Git vs. Hub vs. live cluster drift (`drift`)**, delivers approved prod config 1:1 to Vercel/Fly/Heroku/Unikraft (`deliver`, with `--compare` drift check and cross-host migration), and rolls back approved changes (`rollback`). |
+| **Adopt, deliver 1:1 & roll back prod** | `cub agent adopt DIR [--pattern SRC]` · `cub agent deliver APP [--compare [--card]] [--staging] [--vercel\|--fly\|--heroku\|--unikraft TARGET]` · `cub agent rollback APP [--change-order BASE/ORDER] --reason "WHY" [--dry-run]` | Adopts existing repos into base/staging/live variants, delivers approved prod config 1:1 to Vercel/Fly/Heroku/Unikraft (`deliver`, with `--compare` drift check and cross-host migration), and rolls back approved changes (`rollback`). *(Legacy aliases: `cub repo adopt\|deliver\|rollback\|status\|upload\|set\|deploy-from-hub\|back-to-git`.)* |
 | **Zero-install agent auth bootstrap** | `cub agent auth --server URL` | Registers an ephemeral Ed25519 agent identity against a Hub exposing `/auth.md`. |
 | **Secret reference inventory (zero plaintext)** | `cub plugin install secret` → `cub secret list -o wide` | Projects ESO `ExternalSecret` / CSI `SecretProviderClass` references without storing secret values in ConfigHub Core. |
 | **Fleet & Outer-Loop governance (Cloud / Enterprise)** | `cub unit list --where ...` · `cub unit set-guard` · `cub space update --patch --where "..." --refresh-triggers` · `cub draft create\|diff\|propose` · `cub changeset create` · `cub audit` | Org-wide queries, server-enforced field guards, verified Outer-Loop rule reach (`--refresh-triggers`), fleet `ChangeSet`s, and full audit trail. |
 
-*Quiet backwards-compatibility aliases:* `cub env` (`share`, `join`, `preview`, `try`), `cub local`, `cub mini`, and `cub repo starter-export` remain supported silently.
+*Quiet backwards-compatibility aliases & GitOps cutover:* `cub repo` (`inventory`, `drift`, `adopt`, `deliver`, `rollback`, `status`, `upload`, `set`, `deploy-from-hub`, `back-to-git`, `starter-export`), `cub env` (`share`, `join`, `preview`, `try`), `cub local`, and `cub mini` remain supported silently.
+*macOS Desktop GUI PATH note:* If `cub` is not on a GUI Desktop app's default PATH, prepend `export PATH="$HOME/.local/bin:$PATH"` (or call `~/.local/bin/cub`).
 
 ---
 
