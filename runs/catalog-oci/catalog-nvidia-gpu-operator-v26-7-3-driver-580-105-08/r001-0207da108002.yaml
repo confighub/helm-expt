@@ -1,0 +1,25 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogOciPublicationReceipt"
+metadata:
+  name: "catalog-nvidia-gpu-operator-v26-7-3-driver-580-105-08"
+spec:
+  kind: "nvidia-literal-bundle"
+  record: "nvidia-gpu-operator-v26-7-3-driver-580-105-08"
+  reference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-driver-580-105-08:r001-0207da108002"
+  immutableReference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-driver-580-105-08@sha256:0207da1080021a78adc735f755b736222a2c01e62f4b273e24191c3cd8656ebd"
+  manifestDigest: "sha256:0207da1080021a78adc735f755b736222a2c01e62f4b273e24191c3cd8656ebd"
+  source: "rebuilt"
+  sourceNote: "built from data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-driver-580-105-08/literal-config-oci.yaml and its 5 staged files; never published before"
+  earlierLocation: null
+  publisher: ".github/workflows/catalog-oci-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:0207da1080021a78adc735f755b736222a2c01e62f4b273e24191c3cd8656ebd"
+  observedAt: "2026-12-26T11:18:18.638Z"
+status:
+  result: "pass"

@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+    confighub.io/chart-version: "2.70.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "f88ef456b041b2820a053e8aa3d1446d108b2660fd667f0ac5b4beed3860d3c2"
+    dependencyLockSHA256: "ff953d3c7f52b6179c7c3e96a3095a7778ac1fed5bd8d2ca1c339baf6251f04f"
+    effectiveValuesSHA256: "7e8345c8720e2b16616b30bb697d147d1cd791c391719a28ce59c5cd19480fdf"
+  outputs:
+    renderedObjectSetSHA256: "8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c"
+    renderedObjectInventorySHA256: "c8fd7407472027a3a1a1805265a5edc83324aa17457d41464f5886ac53728146"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 19
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

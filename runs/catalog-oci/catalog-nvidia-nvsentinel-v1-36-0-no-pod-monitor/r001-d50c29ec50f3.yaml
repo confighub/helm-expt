@@ -1,0 +1,25 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogOciPublicationReceipt"
+metadata:
+  name: "catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor"
+spec:
+  kind: "nvidia-literal-bundle"
+  record: "nvidia-nvsentinel-v1-36-0-no-pod-monitor"
+  reference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor:r001-d50c29ec50f3"
+  immutableReference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor@sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c"
+  manifestDigest: "sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c"
+  source: "rebuilt"
+  sourceNote: "built from data/nvidia-literal-bundles/nvidia-nvsentinel-v1-36-0-no-pod-monitor/literal-config-oci.yaml and its 3 staged files; never published before"
+  earlierLocation: null
+  publisher: ".github/workflows/catalog-oci-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c"
+  observedAt: "2026-12-26T11:18:21.637Z"
+status:
+  result: "pass"

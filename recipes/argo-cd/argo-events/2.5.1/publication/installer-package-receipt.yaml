@@ -1,0 +1,70 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argo-events-2-5-1"
+spec:
+  chart:
+    repository: "argo-cd"
+    name: "argo-events"
+    version: "2.5.1"
+  deterministicBundle:
+    command: "cub installer package packages/argo-cd/argo-events/2.5.1 -o <tmp>/argo-cd-argo-events-2.5.1.tgz"
+    sha256: "a0feaaf8ced101c3fa20d912da6fe9d43aa3f368701fc9396568a35c9f08e7a1"
+    byteIdenticalAcrossTwoLocalBundles: true
+  package:
+    path: "packages/argo-cd/argo-events/2.5.1"
+    name: "argo-cd-argo-events"
+    version: "2.5.1"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "82fce50002d72402e052dab8f0ed8cfba66f548803e8da94dbdaf864c0ea2fc1"
+        bytes: 199
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+        bytes: 12624
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+        bytes: 9786
+      -
+        path: "installer.yaml"
+        sha256: "21024c9daa72bfd80ab04c2efec768bc3a72cd0c01092cf594019e957ee1d0f2"
+        bytes: 745
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argo-events"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argo-events/2.5.1 --base default --work-dir <tmp> --non-interactive --namespace argo-events"
+      cubInstallObjectCountIncludingSupport: 10
+      helmReleaseObjectCount: 9
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 1
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 4
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "9/9"
+      separatedSecretCount: 0
+      variant: "default"
+    -
+      variant: "no-crds"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/argo-cd/argo-events/2.5.1 --base no-crds --work-dir <tmp> --non-interactive --namespace argo-events"
+      helmReleaseObjectCount: 6
+      cubInstallObjectCountIncludingSupport: 7
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argo-events"

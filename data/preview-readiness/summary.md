@@ -37,9 +37,9 @@ Of 26 tracked Helm quirk axes: **19 shift-left** (config-resolvable, previewable
 
 ## Shift-left adoption across the catalog
 
-- **418/418** variants pin a `capabilityProfile` (capabilities shifted left)
-- **211** variants declare `targetFacts` (lookup / hook-minted state shifted left)
-- **117** `collector/target-facts.sh` scripts (read a fact from config or live, pre-deploy)
+- **429/429** variants pin a `capabilityProfile` (capabilities shifted left)
+- **212** variants declare `targetFacts` (lookup / hook-minted state shifted left)
+- **118** `collector/target-facts.sh` scripts (read a fact from config or live, pre-deploy)
 - **2** generated-fact receipts (generated values captured, not regenerated)
 
 ## Per-chart readiness (anchor charts)

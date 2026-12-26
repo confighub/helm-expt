@@ -1,0 +1,12 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "argo-cd/argo-rollouts"
+    confighub.io/version: "2.44.2"
+    confighub.io/variant: "no-crds"
+spec:
+  renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+  decision: "warn"
+  separatedSecretCount: 0

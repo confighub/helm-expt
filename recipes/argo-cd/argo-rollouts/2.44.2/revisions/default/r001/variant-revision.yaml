@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "argo-cd/argo-rollouts"
+    confighub.io/chart-version: "2.44.2"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "6f069a9385b8b41c7eb085f1d95443385cb53a2fec08c923f62435a1a0e8179a"
+  digestInputs:
+    recipeSHA256: "965d72320041d1b4ce146617882b9b6b211b673bceacc344bf3dee29a440791e"
+    variantSHA256: "08423cb2ab8e175002605181cea06aec53b5db17593629109f6356f17dc8bcf1"
+    effectiveValuesSHA256: "38fb35d0617feeccde00091b8d76482d9e5f804e46116cdbd8e8ffacb79120e5"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 14

@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudnative-pg/cloudnative-pg"
+    confighub.io/chart-version: "0.30.0"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "77f775d45dd3f8d0e0a63303add614f7c6d9bc0df731aa90d958dd55cf2a0535"
+  digestInputs:
+    recipeSHA256: "e70f0610fb524460f26efb4fb4761ac6c9e04cdffbe0a0b1237cd87ea0deaad5"
+    variantSHA256: "1fd8f2dc48d1a759bca6450c33f119e17579cd3e0d5fb1dfe59d6615b1348273"
+    effectiveValuesSHA256: "4cad270489e058b8312d19ebfdb0529a1f7d1769a71fb258b9d597180d8b898e"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 22

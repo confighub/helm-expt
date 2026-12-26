@@ -7,10 +7,11 @@ type: helm
 repository: https://argoproj.github.io/argo-helm
 chart: argo-events
 # The newest chart version packaged here.
-version: 2.4.21
+version: 2.5.1
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:<tag> --space <space>
 name: argo-events
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 2.4.21, tag: v2.4.21}
+  - {directory: 2.5.1, tag: v2.5.1}

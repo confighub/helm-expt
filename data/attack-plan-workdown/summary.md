@@ -14,8 +14,8 @@ top-20 production rows:            20
 top-100 runtime/GitOps rows:       122
 top-100 rows with local runtime:   20
 latest top-20 candidates:          7
-rendered image rows reviewed:      1910
-rendered subjects with mutable/floating images: 352
+rendered image rows reviewed:      1931
+rendered subjects with mutable/floating images: 361
 ```
 
 ## Files
