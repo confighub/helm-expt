@@ -11,7 +11,7 @@
 //   HELM_EXPT_CHART_ARTIFACT_SHA256="3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054"
 
 import { runProofCli } from "./lib/proof-kit.mjs";
-import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
+import { expectedOrObserved, reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 
 const chartVersion = process.env.HELM_EXPT_CHART_VERSION ?? "1.16.3";
 const chart = {
@@ -25,22 +25,15 @@ const chart = {
 };
 
 const versionExpectations = {
-  "1.16.3": { defaultObjects: 20, eksInferenceObjects: 20 },
-  "1.29.0": { defaultObjects: 20, eksInferenceObjects: 20 },
+  "1.16.3": { defaultObjects: 20, eksInferenceObjects: 20, packageSHA256: "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054", manifestDigest: "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c" },
+  "1.29.0": { defaultObjects: 20, eksInferenceObjects: 20, packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552", manifestDigest: "sha256:68e77c7b4e3b92404948d7bd6d010932e418c55172bf630303c91917bd60835b" },
 };
-const artifactPins = {
-  "1.16.3": {
-    packageSHA256: "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054",
-    manifestDigest: "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c",
-  },
-  "1.29.0": {
-    packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552",
-    manifestDigest: "sha256:68e77c7b4e3b92404948d7bd6d010932e418c55172bf630303c91917bd60835b",
-  },
-};
-if (!artifactPins[chart.version]) throw new Error(`ACK EKS ${chart.version} needs reviewed OCI artifact pins`);
-const { packageSHA256: artifactPackageSHA256, manifestDigest: artifactManifestDigest } = artifactPins[chart.version];
 const expected = reviewedExpectations("ack-eks", chart.version, versionExpectations, import.meta.url);
+// The archive's digest and its OCI manifest's are facts of one version, so
+// they sit in the table with its counts. A version being recorded takes them
+// from the artifact the update fetched.
+const artifactPackageSHA256 = expectedOrObserved(expected.packageSHA256, process.env.HELM_EXPT_CHART_ARTIFACT_SHA256);
+const artifactManifestDigest = expectedOrObserved(expected.manifestDigest, process.env.HELM_EXPT_CHART_ARTIFACT_MANIFEST_DIGEST);
 
 // Raw values text captured verbatim from the lean entry's variants/<name>/values.yaml
 // files. The default base is a comment-only file: chart defaults, no overrides.

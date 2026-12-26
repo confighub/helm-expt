@@ -33,8 +33,9 @@ export function recordingExpectations() {
 
 // The reviewed expectations for one version. `label` names the chart in the
 // refusal; `declarationURL` is the declaration's import.meta.url, the file a
-// recorded entry is written into.
-export function reviewedExpectations(label, version, table, declarationURL) {
+// recorded entry is written into. `optional` names the counts only some
+// versions have, such as those of a base one AICR release asks for.
+export function reviewedExpectations(label, version, table, declarationURL, { optional = [] } = {}) {
   if (Object.hasOwn(table, version)) return table[version];
   if (!recordingExpectations()) {
     throw new Error(`${label} ${version} needs reviewed version-specific assertions`);
@@ -44,7 +45,7 @@ export function reviewedExpectations(label, version, table, declarationURL) {
   // say) leaves the entry unwritten and the run failed.
   const versions = Object.keys(table);
   const newest = versions.length ? table[versions[versions.length - 1]] : {};
-  const entry = { label, version, path: fileURLToPath(declarationURL), keys: Object.keys(newest), observed: new Map() };
+  const entry = { label, version, path: fileURLToPath(declarationURL), keys: Object.keys(newest).filter((key) => !optional.includes(key)), observed: new Map() };
   pending.push(entry);
   return new Proxy(
     {},
@@ -74,6 +75,15 @@ export function observeExpectation(value, observed) {
   return observed;
 }
 
+// The expectation as it is, or, for a version being recorded, what was observed.
+// For a fact the proof kit does not count itself, such as the digest of the
+// archive the version is rendered from.
+export function expectedOrObserved(value, observed) {
+  if (!isRecordedExpectation(value)) return value;
+  if (observed === undefined || observed === "") return value;
+  return observeExpectation(value, observed);
+}
+
 // Writes every recorded entry into its declaration's table. A key the
 // declaration read but the render never produced a value for is a count this
 // mode cannot observe, so nothing is written and the run fails.
@@ -85,7 +95,7 @@ export function flushRecordedExpectations() {
         `${entry.label} ${entry.version}: cannot record ${missing.join(", ")}; add the entry to versionExpectations by hand`,
       );
     }
-    const line = `  ${JSON.stringify(entry.version)}: { ${entry.keys.map((key) => `${key}: ${entry.observed.get(key)}`).join(", ")} },`;
+    const line = `  ${JSON.stringify(entry.version)}: { ${entry.keys.map((key) => `${key}: ${JSON.stringify(entry.observed.get(key))}`).join(", ")} },`;
     writeFileSync(entry.path, insertTableEntry(readFileSync(entry.path, "utf8"), entry.version, line));
     console.log(`recorded unreviewed expectations for ${entry.label} ${entry.version}: ${line.trim()}`);
   }

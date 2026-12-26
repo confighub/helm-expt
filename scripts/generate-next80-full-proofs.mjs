@@ -32,7 +32,7 @@ import {
 } from "./lib/proof-common.mjs";
 
 import { chartDossierOverlayPath, chartDossierPath } from "./lib/catalog-derived-views.mjs";
-import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers } from "./lib/namespace-step.mjs";
+import { adoptSetNamespace, checkNamespaceMove, completeNamespaceSteps, namespaceTransformers } from "./lib/namespace-step.mjs";
 
 const outputRoot = join(repoRoot, "data", "next80-full-proofs");
 const corpusPath = join(outputRoot, "corpus.yaml");
@@ -526,6 +526,14 @@ npm run next80:verify-packages
     resources: ["upstream.yaml"],
   });
   write(join(paths.packageRoot, "bases", "default", "upstream.yaml"), releaseObjects);
+  if (hasNamespaceStep(chart)) {
+    completeNamespaceSteps({
+      ref: chart.ref,
+      namespace: chart.namespace,
+      packageRoot: paths.packageRoot,
+      renderInto: (namespace) => normalizeRelease(renderDefault({ ...chart, namespace }).first),
+    });
+  }
 
   const sourceFiles = listFiles(paths.packageRoot).map((path) => ({
     path: relative(paths.packageRoot, path),

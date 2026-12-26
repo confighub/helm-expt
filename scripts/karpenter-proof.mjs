@@ -10,8 +10,9 @@
 //   HELM_EXPT_CHART_ARTIFACT_URL="oci://public.ecr.aws/karpenter/karpenter"
 //   HELM_EXPT_CHART_ARTIFACT_SHA256="d576f955623fa421933d69ea2badc422b24df318b352747a5cd3d18de710ffe2"
 
+import { command } from "./lib/proof-common.mjs";
 import { runProofCli } from "./lib/proof-kit.mjs";
-import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
+import { expectedOrObserved, isRecordedExpectation, reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 
 const chartVersion = process.env.HELM_EXPT_CHART_VERSION ?? "1.14.0";
 const chart = {
@@ -25,9 +26,13 @@ const chart = {
 };
 
 const versionExpectations = {
-  "1.14.0": { defaultObjects: 18, eksInferenceObjects: 18, crdsManagedObjects: 13 },
+  "1.14.0": { defaultObjects: 18, eksInferenceObjects: 18, crdsManagedObjects: 13, controllerDigest: "sha256:723130949e4cab989461ff07d1be4cd781d63515432494641b33c235f300ae23" },
 };
 const expected = reviewedExpectations("karpenter", chart.version, versionExpectations, import.meta.url);
+
+// The object counts the notes of 1.14.0 were published with. A later version
+// has them in its render receipts.
+const counted = chart.version === "1.14.0";
 
 const requiredCRDNames = [
   "capacitybuffers.autoscaling.x-k8s.io",
@@ -37,8 +42,15 @@ const requiredCRDNames = [
   "nodepools.karpenter.sh",
 ];
 const crdInstallCommand = `helm install karpenter-crd oci://public.ecr.aws/karpenter/karpenter-crd --version ${chart.version} --namespace kube-system`;
-const controllerImage =
-  "public.ecr.aws/karpenter/controller:1.14.0@sha256:723130949e4cab989461ff07d1be4cd781d63515432494641b33c235f300ae23";
+// The chart pins the controller image by digest. For a version being recorded
+// the digest is read from the chart's own values.
+const chartControllerDigest = () =>
+  command("helm", ["show", "values", `${chart.repositoryURL}/${chart.name}`, "--version", chart.version]).match(/^ {4}digest: (sha256:[0-9a-f]{64})$/m)?.[1];
+const controllerDigest = expectedOrObserved(
+  expected.controllerDigest,
+  isRecordedExpectation(expected.controllerDigest) ? chartControllerDigest() : undefined,
+);
+const controllerImage = `public.ecr.aws/karpenter/controller:${chart.version}@${controllerDigest}`;
 
 // Exact content of the audited default base values (variants/default/values.yaml
 // in the lean entry). The confighubplaceholder sentinel is deliberate.
@@ -397,7 +409,7 @@ runProofCli({
       status: "handled",
       evidence: "source-lock.yaml",
       note:
-        "source-lock.yaml pins the exact artifact oci://public.ecr.aws/karpenter/karpenter at 1.14.0 with packageSHA256 d576f955..., resolution artifact-addressed. Regeneration must export HELM_EXPT_CHART_ARTIFACT_URL and HELM_EXPT_CHART_ARTIFACT_SHA256.",
+        `source-lock.yaml pins the exact artifact oci://public.ecr.aws/karpenter/karpenter at ${chart.version}${chart.version === "1.14.0" ? " with packageSHA256 d576f955..." : " by its packageSHA256"}, resolution artifact-addressed. Regeneration must export HELM_EXPT_CHART_ARTIFACT_URL and HELM_EXPT_CHART_ARTIFACT_SHA256.`,
     },
     {
       category: "dependency-lock",
@@ -486,7 +498,7 @@ runProofCli({
   },
   readme: {
     intro:
-      "This recipe covers karpenter/karpenter 1.14.0, the AWS node provisioner, rendered against kubeVersion 1.31.0 from the digest-pinned artifact oci://public.ecr.aws/karpenter/karpenter:1.14.0. Three bases exist. The default base renders chart defaults plus the one required value, settings.clusterName, as the confighubplaceholder sentinel, and produces 18 objects including the 5 Karpenter CRDs. The eks-inference base carries the platform values for the inference-demo cluster and also produces 18 objects, while crds-managed renders the same values without CRDs for platforms where the karpenter-crd chart owns them, producing 13. The chart has no hooks, no lookups, and no generated secrets; its hazards are the required cluster name, the AWS_REGION env the chart never supplies, and CRD ordering.",
+      `This recipe covers karpenter/karpenter ${chart.version}, the AWS node provisioner, rendered against kubeVersion 1.31.0 from the digest-pinned artifact oci://public.ecr.aws/karpenter/karpenter:${chart.version}. Three bases exist. The default base renders chart defaults plus the one required value, settings.clusterName, as the confighubplaceholder sentinel, and ${counted ? "produces 18 objects including the 5 Karpenter CRDs" : "includes the 5 Karpenter CRDs"}. The eks-inference base carries the platform values for the inference-demo cluster${counted ? " and also produces 18 objects" : ""}, while crds-managed renders the same values without CRDs for platforms where the karpenter-crd chart owns them${counted ? ", producing 13" : ""}. The chart has no hooks, no lookups, and no generated secrets; its hazards are the required cluster name, the AWS_REGION env the chart never supplies, and CRD ordering.`,
     proves: [
       "regular Helm output is preserved by `cub installer setup`, plus the explained Namespace support object;",
       "renders are deterministic and keyed to the digest-pinned oci artifact under the pinned 1.31.0 capability profile;",

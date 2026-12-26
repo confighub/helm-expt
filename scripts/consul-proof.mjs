@@ -5,16 +5,22 @@
 
 import { runProofCli } from "./lib/proof-kit.mjs";
 import { identityFor, workloadPodSpec } from "./lib/proof-common.mjs";
+import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 
 const chart = {
   repository: "hashicorp",
   repositoryURL: "https://helm.releases.hashicorp.com",
   name: "consul",
-  version: "2.0.0",
+  version: process.env.HELM_EXPT_CHART_VERSION ?? "2.0.0",
   releaseName: "consul",
   namespace: "consul",
   kubeVersion: "1.30.0",
 };
+
+const versionExpectations = {
+  "2.0.0": { defaultObjects: 68, secureMeshObjects: 97, crds: 28 },
+};
+const expected = reviewedExpectations("consul", chart.version, versionExpectations, import.meta.url);
 
 const variants = [
   {
@@ -30,8 +36,8 @@ connectInject:
     enabled: false
 `,
     valuesSummary: "chart-default control plane with Kubernetes 1.30-compatible PDBs disabled, server, injector, webhook cert manager, CRDs, and RBAC",
-    expectedObjectCount: 68,
-    expectedCRDCount: 28,
+    expectedObjectCount: expected.defaultObjects,
+    expectedCRDCount: expected.crds,
     expectedSecretCount: 0,
     apiVersions: [],
     targetFactNote: "uses chart-default Consul control-plane posture; TLS and ACLs are disabled and must be policy-reviewed before production",
@@ -86,8 +92,8 @@ ui:
           - /
 `,
     valuesSummary: "TLS, ACLs, gossip encryption, mesh gateways, and UI ingress with existing Secrets",
-    expectedObjectCount: 97,
-    expectedCRDCount: 28,
+    expectedObjectCount: expected.secureMeshObjects,
+    expectedCRDCount: expected.crds,
     expectedSecretCount: 1,
     apiVersions: [],
     targetFactNote: "requires target Secrets for CA, server certificate, gossip key, and ACL bootstrap token before apply",
@@ -549,9 +555,9 @@ function consulTargetTopology() {
   return {
     apiVersion: "helm-expt.confighub.com/v1alpha1",
     kind: "TargetTopology",
-    metadata: { name: "hashicorp-consul-2.0.0" },
+    metadata: { name: `hashicorp-consul-${chart.version}` },
     spec: {
-      chart: "hashicorp/consul@2.0.0",
+      chart: `hashicorp/consul@${chart.version}`,
       scope: "target shape required by each supported base after render parity has passed",
       bases: {
         defaultControlPlane: {

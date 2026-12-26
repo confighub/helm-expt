@@ -49,7 +49,7 @@ import {
   write,
   writeYaml,
 } from "./proof-common.mjs";
-import { adoptSetNamespace, checkNamespaceMove, hasNamespaceStep, namespaceTransformers, takesNamespaceStep } from "./namespace-step.mjs";
+import { adoptSetNamespace, checkNamespaceMove, completeNamespaceSteps, hasNamespaceStep, namespaceTransformers, takesNamespaceStep } from "./namespace-step.mjs";
 import { verifyEffectiveValuesBinding } from "./effective-values-binding.mjs";
 import { installerPackageVersion } from "./installer-package-version.mjs";
 import { testEffectiveValuesBinding } from "../../tests/effective-values-binding.test.mjs";
@@ -216,6 +216,9 @@ function generateProof(ctx) {
   mkdirSync(proofRoot, { recursive: true });
 
   const source = pullSource(ctx);
+  if (isRecordedExpectation(ctx.expectedDependencyCount)) {
+    ctx.expectedDependencyCount = observeExpectation(ctx.expectedDependencyCount, (source.dependencies ?? []).length);
+  }
   const helmVersion = command("helm", ["version", "--short"]).trim();
 
   writeYaml(join(proofRoot, "source-lock.yaml"), {
@@ -346,6 +349,9 @@ function generateProof(ctx) {
         variant.expectedCRDCount,
         docs.filter((doc) => doc.kind === "CustomResourceDefinition").length,
       );
+    }
+    if (isRecordedExpectation(variant.expectedSecretCount)) {
+      variant.expectedSecretCount = observeExpectation(variant.expectedSecretCount, docs.filter((doc) => doc.kind === "Secret").length);
     }
     if (objects.length !== variant.expectedObjectCount) {
       throw new Error(`${variant.name} expected ${variant.expectedObjectCount} objects, got ${objects.length}`);
@@ -661,6 +667,19 @@ ${proofCommands(ctx)}
       readFileSync(join(revisionRoot(ctx, variant.name), "rendered", "release-objects.yaml"), "utf8"),
     );
   }
+  // Steps for the fields set-namespace does not get right. The receipt keeps
+  // them beside the package's digest, so a later check knows which steps
+  // were written from the comparison with Helm and which the declaration lists.
+  const namespaceFieldSteps = variants.flatMap((variant) =>
+    completeNamespaceSteps({
+      ref: `${ctx.chartRef} ${variant.name}`,
+      namespace: chart.namespace,
+      packageRoot,
+      base: variant.base,
+      renderInto: (namespace) => renderInto(ctx, variant, namespace),
+      objectsMayStay: !kitAddsNamespaceStep(ctx),
+    }),
+  );
 
   const files = listFiles(packageRoot).map((path) => ({
     path: relative(packageRoot, path),
@@ -697,6 +716,7 @@ ${proofCommands(ctx)}
           sha256: firstSHA,
           byteIdenticalAcrossTwoLocalBundles: true,
         },
+        ...(namespaceFieldSteps.length ? { namespaceFieldSteps } : {}),
         setupChecks: variants.map((variant) => ({
           variant: variant.name,
           base: variant.base,
@@ -911,9 +931,9 @@ function verifyPackage(ctx, { building = false } = {}) {
   }
   if (packageTransformers(ctx).length) {
     check(
-      stableJson(installer.spec.transformers ?? []) === stableJson(packageTransformers(ctx)),
+      stableJson(installer.spec.transformers ?? []) === stableJson([...packageTransformers(ctx), ...(receipt.spec.namespaceFieldSteps ?? [])]),
       kitAddsNamespaceStep(ctx)
-        ? "package transformers must be the set-namespace step followed by the proof spec's"
+        ? "package transformers must be the set-namespace step followed by the proof spec's and the receipt's namespace field steps"
         : "package transformers must match proof spec",
     );
   }

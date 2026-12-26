@@ -316,7 +316,8 @@ runProofCli({
   // single cub-only support object (the created Namespace)
   supportObjects: ["v1|Namespace||cert-manager"],
   ...(takesWebhookStep ? { packageTransformers: [webhookSecretStep], groupNamespaceRestores: true } : {}),
-  expectedDependencyCount: 0,
+  // From v1.22.0 the chart has a subchart, for its Vault issuer.
+  expectedDependencyCount: expected.dependencies ?? 0,
   valueModel: {
     checkedValues: [
       ...(crdsInDefault

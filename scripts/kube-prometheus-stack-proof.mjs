@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { aicrRetainedBundleValues } from "./lib/aicr-retained-bundle-values.mjs";
 import { runProofCli } from "./lib/proof-kit.mjs";
+import { compareVersions } from "./lib/ghcr-packages.mjs";
 import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 import { takesNamespaceStep } from "./lib/namespace-step.mjs";
 import { identityFor, repoRoot } from "./lib/proof-common.mjs";
@@ -70,12 +71,12 @@ const versionExpectations = {
   "88.6.3": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124 },
   "88.6.5": { defaultObjects: 125, noCrdsObjects: 115, existingSecretObjects: 124, aicrObjects: 11 },
 };
-const expected = reviewedExpectations("kube-prometheus-stack", chart.version, versionExpectations, import.meta.url);
+const expected = reviewedExpectations("kube-prometheus-stack", chart.version, versionExpectations, import.meta.url, { optional: ["aicrObjects"] });
 // AICR v1.5.0 pins 88.6.5.
 const aicr = chart.version === "88.6.5"
   ? aicrRetainedBundleValues({ component: "007-kube-prometheus-stack", application: "kube-prometheus-stack", chart })
   : null;
-const hasExistingSecretBase = ["87.15.1", "87.19.2", "88.6.3", "88.6.5"].includes(chart.version);
+const hasExistingSecretBase = compareVersions(chart.version, "87.15.1") >= 0;
 
 const prometheusOperatorCRDs = [
   "alertmanagerconfigs.monitoring.coreos.com",
@@ -163,7 +164,7 @@ const fullStackVariants = [
     valuesSummary: "default stack with Grafana admin password bound as a generated fact",
     expectedObjectCount: expected.defaultObjects,
     expectedCRDCount: 10,
-    expectedSecretCount: 2,
+    expectedSecretCount: expected.defaultSecrets ?? 2,
     targetFacts: {
       requiredCRDs: packagedCRDs({ forceConflicts: true }),
       requiredSecrets: [
@@ -192,7 +193,7 @@ grafana:
     valuesSummary: "CRDs disabled with Grafana admin password bound",
     expectedObjectCount: expected.noCrdsObjects,
     expectedCRDCount: 0,
-    expectedSecretCount: 2,
+    expectedSecretCount: expected.noCrdsSecrets ?? 2,
     targetFacts: {
       requiredCRDs: packagedCRDs({ forceConflicts: false }),
       requiredSecrets: [
@@ -224,7 +225,7 @@ grafana:
           valuesSummary: "Grafana admin credentials referenced from a target Secret",
           expectedObjectCount: expected.existingSecretObjects,
           expectedCRDCount: 10,
-          expectedSecretCount: 1,
+          expectedSecretCount: expected.existingSecretSecrets ?? 1,
           targetFacts: {
             requiredCRDs: packagedCRDs({ forceConflicts: true }),
             requiredSecrets: [

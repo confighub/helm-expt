@@ -40,3 +40,27 @@ spec:
         whose index lists 2.18.6 with the SHA-256 the source lock records.
       fetchFrom: https://bitnami.github.io/sealed-secrets
       sha256: 4af8cb2b150b83460f15242e36706159cb77f6ba834f79a7bd172cb2f5debc72
+    - lock: recipes/istio/istiod/1.30.0/source-lock.yaml
+      chart: istio/istiod
+      version: "1.30.0"
+      observedOn: "2026-12-25"
+      status: moved
+      detail: >-
+        https://istio-release.storage.googleapis.com/charts/index.yaml returns
+        403. The project's Helm install page names
+        https://blob.istio.io/istio-release/charts, whose index lists 1.30.0
+        with the SHA-256 the source lock records.
+      fetchFrom: https://blob.istio.io/istio-release/charts
+      sha256: 7a34c7688da34107841e9585b226b94357769749f82502fdc4fb43a6bc3db320
+    - lock: recipes/istio/gateway/1.30.0/source-lock.yaml
+      chart: istio/gateway
+      version: "1.30.0"
+      observedOn: "2026-12-25"
+      status: moved
+      detail: >-
+        https://istio-release.storage.googleapis.com/charts/index.yaml returns
+        403. The project's Helm install page names
+        https://blob.istio.io/istio-release/charts, whose index lists 1.30.0
+        with the SHA-256 the source lock records.
+      fetchFrom: https://blob.istio.io/istio-release/charts
+      sha256: 399a74623d32411c44f8c74f6340d900d1b251bc608cf0511630cb8363ed9323

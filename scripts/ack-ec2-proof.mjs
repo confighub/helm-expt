@@ -11,7 +11,7 @@
 //   HELM_EXPT_CHART_ARTIFACT_SHA256="17c082eac9ef1f859fdf72d4e86788ab7add27876da9f2ba7cd145eeea75bc20"
 
 import { runProofCli } from "./lib/proof-kit.mjs";
-import { reviewedExpectations } from "./lib/reviewed-expectations.mjs";
+import { expectedOrObserved, reviewedExpectations } from "./lib/reviewed-expectations.mjs";
 
 const chartVersion = process.env.HELM_EXPT_CHART_VERSION ?? "1.18.4";
 const chart = {
@@ -24,13 +24,15 @@ const chart = {
   kubeVersion: "1.31.0",
 };
 
-const artifactManifestDigest = "sha256:93640fb691b06390968decea288af2d67457ca9bf42ffd933f973240fbb04728";
-const artifactPackageSHA256 = "17c082eac9ef1f859fdf72d4e86788ab7add27876da9f2ba7cd145eeea75bc20";
-
 const versionExpectations = {
-  "1.18.4": { defaultObjects: 32, eksInferenceObjects: 32, crdCount: 22 },
+  "1.18.4": { defaultObjects: 32, eksInferenceObjects: 32, crdCount: 22, packageSHA256: "17c082eac9ef1f859fdf72d4e86788ab7add27876da9f2ba7cd145eeea75bc20", manifestDigest: "sha256:93640fb691b06390968decea288af2d67457ca9bf42ffd933f973240fbb04728" },
 };
 const expected = reviewedExpectations("ack ec2-chart", chart.version, versionExpectations, import.meta.url);
+// The archive's digest and its OCI manifest's are facts of one version, so
+// they sit in the table with its counts. A version being recorded takes them
+// from the artifact the update fetched.
+const artifactPackageSHA256 = expectedOrObserved(expected.packageSHA256, process.env.HELM_EXPT_CHART_ARTIFACT_SHA256);
+const artifactManifestDigest = expectedOrObserved(expected.manifestDigest, process.env.HELM_EXPT_CHART_ARTIFACT_MANIFEST_DIGEST);
 
 // Captured verbatim from the lean entry's variants/default/values.yaml.
 // The comment-only file means chart defaults; the comment text is deliberate.
@@ -84,6 +86,7 @@ const variants = [
     valuesSummary:
       "chart defaults with no overrides; audit base with empty AWS_REGION, no credential wiring, and deletionPolicy delete",
     expectedObjectCount: expected.defaultObjects,
+    expectedCRDCount: expected.crdCount,
     targetFactNote:
       "audit base only: renders empty AWS_REGION and no credentials, so the controller cannot reach AWS as rendered",
   },
@@ -96,6 +99,7 @@ const variants = [
     valuesSummary:
       "eks-inference producer values: deletionPolicy retain, aws-creds Secret mount, region rendered as the ConfigHub sentinel",
     expectedObjectCount: expected.eksInferenceObjects,
+    expectedCRDCount: expected.crdCount,
     targetFactNote:
       "requires target Secret ack-system/aws-creds (key credentials) before the controller starts, plus a non-placeholder aws.region bound before deploy",
     targetFacts: {
@@ -173,7 +177,9 @@ runProofCli({
           url: `oci://public.ecr.aws/aws-controllers-k8s/ec2-chart:${chart.version}`,
           packageSHA256: artifactPackageSHA256,
           manifestDigest: artifactManifestDigest,
-          note: "OCI manifest digest observed at the original eks-inference import; the tarball packageSHA256 is the render-time pin.",
+          note: chart.version === "1.18.4"
+            ? "OCI manifest digest observed at the original eks-inference import; the tarball packageSHA256 is the render-time pin."
+            : "OCI manifest digest observed when this version was pulled from the registry; the tarball packageSHA256 is the render-time pin.",
         },
       },
     },

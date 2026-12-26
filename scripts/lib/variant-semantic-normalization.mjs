@@ -13,6 +13,13 @@ function rootRelative(root, path) {
   return relative(root, path).replaceAll("\\", "/");
 }
 
+// A rule names its object as the version it was written for rendered it, into
+// "default". A version rendered into a namespace of its own has it there.
+export function identityInNamespace(identity, namespace) {
+  const [apiVersion, kind, objectNamespace, name] = identity.split("|");
+  return [apiVersion, kind, objectNamespace === "default" && namespace ? namespace : objectNamespace, name].join("|");
+}
+
 // Load the narrow exception already reviewed for the exact source chart and version. The
 // retained default receipt is part of the binding: a corpus rule alone never authorizes a
 // variant to normalize its own comparison.
@@ -32,11 +39,12 @@ export function loadLeadingBlankLineNormalization({ chart, recipeRoot, root = re
   const sourceLock = readYaml(sourceLockPath);
   check(sourceLock.spec?.ref === chart.ref, `${chart.ref}@${chart.version} current SourceLock chart is not bound`);
   check(String(sourceLock.spec?.version) === String(chart.version), `${chart.ref}@${chart.version} current SourceLock version is not bound`);
-  const rule = (entry.allowedSemanticDiffs ?? []).find(
+  const declared = (entry.allowedSemanticDiffs ?? []).find(
     (candidate) => candidate.rule === LEADING_BLANK_LINE_RULE,
   );
-  if (!rule) return null;
-  check(typeof rule.identity === "string" && rule.identity.split("|").length === 4, `${chart.ref}@${chart.version} normalization identity is invalid`);
+  if (!declared) return null;
+  check(typeof declared.identity === "string" && declared.identity.split("|").length === 4, `${chart.ref}@${chart.version} normalization identity is invalid`);
+  const rule = { ...declared, identity: identityInNamespace(declared.identity, chart.namespace) };
   check(typeof rule.reason === "string" && rule.reason.length > 0, `${chart.ref}@${chart.version} normalization reason is missing`);
 
   const receiptPath = join(recipeRoot, "revisions", "default", "r001", "receipts", "helm-equivalence-receipt.yaml");
