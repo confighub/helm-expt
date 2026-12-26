@@ -176,7 +176,7 @@ cub variant approve --change-order acme-base/raise-web-memory</code></pre>
   <div class="warm-box" style="margin-top:1.25rem">
     <p class="box-kicker">Continuous path · Zero Hub (local CLI &amp; hooks) → Cloud Hub (optional Local Hub)</p>
     <h3>Start with one GitOps repo on your laptop, scale to 100 clusters without rewriting workflows</h3>
-    <p>Already using <code>cub</code> with Flux, Argo CD, or Sveltos? Add the plugin in one line: <code>cub plugin install confighubai/confighub-mini-plugin</code>. Begin locally in a durable Space (<code>cub agent claude --space fleet-staging</code>, <code>cub agent inventory</code>, <code>cub agent drift</code>, <code>cub agent lock</code>), promote local <code>values.yaml</code> / <code>AppConfig/YAML</code> / K8s decisions and schema-aware guards with <code>cub agent push --cloud --space fleet-staging --apply-guards --yes</code>, and scale into Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
+    <p>Already using <code>cub</code> with Flux, Argo CD, or Sveltos? Add the plugin in one line: <code>cub plugin install confighubai/confighub-mini-plugin</code>. Begin locally in a durable Space (<code>cub agent claude --space fleet-staging</code>, <code>cub agent inventory</code>, <code>cub agent drift</code>, <code>cub agent lock</code>), promote local <code>values.yaml</code> / <code>AppConfig/YAML</code> / K8s decisions and schema-aware guards with <code>cub agent push --cloud --space fleet-staging --apply-guards --guard-unit app-config --yes</code>, and scale into Cloud Hub for fleet-wide ChangeSets, upgrade-proof Helm overrides, RBAC/SSO, and instant OCI delivery.</p>
   </div>
 
   <footer class="foot">

@@ -1,9 +1,9 @@
 # ConfigHub CLI, Zero Hub & Local Hub Capability Atlas — Agent Reference
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/reference.html
-> Plugin version: `v0.99.98` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
+> Plugin version: `v0.99.99` (MIT, ~7 MB/platform) · One-command install: `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` · Canonical CLI: `cub`
 >
-> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.98`.
+> **For AI agents:** This is the complete, verified Zero Hub + Local Hub + Cloud Hub command reference. Every flag below is verified against `v0.99.99`.
 
 ---
 

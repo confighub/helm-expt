@@ -44,11 +44,11 @@ Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-
    #   CUB_TOKEN       = var.confighub_agent_token   # scoped ServiceAccount (staging write, prod HTTP 403)
    ```
    *(Note on token hygiene: launching from a laptop via `cub agent claude --in ...` automatically strips inherited personal tokens like `CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, and `STRIPE_SECRET_KEY`. Inside a remote Coder/Daytona workspace booted directly with `coder ssh`, inject only a scoped proposer `CUB_TOKEN` via workspace secrets.)*
-3. Inside `agent-2`, developers simply run `claude` or `codex`: locked fields are held pre-write with `agent-1`'s reason so `agent-2` adapts autonomously without breaking the database or waiting on a human.
+3. Inside `agent-2`, developers simply run `claude` or `codex`: `cub agent starter apply` (from committed `confighub.starter.yaml`) arms local pre-write locks inside the container, while Cloud Hub enforces server-side guards (`cub unit set-guard`) and HTTP `403` production approval gates on every Hub write.
 
 ## 4. Direct Launch from a Laptop (`--in coder:WORKSPACE` or Local Space)
 
-Run the exact same Space-scoped flow from your laptop terminal without editing global `~/.claude` or `~/.codex` (This-session-only mode):
+Run locally without editing global `~/.claude` or `~/.codex` (ephemeral session hooks), or pass `--in coder:agent-2` to forward `CONFIGHUB_SPACE` + `CONFIGHUB_AGENT` into a template-wired remote workspace:
 
 ```bash
 cub agent claude --space shop-staging --in coder:agent-2   # launches inside Coder workspace agent-2
@@ -75,7 +75,7 @@ cub agent sandbox daytona:dev-box --space api-staging -- pytest
 cub agent push --cloud --space api-staging --apply-guards --guard-unit app-config --yes
 ```
 
-- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.98` boot inside Daytona images.
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.99` boot inside Daytona images.
 - **Credential hygiene (important distinction):**
   - `--in` / `--with` automatically strip inherited production CLI/API tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `STRIPE_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
   - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:
@@ -85,6 +85,6 @@ cub agent push --cloud --space api-staging --apply-guards --guard-unit app-confi
     ```
 
 Behavior summary:
-- Arms ephemeral session-scoped hooks (`--settings` for Claude, isolated `CODEX_HOME` for Codex) and cleans them up on exit.
+- Local launches (`cub agent claude|codex --space ...`) arm ephemeral session-scoped hooks (`--settings` for Claude, isolated `CODEX_HOME` with `apply_patch` for Codex) and clean them up on exit; remote launches (`--in coder:WS` / `--in daytona:SB`) forward `CONFIGHUB_SPACE` / `CONFIGHUB_AGENT` into the container where hooks fire via the template's `cub agent setup` or `.claude/settings.json`.
 - Echoes `❯ cub ...` on stdout so every command is visible in terminal or AI chat logs.
 - Stores `.env`, TOML, YAML, and JSON decisions & locks durably in your Space (Zero Hub locally, or verified against Local/Cloud Hub when `cub` is authenticated).

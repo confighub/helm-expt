@@ -20,7 +20,7 @@ NONO_TIMEOUT_SECONDS=300
 NONO_CAPTURE_HANDOFF=true
 ```
 
-- `NONO_SANDBOX_MODE=test` enforces boot-time live-key refusal (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`).
+- `NONO_SANDBOX_MODE=test` pairs with boot-time live-key refusal (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*` in env, `.env`, `.env.local`, and `.env.production`).
 - Switching `NONO_SANDBOX_MODE` to `live` is wired to require explicit human production approval.
 
 ## 3. Prerequisites & Safe Sandbox Boot + Teardown Capture
@@ -36,12 +36,14 @@ cub agent connect vercel stripe            # or `cub agent connect cloudflare`
 cub agent claude --in nono                 # or `cub agent codex --in nono` / `cub agent agy --in nono`
 cub agent lock API_MODE --reason "Keep Worker on staging"   # lock a setting KEY name (supported in .env, wrangler.jsonc, YAML, TOML, JSON)
 cub agent sandbox nono -- <agent-or-test-command>
+# Optional teardown diff capture for non-hooked commands (also wrapped in examples/attach/nono/run-safe.sh):
+cub env exec --mode test --capture -- nono run --allow-cwd -- <command>
 ```
 
 Behavior:
-1. Scans resolved environment before exec; aborts with non-zero exit if any live/production credential matches.
+1. Scans resolved environment + `.env`/`.env.local`/`.env.production` before exec; aborts with non-zero exit if any live key (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`) matches.
 2. Runs the wrapped `nono` command without writing secrets to disk.
-3. On exit (including `SIGTERM` / timeout), captures scrubbed non-secret config diffs into the local ConfigHub record so tuned settings survive sandbox deletion.
+3. Agent hook runs record edits directly to your Space; non-hooked commands wrapped with `cub env exec --mode test --capture` capture scrubbed non-secret config diffs on exit (including `SIGTERM` / timeout).
 
 ## 4. Brokered Test API Access (No Raw Keys Inside `nono`)
 

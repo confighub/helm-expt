@@ -77,8 +77,8 @@ coder@agent-2:~$ claude
   <section class="term-band" aria-label="Intra-sandbox and cross-sandbox model">
     <p class="term-kicker">One Space concept · Works intra-sandbox, cross-sandbox, and on bare laptops</p>
     <div class="term-row"><span class="term-ok"><b>Intra-sandbox</b> (Zero Hub local Space)</span><span class="term-val">Inside one Coder workspace, <code>.env</code>, <code>pyproject.toml</code>, <code>config.toml</code>, and YAML edits &amp; locks persist across fresh chats and sibling Git worktrees with zero Hub account.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Cloud Hub Space)</span><span class="term-val">Promote local locks via <code>cub agent push --cloud --apply-guards</code> and pass an ephemeral proposer <code>CUB_TOKEN</code> (via Coder parameter <code>confighub_agent_token</code>) so <code>agent-1</code> and <code>agent-2</code> — or recreated containers after <code>coder delete</code> — share server-enforced guards over HTTPS.</span></div>
-    <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">Run <code>cub agent claude --space shop-staging --in coder:agent-2</code> (or drop <code>--in</code> locally) to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Cross-sandbox</b> (Starter + Cloud Hub)</span><span class="term-val">Commit <code>confighub.starter.yaml</code> (<code>cub agent starter apply</code> arms local pre-write locks inside every fresh container) AND promote server-side guards via <code>cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes</code> so <code>agent-1</code> and <code>agent-2</code> share server-enforced guards over HTTPS even after <code>coder delete</code>.</span></div>
+    <div class="term-row"><span class="term-ok"><b>Bare laptop</b> (non-global Space)</span><span class="term-val">Run <code>cub agent claude --space shop-staging</code> locally to arm ephemeral session hooks with zero edits to <code>~/.claude</code> or <code>~/.codex</code> (adding <code>--in coder:agent-2</code> passes Space env into the remote workspace, where hooks fire via the template's <code>cub agent setup</code>).</span></div>
     <div class="term-row"><span class="term-ok"><b>Production wall</b></span><span class="term-val">Each sandbox gets a scoped proposer identity (edit staging, HTTP 403 on prod) — never raw production credentials on disk.</span></div>
   </section>
 
@@ -119,12 +119,12 @@ coder templates push confighub-agent --directory confighub-mini-plugin/examples/
 coder create agent-1 --template confighub-agent --parameter confighub_space=shop-staging --yes
 
 # 3. Promote locks to Cloud Hub & spin up agent-2 with an ephemeral proposer token (cross-sandbox)
-cub auth login &amp;&amp; cub agent push --cloud --space shop-staging --apply-guards --yes
+cub auth login &amp;&amp; cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
 coder create agent-2 --template confighub-agent \
   --parameter confighub_space=shop-staging \
   --parameter confighub_agent_token="$CUB_AGENT_TOKEN" --yes
 
-# 4. Same non-global Space flow on a laptop without Coder (zero ~/.claude edits):
+# 4. Same Space flow from a laptop (local ephemeral hooks, or --in coder:agent-2 into template-wired workspace):
 cub agent claude --space shop-staging --in coder:agent-2</code></pre>
   </div>
 
