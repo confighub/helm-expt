@@ -1,0 +1,28 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Recipe"
+metadata:
+  labels:
+    confighub.io/chart-ref: "argo-cd/argo-events"
+    confighub.io/chart-version: "2.5.1"
+    confighub.io/proof-tier: "next80-full"
+  name: "argo-cd-argo-events"
+  version: "2.5.1"
+spec:
+  chartRef:
+    dependencyLock: "dependency-lock.yaml"
+    sourceLock: "source-lock.yaml"
+  currentExecutableFixture:
+    installerPackage: "packages/argo-cd/argo-events/2.5.1"
+    setupCommand:
+      - "cub"
+      - "installer"
+      - "setup"
+      - "--pull"
+      - "packages/argo-cd/argo-events/2.5.1"
+      - "--non-interactive"
+      - "--namespace"
+      - "argo-events"
+  importMode: "render-and-vendor"
+  variants:
+    - "variants/default/variant.yaml"
+    - "variants/no-crds/variant.yaml"

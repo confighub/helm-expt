@@ -384,7 +384,8 @@ spec:
       repositoryURL: "https://argoproj.github.io/argo-helm"
       chart: "argo-events"
       ref: "argo-cd/argo-events"
-      version: "2.4.21"
+      version: "2.5.1"
+      namespace: "argo-events"
       proofFocus: "eventing controller, CRDs, RBAC"
     - rank: 74
       repository: "argo-cd"

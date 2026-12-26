@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "argo-cd/argo-events"
+    confighub.io/version: "2.5.1"
+    confighub.io/variant: "no-crds"
+spec:
+  result: "pass"
+  regularHelm:
+    renderedSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+    objectCount: 6
+  cubInstall:
+    objectCountIncludingSupport: 7
+    semanticObjectMatches: "6/6"
+    allowedCubOnlyObjects:
+      - "v1|Namespace||argo-events"
