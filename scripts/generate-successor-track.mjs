@@ -1,6 +1,7 @@
 import { scanDocs, localScanPolicy } from "./lib/local-rendered-object-scan.mjs";
 import { leadingBlankLinePruneMatches } from "./lib/variant-semantic-normalization.mjs";
-import { adoptSetNamespace, checkNamespaceMove, namespaceTransformers, takesNamespaceStep } from "./lib/namespace-step.mjs";
+import { adoptSetNamespace, checkNamespaceMove, completeNamespaceSteps, namespaceTransformers, takesNamespaceStep } from "./lib/namespace-step.mjs";
+import { identityInNamespace } from "./lib/variant-semantic-normalization.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -504,6 +505,14 @@ node scripts/generate-successor-track.mjs --verify-packages
     resources: ["upstream.yaml"],
   });
   write(join(paths.packageRoot, "bases", "default", "upstream.yaml"), releaseObjects);
+  if (hasNamespaceStep(chart)) {
+    completeNamespaceSteps({
+      ref: chart.ref,
+      namespace: chart.namespace,
+      packageRoot: paths.packageRoot,
+      renderInto: (namespace) => normalizeRelease(renderDefault({ ...chart, namespace }).first),
+    });
+  }
 
   const sourceFiles = listFiles(paths.packageRoot).map((path) => ({
     path: relative(paths.packageRoot, path),
@@ -843,7 +852,7 @@ function runSetupAndCompare(chart, paths, tempRoot, releaseObjects, expectedObje
   const allowedDiffClassifications = [];
   for (const key of helmObjects) {
     if (semantic.helm[key] === semantic.cub[key]) continue;
-    const rule = (chart.allowedSemanticDiffs ?? []).find((item) => item.identity === key);
+    const rule = (chart.allowedSemanticDiffs ?? []).find((item) => identityInNamespace(item.identity, chart.namespace) === key);
     if (rule?.rule === "leading-blank-line-pruned-by-kustomize") {
       const pruned = leadingBlankLinePruneMatches(semantic.helm[key], semantic.cub[key]);
       if (pruned.allowed) {
@@ -1234,7 +1243,7 @@ function dossierNotes(chart, features, objectFeatures) {
   ];
   if (chart.values) notes.push(`The default variant pins ${flattenValuePaths(chart.values).join(", ")} to fixed demo values recorded in effective-values.yaml because the chart default generates random material at render time; replace these before any real use.`);
   for (const rule of chart.allowedSemanticDiffs ?? []) {
-    notes.push(`Rendered ${rule.identity} matches through the installer round trip under the recorded ${rule.rule} normalization; the helm-equivalence receipt lists the exact paths.`);
+    notes.push(`Rendered ${identityInNamespace(rule.identity, chart.namespace)} matches through the installer round trip under the recorded ${rule.rule} normalization; the helm-equivalence receipt lists the exact paths.`);
   }
   if (features.hasHooks) notes.push("Chart source contains Helm hooks; the proof revision uses no-hooks so hook lifecycle must be handled separately before production.");
   if (features.usesLookup) notes.push("Chart source contains lookup; future variants using lookup paths must bind target facts in the recipe.");

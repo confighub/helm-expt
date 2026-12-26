@@ -12,13 +12,17 @@
 // data/package-updates/published-without-namespace-step.yaml and keep the
 // layout they have. Every version built after them carries the step.
 
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { canonicalObjectMaps, check, objectFilesFromDirs, parseDocs, readYaml, repoRoot, runCub } from "./proof-common.mjs";
+import { canonicalObjectMaps, check, objectFilesFromDirs, parseDocs, readYaml, repoRoot, runCub, writeYaml } from "./proof-common.mjs";
 
 export const NAMESPACE_STEP_REGISTER = "data/package-updates/published-without-namespace-step.yaml";
 export const NAMESPACE_PROBE = "namespace-move-check";
+// A second name no chart uses. Steps written from what the first probe showed
+// are checked in this one too, so a step that only suits the first is refused.
+export const SECOND_NAMESPACE_PROBE = "another-install-namespace";
 
 const EBS_CHART_REF = "aws-ebs-csi-driver/aws-ebs-csi-driver";
 const EBS_NODE_POLICY_NAME = "ebs-csi-node";
@@ -72,16 +76,32 @@ export function namespaceTransformers(ref, namespace, renderedYamls, { groupRest
   }
   const restores = [...groups.values()].map((objects) => {
     const [{ type, kind, namespace: ownNamespace }] = objects;
-    const names = objects.map((object) => object.name);
-    return {
-      description: names.length === 1 ? `${kind} ${names[0]} stays in ${ownNamespace}.` : `${kind} objects ${names.join(", ")} stay in ${ownNamespace}.`,
-      invocations: [{ name: "set-yq", args: [`.metadata.namespace = "${ownNamespace}"`] }],
-      toolchain: "Kubernetes/YAML",
-      whereResource: `ConfigHub.ResourceType = '${type}' AND ConfigHub.ResourceNameWithoutScope ${names.length === 1 ? `= '${names[0]}'` : `IN (${names.map((name) => `'${name}'`).join(", ")})`}`,
-    };
+    return restoreStep(type, kind, objects.map((object) => object.name), ownNamespace);
   });
   const ebsPolicy = ebsNodePolicyNamespaceTransformer(ref, namespace, renderedYamls);
   return [namespaceStep(), ...restores, ...(ebsPolicy ? [ebsPolicy] : [])];
+}
+
+function restoreStep(type, kind, names, namespace) {
+  return {
+    description: names.length === 1 ? `${kind} ${names[0]} stays in ${namespace}.` : `${kind} objects ${names.join(", ")} stay in ${namespace}.`,
+    invocations: [{ name: "set-yq", args: [`.metadata.namespace = "${namespace}"`] }],
+    toolchain: "Kubernetes/YAML",
+    whereResource: `ConfigHub.ResourceType = '${type}' AND ConfigHub.ResourceNameWithoutScope ${names.length === 1 ? `= '${names[0]}'` : `IN (${names.map((name) => `'${name}'`).join(", ")})`}`,
+  };
+}
+
+// The objects the steps written by restoreStep keep in a namespace of their
+// own, as <apiVersion>|<kind>|<name>|<namespace>.
+function keptObjects(transformers) {
+  const kept = new Set();
+  for (const step of transformers ?? []) {
+    const namespace = step.invocations?.[0]?.args?.[0]?.match(/^\.metadata\.namespace = "([^"{}]+)"$/)?.[1];
+    const type = step.whereResource?.match(/^ConfigHub\.ResourceType = '([^']+)\/([^'/]+)' AND ConfigHub\.ResourceNameWithoutScope (?:= |IN \()/);
+    if (!namespace || !type) continue;
+    for (const [, name] of step.whereResource.slice(type[0].length).matchAll(/'([^']+)'/g)) kept.add([type[1], type[2], name, namespace].join("|"));
+  }
+  return kept;
 }
 
 function isEbsChart(ref) {
@@ -316,18 +336,31 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
         helm = name;
       }
       const string = !inCub ? "nothing" : JSON.stringify(field === "metadata.name" ? cubKey.split("|")[3] : cubKey.split("|")[2]);
-      if (field || !inCub) unlike.push({ object, field: field ?? "metadata.namespace", string, helm: JSON.stringify(helm) });
+      let at = null;
+      if (inCub && field === "metadata.name") at = { apiVersion, kind, name: back(name), rename: name };
+      else if (inCub && field === "metadata.namespace" && !objectNamespace.includes(probe)) at = { apiVersion, kind, name, stays: objectNamespace };
+      if (field || !inCub) unlike.push({ object, field: field ?? "metadata.namespace", string, helm: JSON.stringify(helm), at });
       if (!inCub) continue;
     }
     // A Secret is always read: its values are in base64, where the probe
     // namespace cannot be seen until they are decoded.
-    if (kind !== "Secret" && !semantic.helm[key].includes(probe)) continue;
+    // A field the chart gives a namespace of its own is read too when the
+    // package holds the probe namespace: set-namespace also writes the subjects
+    // of a binding and the Service of a webhook.
+    if (kind !== "Secret" && !semantic.helm[key].includes(probe) && !semantic.cub[cubKey].includes(probe)) continue;
     const cub = JSON.parse(semantic.cub[cubKey]);
-    const visit = (helmValue, cubValue, path) => {
+    // `steps` is the path as the values hold it, and `within` is the string a
+    // field was found in when the string holds JSON: what a step that
+    // corrects the field needs, beside what a person reads.
+    const visit = (helmValue, cubValue, path, steps = [], within = null) => {
       if (Array.isArray(helmValue)) {
         helmValue.forEach((item, index) => {
-          const step = item && typeof item === "object" && typeof item.name === "string" ? `[name=${item.name}]` : index;
-          visit(item, Array.isArray(cubValue) ? cubValue[index] : undefined, [...path, step]);
+          const named = item && typeof item === "object" && typeof item.name === "string";
+          const step = named ? `[name=${item.name}]` : index;
+          // An entry whose name is itself built from the namespace is found by
+          // its place, because a step corrects the name too.
+          const alone = named && helmValue.filter((other) => other?.name === item.name).length === 1 && cubValue?.[index]?.name === item.name;
+          visit(item, Array.isArray(cubValue) ? cubValue[index] : undefined, [...path, step], [...steps, alone ? { name: item.name } : { index }], within);
         });
         return;
       }
@@ -340,18 +373,23 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
               unlike.push({ object, field: `${fieldPath(path)} (field name)`, string: back(field) in inCub ? JSON.stringify(back(field)) : "nothing", helm: JSON.stringify(field) });
             }
           }
-          visit(value, inCub[field] ?? inCub[back(field)], [...path, field]);
+          visit(value, inCub[field] ?? inCub[back(field)], [...path, field], [...steps, { key: field }], within);
         }
         return;
       }
       if (typeof helmValue !== "string") return;
-      const helmText = readable(kind, path, helmValue);
-      if (!helmText.includes(probe)) return;
+      const rawHelm = readable(kind, path, helmValue);
+      const moved = typeof cubValue === "string" && cubValue === probe && rawHelm !== probe && !rawHelm.includes(probe);
+      if (!rawHelm.includes(probe) && !moved) return;
       // The object's own namespace is counted as an object in the probe namespace.
       if (path.length === 2 && path[0] === "metadata" && path[1] === "namespace") return;
-      dependentFields += 1;
+      if (!moved) dependentFields += 1;
       const cubText = readable(kind, path, cubValue);
+      // The installer (through kustomize) drops the blank line a file in a
+      // ConfigMap starts with, whatever namespace it is set up into.
+      const helmText = rawHelm.startsWith("\n") && typeof cubText === "string" && !cubText.startsWith("\n") ? rawHelm.slice(1) : rawHelm;
       if (cubText === helmText) return;
+      const at = within ?? { apiVersion, kind, name: cubKey.split("|")[3], steps, was: cubText, wanted: helmText, encoded: rawHelm !== helmValue };
       // A string that holds JSON, such as a configuration file in a ConfigMap,
       // is compared field by field, so a step that writes the same JSON on
       // fewer lines is not a difference.
@@ -359,7 +397,7 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
       const cubJSON = embeddedJSON(cubText);
       if (helmJSON !== undefined && cubJSON !== undefined) {
         dependentFields -= 1;
-        visit(helmJSON, cubJSON, [...path, "(JSON)"]);
+        visit(helmJSON, cubJSON, [...path, "(JSON)"], steps, at);
         return;
       }
       // A string of several lines, such as a configuration file in a
@@ -369,11 +407,11 @@ export function fieldsUnlikeHelm({ helmProbeYaml, cubProbeYaml, namespace, probe
       if (helmLines.length > 1 && cubLines.length === helmLines.length) {
         helmLines.forEach((line, index) => {
           if (line === cubLines[index]) return;
-          unlike.push({ object, field: `${fieldPath(path)} line ${index + 1}`, string: excerpt(cubLines[index].trim(), line.trim()), helm: excerpt(line.trim(), cubLines[index].trim()) });
+          unlike.push({ object, field: `${fieldPath(path)} line ${index + 1}`, string: excerpt(cubLines[index].trim(), line.trim()), helm: excerpt(line.trim(), cubLines[index].trim()), at });
         });
         return;
       }
-      unlike.push({ object, field: fieldPath(path), string: excerpt(cubText, helmText), helm: excerpt(helmText, cubText) });
+      unlike.push({ object, field: fieldPath(path), string: excerpt(cubText, helmText), helm: excerpt(helmText, cubText), at });
     };
     visit(JSON.parse(semantic.helm[key]), cub, []);
   }
@@ -390,20 +428,25 @@ export function describeFieldsUnlikeHelm(unlike) {
 // built from. With it, the fields Helm writes the namespace into are compared
 // with the package. Without it, as when a published package is verified from
 // the files in the repository, that comparison is left out.
-export function inspectNamespaceMove({ namespace, packageRoot, base = "default", tempRoot, renderInto }) {
-  const workDir = join(tempRoot, `namespace-move-${base}`);
-  runCub(["installer", "setup", "--pull", packageRoot, "--base", base, "--work-dir", workDir, "--non-interactive", "--namespace", NAMESPACE_PROBE]);
+export function inspectNamespaceMove({ namespace, packageRoot, base = "default", tempRoot, renderInto, probe = NAMESPACE_PROBE }) {
+  const workDir = join(tempRoot, `${probe}-${base}`);
+  runCub(["installer", "setup", "--pull", packageRoot, "--base", base, "--work-dir", workDir, "--non-interactive", "--namespace", probe]);
   const files = objectFilesFromDirs([join(workDir, "out", "manifests"), join(workDir, "out", "secrets")]);
   const yaml = files.map((file) => file.yaml).join("\n---\n");
   const identities = Object.keys(canonicalObjectMaps("", yaml).cub);
   // The Namespace object itself is named after the namespace and is not in it.
-  const left = identities.filter((identity) => identity.split("|")[2] === namespace);
+  // Neither is an object a step puts back on purpose.
+  const kept = keptObjects(readYaml(join(packageRoot, "installer.yaml")).spec?.transformers);
+  const left = identities.filter((identity) => {
+    const [apiVersion, kind, objectNamespace, name] = identity.split("|");
+    return objectNamespace === namespace && !kept.has([apiVersion, kind, name, objectNamespace].join("|"));
+  });
   const escaped = namespace.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const fieldsLeft = (yaml.match(new RegExp(`^\\s*-?\\s*namespace:\\s*["']?${escaped}["']?\\s*$`, "gm")) ?? []).length;
-  const strings = renderInto ? fieldsUnlikeHelm({ helmProbeYaml: renderInto(NAMESPACE_PROBE), cubProbeYaml: yaml, namespace }) : null;
+  const strings = renderInto ? fieldsUnlikeHelm({ helmProbeYaml: renderInto(probe), cubProbeYaml: yaml, namespace, probe }) : null;
   return {
-    probeNamespace: NAMESPACE_PROBE,
-    objectsInProbeNamespace: identities.filter((identity) => identity.split("|")[2] === NAMESPACE_PROBE).length,
+    probeNamespace: probe,
+    objectsInProbeNamespace: identities.filter((identity) => identity.split("|")[2] === probe).length,
     objectsLeft: left,
     namespaceFieldsStillNamingRenderedNamespace: fieldsLeft,
     ...(strings ? { namespaceDependentFields: strings.dependentFields, fieldsUnlikeHelm: strings.unlike } : {}),
@@ -439,4 +482,204 @@ export function checkNamespaceMove({ ref, namespace, packageRoot, base = "defaul
     ...(policyEvidence ?? {}),
     ...(renderInto ? { namespaceDependentFields: move.namespaceDependentFields, fieldsUnlikeHelmInProbeNamespace: 0 } : {}),
   };
+}
+
+// ------------------------------------------------- steps for the fields left
+
+// A string inside a yq expression. The installer expands {{ }} in a step's
+// arguments, so a text that holds braces of its own cannot be written there.
+function yqString(text) {
+  if (/\{\{|\}\}|\\/.test(text) || /[\x00-\x1f\x7f]/.test(text)) return null;
+  return `"${text.replace(/"/g, '\\"')}"`;
+}
+
+const templated = (text, probe) => {
+  const written = yqString(text);
+  return written === null ? null : written.split(probe).join("{{ .Namespace }}");
+};
+
+// A regular expression that matches `text` and nothing else, written without a
+// backslash because the expression passes through three layers of quoting.
+function literalPattern(text) {
+  if (text.includes("^")) return null;
+  return yqString(text.replace(/[.*+?()|[{}$]/g, (character) => `[${character}]`));
+}
+
+function yqPath(steps) {
+  let path = "";
+  steps.forEach((step, index) => {
+    if (path === null) return;
+    if (step.key !== undefined) {
+      const key = yqString(step.key);
+      if (key === null) path = null;
+      else path += /^[A-Za-z_][A-Za-z0-9_]*$/.test(step.key) ? `.${step.key}` : `${path === "" || path.endsWith("| ") ? "." : ""}[${key}]`;
+    } else if (step.name !== undefined) {
+      const name = yqString(step.name);
+      if (name === null) path = null;
+      else path += `[] | select(.name == ${name}) | `;
+    } else {
+      // An entry of a plain list is found by its value, not by its place.
+      path += index === steps.length - 1 ? "[]" : `[${step.index}]`;
+    }
+  });
+  return path;
+}
+
+// The part of a line that differs, with enough around it to be found once in
+// the file. Text a step cannot hold, such as a backslash at the end of a
+// line, is left out of it when something else beside it will do. `write` makes
+// the two texts of the step, or null for a part it cannot write.
+function differingPart(was, wanted, whole, write) {
+  let from = 0;
+  while (from < was.length && from < wanted.length && was[from] === wanted[from]) from += 1;
+  let tail = 0;
+  while (tail < was.length - from && tail < wanted.length - from && was[was.length - 1 - tail] === wanted[wanted.length - 1 - tail]) tail += 1;
+  const lefts = [16, 32, 64, 128].map((size) => Math.min(size, from));
+  const rights = [16, 8, 4, 2, 1, 0].map((size) => Math.min(size, tail));
+  for (const left of lefts) {
+    for (const right of rights) {
+      const part = was.slice(from - left, was.length - tail + right);
+      if (!part || whole.split(part).length !== 2) continue;
+      const written = write(part, wanted.slice(from - left, wanted.length - tail + right));
+      if (written) return written;
+    }
+  }
+  return null;
+}
+
+// The yq expressions that turn one string of the package into the one Helm
+// writes, or null when they cannot be written safely.
+function correction(at, probe) {
+  if (typeof at.was !== "string") return null;
+  const path = yqPath(at.steps)?.replace(/ \| $/, "");
+  if (!path) return null;
+  // The values of a Secret are in base64.
+  const [read, written] = at.encoded ? [" | @base64d", " | @base64"] : ["", ""];
+  // The text may already hold the namespace asked for, where set-namespace or
+  // a step written by hand put it.
+  const old = at.was.length <= 200 ? templated(at.was, probe) : null;
+  const next = old === null ? null : templated(at.wanted, probe);
+  if (old !== null && next !== null) return [{ path: `${path} | select((.${read}) == ${old})`, value: at.encoded ? `(${next}${written})` : next }];
+  const was = at.was.split("\n");
+  const wanted = at.wanted.split("\n");
+  if (was.length !== wanted.length) return null;
+  const subs = [];
+  const corrected = new Set();
+  for (const [index, line] of was.entries()) {
+    if (line === wanted[index] || corrected.has(line)) continue;
+    // A line the file repeats is corrected once, wherever it stands, when Helm
+    // changes every copy of it the same way.
+    if (was.some((other, copy) => other === line && wanted[copy] !== wanted[index])) return null;
+    corrected.add(line);
+    const once = was.filter((other, place) => other !== line || place === index).join("\n");
+    const sub = differingPart(line, wanted[index], once, (part, instead) => {
+      const pattern = literalPattern(part)?.split(probe).join("{{ .Namespace }}");
+      // A $ in a replacement stands for a group, so it is doubled.
+      const text = templated(instead.replace(/\$/g, "$$$$"), probe);
+      return pattern && text ? `sub(${pattern}; ${text})` : null;
+    });
+    if (!sub) return null;
+    subs.push(sub);
+  }
+  return [{ path: `${path} | select(tag == "!!str")`, update: `${read ? "@base64d | " : ""}${subs.join(" | ")}${written}` }];
+}
+
+const quoted = (names) => (names.length === 1 ? `= '${names[0]}'` : `IN (${names.map((name) => `'${name}'`).join(", ")})`);
+
+// The steps for the fields set-namespace does not get right. An object Helm
+// keeps in a namespace of its own is put back there. Everything else is one
+// step, because the installer reads every object of the package again for each
+// step. It replaces the exact text the chart was rendered with, object by
+// object, so it changes nothing in an object that holds something else there.
+// `left` lists the fields no step can be written for.
+export function namespaceFieldSteps(unlike, probe = NAMESPACE_PROBE) {
+  const left = [];
+  const seen = new Set();
+  const stays = new Map();
+  const objects = new Map();
+  for (const item of unlike) {
+    const { at } = item;
+    if (!at || /['"\\]/.test(at.name)) {
+      left.push(item);
+      continue;
+    }
+    const type = `${at.apiVersion}/${at.kind}`;
+    if (at.stays !== undefined) {
+      const key = `${type}|${at.stays}`;
+      if (!at.stays) left.push(item);
+      else stays.set(key, { type, kind: at.kind, namespace: at.stays, names: [...(stays.get(key)?.names ?? []), at.name] });
+      continue;
+    }
+    const key = `${type}|${at.name}`;
+    const entry = objects.get(key) ?? { type, kind: at.kind, name: at.name, fields: [], expressions: [], rename: null };
+    entry.fields.push(item.field);
+    objects.set(key, entry);
+    const own = `select(.apiVersion == "${at.apiVersion}" and .kind == "${at.kind}" and .metadata.name == "${at.name}")`;
+    if (at.rename) {
+      const name = templated(at.rename, probe);
+      if (name) entry.rename = `(${own} | .metadata.name) = ${name}`;
+      else left.push(item);
+      continue;
+    }
+    // The object's own name is corrected by its rename, after everything else.
+    if (at.steps.length === 2 && at.steps[0].key === "metadata" && at.steps[1].key === "name") continue;
+    // Several fields of one string that holds JSON, or several lines of one
+    // file, are corrected together.
+    const place = `${key}|${JSON.stringify(at.steps)}|${at.was}`;
+    if (seen.has(place)) continue;
+    const corrections = correction(at, probe);
+    if (!corrections) {
+      left.push(item);
+      continue;
+    }
+    seen.add(place);
+    entry.expressions.push(...corrections.map(({ path, value, update }) => (update ? `(${own} | ${path}) |= (${update})` : `(${own} | ${path}) = ${value}`)));
+  }
+  const steps = [...stays.values()].map(({ type, kind, names, namespace }) => restoreStep(type, kind, names, namespace));
+  const entries = [...objects.values()].filter((entry) => entry.expressions.length || entry.rename);
+  if (entries.length) {
+    // An object is found by its name, so the names are corrected last.
+    const expressions = [...entries.flatMap((entry) => entry.expressions), ...entries.map((entry) => entry.rename).filter(Boolean)];
+    steps.push({
+      description: `Write the install namespace into the fields set-namespace does not reach: ${entries.map((entry) => `${entry.kind} ${entry.name} (${[...new Set(entry.fields)].join(", ")})`).join("; ")}.`,
+      invocations: [{ name: "set-yq", args: [expressions.join(" | ")] }],
+      toolchain: "Kubernetes/YAML",
+      whereResource: `ConfigHub.ResourceType ${quoted([...new Set(entries.map((entry) => entry.type))])} AND ConfigHub.ResourceNameWithoutScope ${quoted([...new Set(entries.map((entry) => entry.name))])}`,
+    });
+  }
+  return { left, steps };
+}
+
+// Completes a package being built. The package is set up into a namespace no
+// chart uses and compared with the chart Helm renders into it. For each field
+// set-namespace does not get right, a step is added to its installer.yaml, and
+// the package is compared again in that namespace and in a second one. A field
+// no step can be written for fails the build with the list a person needs.
+// Returns the steps added.
+export function completeNamespaceSteps({ ref, namespace, packageRoot, base = "default", renderInto, objectsMayStay = false }) {
+  const path = join(packageRoot, "installer.yaml");
+  if (!hasNamespaceStep(readYaml(path).spec?.transformers)) return [];
+  const tempRoot = mkdtempSync(join(tmpdir(), "helm-expt-namespace-steps-"));
+  try {
+    const first = inspectNamespaceMove({ namespace, packageRoot, base, tempRoot, renderInto });
+    const { steps, left } = namespaceFieldSteps(first.fieldsUnlikeHelm);
+    if (left.length) console.log(`${ref} ${base}: no step can be written for ${left.length} of the ${first.fieldsUnlikeHelm.length} field(s) set-namespace does not get right:\n${describeFieldsUnlikeHelm(left)}`);
+    if (!steps.length || left.length) return [];
+    const installer = readYaml(path);
+    installer.spec.transformers.push(...steps);
+    writeYaml(path, installer);
+    for (const probe of [NAMESPACE_PROBE, SECOND_NAMESPACE_PROBE]) {
+      rmSync(join(tempRoot, `${probe}-${base}`), { recursive: true, force: true });
+      const move = inspectNamespaceMove({ namespace, packageRoot, base, tempRoot, renderInto, probe });
+      check(objectsMayStay || move.objectsLeft.length === 0, `${ref} set-namespace left object(s) in ${namespace}: ${move.objectsLeft.join(", ")}`);
+      check(
+        move.fieldsUnlikeHelm.length === 0,
+        `${ref} set up into ${probe} is still unlike the chart Helm renders into it after ${steps.length} step(s) were written for it, in ${move.fieldsUnlikeHelm.length} field(s):\n${describeFieldsUnlikeHelm(move.fieldsUnlikeHelm)}\nThe package needs its steps written by hand.`,
+      );
+    }
+    console.log(`${ref} ${base}: wrote ${steps.length} step(s) for fields set-namespace does not get right:\n${steps.map((step) => `  ${step.description}`).join("\n")}`);
+    return steps;
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 }

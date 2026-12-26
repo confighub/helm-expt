@@ -210,7 +210,7 @@ Points 4 to 7 are still open.
    arrives with each chart's next version, because a published version is
    never rebuilt. Still to do: the three charts nothing rebuilds
    (`bitnami/contour`, `bitnami/redis`, `projectcalico/tigera-operator`), the
-   Kubara, NVIDIA and AICR charts, whose next version a person adds, and any
+   NVIDIA and AICR charts, whose next version a person adds, and any
    chart with no newer upstream version, which needs a package revision.
 2. Take two or three packages through the maintainers' path: install the
    guardrails, upload the package, release it to a cluster, and record what

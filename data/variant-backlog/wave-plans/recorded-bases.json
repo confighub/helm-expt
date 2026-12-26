@@ -7,5 +7,13 @@
   { "chart": "autoscaler/cluster-autoscaler/9.57.0", "variant": "controller-default-reviewed", "set": ["autoDiscovery.clusterName=kind", "awsRegion=us-east-1"] },
   { "chart": "prometheus-community/prometheus-node-exporter/4.55.0", "variant": "cluster-metrics-readonly", "set": ["prometheus.monitor.enabled=true", "prometheus.monitor.additionalLabels.release=prometheus"] },
   { "chart": "cloudpirates/redis/0.34.11", "variant": "reuse-existing-secret", "set": ["architecture=standalone", "auth.existingSecret=redis-existing-secret", "auth.existingSecretPasswordKey=redis-password", "serviceAccount.create=true"] },
-  { "chart": "external-dns/external-dns/1.21.1", "variant": "dry-run-txt-registry", "values": "recipes/external-dns/external-dns/1.21.1/values/dry-run-txt-registry-values.yaml" }
+  { "chart": "external-dns/external-dns/1.21.1", "variant": "dry-run-txt-registry", "values": "recipes/external-dns/external-dns/1.21.1/values/dry-run-txt-registry-values.yaml" },
+  { "chart": "argo-cd/argo-workflows/1.0.14", "variant": "minimal-crds", "set": ["crds.full=false"] },
+  { "chart": "argo-cd/argo-workflows/1.0.14", "variant": "controller-default-reviewed", "aliasOf": "default" },
+  { "chart": "cloudpirates/rabbitmq/0.21.13", "variant": "existing-secret", "values": "data/successor-track/variant-values/rabbitmq-existing-secret.yaml" },
+  { "chart": "fairwinds-stable/vpa/4.11.0", "variant": "no-crds", "noIncludeCrds": true },
+  { "chart": "istio/gateway/1.30.0", "variant": "controller-default-reviewed", "aliasOf": "default" },
+  { "chart": "nats/surveyor/0.20.9", "variant": "default-reviewed", "aliasOf": "default" },
+  { "chart": "prometheus-community/kube-state-metrics/7.4.0", "variant": "cluster-metrics-readonly", "aliasOf": "default" },
+  { "chart": "vm/victoria-metrics-single/0.39.0", "variant": "default-reviewed", "aliasOf": "default" }
 ]

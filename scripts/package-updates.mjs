@@ -75,7 +75,9 @@ import { check, repoRoot, sha256File } from "./lib/proof-common.mjs";
 import { ghcrPackageIdentity, ghcrPackageReceiptRel } from "./lib/ghcr-packages.mjs";
 import { insertTableEntry } from "./lib/reviewed-expectations.mjs";
 import { requiredInstallerPackageVersion } from "./lib/installer-package-version.mjs";
-import { NAMESPACE_PROBE, fieldsUnlikeHelm } from "./lib/namespace-step.mjs";
+import { NAMESPACE_PROBE, fieldsUnlikeHelm, namespaceFieldSteps } from "./lib/namespace-step.mjs";
+import { SUCCESSOR_DECLARATION, hasSuccessorModule, successorModule } from "./lib/chart-successors.mjs";
+import { fetchRepositoryURL } from "./lib/upstream-availability.mjs";
 
 const require = createRequire(import.meta.url);
 const yaml = require("./lib/js-yaml-vendored.cjs");
@@ -137,6 +139,32 @@ const CORPORA = {
   },
 };
 
+// Charts whose newer versions ask for a choice the job cannot make. Each names
+// the packaged version it holds, so the entry stops counting once a person
+// has built a newer one.
+export const NEEDS_A_CHOICE = {
+  "argo-cd/argo-workflows": {
+    after: "1.0.14",
+    reason: "the chart writes its workflow Role and RoleBinding into its own namespace and into default under the same names, and set-namespace would make them one object; a person chooses the namespaces workflows run in (controller.workflowNamespaces)",
+  },
+  "autoscaler/vertical-pod-autoscaler": {
+    after: "0.9.0",
+    reason: "newer versions generate the webhook certificate at render time, so no two renders are the same; a person chooses where the certificate comes from (admissionController.certManager, or a Secret with admissionController.tls.create false)",
+  },
+  "external-dns/external-dns": {
+    after: "1.21.1",
+    reason: "newer versions refuse to render until policy is set to create-only, sync or upsert-only, and sync deletes DNS records; a person chooses it",
+  },
+  "istio/istiod": {
+    after: "1.30.0",
+    reason: "the chart binds its ServiceAccounts in global.istioNamespace, istio-system by default, and names its injector webhook differently in any other namespace, so its package cannot follow --namespace; a person chooses how the package is installed",
+  },
+  "prometheus-community/kube-prometheus-stack": {
+    after: "88.6.5",
+    reason: "the package carries setup Jobs for the admission webhook, with an image pinned by digest for each version in scripts/generate-kps-packaged-lifecycle.mjs; a person reviews the Jobs and the image of a newer version",
+  },
+};
+
 // One row per family: whether the nightly can update it unattended, and how,
 // or exactly why not.
 export const FAMILIES = {
@@ -146,6 +174,16 @@ export const FAMILIES = {
     update: updateProofKit,
     verify: verifyProofKit,
     ownedPaths: (chart, version) => [...versionPaths(chart, version), chart.declaration, PENDING_REGISTER],
+  },
+  // A chart one of the Kubara coverage lanes packaged first. The lane's list
+  // holds the versions the Kubara catalogs pin, and a newer version is built
+  // from the chart's own file in scripts/chart-successors/.
+  "chart-successor": {
+    automatic: true,
+    builtBy: "scripts/chart-successor-proof.mjs and the chart's file in scripts/chart-successors/",
+    update: updateProofKit,
+    verify: verifyProofKit,
+    ownedPaths: (chart, version) => [...versionPaths(chart, version), successorModule(chart.ref), PENDING_REGISTER],
   },
   next80: {
     automatic: true,
@@ -256,7 +294,8 @@ export function catalogCharts(refs = []) {
         .sort(compareVersions);
       if (!versions.length) continue;
       const newest = versions[versions.length - 1];
-      const lockPath = join(repoRoot, "recipes", repository, name, newest, "source-lock.yaml");
+      const lockRel = `recipes/${repository}/${name}/${newest}/source-lock.yaml`;
+      const lockPath = join(repoRoot, lockRel);
       const lock = existsSync(lockPath) ? readFileSync(lockPath, "utf8") : "";
       const readmePath = join(chartRoot, newest, "README.md");
       const readme = existsSync(readmePath) ? readFileSync(readmePath, "utf8") : "";
@@ -266,7 +305,9 @@ export function catalogCharts(refs = []) {
         name,
         versions,
         newest,
-        repositoryURL: field(lock, "repositoryURL"),
+        // A repository that moved since the lock was written is asked at its
+        // recorded new address (data/upstream-availability/observations.yaml).
+        repositoryURL: fetchRepositoryURL(lockRel, { repositoryURL: field(lock, "repositoryURL") }),
         // The OCI repository the newest version was pulled from, when its
         // lock names the exact artifact: a repository path that ends in the
         // chart's name is otherwise ambiguous.
@@ -275,6 +316,7 @@ export function catalogCharts(refs = []) {
         declaration: declarations.get(ref) ?? null,
       };
       chart.family = familyOf(chart, readme);
+      if (chart.family === "chart-successor") chart.declaration = SUCCESSOR_DECLARATION;
       charts.push(chart);
     }
   }
@@ -288,6 +330,7 @@ function ociRepositoryOf(url, version) {
 }
 
 export function familyOf(chart, readme) {
+  if (hasSuccessorModule(chart.ref)) return "chart-successor";
   for (const [pattern, family] of README_FAMILIES) if (pattern.test(readme)) return family;
   if (chart.declaration) return "proof-kit";
   return "bespoke";
@@ -346,6 +389,8 @@ export async function upstreamLatest(chart, wanted = null) {
     const candidates = wanted ? tags.filter((tag) => tag === wanted) : tags.filter((tag) => /^v?\d+\.\d+\.\d+/.test(tag) && isStableVersion(tag));
     check(candidates.length, wanted ? `${base} has no tag ${wanted}` : `${base} has no stable version tag`);
     const version = candidates.sort(compareVersions).at(-1);
+    // appVersion is in the chart, not in the tag list, so it is read when the
+    // archive is fetched.
     return { version, url: `${base}:${version}`, sha256: "", appVersion: "" };
   }
   const indexURL = `${url.replace(/\/$/, "")}/index.yaml`;
@@ -432,15 +477,23 @@ async function ociTagsOnce(reference) {
 
 // Downloads the archive and returns its SHA-256, so the generator checks the
 // bytes it renders against what was fetched here, and an index digest that
-// disagrees with the bytes stops the update.
+// disagrees with the bytes stops the update. For an OCI artifact it also reads
+// what a tag list does not say: the chart's appVersion and the manifest digest
+// the registry answered with.
 function archiveSHA256(artifact) {
   const temp = mkdtempSync(join(tmpdir(), "helm-expt-package-update-"));
   try {
     let archive = join(temp, "chart.tgz");
     if (artifact.url.startsWith("oci://")) {
       const [ref, version] = splitOCI(artifact.url);
-      execFileSync("helm", ["pull", ref, "--version", version, "--destination", temp], { stdio: ["ignore", "pipe", "inherit"] });
+      const pulled = spawnSync("helm", ["pull", ref, "--version", version, "--destination", temp], { encoding: "utf8" });
+      check(pulled.status === 0, `helm pull ${ref} ${version} failed: ${pulled.stderr}`);
+      artifact.manifestDigest = `${pulled.stdout}${pulled.stderr}`.match(/^Digest:\s*(sha256:[0-9a-f]{64})\s*$/m)?.[1] ?? "";
       archive = join(temp, readdirSync(temp).find((file) => file.endsWith(".tgz")) ?? "missing.tgz");
+      if (existsSync(archive)) {
+        const metadata = yaml.load(execFileSync("helm", ["show", "chart", archive], { encoding: "utf8" }), { json: true });
+        artifact.appVersion = metadata?.appVersion === undefined ? "" : String(metadata.appVersion);
+      }
     } else {
       execFileSync("curl", ["--fail", "--location", "--retry", "3", "--silent", "--show-error", "--output", archive, artifact.url], {
         stdio: ["ignore", "pipe", "inherit"],
@@ -483,9 +536,11 @@ function updateCommands(chart, version) {
 
 function proofKitEnv(chart, version, artifact) {
   return {
+    HELM_EXPT_CHART_REF: chart.ref,
     HELM_EXPT_CHART_VERSION: version,
     HELM_EXPT_CHART_ARTIFACT_URL: artifact.url,
     HELM_EXPT_CHART_ARTIFACT_SHA256: artifact.sha256,
+    ...(artifact.manifestDigest ? { HELM_EXPT_CHART_ARTIFACT_MANIFEST_DIGEST: artifact.manifestDigest } : {}),
     // The README of the recipe and the package names the commands that rebuild
     // this version, which are these, not the declaration's default version.
     HELM_EXPT_PROOF_COMMANDS: updateCommands(chart, version),
@@ -555,6 +610,14 @@ export function setCorpusVersion(rowText, version, appVersion) {
   return next;
 }
 
+// A row whose repository moved takes the new address with the new version, so
+// the version's source lock records where it was fetched from.
+export function setCorpusRepositoryURL(rowText, url) {
+  const current = rowText.match(/\n\s+repositoryURL: "([^"\n]*)"/)?.[1];
+  if (current === undefined || current.replace(/\/$/, "") === url.replace(/\/$/, "")) return rowText;
+  return rowText.replace(/(\n\s+repositoryURL: )"[^"\n]*"/, `$1${JSON.stringify(url)}`);
+}
+
 // A corpus row with no namespace was rendered into "default", and its package
 // ignores the namespace asked for at install. A new version of such a row
 // takes the chart's own name as its namespace, as `cub helm install` does, and
@@ -571,13 +634,13 @@ function updateCorpus(name, chart, upstream, log) {
   const found = corpusRow(name, chart);
   const current = field(found.row, "version");
   check(current === chart.newest, `${found.corpus.corpusPath} holds ${chart.ref} at ${current}, and the newest package is ${chart.newest}`);
-  found.rows[found.index] = setCorpusVersion(found.row, upstream.version, upstream.appVersion);
+  found.rows[found.index] = setCorpusVersion(setCorpusRepositoryURL(found.row, chart.repositoryURL), upstream.version, upstream.appVersion);
   if (found.corpus.namespaceStep) found.rows[found.index] = setCorpusNamespace(found.rows[found.index], chart.ref.split("/")[1]);
   writeFileSync(join(repoRoot, found.corpus.corpusPath), found.rows.join("\n"));
   // The lane pulls through the local Helm repository, so its index has to
   // know the new version.
   if (!chart.repositoryURL.startsWith("oci://")) {
-    spawnSync("helm", ["repo", "add", chart.repository, chart.repositoryURL], { encoding: "utf8" });
+    spawnSync("helm", ["repo", "add", "--force-update", chart.repository, chart.repositoryURL], { encoding: "utf8" });
     run(["helm", "repo", "update", chart.repository], { log });
   }
   run(["node", found.corpus.script, ...found.corpus.generateArgs(chart.ref)], { pinned: true, log });
@@ -656,6 +719,8 @@ function recordPublicationsMode() {
 export function blockedReason(chart) {
   const family = FAMILIES[chart.family];
   if (!family.automatic) return family.reason;
+  const choice = NEEDS_A_CHOICE[chart.ref];
+  if (choice?.after === chart.newest) return choice.reason;
   const unplanned = extraBases(chart).filter((base) => !extraBasePlan(chart, base));
   if (unplanned.length) {
     return `${chart.newest} also has the base(s) ${unplanned.join(", ")}, which another lane added and ${family.builtBy.split(",")[0]} does not build, and ${WAVE_PLANS} records no inputs to rebuild them from; the new version would drop them`;
@@ -698,6 +763,7 @@ export function extraBaseArgs(chart, version, base, plan) {
   if (plan.values) argv.push("--values", plan.values);
   if (plan.base) argv.push("--base", plan.base);
   if (plan.noIncludeCrds) argv.push("--no-include-crds");
+  if (plan.aliasOf) argv.push("--alias-of", plan.aliasOf);
   check(argv.length > 3, `the plan for the base ${base} of ${chart.ref} names no inputs`);
   return argv;
 }
@@ -709,7 +775,8 @@ function replayExtraBases(chart, version, log) {
     const plan = extraBasePlan(chart, base);
     check(plan, `${WAVE_PLANS} records no inputs for the base ${base} of ${chart.ref}`);
     run(["node", ...extraBaseArgs(chart, version, base, plan)], { pinned: true, log });
-    check(!sameAsItsBase(chart, version, base, plan), `the base ${base} of ${chart.ref} ${version} renders the same bytes as ${plan.base ?? "default"}, so its recorded inputs no longer change this chart`);
+    // An alias has to be the same; the generator refuses one that is not.
+    check(Boolean(plan.aliasOf) || !sameAsItsBase(chart, version, base, plan), `the base ${base} of ${chart.ref} ${version} renders the same bytes as ${plan.base ?? "default"}, so its recorded inputs no longer change this chart`);
   }
 }
 
@@ -914,7 +981,8 @@ export function objectCounts(chart, version) {
 
 function recordedExpectationLine(chart, version) {
   if (!chart.declaration) return "";
-  const diff = spawnSync("git", ["diff", "--unified=0", "--", chart.declaration], { cwd: repoRoot, encoding: "utf8" }).stdout ?? "";
+  const table = chart.family === "chart-successor" ? successorModule(chart.ref) : chart.declaration;
+  const diff = spawnSync("git", ["diff", "--unified=0", "--", table], { cwd: repoRoot, encoding: "utf8" }).stdout ?? "";
   return diff.split("\n").find((line) => line.startsWith(`+  ${JSON.stringify(version)}:`))?.slice(1).trim() ?? "";
 }
 
@@ -1322,6 +1390,7 @@ function selfTest() {
       "the arguments for a --values plan on another base are wrong",
     );
     check(extraBaseArgs({ ref: "a/c" }, "1.1.0", "no-crds", plan("a/c", "no-crds")).at(-1) === "--no-include-crds", "the arguments for a --no-include-crds plan are wrong");
+    check(extraBaseArgs({ ref: "a/c" }, "1.1.0", "reviewed", { aliasOf: "default" }).slice(-2).join(" ") === "--alias-of default", "the arguments for an alias plan are wrong");
     let refused = false;
     try { extraBaseArgs({ ref: "a/b" }, "1.1.0", "no-crds", {}); } catch { refused = true; }
     check(refused, "a plan with no inputs was accepted");
@@ -1337,16 +1406,29 @@ function selfTest() {
     rmSync(planRoot, { recursive: true, force: true });
   }
   // Every chart the nightly holds back for an extra base names a base with no plan, and no chart it updates has one.
-  for (const chart of charts.filter((candidate) => FAMILIES[candidate.family].basesBuilt)) {
+  for (const chart of charts.filter((candidate) => FAMILIES[candidate.family].basesBuilt && NEEDS_A_CHOICE[candidate.ref]?.after !== candidate.newest)) {
     const unplanned = extraBases(chart).filter((base) => !extraBasePlan(chart, base));
     check(Boolean(blockedReason(chart)) === unplanned.length > 0, `${chart.ref} is ${blockedReason(chart) ? "held back" : "updated"} and has ${unplanned.length} base(s) with no plan`);
   }
   check(!blockedReason(byRef.get("argo-cd/argo-rollouts")) && extraBases(byRef.get("argo-cd/argo-rollouts")).includes("no-crds"), "argo-rollouts, whose no-crds base has a recorded plan, is held back");
 
+  // A chart that needs a choice is held at the version its entry names, and not after it.
+  for (const [ref, choice] of Object.entries(NEEDS_A_CHOICE)) {
+    const chart = byRef.get(ref);
+    check(chart, `NEEDS_A_CHOICE names ${ref}, which the catalog does not package`);
+    check(blockedReason({ ...chart, newest: choice.after }) === choice.reason, `${ref} is not held at ${choice.after}`);
+    check(chart.newest === choice.after, `NEEDS_A_CHOICE holds ${ref} at ${choice.after}, and the catalog has ${chart.newest}; remove the entry`);
+  }
+
   // A corpus version bump touches the version, and appVersion when pinned, of one row only.
   const row = '    - rank: 1\n      key: "a/b"\n      version: "1.0.0"\n      appVersion: "2.0"\n      proofFocus: "x"';
   const bumped = setCorpusVersion(row, "1.1.0", "2.1");
   check(bumped === row.replace('"1.0.0"', '"1.1.0"').replace('"2.0"', '"2.1"'), "corpus bump changed more than version and appVersion");
+
+  // A row whose repository moved takes the new address, and one that did not is left alone.
+  const addressed = row.replace('      version: "1.0.0"', '      repositoryURL: "https://old.example/charts/"\n      version: "1.0.0"');
+  check(setCorpusRepositoryURL(addressed, "https://new.example/charts") === addressed.replace("https://old.example/charts/", "https://new.example/charts"), "a moved repository did not reach the corpus row");
+  check(setCorpusRepositoryURL(addressed, "https://old.example/charts") === addressed && setCorpusRepositoryURL(row, "https://new.example/charts") === row, "a row whose repository did not move was changed");
 
   // A row with no namespace takes one after its version; a row that names one keeps it.
   const named = setCorpusNamespace(row, "b");
@@ -1407,6 +1489,17 @@ subjects:
   check(stale.dependentFields === 3, `the move check counted ${stale.dependentFields} fields Helm writes the namespace into, not 3`);
   const moved = fieldsUnlikeHelm({ helmProbeYaml: chartIn(NAMESPACE_PROBE), cubProbeYaml: chartIn(NAMESPACE_PROBE), namespace: "driver" });
   check(moved.unlike.length === 0, "the move check reported a package that follows the namespace everywhere");
+  // The two strings get one step, which writes the namespace asked for.
+  const written = namespaceFieldSteps(stale.unlike);
+  check(written.left.length === 0 && written.steps.length === 1, `the two strings did not get one step: ${JSON.stringify(written)}`);
+  check(
+    written.steps[0].invocations[0].args[0].includes("{{ .Namespace }}") && !written.steps[0].invocations[0].args[0].includes(NAMESPACE_PROBE),
+    `the step does not write the install namespace: ${written.steps[0].invocations[0].args[0]}`,
+  );
+  // A string the installer would expand cannot be written into a step, and an object that is missing has no field to correct.
+  const braces = { object: "ConfigMap a", field: "data.x", at: { apiVersion: "v1", kind: "ConfigMap", name: "a", steps: [{ key: "data" }, { key: "x" }], was: "{{ a }} driver", wanted: `{{ a }} ${NAMESPACE_PROBE}` } };
+  const spelledOut = namespaceFieldSteps([{ ...braces, at: { ...braces.at, was: "{{driver}}", wanted: `{{${NAMESPACE_PROBE}}}` } }, { object: "ConfigMap b", field: "metadata.name", at: null }]);
+  check(spelledOut.left.length === 2 && spelledOut.steps.length === 0, `a step was written for a field no step can hold: ${JSON.stringify(spelledOut)}`);
   // A Secret the chart keeps in kube-system names the namespace only inside
   // its base64 value, and that is read too.
   const secretIn = (namespace) => `apiVersion: v1

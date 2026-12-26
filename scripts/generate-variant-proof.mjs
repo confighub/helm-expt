@@ -33,7 +33,7 @@ import {
   writeYaml,
 } from "./lib/proof-common.mjs";
 
-import { adoptSetNamespace, checkNamespaceMove, hasNamespaceStep } from "./lib/namespace-step.mjs";
+import { adoptSetNamespace, checkNamespaceMove, completeNamespaceSteps, hasNamespaceStep } from "./lib/namespace-step.mjs";
 import { requiredSecretKeyFacts } from "./lib/required-secret-key-facts.mjs";
 import {
   leadingBlankLinePruneMatches,
@@ -59,6 +59,10 @@ function parseArgs(argv) {
   const noIncludeCrds = argv.includes("--no-include-crds");
   let baseVariant = "default";
   let valuesFile = null;
+  // An alias is another base's render under a name of its own, for a person who
+  // looks for the shape and not for "default".
+  const aliasOf = argv.includes("--alias-of") ? argv[argv.indexOf("--alias-of") + 1] : null;
+  check(!aliasOf || aliasOf === "default", "--alias-of takes the default base");
   const valuesArgs = [];
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--set") valuesArgs.push("--set", argv[++i]);
@@ -68,8 +72,9 @@ function parseArgs(argv) {
     }
     else if (argv[i] === "--base") baseVariant = argv[++i];
   }
-  check(valuesArgs.length > 0 || noIncludeCrds, "provide --set/--values, or --no-include-crds (for charts that ship CRDs in crds/)");
-  return { chartPath, variant, valuesArgs, valuesFile, noIncludeCrds, baseVariant };
+  check(valuesArgs.length > 0 || noIncludeCrds || aliasOf, "provide --set/--values, --alias-of default, or --no-include-crds (for charts that ship CRDs in crds/)");
+  check(!aliasOf || (!valuesArgs.length && !noIncludeCrds && baseVariant === "default"), "--alias-of takes no other input");
+  return { chartPath, variant, valuesArgs, valuesFile, noIncludeCrds, baseVariant, aliasOf };
 }
 
 function ensureRepo(repository, repositoryURL) {
@@ -435,7 +440,7 @@ function normalizeRelease(text) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args) return usage();
-  const { chartPath, variant, valuesArgs, valuesFile, noIncludeCrds, baseVariant } = args;
+  const { chartPath, variant, valuesArgs, valuesFile, noIncludeCrds, baseVariant, aliasOf } = args;
 
   const recipeRoot = join(repoRoot, "recipes", chartPath);
   const packageRoot = join(repoRoot, "packages", chartPath);
@@ -489,6 +494,12 @@ function main() {
     check(crdCount === 0, `${chart.ref} ${variant}: still rendered ${crdCount} CRD(s) — a no-crds variant must render zero (template-baked CRDs, or a --set CRD toggle that did not strip them)`);
   }
 
+  if (aliasOf) {
+    const aliased = readFileSync(join(packageRoot, "bases", aliasOf, "upstream.yaml"), "utf8");
+    check(aliased === releaseObjects, `${chart.ref} ${variant} is an alias of ${aliasOf} and renders something else`);
+    labels["helm-expt.confighub.com/useful-base-status"] = "realized-alias-base";
+  }
+
   // 2. Capture as the package base.
   const baseDir = join(packageRoot, "bases", variant);
   mkdirSync(baseDir, { recursive: true });
@@ -499,7 +510,7 @@ function main() {
   const installer = readYaml(join(packageRoot, "installer.yaml"));
   installer.spec.bases ??= [];
   if (!installer.spec.bases.some((b) => b.name === variant)) {
-    installer.spec.bases.push({ name: variant, path: `bases/${variant}`, description: `${chart.ref} ${variant} variant rendered from ${chart.ref}@${chart.version}` });
+    installer.spec.bases.push({ name: variant, path: `bases/${variant}`, description: aliasOf ? `${chart.ref} ${variant} useful base; aliases the ${aliasOf} render with a named user start path` : `${chart.ref} ${variant} variant rendered from ${chart.ref}@${chart.version}` });
     writeYaml(join(packageRoot, "installer.yaml"), installer);
   }
 
@@ -507,6 +518,7 @@ function main() {
   // The same chart, with this variant's inputs, rendered into another namespace: what a package with the
   // set-namespace step is compared against when it is set up into that namespace.
   const renderInto = (namespace) => normalizeRelease(command("helm", renderArgs.map((arg, index) => (renderArgs[index - 1] === "--namespace" ? namespace : arg))));
+  completeNamespaceSteps({ ref: chart.ref, namespace: chart.namespace, packageRoot, base: variant, renderInto });
   const check4 = packageAndSetupCheck(chart, recipeRoot, packageRoot, releaseObjects, objects.length, variant, { renderInto });
   check(check4.semanticDiffs.length === 0, `${chart.ref} ${variant} semantic diffs: ${check4.semanticDiffs.join(", ")}`);
 
@@ -524,7 +536,7 @@ function main() {
     apiVersion: "helm-expt.confighub.com/v1alpha1",
     kind: "Variant",
     metadata: { name: variant, labels },
-    spec: { recipe: "../../recipe.yaml", namespace: chart.namespace, releaseName: chart.releaseName, valuesProfile: `../../effective-values-${variant}.yaml`, capabilityProfile: { kubeVersion, apiVersions: [] }, hookPolicy: "no-hooks", ...(requiredSecrets.length ? { targetFacts: { requiredSecrets } } : {}) },
+    spec: { recipe: "../../recipe.yaml", namespace: chart.namespace, releaseName: chart.releaseName, valuesProfile: `../../effective-values-${variant}.yaml`, capabilityProfile: { kubeVersion, apiVersions: [] }, hookPolicy: "no-hooks", ...(requiredSecrets.length ? { targetFacts: { requiredSecrets } } : {}), ...(aliasOf ? { usefulBase: { realizationStrategy: `alias-of-${aliasOf}-render`, sourceBase: aliasOf } } : {}) },
   });
   writeYaml(join(recipeRoot, `effective-values-${variant}.yaml`), {
     apiVersion: "helm-expt.confighub.com/v1alpha1",

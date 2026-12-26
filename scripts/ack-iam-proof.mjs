@@ -75,6 +75,7 @@ const variants = [
     valuesText: defaultValuesText,
     valuesSummary: "chart defaults with no overrides; audits the chart exactly as shipped",
     expectedObjectCount: expected.defaultObjects,
+    expectedCRDCount: expected.crdCount,
     targetFactNote:
       "audits chart defaults: AWS_REGION renders with an empty value, deletionPolicy renders delete, and no credentials mount renders",
   },
@@ -87,6 +88,7 @@ const variants = [
     valuesSummary:
       "retained inference values: region sentinel, deletionPolicy retain, aws-creds credentials Secret reference",
     expectedObjectCount: expected.eksInferenceObjects,
+    expectedCRDCount: expected.crdCount,
     targetFactNote:
       "requires target Secret ack-system/aws-creds with key credentials mounted read-only at /var/run/secrets/aws, and an aws.region value filled per environment before the confighubplaceholder sentinel clears vet-placeholders",
     targetFacts: {

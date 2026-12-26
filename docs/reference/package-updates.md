@@ -85,7 +85,8 @@ in the script holds what each family can do.
 | `proof-kit` | `scripts/<chart>-proof.mjs` on `scripts/lib/proof-kit.mjs` | Updates. Generates against the exact upstream archive (URL and SHA-256), packages with the installer CI pins, syncs the packaged CRD bundle when a base declares target facts. |
 | `next80` | `scripts/generate-next80-full-proofs.mjs --only <ref>` | Updates a chart whose package has the `default` base, and any other base with a recorded plan. Moves the chart's corpus row to the new version and regenerates that chart, its proof-index row and the corpus lock. |
 | `successor-track` | `scripts/generate-successor-track.mjs --chart <ref>` | Updates the same way, including the row's `appVersion`. |
-| `kubara-catalog-3.0`, `kubara-catalog-1.1` | the Kubara coverage lists | Reported. The lists hold the versions a Kubara catalog pins; a newer version needs a proof declaration outside the list. |
+| `chart-successor` | `scripts/chart-successor-proof.mjs`, with the chart's file in `scripts/chart-successors/` | Updates. These are the twelve charts the Kubara lists packaged first. A list still holds the versions a Kubara catalog pins, and every newer version is built from the chart's own file. |
+| `kubara-catalog-3.0`, `kubara-catalog-1.1` | the Kubara coverage lists | Reported. A chart is in one of these families only while it has no file in `scripts/chart-successors/`. No chart is today. |
 | `nvidia-gpu-stack`, `aicr-nested-charts` | `scripts/nvidia-gpu-stack-coverage.mjs` | Reported. Each version is a reviewed entry with chart-specific bases; an AICR list holds only versions an AICR entry pins. |
 | `bespoke` | a chart-specific script or a hand-made package | Reported. Nothing in the repository rebuilds it at another version. |
 
@@ -113,6 +114,10 @@ A rebuilt base is refused in three cases.
 A chart with a base that has no plan is still reported as needing a person. To
 make one updatable, add its inputs to a wave plan.
 
+Some bases are the default render under a second name, such as
+`default-reviewed`. Their plan is `"aliasOf": "default"`. The generator refuses
+an alias that does not render the same bytes as the default base.
+
 A plan for a base that already exists is recorded in
 `data/variant-backlog/wave-plans/recorded-bases.json`, with the base named in
 `variant`. It is accepted only when replaying it at the committed version
@@ -125,11 +130,29 @@ git status --short -- packages/<repo>/<chart>/<version>
 ```
 
 No output from `git status` means the plan rebuilds the base. The replay also
-rewrites receipts under `recipes/`, which are restored and not committed. A
-base that shares the default base's values, such as `default-reviewed`, has no
-inputs to record and still needs a person. For every family,
+rewrites receipts under `recipes/`, which are restored and not committed. When
+upstream has replaced the archive behind the committed version, as Fairwinds
+did for `vpa` 4.11.0, the replay stops at the archive's digest. That plan was
+accepted because the replacement archive renders the committed base. For every family,
 `--verify-update` also refuses a new version that lacks a base the previous
 version has.
+
+### Charts that need a choice
+
+A newer version of a chart can ask a question the job cannot answer.
+`NEEDS_A_CHOICE` in the script lists those charts with the question. The
+nightly reports them and does not try to build them.
+
+| Chart | What a person chooses |
+| --- | --- |
+| `argo-cd/argo-workflows` | Which namespaces workflows run in. The chart writes the same Role into its own namespace and into `default`. |
+| `autoscaler/vertical-pod-autoscaler` | Where the webhook certificate comes from. The chart now makes a new one at every render. |
+| `external-dns/external-dns` | The sync policy. The chart no longer renders without one, and `sync` deletes DNS records. |
+| `istio/istiod` | How the package is installed. The chart keeps its bindings in `global.istioNamespace`, whatever namespace it is installed into. |
+| `prometheus-community/kube-prometheus-stack` | Whether the setup Jobs in the package, and their image, suit the new version. |
+
+Each entry names the packaged version it holds. It stops applying when a
+person builds a newer version, and the self-test then asks for its removal.
 
 ### The namespace step
 
@@ -206,7 +229,31 @@ field.
 A version that fails is not built, so it is never published. That is
 deliberate, because a published version is never rebuilt. The package needs a
 step after `set-namespace` that writes the string with the install namespace
-in it. This one makes the policy above follow the namespace:
+in it.
+
+The generators write that step from the comparison itself
+(`completeNamespaceSteps`). The comparison names each object, each field, the
+text the package holds and the text Helm writes. The step replaces the first
+text with the second, and puts `{{ .Namespace }}` where Helm wrote the probe
+namespace. The rules are these.
+
+- One step holds every correction, because the installer reads all the objects
+  of a package again for each step.
+- A correction applies only where the field holds the exact text the chart
+  was rendered with.
+- An object or a subject that Helm keeps in a namespace the chart names, such
+  as `kube-system`, is put back there.
+- The package is then set up into the probe namespace again and into a second
+  one, `another-install-namespace`, and compared with Helm in both. One
+  difference fails the chart.
+- A field that no step can hold fails the chart, and a person writes the step.
+  Text with `{{` in it is an example, because the installer would expand it.
+
+The step is part of the package, so the pull request shows it, and a proof
+kit receipt repeats it under `namespaceFieldSteps`.
+
+A step can also be written by hand. This one makes the policy above follow the
+namespace:
 
 ```yaml
 - description: "Keep the EBS node policy principal aligned with the selected install namespace."
@@ -225,7 +272,7 @@ run, with or without a Helm render, and the receipt records it as
 
 A declaration on the proof kit lists such a step in `packageTransformers`.
 The `next80` and `successor-track` generators take no other hand-written
-step yet, so a chart of theirs that fails stays on its published version.
+step, so a chart of theirs that still fails stays on its published version.
 
 The comparison needs Helm and the chart archive. It runs when the proof kit,
 `next80` or `successor-track` builds a version, and that includes a kit
@@ -251,9 +298,8 @@ carry the step. Each one works in the namespace it was rendered into.
 Installed into another namespace with `--namespace`, the field in the last
 column does not follow. They keep their bytes. `argo-cd` 10.20.9 and
 `mongodb` 20.0.26 were built and published on that date, before the
-comparison existed. A generator fails the next version of each
-chart until its package has the step. `prometheus` is built by hand, so its
-next version needs this report run on it.
+comparison existed. The next version of each chart gets the step the
+generator writes.
 
 | Package versions | Base | What does not follow the namespace |
 | --- | --- | --- |
@@ -274,14 +320,13 @@ next version needs this report run on it.
 | `successor-track` | The same, and a version that is not on the list must name a namespace other than `default`. |
 | `bespoke` | Nothing rebuilds these three charts, so each needs the step written by hand in its next version. |
 
-The Kubara, NVIDIA and AICR lists hold versions that a catalog or an entry
-pins. A newer version of one of those charts gets the step when a person adds
-it.
+The NVIDIA and AICR lists hold versions that an entry pins. A newer version of
+one of those charts gets the step when a person adds it.
 
-A declaration that pins its upstream archive by a constant SHA-256 (the ACK
-charts) or decides a base by a list of versions (kube-prometheus-stack's
-existing-Secret base) fails for a new version, and the failure is the report:
-a person extends the declaration, then reruns `--update`.
+A declaration that pins an upstream digest, such as the ACK charts' archives
+and Karpenter's controller image, keeps it in `versionExpectations`. The
+nightly records the new digest there beside the counts, and the reviewer
+accepts both.
 
 ## Not Yet Published
 
