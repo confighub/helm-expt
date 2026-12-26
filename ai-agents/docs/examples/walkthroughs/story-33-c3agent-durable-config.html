@@ -40,12 +40,12 @@
 <div class="wt-badges">
   <span class="wt-badge wt-accent">Story 33</span>
   <span class="wt-badge wt-stage">Requires Local or Cloud Hub</span>
-  <span class="wt-badge">v0.99.100 · Verified</span>
+  <span class="wt-badge">v0.99.101 · Verified</span>
 </div>
 <!-- /vo-walkthrough-v2-badges -->
 <h1 id="keep-c3agent-workstreams-from-undoing-each-others-config">Keep <code>c3agent</code> Workstreams From Undoing Each Other’s Config</h1>
 <p>On <strong>Monday</strong>, a <code>c3agent</code> workstream in Slack bumps <code>TIMEOUT=30</code> (or <code>CACHE=on</code>) to survive a traffic spike. On <strong>Thursday</strong>, a fresh workstream spins up in a new pod to clean up the service—it has zero memory of Monday’s Slack thread, sees the setting looks odd, and quietly reverts it or runs a direct production CLI command.</p>
-<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.100</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
+<p>Drop ConfigHub’s ~7 MB MIT Claude Code plugin (<strong>Zero Hub <code>v0.99.101</code></strong>, zero server, zero Postgres, zero network calls) into a <code>c3agent</code> workstream—<strong>starting on the existing Docker image with zero <code>Dockerfile</code> changes</strong>—so every config edit records <em>what changed + why</em>, Claude’s <code>PreToolUse</code> hook stops silent reverts and direct prod commands before they run, and teams can optionally add out-of-band <code>cub variant approve --change-order</code> later.</p>
 
 
 
@@ -111,7 +111,7 @@
 </div>
 <!-- /vo-walkthrough-v2-top -->
 <h2 id="quick-start">Quick start</h2>
-<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.100</code></strong>, zero server).</p>
+<p>You need: an existing <code>c3agent</code> workstream (or test repo) and the MIT ConfigHub plugin (<strong><code>v0.99.101</code></strong>, zero server).</p>
 <details class="wt-qs-ref"><summary>Quick-start table (reference)</summary>
 <div class="tablewrap"><table>
 <thead><tr><th></th><th>By hand</th><th>Ask your agent</th></tr></thead>
