@@ -228,7 +228,7 @@ footer > a:first-child { font-weight: 650; }
 
     <div class="setup-box" id="setup">
       <div class="setup-head">
-        <p class="setup-title">Add ConfigHub CLI &amp; hooks to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT v0.99.97 · Zero-install prompt first, or local CLI hooks offline — no MCP server required)</p>
+        <p class="setup-title">Add ConfigHub CLI &amp; hooks to Claude Code, Codex, or Antigravity (macOS &amp; Linux · MIT v0.99.98 · Zero-install prompt first, or local CLI hooks offline — no MCP server required)</p>
         <div class="tabs" role="group" aria-label="Choose your coding agent">
           <button type="button" data-set-client="claude" aria-pressed="true" aria-label="Claude Code">Claude Code</button><span class="sr-sep"> · </span>
           <button type="button" data-set-client="codex" aria-pressed="false" aria-label="Codex CLI">Codex CLI</button><span class="sr-sep"> · </span>
@@ -453,7 +453,7 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
         <p>Each app keeps its own production approval gate. In the <a href="docs/rails-on-fly.html">two-app shop example</a>, changing shared support hours once updated both apps while the shop kept its coral banner and the cart kept indigo.</p>
       </aside>
     </div>
-    <p class="story-foot"><a href="docs/journeys/new-app.html#a-second-app-from-the-first">Second app in Claude Code</a> · <a href="docs/codex.html#try-a-change-and-start-a-second-app">Second app in Codex</a> · <a href="starters.html#shipped">Browse all Config Starters</a> · <a href="stories.html#gallery">More multi-app stories</a>.</p>
+    <p class="story-foot"><a href="docs/journeys/new-app.html#a-second-app-from-the-first">Second app in Claude Code</a> · <a href="docs/codex.html#try-a-change-and-start-a-second-app">Second app in Codex</a> · <a href="brief/starters.html#starterList">Browse all Config Starters</a> · <a href="stories.html#gallery">More multi-app stories</a>.</p>
   </section>
 
   <section class="more" id="hosted-tries">
@@ -478,13 +478,13 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
 <span class="ok">╰────────────────────────────────────────────────────────────────╯</span></div>
     <p>Pick your host for the 1-screen guide, ready-to-copy prompt, and sign-in prerequisites:</p>
     <div class="host-pills" aria-label="Host quick guides">
-      <a class="host-pill" id="try-vercel" href="guides.html#vercel">Vercel <span>· Preview cache &amp; gated prod →</span></a>
-      <a class="host-pill" id="try-fly" href="guides.html#fly">Fly.io <span>· Shared Machines &amp; prod approval →</span></a>
-      <a class="host-pill" id="try-daytona" href="guides.html#daytona">Daytona <span>· Keep settings after sandbox wipe →</span></a>
-      <a class="host-pill" id="try-heroku" href="guides.html#heroku">Heroku <span>· Compare &amp; migrate config vars →</span></a>
-      <a class="host-pill" id="try-unikraft" href="guides.html#unikraft">Unikraft <span>· Same-image staging rollover →</span></a>
+      <a class="host-pill" id="try-vercel" href="brief/with/vercel-stripe.html">Vercel <span>· Preview cache &amp; gated prod →</span></a>
+      <a class="host-pill" id="try-fly" href="docs/rails-on-fly.html">Fly.io <span>· Shared Machines &amp; prod approval →</span></a>
+      <a class="host-pill" id="try-daytona" href="docs/examples/walkthroughs/starter-daytona.html">Daytona <span>· Keep settings after sandbox wipe →</span></a>
+      <a class="host-pill" id="try-heroku" href="docs/heroku.html">Heroku <span>· Compare &amp; migrate config vars →</span></a>
+      <a class="host-pill" id="try-unikraft" href="docs/examples/walkthroughs/starter-unikraft.html">Unikraft <span>· Same-image staging rollover →</span></a>
     </div>
-    <p class="story-foot">Wiring payments, databases, AI, email, or sandboxes? See <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong><code>nono</code> OS sandbox</strong> starters alongside Fly, Argo CD, and Flux on <a href="starters.html#shipped">Config Starters &amp; recipes →</a></p>
+    <p class="story-foot">Wiring payments, databases, AI, email, or sandboxes? See <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and <strong><code>nono</code> OS sandbox</strong> starters alongside Fly, Argo CD, and Flux on <a href="brief/starters.html#starterList">Config Starters &amp; recipes →</a></p>
   </section>
 
   <section class="more" id="same-hub">
@@ -495,16 +495,16 @@ mkdir -p "$HOME/.gemini/config/plugins" &amp;&amp; ln -sfn "$HOME/confighub-mini
 
   <section class="more" id="operations">
     <h2 id="two-things-to-try-next">Where to go next</h2>
-    <p>Explore ready-to-use starters, 35 field walkthroughs &amp; stories, or integrations for your stack.</p>
+    <p>Explore ready-to-use starters, 36 field walkthroughs &amp; stories, or integrations for your stack.</p>
     <div class="next-grid">
       <article class="ops-card">
         <h3>Starters &amp; add-ons</h3>
         <p>Wire hosting and add-ons cleanly—Vercel, Fly, Daytona, Unikraft, plus <strong>Stripe</strong>, <strong>Supabase</strong>, <strong>OpenAI</strong>, <strong>Resend Mail</strong>, and the <strong><code>nono</code> OS sandbox</strong>—or write your own 1-file YAML starter.</p>
-        <p><a href="starters.html">Browse Starters &amp; recipes →</a></p>
+        <p><a href="brief/starters.html">Browse Starters &amp; recipes →</a></p>
       </article>
       <article class="ops-card">
-        <h3>35 field walkthroughs</h3>
-        <p>See every walkthrough from empty folder to Story 29 key-to-key env sharing, Stories 30–32 immutable OCI Config Bundles, Stories 33–35, and the 6-slide Agentic Ops visual story.</p>
+        <h3>36 field walkthroughs</h3>
+        <p>See every walkthrough from empty folder to Story 29 key-to-key env sharing, Stories 30–32 immutable OCI Config Bundles, Stories 33–36, and the 6-slide Agentic Ops visual story.</p>
         <p><a href="stories.html">Explore Field Stories →</a> · <a href="agentic-ops.html">Agentic Ops slides →</a></p>
       </article>
       <article class="ops-card">

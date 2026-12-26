@@ -48,7 +48,7 @@ cub agent story 28 --cli                         # deterministic real-hook termi
 15. **Stories 18 & 21 — Fits pattern & Sized by load** (`story-18-dev-intent.html`, `story-21-ana-sized.html`): Measures CPU/memory under load, proposes new limits with evidence, enforces policy triggers.
 16. **Stories 25 & 8 — Alice ships, Bob hardens & Agent config** (`story-25-alice-bob-hardened.html`, `story-08-agent-config.html`): Turns reviewer fixes or shared AI prompt/model settings into a versioned base every linked app inherits.
 17. **Stories 1, 9 & 15 — Find fault, Git vs hub & The telling** (`story-01-find-the-fault.html`, `story-09-git-hub-and-running.html`, `story-15-the-telling.html`): Compares Git vs. hub vs. live cluster (`cub repo drift`) and exports plain Git files cleanly.
-18. **Stories 5, 14 & 16 — Temporal, Sam's VM & App platform** (`starter-temporal-worker.html#testing`, `story-14-sam-vm.html`, `story-16-app-platform.html`): Delivers approved config to VMs, Temporal, Vercel, Fly, Heroku, or Unikraft with 1-command rollback (`cub repo deliver`).
+18. **Stories 5, 14 & 16 — Temporal, Sam's VM & App platform** (`starter-temporal-worker.html#testing`, `story-14-sam-vm.html`, `story-16-app-platform.html`): Delivers approved config to VMs, Temporal, Vercel, Fly, Heroku, or Unikraft with 1-command rollback (`cub agent deliver`).
 19. **Story 19 — Sam's bad afternoon** (`story-19-recovery.html`): Emergency stop across all agent sessions (`cub agent halt`), key revoke, full audit, and clean rollback.
 
 ## Stage 3 · Cloud / VPC Hub (multi-machine swarms, SSO approvals, 50-cluster fleets)

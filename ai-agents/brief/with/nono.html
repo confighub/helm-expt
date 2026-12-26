@@ -81,7 +81,7 @@
       <span class="num-id">01</span>
       <div class="num-body">
         <h2>Refuse live keys before the sandbox ever boots</h2>
-        <p>Wrap your <code>nono</code> launch with <code>cub env exec --mode test --capture</code>. If a live production credential accidentally sits in <code>.env</code> or your shell, boot fails immediately before the agent can read a single byte.</p>
+        <p>Launch inside <code>nono</code> with <code>cub agent claude --in nono</code> (or wrap any command with <code>cub agent sandbox nono -- &lt;cmd&gt;</code>). If a live production credential accidentally sits in <code>.env</code> or your shell, boot fails immediately before the agent can read a single byte.</p>
       </div>
     </li>
     <li>
@@ -105,9 +105,10 @@
       <span>Run a coding agent inside nono with safe test-mode config &amp; teardown capture</span>
       <button type="button" data-copy-target="cmd-nono-run">Copy</button>
     </div>
-    <pre><code id="cmd-nono-run"># Boot nono strictly in test mode (refuses sk_live_ / prod keys) and capture config diffs on exit
-cub env exec --mode test --capture -- \
-  nono run --allow-cwd -- claude -p "Fix checkout timeout and verify tests"</code></pre>
+    <pre><code id="cmd-nono-run"># Boot Claude inside nono strictly in test mode (refuses sk_live_ / prod keys) and capture config diffs on exit
+cub agent claude --in nono
+# Or wrap any arbitrary command inside nono:
+cub agent sandbox nono -- npm test</code></pre>
   </div>
 
   <div class="snip">
