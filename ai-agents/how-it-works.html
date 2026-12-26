@@ -228,7 +228,7 @@
   </nav>
 
   <h1>How ConfigHub works</h1>
-  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.95</code> (MIT, ~7 MB binary; no MCP server required).</p>
+  <p class="lead">Plain answers to the four questions developers ask before adding ConfigHub’s local CLI hooks to their coding assistant — after trying the zero-install read-only prompt first. Current release: <code>v0.99.96</code> (MIT, ~7 MB binary; no MCP server required).</p>
 
   <!-- Q1 -->
   <section class="q-section" id="client-capabilities">
@@ -263,7 +263,7 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Desktop apps &amp; ON/OFF visibility:</strong> Desktop users do not need a terminal wrapper or an MCP server — run <code>cub agent setup</code> once (which writes resolved absolute binary paths so Dock-launched macOS apps never hit missing-<code>PATH</code> bugs) or install from your app's Plugins UI, then keep using native Worktree, Automation, and Subagent buttons. Run <code>cub agent card</code> or <code>cub agent status</code> anytime to see explicit color-coded <code>● ConfigHub ON</code> / <code>○ ConfigHub OFF</code> / <code>⛔ ConfigHub HALTED</code> state; active Space/lock sessions also display a 1-line human-only <code>● ConfigHub ON</code> hint at session start (silenceable via <code>CUB_MINI_QUIET=1</code>).</p>
+    <p><strong>Desktop apps &amp; ON/OFF visibility:</strong> Desktop users do not need a terminal wrapper or an MCP server — run <code>cub agent setup</code> once (which writes resolved absolute binary paths so Dock-launched macOS apps never hit missing-<code>PATH</code> bugs; in Codex CLI, run <code>/hooks</code> once to approve; note that <code>/cub:*</code> slash commands are Claude Code-only while Codex and Antigravity use plain English + the installed <code>cub</code> skill + <code>cub agent ...</code> CLI commands) or install from your app's Plugins UI, then keep using native Worktree, Automation, and Subagent buttons. Run <code>cub agent card</code> or <code>cub agent status</code> anytime to see explicit color-coded <code>● ConfigHub ON</code> / <code>○ ConfigHub OFF</code> / <code>⛔ ConfigHub HALTED</code> state; active Space/lock sessions also display a 1-line human-only <code>● ConfigHub ON</code> hint at session start (silenceable via <code>CUB_MINI_QUIET=1</code>).</p>
     <p><strong>Honest boundary:</strong> Local hooks depend on your coding assistant invoking them — ordinary OS processes, scripts, or external editors writing directly to disk bypass client hooks completely. Hooks are a fast local guardrail (covering <code>.env</code>, YAML, TOML, JSON, and JSONC such as <code>wrangler.jsonc</code>), not a server-side access boundary. When you need a hard production approval gate or shared team previews, connect to <a href="https://hub.confighub.com" target="_blank" rel="noopener">Cloud Hub</a> and keep raw production credentials out of the agent’s shell.</p>
   </section>
 
@@ -296,7 +296,7 @@ cub agent push --space shop-staging                    # interactive Local/Cloud
   <!-- Q3 -->
   <section class="q-section" id="first-prompt">
     <h2>3. How do I test the hold safely in 2–30 seconds?</h2>
-    <p><strong>Instant 2-second CLI proof (0 repo files touched):</strong> run <code>confighub agent test</code> to verify wired hooks and watch both Claude <code>Edit</code> and Codex <code>apply_patch</code> pre-write holds block a simulated revert in a disposable temp folder.</p>
+    <p><strong>Instant 2-second CLI proof (0 repo files touched):</strong> run <code>cub agent test</code> to verify wired hooks and watch both Claude <code>Edit</code> and Codex <code>apply_patch</code> pre-write holds block a simulated revert in a disposable temp folder.</p>
     <p><strong>Or test inside your editor (30 seconds):</strong> in any disposable folder (after installing and opening a fresh chat — your first session confirms hooks are active in one quiet line), give Chat 1 a reason a fresh chat could never guess, then watch Chat 2 get paused before reverting it:</p>
     <div class="two-prompts">
       <div class="mini-prompt">
@@ -321,16 +321,13 @@ cub agent push --space shop-staging                    # interactive Local/Cloud
   <section class="q-section" id="uninstall">
     <h2>4. How do I remove it cleanly?</h2>
     <p>Removing hooks leaves your local history and unrelated editor settings untouched:</p>
-    <div class="cmd-list"><pre><code># Claude Code
+    <div class="cmd-list"><pre><code># Claude Code / Codex CLI / Google Antigravity (removes wired hooks cleanly, keeps history &amp; unrelated settings)
+cub agent setup --remove
+
+# Claude Code marketplace plugin (if installed via claude plugin install)
 claude plugin uninstall cub@confighub
 
-# Codex CLI
-confighub agent setup --remove
-
-# Google Antigravity
-rm -f "$HOME/.gemini/config/plugins/confighub"
-
-# cub CLI plugin
+# cub CLI plugin (if installed via cub plugin install)
 cub plugin uninstall confighub-mini-plugin</code></pre></div>
     <p>If you also want to erase recorded local history: <code>rm -rf ~/.confighub/agent-changes</code>.</p>
   </section>

@@ -6,9 +6,13 @@ Target: Wire ConfigHub Plugin (`v0.99.63+`, Plugin (Zero Hub mode)) with Rex ter
 ## 1. Install & Verify Plugin
 
 ```bash
-claude plugin marketplace add confighubai/confighub-mini-plugin
-claude plugin install cub@confighub
+# Recommended one-command install (<7 MB MIT, wires Claude + Codex + Antigravity hooks):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+cub agent starter rex --dry-run
 cub agent status --json
+
+# Or Claude Code marketplace:
+claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub
 ```
 
 Expected: `cub agent status --json` exits `0` and reports the active harness (`claude`, `codex`, or `agy`), `agent_id`, and `session_id` from `~/.confighub/active-session/<project-key>.json`.
@@ -37,7 +41,7 @@ Append only if the user wants mobile push notifications on ConfigHub holds:
 rex.on("osc7501", function(pane, ev)
   if ev.app == "confighub" and ev.state == "blocked" then
     rex.notify({
-      title = "ConfigHub hold · " .. (pane.title or "agent"),
+      title = "ConfigHub hold · " .. (pane and pane.title or "agent"),
       body  = ev.msg or "Config write paused for review",
     })
   end
@@ -55,6 +59,16 @@ end)
 ## 5. Self-Test Verification (Safe, No Prod Touch)
 
 1. Confirm OSC 7501 is not disabled: `echo "${CUB_MINI_OSC7501:-1}"` (should print `1`).
-2. Confirm active-session marker exists: `ls -la ~/.confighub/active-session/`.
-3. Confirm status reports current harness: `cub agent status --json`.
-4. To promote local history to shared Cloud Hub later: run `cub agent push`.
+2. Flash a harmless test badge directly in the current Rex pane (and clear it 3 seconds later):
+   ```bash
+   printf '\033]7501;state=blocked:kind=permission:app=confighub:id=confighub-hold:msg=%s\033\\' "$(printf 'Test ConfigHub hold' | base64 | tr -d '\n')"
+   sleep 3
+   printf '\033]7501;state=clear:app=confighub:id=confighub-hold\033\\'
+   ```
+3. Run the 2-second offline hold self-test + optional 3-worktree multi-pane sandbox in `/tmp`:
+   ```bash
+   cub agent test
+   cub agent story 3-agents --setup-only
+   ```
+4. Confirm status reports current harness: `cub agent status --json`.
+5. To promote local history to shared Cloud Hub later: run `cub agent push`.

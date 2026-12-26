@@ -2,13 +2,13 @@
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/starters.html
 > Shipped YAML directory: https://github.com/confighubai/confighub-mini-plugin/tree/main/starters
-> Plugin version: `v0.99.95` (MIT, works offline in Plugin Zero Hub mode)
+> Plugin version: `v0.99.96` (MIT, works offline in Plugin Zero Hub mode)
 
 ## What a Starter Is
 A starter is a single versioned YAML file of safe default settings, guardrails, and plain-English reasons — zero application code or copy-once templates. Apps created from a starter stay linked to it so shared fixes propagate while per-app overrides remain untouched.
 
 ## Fast Path for Coding Agents (Stage Zero — Offline, Secret-Free)
-All 17 curated YAML starters are embedded directly inside the `<7 MB` `cub` binary and work offline in Stage Zero from any repository:
+All 19 curated YAML starters are embedded directly inside the `<7 MB` `cub` binary and work offline in Stage Zero from any repository:
 ```bash
 # 1. Browse or inspect any built-in starter (read-only)
 cub agent starter list
@@ -33,7 +33,7 @@ cub agent starter --save . --out confighub.starter.yaml
 ```
 *Runnable attach packs also ship in [`examples/attach/`](https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach) for **Coder**, **Daytona**, **Dev Containers / Codespaces / DevPod**, **nono**, **Rex**, and **Vercel + Stripe**.*
 
-## All 18 Shipped YAML Starters
+## All 19 Shipped YAML Starters
 
 ### Web & Hosting (4)
 | Starter | What it guards | Raw YAML | Walkthrough |
@@ -53,10 +53,11 @@ cub agent starter --save . --out confighub.starter.yaml
 | `parameter-store` | Owner-approved delivery to AWS SSM Parameter Store (+ local stand-in) | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/parameter-store.yaml` | `../docs/examples/walkthroughs/starter-parameter-store.html` |
 | `temporal-worker` | Gate Temporal retry limits, concurrency, timeouts before worker rollout | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/temporal-worker.yaml` | `../docs/examples/walkthroughs/starter-temporal-worker.html` |
 
-### Sandboxes & VMs (5)
+### Sandboxes, Terminals & VMs (6)
 | Starter | What it guards | Raw YAML | Walkthrough |
 |---|---|---|---|
 | `coder` | `CODER_SANDBOX_MODE=test`, `CODER_SPACE_SYNC=true`, teardown handoff capture for Coder workspaces | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/coder.yaml` | `with/coder.md` |
+| `rex` | Rex multi-pane parallel agents: native OSC 7501 hold alerts, shared sibling worktree Space, prod gate | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/rex.yaml` | `with/rex.md` |
 | `nono` | Kernel sandbox + boot live-key refusal + `NONO_CAPTURE_HANDOFF=true` | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/nono.yaml` | `with/nono.md` |
 | `daytona` | Ephemeral Daytona batch experiments captured before sandbox deletion | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/daytona.yaml` | `../docs/examples/walkthroughs/starter-daytona.html` |
 | `google-ax` | `GOOGLE_AX_MAX_STEPS=50`, `TIMEOUT=300`, boot-pull + `SIGTERM` capture | `https://raw.githubusercontent.com/confighubai/confighub-mini-plugin/main/starters/google-ax.yaml` | `../docs/examples/walkthroughs/story-34-google-ax-durable-config.html` |

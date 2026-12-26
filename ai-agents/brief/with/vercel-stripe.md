@@ -12,14 +12,22 @@ Inspect the repository root before proposing changes:
 - Cloudflare / Netlify: `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` (JSONC lock protection supported), `netlify.toml`
 - Managed services in `.env` / `.env.example` / `.env.local` (inspect filenames only during Step 0 — never read secret values): `STRIPE_*`, `SUPABASE_*`, `OPENAI_*`, `RESEND_*`, `DATABASE_URL`
 
-## 1b. Canonical Zero Hub Start (`v0.99.95`)
+## 1b. Canonical Zero Hub Start (60 Seconds, Zero Account)
 
 ```bash
-cub agent starter vercel --space shop-staging   # or: cub agent connect vercel stripe
-cub agent starter stripe --space shop-staging   # arms STRIPE_MODE=test lock + secret-free defaults
-cub agent claude --space shop-staging --in nono # wraps Claude in nono + refuses sk_live_*/rk_live_*/pk_live_*
-cub agent test                                  # 2-second offline hold self-test
+# Install <7 MB MIT cub + wire hooks (if not installed yet):
+curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
+
+# Rehearse a Vercel production hold safely in /tmp (never modifies your real repo):
+cub agent story prod-hold --with vercel
+
+# Or attach directly to your Vercel + Stripe repo:
+cub agent starter vercel --space shop-staging --save   # saves confighub.starter.yaml for teammates
+cub agent connect vercel stripe                        # durable stack connection in this Space
 cub agent lock STRIPE_MODE --space shop-staging --reason "Keep staging on Stripe test mode"
+cub agent why STRIPE_MODE --vercel production          # compare recorded reason against live Vercel prod (read-only)
+cub agent claude --space shop-staging --in nono        # wraps Claude in nono + refuses sk_live_*/rk_live_*/pk_live_*
+cub agent test                                         # 2-second offline hold self-test
 ```
 
 ## 2. Production Command Holds (Enforced by Plugin `PreToolUse` Hook)
@@ -32,13 +40,17 @@ The following direct production mutations are held so a human approves once inst
 
 Approved staging → production path (Zero Hub → Hub):
 1. Link your hosting project once (`vercel link` or `fly launch`).
-2. Promote your local Space and locks into a Hub (`cub agent push` for the interactive Local/Cloud Hub bridge, or `cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit app-config --yes`).
+2. Promote your local Space and locks into Cloud Hub (or optional Mac Local Hub via `cub server local up`):
+   ```bash
+   cub auth login
+   cub agent push --cloud --space shop-staging --apply-guards --yes
+   ```
 3. In a Hub, each environment (`staging`, `production`) is a **variant**, and proposed promotions wait in a **ChangeOrder** until a human signs off once:
    ```bash
    cub changeorder list
    cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
    ```
-4. Once approved, the Hub delivers the exact approved settings to your connected target (Vercel, Fly.io, Cloudflare, Heroku, or OCI/GitOps) with an immutable audit trail.
+4. Once approved, compare and deliver the exact approved settings 1:1 to Vercel or Fly.io (`cub agent deliver --compare` then `cub agent deliver`) with an immutable audit trail.
 
 ## 3. Drop-In Repo Artifacts (Optional, Ask User Before Writing)
 
