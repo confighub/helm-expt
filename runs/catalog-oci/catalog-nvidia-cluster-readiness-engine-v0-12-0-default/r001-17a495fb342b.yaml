@@ -1,0 +1,25 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogOciPublicationReceipt"
+metadata:
+  name: "catalog-nvidia-cluster-readiness-engine-v0-12-0-default"
+spec:
+  kind: "nvidia-literal-bundle"
+  record: "nvidia-cluster-readiness-engine-v0-12-0-default"
+  reference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-cluster-readiness-engine-v0-12-0-default:r001-17a495fb342b"
+  immutableReference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-cluster-readiness-engine-v0-12-0-default@sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c"
+  manifestDigest: "sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c"
+  source: "rebuilt"
+  sourceNote: "built from data/nvidia-literal-bundles/nvidia-cluster-readiness-engine-v0-12-0-default/literal-config-oci.yaml and its 4 staged files; never published before"
+  earlierLocation: null
+  publisher: ".github/workflows/catalog-oci-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c"
+  observedAt: "2026-12-26T11:18:18.665Z"
+status:
+  result: "pass"

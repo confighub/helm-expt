@@ -1,0 +1,25 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogOciPublicationReceipt"
+metadata:
+  name: "catalog-nvidia-k8s-nim-operator-3-1-4-default"
+spec:
+  kind: "nvidia-literal-bundle"
+  record: "nvidia-k8s-nim-operator-3-1-4-default"
+  reference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-k8s-nim-operator-3-1-4-default:r001-e87a8eb839cd"
+  immutableReference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-k8s-nim-operator-3-1-4-default@sha256:e87a8eb839cdc9bc3da4d1e2ae4d9c249c19e663e23aa0c8217d22cdf072a3c2"
+  manifestDigest: "sha256:e87a8eb839cdc9bc3da4d1e2ae4d9c249c19e663e23aa0c8217d22cdf072a3c2"
+  source: "rebuilt"
+  sourceNote: "built from data/nvidia-literal-bundles/nvidia-k8s-nim-operator-3-1-4-default/literal-config-oci.yaml and its 5 staged files; never published before"
+  earlierLocation: null
+  publisher: ".github/workflows/catalog-oci-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:e87a8eb839cdc9bc3da4d1e2ae4d9c249c19e663e23aa0c8217d22cdf072a3c2"
+  observedAt: "2026-12-26T11:18:20.170Z"
+status:
+  result: "pass"

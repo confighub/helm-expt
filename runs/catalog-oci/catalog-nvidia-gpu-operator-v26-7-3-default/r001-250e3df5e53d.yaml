@@ -1,0 +1,25 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "CatalogOciPublicationReceipt"
+metadata:
+  name: "catalog-nvidia-gpu-operator-v26-7-3-default"
+spec:
+  kind: "nvidia-literal-bundle"
+  record: "nvidia-gpu-operator-v26-7-3-default"
+  reference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-default:r001-250e3df5e53d"
+  immutableReference: "ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-default@sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0"
+  manifestDigest: "sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0"
+  source: "rebuilt"
+  sourceNote: "built from data/nvidia-literal-bundles/nvidia-gpu-operator-v26-7-3-default/literal-config-oci.yaml and its 5 staged files; never published before"
+  earlierLocation: null
+  publisher: ".github/workflows/catalog-oci-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:250e3df5e53db4c35ed2ba719728ec924ffcc9cce5d762dc43341f63a25fafc0"
+  observedAt: "2026-12-26T11:18:18.663Z"
+status:
+  result: "pass"
