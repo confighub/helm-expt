@@ -1,7 +1,7 @@
 # ConfigHub + Rex (OSC 7501) — Agent Setup Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/rex.html`
-Target: Wire ConfigHub Plugin (`v0.99.63+`, Plugin (Zero Hub mode)) with Rex terminal multi-pane coding agents and native OSC 7501 hold badges.
+Target: Wire ConfigHub Plugin (`v0.99.97+`, Plugin Zero Hub mode) with Rex terminal multi-pane coding agents and native OSC 7501 hold badges.
 
 ## 1. Install & Verify Plugin
 
@@ -39,7 +39,7 @@ Append only if the user wants mobile push notifications on ConfigHub holds:
 
 ```lua
 rex.on("osc7501", function(pane, ev)
-  if ev.app == "confighub" and ev.state == "blocked" then
+  if ev and ev.app == "confighub" and ev.state == "blocked" then
     rex.notify({
       title = "ConfigHub hold · " .. (pane and pane.title or "agent"),
       body  = ev.msg or "Config write paused for review",
@@ -65,10 +65,10 @@ end)
    sleep 3
    printf '\033]7501;state=clear:app=confighub:id=confighub-hold\033\\'
    ```
-3. Run the 2-second offline hold self-test + optional 3-worktree multi-pane sandbox in `/tmp`:
+3. Run the 2-second offline hold self-test + optional 3-worktree multi-pane sandbox in `/tmp` (or play the Rex story live):
    ```bash
    cub agent test
-   cub agent story 3-agents --setup-only
+   cub agent story 3-agents --setup-only   # or: cub agent story rex
    ```
 4. Confirm status reports current harness: `cub agent status --json`.
-5. To promote local history to shared Cloud Hub later: run `cub agent push`.
+5. To promote local history to shared Cloud Hub and approve from phone/browser later: `cub auth login && cub agent push --cloud && cub variant approve --web`.

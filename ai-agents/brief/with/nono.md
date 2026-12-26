@@ -28,7 +28,8 @@ NONO_CAPTURE_HANDOFF=true
 ```bash
 # Prerequisites (install <7 MB MIT cub if not installed yet, and verify nono is on $PATH):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
-command -v nono || echo "Install nono OS sandbox first (Seatbelt on macOS / Landlock on Linux)"
+export PATH="$HOME/.local/bin:$PATH"
+command -v nono || echo "Install nono OS sandbox first (brew install nono or https://github.com/always-further/nono)"
 
 # Free OSS Agents Tier shorthands (auto-arms live-key refusal + attaches durable Space):
 cub agent connect vercel stripe            # or `cub agent connect cloudflare`

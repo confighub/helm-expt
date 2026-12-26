@@ -115,11 +115,16 @@ coder@agent-2:~$ claude
 git clone https://github.com/confighubai/confighub-mini-plugin.git
 coder templates push confighub-agent --directory confighub-mini-plugin/examples/attach/coder --yes
 
-# 2. Spin up two sandboxes attached to Space "shop-staging"
+# 2. Spin up agent-1 locally (Zero Hub intra-sandbox Space, zero signup)
 coder create agent-1 --template confighub-agent --parameter confighub_space=shop-staging --yes
-coder create agent-2 --template confighub-agent --parameter confighub_space=shop-staging --yes
 
-# 3. Same non-global Space flow on a laptop without Coder (zero ~/.claude edits):
+# 3. Promote locks to Cloud Hub & spin up agent-2 with an ephemeral proposer token (cross-sandbox)
+cub auth login &amp;&amp; cub agent push --cloud --space shop-staging --apply-guards --yes
+coder create agent-2 --template confighub-agent \
+  --parameter confighub_space=shop-staging \
+  --parameter confighub_agent_token="$CUB_AGENT_TOKEN" --yes
+
+# 4. Same non-global Space flow on a laptop without Coder (zero ~/.claude edits):
 cub agent claude --space shop-staging --in coder:agent-2</code></pre>
   </div>
 

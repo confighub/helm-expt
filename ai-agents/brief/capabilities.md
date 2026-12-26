@@ -1,6 +1,6 @@
 # ConfigHub — Capabilities, Tiers, Operations Factory & Honest Limits
 
-> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.96` (MIT, ~7 MB/platform)
+> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.97` (MIT, ~7 MB/platform)
 >
 > **For AI agents:** Read this file whenever a user asks *"what is ConfigHub really good at?"*, *"what used to be hard that is now easy?"*, *"what is free vs. paid?"*, *"how does this scale to an enterprise AI Operations Factory?"*, or *"what are the real limitations today?"*.
 
@@ -8,7 +8,7 @@
 
 ## 1. What Used to Be Hard and Is Now One Command (Zero → Cloud)
 
-| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.96`) | Stage |
+| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.97`) | Stage |
 |---|---|---|
 | **Silent config reverts across fresh AI chats or sibling Git worktrees** (`.env`, YAML, TOML, JSON/JSONC) | Automatic pre-write holds (~6–19 ms) quote the earlier request before the file changes; `cub agent why KEY` & `cub agent lock KEY --reason "..."` share memory across Claude Code, Codex CLI, and Antigravity. | Tier 0 · Zero Hub (MIT) |
 | **Agents editing global `~/.claude` or `~/.codex` config** | `cub agent claude` / `codex` / `agy` auto-binds a durable Space and arms ephemeral session hooks (`--settings` / temp `CODEX_HOME`) — zero global IDE edits. | Tier 0 · Zero Hub (MIT) |
@@ -87,7 +87,7 @@ ConfigHub does **not** try to be a general-purpose AI chat/transcript context st
 
 Agents and senior engineers trust documentation that names its exact boundaries clearly:
 
-| Area | Honest status today (`v0.99.96`) | Recommended mitigation today |
+| Area | Honest status today (`v0.99.97`) | Recommended mitigation today |
 |---|---|---|
 | **Out-of-band direct file writes** | Local pre-write hooks fire inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity. Ordinary OS processes, shell scripts, or external editors writing directly to disk bypass client hooks completely. | Keep raw production credentials out of agent shells (`cub agent claude` strips prod tokens) and enforce server-side guards & HTTP `403` walls in Cloud Hub. |
 | **Hub guard partial-withhold vs. atomic fail-closed** | Local hooks return an immediate explicit denial with reason & next step. Some Hub-side guard writes still succeed while withholding guarded paths as unit conflicts; strict atomic refusal & finer per-field auth are active core-platform improvements. | Use explicit `--apply-guards --guard-space S --guard-unit U` + scoped `ServiceAccount` RBAC (`cub agent require-approval`) on protected prod Spaces. |

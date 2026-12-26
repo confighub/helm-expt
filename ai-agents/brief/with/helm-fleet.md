@@ -61,6 +61,7 @@ cub function set --space <base-space> --changeset <base-space>/<slug> \
 
 # 4. Preview exact mutations across every downstream cluster/variant before closing
 cub variant promote --where-space "ComponentID = '<component-id>'" --dry-run -o mutations
+cub variant changeset close --where-space "ComponentID = '<component-id>'" --changeset <base-space>/<slug>
 ```
 
 ## 3. Concurrent Drafting Without Locking Live Spaces (`cub draft`)
