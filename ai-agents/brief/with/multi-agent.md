@@ -30,7 +30,7 @@ Schema:
 cub agent status --json
 ```
 
-## 2. Shared Cross-Worktree & Space Locks (`v0.99.100`) & Upgrade to Cloud Hub
+## 2. Shared Cross-Worktree & Space Locks (`v0.99.101`) & Upgrade to Cloud Hub
 
 - **Always-on Desktop & Worktree visibility (zero wrapper CLI, zero MCP server):** Claude Desktop (**Code** tab), Codex Desktop, and Antigravity Desktop automatically fire the wired `Always-on` hooks across sibling Git worktrees without needing `cub agent claude` or an MCP server. Check status at a glance anywhere via `cub agent card` (or `cub agent status --json`) and `SessionStart` banners:
   - `● ConfigHub ON` — hooks wired & active (green on color TTYs)
@@ -83,11 +83,11 @@ cub unit list
 
 ## 6. Play David's 3-Agent Story Live (60s) & Cloud Sandbox Integrations
 
-- **Interactive AI-led 3-worktree story (`v0.99.100`):** `cub agent story 3-agents` (or `--setup-only` to drive `wt-claude`, `wt-codex`, and `wt-antigravity` in 3 panes; `--cli` for real offline Codex + Antigravity pre-write hook proof; or `/cub:story 3-agents` / *"Walk me through David's 3-agent story live"* in chat). Composes with `--in nono|coder:WS|daytona:SB` and `--with STACK`.
+- **Interactive AI-led 3-worktree story (`v0.99.101`):** `cub agent story 3-agents` (or `--setup-only` to drive `wt-claude`, `wt-codex`, and `wt-antigravity` in 3 panes; `--cli` for real offline Codex + Antigravity pre-write hook proof; or `/cub:story 3-agents` / *"Walk me through David's 3-agent story live"* in chat). Composes with `--in nono|coder:WS|daytona:SB` and `--with STACK`.
 - **Runnable 3-agent offline script:** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py`)
 - **Coder workspaces (intra- & cross-sandbox durable Spaces):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` · `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
 - **Daytona sandboxes (safe boot, diff capture & durable Spaces):** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
-- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.100` with 30s `SessionStart` timeout)
+- `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.101` with 30s `SessionStart` timeout)
 - `c3agent`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-33-c3agent-durable-config.html`
 - `google/ax`: `https://confighub.github.io/helm-expt/ai-agents/docs/examples/walkthroughs/story-34-google-ax-durable-config.html`
 - Swarm topology overview: `https://confighub.github.io/helm-expt/ai-agents/swarms.html`
