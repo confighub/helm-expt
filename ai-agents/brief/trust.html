@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.98</code>)</h2>
+  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.99</code>)</h2>
   <p class="section-sub">Run <code>cub agent test</code> right after installing to verify wired hooks and both Claude <code>Edit</code> &amp; Codex <code>apply_patch</code> pre-write holds in a disposable temp folder (0 repo files touched) — or run the live 2-chat test below with zero servers, no MCP server, and no accounts required.</p>
 
   <div class="prompt-pair">
@@ -186,6 +186,27 @@
     <p class="term-kicker">Verify local signed history</p>
     <div class="term-row"><span class="term-ok">$ cub agent changes --verify</span><span class="term-val">✓ 14 signed entries verified in ~/.confighub/agent-changes (0 tampered)</span></div>
   </section>
+
+  <h2 class="section-hd" id="mdm-controls">Enterprise MDM &amp; Managed Policy Controls</h2>
+  <p class="section-sub">Deploy Zero Hub across a 50-engineer org with deterministic policy switches (<code>install.sh --dry-run</code> previews every action; <code>cub agent setup --team</code> prints the managed export block).</p>
+  <div class="table-scroll">
+  <table class="tbl-clean">
+    <thead>
+      <tr><th>Environment Variable / Flag</th><th>Effect</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>CUB_MINI_MODE=team</code></td><td>Strict production holds — never unlocks on casual chat words like "yes" or "ok".</td></tr>
+      <tr><td><code>CUB_MINI_HOLD_PRODUCTION=strict</code></td><td>Hard-refuses direct production CLI mutations regardless of conversational follow-ups.</td></tr>
+      <tr><td><code>CUB_MINI_RECORD=0</code></td><td>Disables local prompt &amp; change logging while keeping the <code>cub agent halt</code> emergency kill switch active on Claude Code, Codex, and Antigravity.</td></tr>
+      <tr><td><code>CUB_NO_AUTO_DOWNLOAD=1</code></td><td>Disables interactive progressive downloads of full <code>cub</code> / plugins (offline/air-gapped laptops).</td></tr>
+      <tr><td><code>CUB_NO_LOCAL_HUB=1</code></td><td>Disables laptop Local Hub creation (<code>cub server local up</code> / <code>--local</code>) and enforces Cloud Hub only.</td></tr>
+      <tr><td><code>CUB_NO_RELAY=1</code></td><td>Blocks <code>cub agent share</code> from contacting any external relay (loopback <code>127.0.0.1</code> only). Pair with <code>cub agent share --dry-run</code> to inspect keys before upload.</td></tr>
+      <tr><td><code>CUB_MINI_TIPS=0</code></td><td>Silences all optional upgrade/tip lines in CLI and hooks.</td></tr>
+      <tr><td><code>CUB_MINI_FINGERPRINT_ENV=0</code> (default)</td><td><code>SessionStart</code> never reads <code>.env*</code> files on disk unless explicitly opted in with <code>=1</code>.</td></tr>
+      <tr><td><code>CUB_MINI_SIGNING_CERT</code> / <code>_KEY</code></td><td>Optional SPIFFE / enterprise X.509 workload identity for signed local decision logs.</td></tr>
+    </tbody>
+  </table>
+  </div>
 
   <h2 class="section-hd" id="limits">Three honest boundaries</h2>
   <ul class="num-list">

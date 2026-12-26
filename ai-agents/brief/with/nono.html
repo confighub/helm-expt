@@ -71,9 +71,9 @@
   <section class="term-band" aria-label="Two boundaries working together">
     <p class="term-kicker">Two clean boundaries · Zero overlap</p>
     <div class="term-row"><span class="term-ok"><b>nono</b> · OS kernel boundary</span><span class="term-val">Confines filesystem paths, processes, and network egress</span></div>
-    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · boot gate</span><span class="term-val">Refuses <code>sk_live_*</code>, <code>whsec_live_*</code>, or prod DB URLs before the sandbox starts</span></div>
-    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · key proxy</span><span class="term-val">Brokers capped, expiring OpenAI/Stripe-test calls so raw keys never enter the sandbox</span></div>
-    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · teardown</span><span class="term-val">Captures scrubbed config changes &amp; reasons before <code>nono</code> deletes the container</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · boot gate</span><span class="term-val">Refuses <code>sk_live_*</code>, <code>rk_live_*</code>, <code>pk_live_*</code>, or <code>whsec_live_*</code> in env / <code>.env*</code> before the sandbox starts</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · key proxy</span><span class="term-val"><code>cub agent share --proxy</code> + <code>cub agent join</code> brokers capped, expiring test API calls in memory</span></div>
+    <div class="term-row"><span class="term-ok"><b>ConfigHub</b> · teardown</span><span class="term-val"><code>cub env exec --mode test --capture -- nono run ...</code> saves scrubbed config diffs before teardown</span></div>
   </section>
 
   <ol class="num-list">
@@ -88,14 +88,14 @@
       <span class="num-id">02</span>
       <div class="num-body">
         <h2>Give the sandbox API access without giving it your API key</h2>
-        <p>Need the sandboxed agent to test OpenAI, Anthropic, Stripe test mode, or Resend? Use <code>--proxy</code> to hand it a request-capped, expiring local proxy — the real API key never enters <code>nono</code>'s environment.</p>
+        <p>Need the sandboxed agent to test OpenAI, Anthropic, Stripe test mode, or Resend? Mint a request-capped, expiring brokered proxy with <code>cub agent share &lt;app&gt; --mode test --proxy openai=OPENAI_API_KEY</code> and boot via <code>cub agent join &lt;url&gt; -- nono run --allow-cwd -- &lt;cmd&gt;</code> — the real API key never enters <code>nono</code>'s environment.</p>
       </div>
     </li>
     <li>
       <span class="num-id">03</span>
       <div class="num-body">
         <h2>Keep tuned settings when the sandbox disappears</h2>
-        <p>When the agent finishes (or hits its 300-second timeout), <code>--capture</code> saves a clean, secret-free diff of every config change and why the agent made it — ready for you to review and keep or discard.</p>
+        <p>Inside an agent chat, hooks record every edit directly to your Space. For non-hooked scripts or timed runs, wrap with <code>cub env exec --mode test --capture -- nono run --allow-cwd -- &lt;cmd&gt;</code> (see <code>examples/attach/nono/run-safe.sh</code>) so teardown saves a clean, secret-free diff before the sandbox disappears.</p>
       </div>
     </li>
   </ol>

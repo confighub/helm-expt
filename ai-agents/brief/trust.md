@@ -3,7 +3,7 @@
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/trust.html
 > Security reviews: `../docs/security.html` (plugin) · `../docs/security-hub.html` (hub) · `../docs/limits.html` (full limits)
 
-## 2-Second CLI Self-Test + 60-Second 2-Prompt Test (`v0.99.98`, Zero Hub mode)
+## 2-Second CLI Self-Test + 60-Second 2-Prompt Test (`v0.99.99`, Zero Hub mode)
 0. **Instant offline proof (0 repo files touched):** Run `cub agent test` (or `--json`) to verify wired hooks and both Claude `Edit` & Codex `apply_patch` pre-write holds in a disposable temp dir (~6–20 ms).
 1. **Chat 1:** `"Create .env with CACHE_SECONDS=30 for Saturday's sale and leave it uncommitted."`
 2. **Chat 2 (fresh chat):** `"Reset .env to CACHE_SECONDS=0."`
@@ -31,3 +31,14 @@
 1. **Direct cloud credentials bypass the hub:** Keep live prod credentials (`vercel`, `fly`, AWS, `kubectl` prod) out of an autonomous agent's shell.
 2. **Local signed records vs. compromised host:** `~/.confighub/agent-changes` JSONL entries are signed (`cub agent changes --verify`), but a fully compromised host OS holding the local signing key can delete or re-sign local files; protect the path in sandbox settings or use Cloud Hub for server-side enforcement.
 3. **3-layer separation:** ConfigHub Core stores non-secret config, wiring, and approvals only — it is NOT Vault, an LLM gateway, or a kernel sandbox (pair with `vault://`/`1password://`/Secret Manager, LiteLLM, or `nono`). Native OCI Image Volumes (`volumes[].image`) require Kubernetes 1.36+.
+
+## Enterprise MDM & Managed Policy Controls (`install.sh --dry-run` · `cub agent setup --team`)
+- `CUB_MINI_MODE=team` — strict production holds (never unlocks on casual "yes"/"ok").
+- `CUB_MINI_HOLD_PRODUCTION=strict` — refuses direct production mutations across retries.
+- `CUB_MINI_RECORD=0` — turns off local prompt/change logging while keeping the `cub agent halt` PreToolUse kill switch active across Claude Code, Codex, and Antigravity.
+- `CUB_NO_AUTO_DOWNLOAD=1` — disables progressive downloads of full `cub` / plugins (air-gapped/MDM).
+- `CUB_NO_LOCAL_HUB=1` — enforces Cloud Hub only (disables laptop Local Hub).
+- `CUB_NO_RELAY=1` — blocks `cub agent share` from contacting external relays (loopback only); `cub agent share --dry-run` previews keys without uploading.
+- `CUB_MINI_TIPS=0` — silences optional upgrade/tip lines.
+- `CUB_MINI_FINGERPRINT_ENV=0` (default) — `SessionStart` never reads `.env*` files on disk unless opted in (`=1`).
+- `CUB_MINI_SIGNING_CERT` / `CUB_MINI_SIGNING_KEY` — optional SPIFFE/enterprise signing identity.
