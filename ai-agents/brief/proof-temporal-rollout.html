@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Empirical proof: Temporal durable execution paired with ConfigHub revision-specific rollout authority (17/17 checks passing).">
+<title>ConfigHub Proof — Temporal + ConfigHub Rollout Authority (17/17)</title>
+<link rel="alternate" type="text/markdown" href="proof-temporal-rollout.md" title="Markdown version for developers and AI agents">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css?v=vo3">
+<style>
+  .sheet { max-width: 840px; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 4.5rem; }
+  .doc-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem; }
+  h1 { font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 0.85rem; }
+  .lede { font-size: 0.98rem; line-height: 1.65; color: #2f2c29; margin: 0 0 1.5rem; max-width: 68ch; }
+  .cap-sec { padding-top: 1.7rem; margin-top: 1.7rem; border-top: 1px solid var(--rule); }
+  .cap-sec h2 { font-family: var(--display); font-size: 1.32rem; margin: 0 0 0.7rem; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0 1.1rem; }
+  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+  p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
+  .foot-quiet { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">CONFIGHUB</a>
+    <span class="mast-right">EMPIRICAL PROOF · <a href="proof-temporal-rollout.md">Markdown (.md)</a> · <a href="capabilities.html">← Capabilities</a></span>
+  </header>
+  <p class="doc-kicker">Execution context vs. Operational memory · Empirical run 14 Nov 2026</p>
+  <h1>Temporal + ConfigHub Rollout Authority (17 / 17 Checks)</h1>
+  <p class="lede"><strong>Temporal</strong> knows where execution stopped; <strong>ConfigHub</strong> knows whether the proposed change is still permissible. Killing a rollout worker mid-flight or mutating live production before delivery never applies an invalidated approval.</p>
+
+  <section class="cap-sec">
+    <h2>Observed Results (17 / 17 Passing Checks)</h2>
+    <table class="doc-table">
+      <thead><tr><th>Stage</th><th>Observed Result</th></tr></thead>
+      <tbody>
+        <tr><td>Before approval</td><td><code>dev</code> ran <code>staging rev 3</code> (failed attempt 1); <code>production</code> stayed safely on <code>live rev 2</code>.</td></tr>
+        <tr><td>Rollout worker killed</td><td>While the worker process was offline, the owner approved the pending ChangeOrder. Production remained on <code>live rev 2</code>.</td></tr>
+        <tr><td>Replacement worker started</td><td>Resumed the existing Temporal workflow in <strong><code>2.141 s</code></strong> and installed approved <code>live rev 3</code>; production probe verified revision, digest, and behavior.</td></tr>
+        <tr><td>Live head mutated before delivery</td><td>A newer ChangeOrder overtook the approved revision; the delivery adapter <strong>refused</strong> to apply the earlier approval to the newer head.</td></tr>
+      </tbody>
+    </table>
+    <p>Rehearse the cold-handoff equivalent offline in 60 seconds with Zero Hub: <code>cub agent story cold-handoff</code>.</p>
+  </section>
+
+  <section class="cap-sec">
+    <h2>Scope &amp; Limits</h2>
+    <p>Scripted local integration test against a local Temporal development service and disposable loopback Hub (not a hosted production workload or Temporal service outage). Optional candidate-notification variant passed 19/19 checks.</p>
+  </section>
+
+  <footer class="foot-quiet">
+    <a href="capabilities.html#authority">← Back to 6-Context Authority Boundary</a>
+    <a href="intro.html">Developer Intro →</a>
+  </footer>
+</main>
+</body>
+</html>

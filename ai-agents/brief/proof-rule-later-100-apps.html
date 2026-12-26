@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Empirical proof: Adding an Outer-Loop policy rule across 100 running apps refreshes 304 Spaces in 0.6s, blocks 10 affected apps, and leaves 90 untouched.">
+<title>ConfigHub Proof — Outer-Loop Policy Rule Across 100 Apps</title>
+<link rel="alternate" type="text/markdown" href="proof-rule-later-100-apps.md" title="Markdown version for developers and AI agents">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css?v=vo3">
+<style>
+  .sheet { max-width: 840px; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 4.5rem; }
+  .doc-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem; }
+  h1 { font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 0.85rem; }
+  .lede { font-size: 0.98rem; line-height: 1.65; color: #2f2c29; margin: 0 0 1.5rem; max-width: 68ch; }
+  .cap-sec { padding-top: 1.7rem; margin-top: 1.7rem; border-top: 1px solid var(--rule); }
+  .cap-sec h2 { font-family: var(--display); font-size: 1.32rem; margin: 0 0 0.7rem; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0 1.1rem; }
+  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+  pre { background: #171614; color: #f7f5f0; padding: 0.95rem 1.1rem; border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.55; }
+  p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
+  .foot-quiet { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">CONFIGHUB</a>
+    <span class="mast-right">EMPIRICAL PROOF · <a href="proof-rule-later-100-apps.md">Markdown (.md)</a> · <a href="capabilities.html">← Capabilities</a></span>
+  </header>
+  <p class="doc-kicker">Outer-Loop Collective Knowledge · Empirical run 3 Nov 2026 (3 runs)</p>
+  <h1>Adding a New Policy Rule Across 100 Running Apps</h1>
+  <p class="lede">Passive notes in <code>AGENTS.md</code> never prove whether existing services obey a new lesson. ConfigHub tracks rule reach explicitly: refreshing <code>304</code> Spaces took <strong><code>0.6 s</code></strong>, stopped the exact <strong><code>10</code> affected apps</strong> until fixed, and left <strong><code>90</code> healthy apps untouched</strong>.</p>
+
+  <section class="cap-sec">
+    <h2>Observed Output Sequence</h2>
+    <pre><code>300 Spaces have not read a rule added or taken away since, and are still judged by the rules as they were:
+  app-1-base, app-1-live, app-1-staging, app-10-base, ..., and 288 more
+  to apply the rules as they are now: cub space update --patch --where "Slug LIKE '%'" --refresh-triggers
+
+Stopped by the rules: each keeps what it last released, and releases nothing new until it is changed to fit.
+  pattern-web/release-not-withdrawn/vet-cel, on 30 variants: app-10-base, app-10-live, app-10-staging, ...
+
+Nothing is waiting for you.</code></pre>
+  </section>
+
+  <section class="cap-sec">
+    <h2>Measurements (Identical Across All 3 Runs)</h2>
+    <table class="doc-table">
+      <thead><tr><th>Metric (100 Apps)</th><th>Measured Result</th></tr></thead>
+      <tbody>
+        <tr><td>Refreshing all <code>304</code> Spaces (<code>--refresh-triggers</code>)</td><td><strong><code>0.6 s</code></strong></td></tr>
+        <tr><td>Pending-work status check</td><td><strong><code>0.3 s</code></strong></td></tr>
+        <tr><td>Affected apps on flawed release vs. stopped by rule</td><td><strong><code>10 / 10</code></strong></td></tr>
+        <tr><td>Fixed after next release approved &amp; promoted</td><td><strong><code>10 / 10</code></strong></td></tr>
+        <tr><td>Unaffected apps modified or blocked</td><td><strong><code>0 / 90</code></strong> (90 untouched)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cap-sec">
+    <h2>Scope &amp; Limits</h2>
+    <p>Scripted benchmark on a single-team Hub (ConfigHub 0.9.0). The rule blocks each affected app's next release while currently running workloads stay up until rolled forward or taken down by the deployer.</p>
+  </section>
+
+  <footer class="foot-quiet">
+    <a href="capabilities.html#authority">← Back to 6-Context Authority Boundary</a>
+    <a href="intro.html">Developer Intro →</a>
+  </footer>
+</main>
+</body>
+</html>

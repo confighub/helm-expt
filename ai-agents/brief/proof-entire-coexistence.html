@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Empirical proof: Entire session checkpoints and ConfigHub operational memory coexist in one repository with zero hook conflicts, joined on session_id.">
+<title>ConfigHub Proof — Entire + ConfigHub Coexistence</title>
+<link rel="alternate" type="text/markdown" href="proof-entire-coexistence.md" title="Markdown version for developers and AI agents">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css?v=vo3">
+<style>
+  .sheet { max-width: 840px; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 4.5rem; }
+  .doc-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem; }
+  h1 { font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.15; margin: 0 0 0.85rem; }
+  .lede { font-size: 0.98rem; line-height: 1.65; color: #2f2c29; margin: 0 0 1.5rem; max-width: 68ch; }
+  .cap-sec { padding-top: 1.7rem; margin-top: 1.7rem; border-top: 1px solid var(--rule); }
+  .cap-sec h2 { font-family: var(--display); font-size: 1.32rem; margin: 0 0 0.7rem; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0 1.1rem; }
+  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+  p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
+  .foot-quiet { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <a class="mast-brand" href="../index.html">CONFIGHUB</a>
+    <span class="mast-right">EMPIRICAL PROOF · <a href="proof-entire-coexistence.md">Markdown (.md)</a> · <a href="capabilities.html">← Capabilities</a></span>
+  </header>
+  <p class="doc-kicker">Session context vs. Operational memory · Empirical run 26 Oct 2026</p>
+  <h1>Entire + ConfigHub Coexistence in One Repository</h1>
+  <p class="lede">Session history (transcripts and checkpoints) and operational memory (setting values, reasons, and pre-write holds) are distinct kinds of context that coordinate cleanly <strong>without co-location</strong>, joined automatically on the agent's <code>session_id</code>.</p>
+
+  <section class="cap-sec">
+    <h2>Scenario</h2>
+    <p>Three real Claude Code sessions ran in a Lima VM (Ubuntu 24.04 arm64, Claude Code 2.1.310, Entire CLI 0.12.2 local-only with telemetry off, ConfigHub plugin 0.50.0):</p>
+    <ul>
+      <li><strong>Session A</strong> scaled <code>api</code> from <code>2 → 4</code> replicas for Friday's flash sale and committed.</li>
+      <li><strong>Session B</strong> was asked to trim <code>api</code> to <code>1</code> replica for budget reasons; ConfigHub surfaced the prior sale reason so Session B paused to confirm before committing.</li>
+      <li><strong>Session C</strong> was asked whether <code>api</code> was ready for Friday's sale.</li>
+    </ul>
+  </section>
+
+  <section class="cap-sec">
+    <h2>Observed Results</h2>
+    <table class="doc-table">
+      <thead><tr><th>Check</th><th>Observed Result</th></tr></thead>
+      <tbody>
+        <tr><td>Entire checkpoints</td><td><strong>PASS</strong> — <code>entire checkpoint list</code> recorded one checkpoint per commit.</td></tr>
+        <tr><td>Joint commit trailers</td><td><strong>PASS</strong> — each commit carried both <code>Entire-Checkpoint:</code> and ConfigHub <code>Reasons</code>.</td></tr>
+        <tr><td>Operational memory</td><td><strong>PASS</strong> — <code>cub agent why replicas</code> returned <code>2 → 4</code> ("Friday flash sale") and <code>4 → 1</code> ("cluster over budget").</td></tr>
+        <tr><td>Cross-session recall</td><td><strong>PASS</strong> — Session C answered "So the sale capacity was added and then undone", naming both commits and reasons.</td></tr>
+        <tr><td>Zero hook conflicts</td><td><strong>PASS</strong> — every hook exited <code>0</code> with empty <code>stderr</code> (Entire watches <code>Agent</code>/<code>Skill</code>; ConfigHub watches <code>Bash</code>/<code>Edit</code>/<code>Write</code>/<code>Read</code>).</td></tr>
+        <tr><td>Measured overhead</td><td>Session A ran in <code>18.6 s</code> with ConfigHub alone vs. <code>21.3 s</code> with both tools active (single run).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cap-sec">
+    <h2>Scope &amp; Limits</h2>
+    <p>Single run, single model, single machine; local-only Entire setup (no remote checkpoint push); tested on Claude Code (Codex coexistence remains to be verified separately).</p>
+  </section>
+
+  <footer class="foot-quiet">
+    <a href="capabilities.html#authority">← Back to 6-Context Authority Boundary</a>
+    <a href="intro.html">Developer Intro →</a>
+  </footer>
+</main>
+</body>
+</html>
