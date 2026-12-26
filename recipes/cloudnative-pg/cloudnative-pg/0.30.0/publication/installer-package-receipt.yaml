@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "cloudnative-pg-cloudnative-pg-0-30-0"
+spec:
+  chart:
+    repository: "cloudnative-pg"
+    name: "cloudnative-pg"
+    version: "0.30.0"
+  package:
+    path: "packages/cloudnative-pg/cloudnative-pg/0.30.0"
+    name: "cloudnative-pg-cloudnative-pg"
+    version: "v0.30.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "ce40c946afa159bbf7ba3fe0c62051dc0202fae358a22512eb9cd20daeddb74d"
+        bytes: 306
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32"
+        bytes: 1348012
+      -
+        path: "installer.yaml"
+        sha256: "33107e75bd80d30c7290c80a20d8f98b6f0ac26958ef2b2269f0a40e02943d90"
+        bytes: 624
+  deterministicBundle:
+    command: "cub installer package packages/cloudnative-pg/cloudnative-pg/0.30.0 -o <tmp>/cloudnative-pg-cloudnative-pg-0-30-0.tgz"
+    sha256: "28b4629f273d0ec56f152fd1e579eec7c0d7334f76bed8904ee6a2ab1d88dbe4"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/cloudnative-pg/cloudnative-pg/0.30.0 --base default --work-dir <tmp> --non-interactive --namespace cnpg-system"
+      helmReleaseObjectCount: 22
+      cubInstallObjectCountIncludingSupport: 23
+      semanticObjectMatches: "22/22"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cnpg-system"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 5
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 10
+        fieldsUnlikeHelmInProbeNamespace: 0

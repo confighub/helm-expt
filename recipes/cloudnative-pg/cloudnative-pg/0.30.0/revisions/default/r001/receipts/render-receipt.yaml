@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "cloudnative-pg-cloudnative-pg-0-30-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudnative-pg/cloudnative-pg"
+    confighub.io/chart-version: "0.30.0"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "87ce8becd4d48c3d8c0abec6100dd21706f1eb135ac546b4aba6fe5abe0297db"
+    dependencyLockSHA256: "23a3394b3411694c22cd7fecc5180f599f609a7be00a937ae6c71a0da228c51d"
+    effectiveValuesSHA256: "4cad270489e058b8312d19ebfdb0529a1f7d1769a71fb258b9d597180d8b898e"
+  outputs:
+    renderedObjectSetSHA256: "d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32"
+    renderedObjectInventorySHA256: "92865539b3f7cd68b03b3d5ae907ad5ff0e76a7520b36a8cf083b7ae39aaeda8"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 22
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0
