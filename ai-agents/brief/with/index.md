@@ -23,7 +23,7 @@ Every runbook is paired with a clean human walkthrough page (`.html`) and 15-sec
 | 07 | Preview Blueprint | **Cloud Managed Agents (Anthropic WAG / OIDC → ServiceAccount)** | Cloud coding-agent runners, OIDC/SPIFFE, zero static prod creds | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.md` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/managed-agents.html` |
 | 08 | Day 1 → Team (Sandbox) | **Coder workspaces (intra- & cross-sandbox durable Space)** | `coder` CLI, `main.tf` Coder template, `CONFIGHUB_SPACE` | `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` | `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder` |
 
-## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.94, MIT)
+## Base Install & Auto-Attach (Plugin — Zero Hub mode, v0.99.95, MIT)
 
 > **Agents — read-only first:** Follow `mini.md` Step 0 (inspect filenames only, never read `.env*`/secrets) and show the Step 1 Consent Card before asking the human to install. Inside Claude Code / Codex / Antigravity, `/cub:why`, `/cub:changes`, `/cub:inventory`, and `/cub:staging` work alongside `cub agent ...` right after `install.sh` (progressive download fetches full `cub` / `cub server` only when you run a Hub command).
 
