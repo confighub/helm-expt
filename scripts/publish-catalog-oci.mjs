@@ -74,6 +74,7 @@ import {
   readCatalogOciIndex,
   referenceZlibGzip,
   signDigest,
+  spawnFailure,
   tagDigest,
   verifySignature,
 } from "./lib/catalog-oci.mjs";
@@ -313,6 +314,10 @@ function selfTest() {
   check(tar.subarray(0, 11).toString("latin1") === "./README.md" && tar.subarray(257, 263).toString("latin1") === "ustar\0", "self-test: the header is not a ustar header for ./README.md");
   const gzip = referenceZlibGzip(tar);
   check(gzip[9] === 3 && gzip.readUInt32LE(4) === 0 && gunzipSync(gzip).equals(tar), "self-test: the gzip container does not read back, or carries a time or another operating system");
+  // A child that is stopped without writing to standard error is still explained.
+  const stopped = spawnSync(process.execPath, ["-e", "setTimeout(() => {}, 60000)"], { timeout: 200 });
+  check(/ETIMEDOUT/.test(spawnFailure(stopped)) && /SIGTERM/.test(spawnFailure(stopped)), `self-test: a child stopped by its timeout is reported as "${spawnFailure(stopped)}"`);
+  check(spawnFailure({ status: 1, stderr: Buffer.from("reason\n") }) === "reason", "self-test: a child's standard error is not reported");
   const listed = spawnSync("tar", ["-tvzf", "-"], { input: gzip, encoding: "utf8" });
   if (listed.status === 0) check(/README\.md/.test(listed.stdout) && /\b0\/0\b|\b0\s+0\b|root/.test(listed.stdout), "self-test: the system tar does not read the archive as ./README.md owned by 0:0");
   // Receipt refusals, in both directions.
