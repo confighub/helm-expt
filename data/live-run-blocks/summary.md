@@ -24,10 +24,10 @@ guess. Always classify from the actual receipt after a run.
 ## Counts
 
 ```text
-ready-to-run rows:   346
-run blocks:          70  (G/P: 43, K: 27)
-derived predictions: 102
-unknown predictions: 244
+ready-to-run rows:   357
+run blocks:          72  (G/P: 45, K: 27)
+derived predictions: 111
+unknown predictions: 246
 ```
 
 Order: G/P live-parity blocks first (one command classifies both the G and P
@@ -234,7 +234,7 @@ then by predicted residue family and chart family. Blocks are capped at
 
 ## GP-15 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argo-cd@10.20.0, argo-cd/argo-cd@10.20.9, argo-cd/argo-cd@10.7.0, argo-cd/argocd-image-updater@1.5.0, argo-cd/argocd-image-updater@1.5.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argo-cd@10.20.0, argo-cd/argo-cd@10.20.9, argo-cd/argo-cd@10.7.0, argo-cd/argo-events@2.5.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
@@ -243,10 +243,24 @@ then by predicted residue family and chart family. Blocks are capped at
 | argo-cd/argo-cd@10.20.0 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.0 --base default` | gitops-runtime | high | light controller — safe within a block |
 | argo-cd/argo-cd@10.20.9 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.9 --base default` | gitops-runtime | high | light controller — safe within a block |
 | argo-cd/argo-cd@10.7.0 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.7.0 --base default` | gitops-runtime | high | light controller — safe within a block |
-| argo-cd/argocd-image-updater@1.5.0 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.0 --base default` | gitops-runtime | medium | light controller — safe within a block |
-| argo-cd/argocd-image-updater@1.5.1 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argo-events@2.5.1 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base default` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argo-events@2.5.1 | no-crds | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base no-crds` | gitops-runtime | medium | light controller — safe within a block |
 
 ## GP-16 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (argo-cd/argo-rollouts@2.44.2, argo-cd/argocd-image-updater@1.5.0, argo-cd/argocd-image-updater@1.5.1, argo-cd/argocd-image-updater@1.5.4); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| argo-cd/argo-rollouts@2.44.2 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base default` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | `npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base no-crds` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argocd-image-updater@1.5.0 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.0 --base default` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argocd-image-updater@1.5.1 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default` | gitops-runtime | medium | light controller — safe within a block |
+| argo-cd/argocd-image-updater@1.5.4 | default | `npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.4 --base default` | gitops-runtime | medium | light controller — safe within a block |
+
+## GP-17 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (bitnami/mongodb@20.0.23, bitnami/mongodb@20.0.26, bitnami/nginx@25.2.19); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -260,7 +274,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | bitnami/mongodb@20.0.26 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/mongodb/20.0.26 --base static-passwords` | gitops-runtime | high | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | bitnami/nginx@25.2.19 | existing-tls-ingress | `npm run live-parity:run -- --recipe recipes/bitnami/nginx/25.2.19 --base existing-tls-ingress` | gitops-runtime | high | light controller — safe within a block |
 
-## GP-17 — G/P · app
+## GP-18 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime (bitnami/nginx@25.2.22, bitnami/nginx@25.2.19, grafana/grafana@10.5.15); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -274,7 +288,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | grafana/grafana@10.5.15 | customer-acme-prod | `npm run live-parity:run -- --recipe recipes/grafana/grafana/10.5.15 --base customer-acme-prod` | gitops-runtime | medium | light controller — safe within a block |
 | grafana/grafana@10.5.15 | prod-us-east | `npm run live-parity:run -- --recipe recipes/grafana/grafana/10.5.15 --base prod-us-east` | gitops-runtime | medium | light controller — safe within a block |
 
-## GP-18 — G/P · app
+## GP-19 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted gitops-runtime / model-gap-render (prometheus-community/prometheus@29.8.0, prometheus-community/kube-prometheus-stack@88.6.5, prometheus-community/kube-prometheus-stack@84.4.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -288,7 +302,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | prometheus-community/kube-prometheus-stack@84.4.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/84.4.0 --base aicr-eks-training-v0-20-0` | model-gap-render | high | light controller — safe within a block |
 | prometheus-community/kube-prometheus-stack@84.4.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/84.4.0 --base aicr-eks-training-v1-0-0` | model-gap-render | high | light controller — safe within a block |
 
-## GP-19 — G/P · app
+## GP-20 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@84.4.0, prometheus-community/kube-prometheus-stack@87.15.1, prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3, prometheus-community/kube-prometheus-stack@88.6.5); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -302,7 +316,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | prometheus-community/kube-prometheus-stack@88.6.3 | default | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/88.6.3 --base default` | model-gap-render | high | light controller — safe within a block |
 | prometheus-community/kube-prometheus-stack@88.6.5 | default | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/88.6.5 --base default` | model-gap-render | high | light controller — safe within a block |
 
-## GP-20 — G/P · app
+## GP-21 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted model-gap-render (prometheus-community/kube-prometheus-stack@87.15.1, prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3, prometheus-community/kube-prometheus-stack@88.6.5); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -316,7 +330,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | prometheus-community/kube-prometheus-stack@88.6.5 | existing-secret | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/88.6.5 --base existing-secret` | model-gap-render | high | light controller — safe within a block |
 | prometheus-community/kube-prometheus-stack@87.15.1 | no-crds | `npm run live-parity:run -- --recipe recipes/prometheus-community/kube-prometheus-stack/87.15.1 --base no-crds` | model-gap-render | high | light controller — safe within a block |
 
-## GP-21 — G/P · app
+## GP-22 — G/P · app
 
 **Goal:** G/P: run the 5 ready live-parity row(s) with predicted model-gap-render / operate-policy (prometheus-community/kube-prometheus-stack@87.19.2, prometheus-community/kube-prometheus-stack@88.6.3, prometheus-community/kube-prometheus-stack@88.6.5, hashicorp/vault@0.32.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -330,286 +344,301 @@ then by predicted residue family and chart family. Blocks are capped at
 | hashicorp/vault@0.32.0 | regulated-prod-us-east | `npm run live-parity:run -- --recipe recipes/hashicorp/vault/0.32.0 --base regulated-prod-us-east` | operate-policy | high | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | hashicorp/vault@0.32.0 | staging-us-east | `npm run live-parity:run -- --recipe recipes/hashicorp/vault/0.32.0 --base staging-us-east` | operate-policy | high | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
-## GP-22 — G/P · app
+## GP-23 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/memcached@8.8.10, bitnami/memcached@8.8.8, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/memcached@8.8.10, bitnami/memcached@8.8.11, bitnami/memcached@8.8.8, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
 | bitnami/memcached@8.8.10 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.10 --base default` | remote-image | medium | light controller — safe within a block |
+| bitnami/memcached@8.8.11 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.11 --base default` | remote-image | medium | light controller — safe within a block |
 | bitnami/memcached@8.8.8 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.8 --base default` | remote-image | medium | light controller — safe within a block |
 | bitnami/postgresql@18.12.28 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | bitnami/postgresql@18.12.33 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| bitnami/postgresql@18.12.28 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-
-## GP-23 — G/P · app
-
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image / render-input / target-fit (bitnami/postgresql@18.12.33, bitnami/redis@25.5.3, velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
-
-**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
-
-| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
-| --- | --- | --- | --- | --- | --- |
-| bitnami/postgresql@18.12.33 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| bitnami/redis@25.5.3 | prod-us-east | `npm run live-parity:run -- --recipe recipes/bitnami/redis/25.5.3 --base prod-us-east` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| velero/velero@12.1.0 | default | `npm run live-parity:run -- --recipe recipes/velero/velero/12.1.0 --base default` | render-input | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v0-20-0` | target-fit | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v1-0-0` | target-fit | high | light controller — safe within a block |
 
 ## GP-24 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1, aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/postgresql@18.12.34, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33, bitnami/redis@25.5.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base default` | target-fit | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1 --base default` | target-fit | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default` | target-fit | high | light controller — safe within a block |
-| metrics-server/metrics-server@3.13.1 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base default` | target-prerequisite | medium | light controller — safe within a block |
-| metrics-server/metrics-server@3.14.0 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base default` | target-prerequisite | medium | light controller — safe within a block |
+| bitnami/postgresql@18.12.34 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.34 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/postgresql@18.12.28 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/postgresql@18.12.33 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/postgresql@18.12.34 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.34 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/redis@25.5.3 | prod-us-east | `npm run live-parity:run -- --recipe recipes/bitnami/redis/25.5.3 --base prod-us-east` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
 ## GP-25 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-prerequisite / target-runtime (metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0, grafana/alloy@1.11.0, grafana/alloy@1.12.1, grafana/loki@7.1.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted render-input / target-fit (velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| velero/velero@12.1.0 | default | `npm run live-parity:run -- --recipe recipes/velero/velero/12.1.0 --base default` | render-input | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v0-20-0` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v1-0-0` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base default` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1 --base default` | target-fit | high | light controller — safe within a block |
+
+## GP-26 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0 --base default` | target-fit | high | light controller — safe within a block |
+| metrics-server/metrics-server@3.13.1 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base default` | target-prerequisite | medium | light controller — safe within a block |
+| metrics-server/metrics-server@3.14.0 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base default` | target-prerequisite | medium | light controller — safe within a block |
 | metrics-server/metrics-server@3.13.1 | external-tls-ca | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base external-tls-ca` | target-prerequisite | medium | light controller — safe within a block |
+
+## GP-27 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-prerequisite / target-runtime (metrics-server/metrics-server@3.14.0, grafana/alloy@1.11.0, grafana/alloy@1.12.1, grafana/loki@7.1.0, grafana/loki@7.3.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
 | metrics-server/metrics-server@3.14.0 | external-tls-ca | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base external-tls-ca` | target-prerequisite | medium | light controller — safe within a block |
 | grafana/alloy@1.11.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/alloy/1.11.0 --base default` | target-runtime | medium | light controller — safe within a block |
 | grafana/alloy@1.12.1 | default | `npm run live-parity:run -- --recipe recipes/grafana/alloy/1.12.1 --base default` | target-runtime | medium | light controller — safe within a block |
 | grafana/loki@7.1.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.1.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| grafana/loki@7.3.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.3.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
-## GP-26 — G/P · app
+## GP-28 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-runtime / unknown (grafana/loki@7.3.0, aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| grafana/loki@7.3.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.3.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | aws-controllers-k8s/ec2-chart@1.18.4 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.16.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.29.0 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base default` | unknown | unknown | light controller — safe within a block |
+| aws-controllers-k8s/eks-chart@1.16.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 
-## GP-27 — G/P · app
+## GP-29 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0, aws-controllers-k8s/iam-chart@1.7.3, cloudnative-pg/cloudnative-pg@0.29.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.29.0, aws-controllers-k8s/iam-chart@1.7.3, cloudnative-pg/cloudnative-pg@0.29.0, cloudnative-pg/cloudnative-pg@0.29.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| aws-controllers-k8s/eks-chart@1.16.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | cloudnative-pg/cloudnative-pg@0.29.0 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.0 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudnative-pg/cloudnative-pg@0.29.2 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.2 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-28 — G/P · app
+## GP-30 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudnative-pg/cloudnative-pg@0.29.2, cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudnative-pg/cloudnative-pg@0.30.0, cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| cloudnative-pg/cloudnative-pg@0.29.2 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.2 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.30.0 --base default` | unknown | unknown | light controller — safe within a block |
 | cloudpirates/nginx@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
 | cloudpirates/rabbitmq@0.21.13 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default` | unknown | unknown | light controller — safe within a block |
 | cloudpirates/rabbitmq@0.21.13 | existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret` | unknown | unknown | light controller — safe within a block |
 | cloudpirates/redis@0.34.11 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base default` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
-## GP-29 — G/P · app
+## GP-31 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, coredns/coredns@1.50.8, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, coredns/coredns@1.50.10, coredns/coredns@1.50.8, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
 | cloudpirates/redis@0.34.11 | reuse-existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base reuse-existing-secret` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| coredns/coredns@1.50.10 | default | `npm run live-parity:run -- --recipe recipes/coredns/coredns/1.50.10 --base default` | unknown | unknown | light controller — safe within a block |
 | coredns/coredns@1.50.8 | default | `npm run live-parity:run -- --recipe recipes/coredns/coredns/1.50.8 --base default` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
-## GP-30 — G/P · app
+## GP-32 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base default` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base default` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
 
-## GP-31 — G/P · app
+## GP-33 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | eks/aws-efa-k8s-device-plugin@v0.5.29 | default | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base default` | unknown | unknown | light controller — safe within a block |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
 
-## GP-32 — G/P · app
+## GP-34 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3, kai-scheduler/kai-scheduler@v0.14.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base default` | unknown | unknown | light controller — safe within a block |
 | k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default` | unknown | unknown | light controller — safe within a block |
 | kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
-## GP-33 — G/P · app
+## GP-35 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.18.8, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, karpenter/karpenter@1.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.18.8, kai-scheduler/kai-scheduler@v0.14.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | kai-scheduler/kai-scheduler@v0.18.8 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | kai-scheduler/kai-scheduler@v0.14.1 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base default` | unknown | unknown | light controller — safe within a block |
 | kai-scheduler/kai-scheduler@v0.16.9 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base default` | unknown | unknown | light controller — safe within a block |
 | kai-scheduler/kai-scheduler@v0.18.8 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base default` | unknown | unknown | light controller — safe within a block |
-| karpenter/karpenter@1.14.0 | crds-managed | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | light controller — safe within a block |
 
-## GP-34 — G/P · app
+## GP-36 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| karpenter/karpenter@1.14.0 | crds-managed | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | light controller — safe within a block |
 | karpenter/karpenter@1.14.0 | default | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base default` | unknown | unknown | light controller — safe within a block |
 | karpenter/karpenter@1.14.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
 | kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
-| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
 
-## GP-35 — G/P · app
+## GP-37 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0, longhorn/longhorn@1.12.0, longhorn/longhorn@1.12.1, metallb/metallb@0.16.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.4.0, kubeflow/kubeflow-trainer@2.2.0, longhorn/longhorn@1.12.0, longhorn/longhorn@1.12.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
 | kubeflow/kubeflow-trainer@2.2.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base default` | unknown | unknown | light controller — safe within a block |
 | kubeflow/kubeflow-trainer@2.4.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base default` | unknown | unknown | light controller — safe within a block |
 | longhorn/longhorn@1.12.0 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.0 --base default` | unknown | unknown | light controller — safe within a block |
 | longhorn/longhorn@1.12.1 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.1 --base default` | unknown | unknown | light controller — safe within a block |
-| metallb/metallb@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-36 — G/P · app
+## GP-38 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.19.0, node-feature-discovery/node-feature-discovery@0.20.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0, node-feature-discovery/node-feature-discovery@0.20.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| metallb/metallb@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
 | node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
 | node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
 | node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
 | node-feature-discovery/node-feature-discovery@0.19.0 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
-| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-37 — G/P · app
+## GP-39 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/cluster-readiness-engine@v0.12.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.20.1, nvidia/cluster-readiness-engine@v0.12.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/cluster-readiness-engine@v0.12.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/cluster-readiness-engine@v0.12.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/cluster-readiness-engine@v0.6.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.6.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nodewright@v0.17.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
-## GP-38 — G/P · app
+## GP-40 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.22.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nvidia-device-plugin@0.19.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0, nvidia/nodewright@v0.17.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/nodewright@v0.22.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/nodewright@v0.17.1 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nodewright@v0.19.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nodewright@v0.22.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-39 — G/P · app
+## GP-41 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.36.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvidia-device-plugin@0.19.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base nfd-enabled` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.20.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.25.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
-## GP-40 — G/P · app
+## GP-42 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.9.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.20.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.25.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.26.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.36.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-41 — G/P · app
+## GP-43 — G/P · app
 
-**Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.36.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.9.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.20.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.25.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.26.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 
-## GP-42 — G/P · app
+## GP-44 — G/P · app
 
 **Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -622,7 +651,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | oauth2-proxy/oauth2-proxy@10.7.0 | default | `npm run live-parity:run -- --recipe recipes/oauth2-proxy/oauth2-proxy/10.7.0 --base default` | unknown | unknown | light controller — safe within a block |
 | policy-reporter/policy-reporter@3.10.0 | default | `npm run live-parity:run -- --recipe recipes/policy-reporter/policy-reporter/3.10.0 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-43 — G/P · app
+## GP-45 — G/P · app
 
 **Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (policy-reporter/policy-reporter@3.9.1, stakater/reloader@2.2.14, stakater/reloader@2.2.16, valkey/valkey@0.11.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 

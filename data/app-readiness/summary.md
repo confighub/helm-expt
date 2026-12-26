@@ -4,14 +4,14 @@ This report checks the rendered default configuration for every catalog chart an
 
 Broad permissions are sometimes necessary, especially for operators and platform services. The purpose of this report is to show where those permissions occur so a team can decide whether each one is appropriate for its use.
 
-Scanned **193** default renders; **153** ship RBAC; **112** contain at least one broad/risky rule by these conservative heuristics.
+Scanned **200** default renders; **159** ship RBAC; **116** contain at least one broad/risky rule by these conservative heuristics.
 
 Findings across the catalog:
 
 | Finding | Charts | Meaning |
 | --- | ---: | --- |
 | `full-wildcard` | 15 | a rule grants `*` verbs on `*` resources (admin-like) |
-| `secret-read` | 106 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
+| `secret-read` | 110 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
 | `priv-escalation` | 2 | a rule has `escalate`/`bind`/`impersonate` |
 | `all-resources` | 15 | a rule targets `*` resources (non-wildcard verbs) |
 
@@ -44,7 +44,7 @@ Findings across the catalog:
 | `kedacore/keda/2.19.0` | 4 | 1 | 3 | `all-resources`, `secret-read` |
 | `minio-operator/operator/7.1.1` | 1 | 0 | 3 | `full-wildcard`, `secret-read` |
 | `external-secrets/external-secrets/2.15.0` | 5 | 2 | 3 | `secret-read` |
-| _… and 87 more_ | | | | |
+| _… and 91 more_ | | | | |
 
 ## What happens after a finding
 

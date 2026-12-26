@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-25T03:45:17.741Z",
+  "observedAt": "2026-12-26T11:43:36.710Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -114,12 +114,36 @@
       "detail": ""
     },
     {
+      "lock": "recipes/argo-cd/argo-events/2.5.1/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argo-events",
+      "version": "2.5.1",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-events-2.5.1/argo-events-2.5.1.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/argo-cd/argo-rollouts/2.40.9/source-lock.yaml",
       "repositoryURL": "https://argoproj.github.io/argo-helm",
       "chart": "argo-rollouts",
       "version": "2.40.9",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.40.9/argo-rollouts-2.40.9.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/argo-cd/argo-rollouts/2.44.2/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argo-rollouts",
+      "version": "2.44.2",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.44.2/argo-rollouts-2.44.2.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",
@@ -168,6 +192,18 @@
       "version": "1.5.1",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/argoproj/argo-helm/releases/download/argocd-image-updater-1.5.1/argocd-image-updater-1.5.1.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/argo-cd/argocd-image-updater/1.5.4/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argocd-image-updater",
+      "version": "1.5.4",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argocd-image-updater-1.5.4/argocd-image-updater-1.5.4.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",
@@ -286,6 +322,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/aws-ebs-csi-driver",
+      "chart": "aws-ebs-csi-driver",
+      "version": "2.70.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/releases/download/helm-chart-aws-ebs-csi-driver-2.70.0/aws-ebs-csi-driver-2.70.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/apache/11.4.29/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "apache",
@@ -336,6 +384,17 @@
       "version": "8.8.10",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.10",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/memcached/8.8.11/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "memcached",
+      "version": "8.8.11",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.11",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -517,6 +576,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/postgresql/18.12.34/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "postgresql",
+      "version": "18.12.34",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.34",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/postgresql/18.6.10/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "postgresql",
@@ -641,6 +711,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/source-lock.yaml",
+      "repositoryURL": "https://cloudnative-pg.github.io/charts",
+      "chart": "cloudnative-pg",
+      "version": "0.30.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/cloudpirates/nginx/0.16.1/source-lock.yaml",
       "repositoryURL": "oci://registry-1.docker.io/cloudpirates/nginx",
       "chart": "nginx",
@@ -677,6 +759,18 @@
       "version": "1.45.2",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/coredns/helm/releases/download/coredns-1.45.2/coredns-1.45.2.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/coredns/coredns/1.50.10/source-lock.yaml",
+      "repositoryURL": "https://coredns.github.io/helm",
+      "chart": "coredns",
+      "version": "1.50.10",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/coredns/helm/releases/download/coredns-1.50.10/coredns-1.50.10.tgz",
       "provStatus": 404,
       "provenance": "unsigned",
       "reason": "no-provenance-file",

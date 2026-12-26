@@ -14,30 +14,39 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 214
+charts: 222
 supported (Level 2, all 6): 208
-not yet supported: 6
-variant-rich (enhancement, >1 variant): 144
+not yet supported: 14
+variant-rich (enhancement, >1 variant): 147
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 214/214
-- `behaviorally_complete`: 208/214
-- `readable`: 214/214
-- `usable`: 214/214
-- `verifiable`: 214/214
-- `honestly_scoped`: 214/214
-- _enhancement_ `variant_complete`: 144/214  (not a support criterion)
+- `render_equivalent`: 222/222
+- `behaviorally_complete`: 216/222
+- `readable`: 214/222
+- `usable`: 222/222
+- `verifiable`: 222/222
+- `honestly_scoped`: 222/222
+- _enhancement_ `variant_complete`: 147/222  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
+- `readable`: 8
 - `behaviorally_complete`: 6
 
 ## Not yet supported (the work queue)
 
 | Chart | Score | Missing support criteria |
 | --- | ---: | --- |
+| `argo-cd/argo-events@2.5.1` | 5/6 | readable |
+| `argo-cd/argo-rollouts@2.44.2` | 5/6 | readable |
+| `argo-cd/argocd-image-updater@1.5.4` | 5/6 | readable |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0` | 5/6 | readable |
+| `bitnami/memcached@8.8.11` | 5/6 | readable |
+| `bitnami/postgresql@18.12.34` | 5/6 | readable |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | 5/6 | readable |
+| `coredns/coredns@1.50.10` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |
