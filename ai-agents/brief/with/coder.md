@@ -75,7 +75,7 @@ cub agent sandbox daytona:dev-box --space api-staging -- pytest
 cub agent push --cloud --space api-staging --apply-guards --guard-unit app-config --yes
 ```
 
-- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.101` boot inside Daytona images.
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.102` boot inside Daytona images.
 - **Credential hygiene (important distinction):**
   - `--in` / `--with` automatically strip inherited production CLI/API tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `STRIPE_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
   - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:
