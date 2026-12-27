@@ -8,7 +8,7 @@
 
 ## The Core Thesis
 
-**Compute is disposable. Code is versioned in Git. Operational memory belongs in a ConfigHub Space.**
+**Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
 
 Coding agents move fast when sandboxes can be created and destroyed freely. Operations stay safe only when configuration, constraints, access boundaries, and promotion history outlive every chat session and every container.
 
