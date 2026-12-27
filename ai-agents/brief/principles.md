@@ -54,7 +54,7 @@ Users should not have to memorize CLI flags to stay safe, nor surrender visibili
 
 ### A1. One Product, One CLI, One API — Smooth Flow from Zero to Cloud
 ConfigHub scales continuously across both axes without a rewrite or a second mental model:
-- **Runtime axis:** **Zero Hub** (`<7 MB` offline MIT binary) → optional offline **Local Hub** (`cub server local up`, self-contained solo evaluation without SaaS) → **Cloud Hub** (`cub auth login`) → Enterprise **AI Operations Factory**.
+- **Runtime axis:** **Zero Hub** (`<7 MB` offline MIT binary) → optional offline **Local Hub** (`cub server local up`, Apple Silicon Mac solo evaluation without SaaS) → **Cloud Hub** (`cub auth login`) → Enterprise **AI Operations Factory**.
 - **Organizational axis:** **Individual** → **Team** → **Organization**.
 
 - **`cub agent` UX:** One `<7 MB` install (`install.sh`) puts `cub` on PATH and symlinks Claude, Codex, and Antigravity to one stable binary (zero duplicate copies). Running `cub agent push` in Zero Hub smoothly offers `[1] Sign in to Cloud Hub (--cloud)` or `[2] Start an offline Local Hub (--local)`. Typing any full-Hub command (`cub auth login`, `cub server local up`, `cub space list`) progressively downloads full `cub` transparently.
