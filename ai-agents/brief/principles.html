@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ConfigHub Principles and Architectural Doctrine: one product/CLI/API from Zero to Cloud, Operational Memory, Spaces as namespaces and variants, Sandbox bindings, AppConfigs and Services, and Two-Loop Promotions.">
-<title>ConfigHub — Principles &amp; Architectural Doctrine</title>
+<meta name="description" content="ConfigHub Two-Part Doctrine: User Principles (Safe Rehearsal, Reusable Blueprints & Handoffs, Plain English In / Visible cub Out) and Eight Architectural Principles (Zero to Cloud, Operational Memory, Spaces & Variants, Sandboxes, AppConfigs & Services, Deterministic Holds, Two-Loop Promotions).">
+<title>ConfigHub — Principles &amp; Doctrine</title>
 <link rel="alternate" type="text/markdown" href="principles.md" title="Markdown version for developers and AI agents">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -25,23 +25,29 @@
   .lede { font-size: 1.02rem; line-height: 1.68; color: #2f2c29; margin: 0 0 1.45rem; max-width: 68ch; }
   .thesis-band {
     background: var(--paper-warm); border-left: 3px solid var(--accent);
-    padding: 0.95rem 1.2rem; margin: 0 0 2rem;
+    padding: 0.95rem 1.2rem; margin: 0 0 1.8rem;
     font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--ink);
   }
-  .toc { display: flex; flex-wrap: wrap; gap: 0.35rem 0.95rem; padding: 0.7rem 0.95rem; background: var(--paper-warm); border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; margin-bottom: 2.2rem; }
+  .part-banner {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); background: var(--paper-warm); border: 1px solid var(--rule);
+    padding: 0.55rem 0.9rem; margin: 2.4rem 0 1.2rem;
+  }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.35rem 0.95rem; padding: 0.7rem 0.95rem; background: var(--paper-warm); border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; margin-bottom: 2rem; }
   .toc a { color: var(--ink-muted); }
   .toc a:hover { color: var(--accent); }
-  .cap-sec { padding-top: 1.85rem; margin-top: 1.85rem; border-top: 1px solid var(--rule); }
-  .cap-sec:first-of-type { margin-top: 0; }
-  .sec-num { font-family: var(--mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin: 0 0 0.3rem; }
-  .cap-sec h2 { font-family: var(--display); font-size: clamp(1.22rem, 2.3vw, 1.46rem); line-height: 1.24; margin: 0 0 0.7rem; }
+  .cap-sec { padding-top: 1.65rem; margin-top: 1.65rem; border-top: 1px solid var(--rule); }
+  .cap-sec.first-in-part { border-top: 0; padding-top: 0.3rem; margin-top: 0; }
+  .sec-num { font-family: var(--mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin: 0 0 0.28rem; }
+  .cap-sec h2 { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.44rem); line-height: 1.24; margin: 0 0 0.65rem; }
   .cap-sec p, .cap-sec li { font-size: 0.95rem; line-height: 1.65; color: #2f2c29; max-width: 72ch; }
-  .cap-sec p { margin: 0 0 0.85rem; }
-  .cap-sec ul { margin: 0.35rem 0 0.95rem 1.2rem; padding: 0; }
-  .cap-sec li { margin-bottom: 0.42rem; }
+  .cap-sec p { margin: 0 0 0.8rem; }
+  .cap-sec ul { margin: 0.35rem 0 0.9rem 1.2rem; padding: 0; }
+  .cap-sec li { margin-bottom: 0.4rem; }
   .doc-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.15rem; }
-  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.5; min-width: 600px; }
-  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.58rem 0.75rem 0.58rem 0; border-bottom: 1px solid var(--rule); }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.5; min-width: 600px; }
+  .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.56rem 0.75rem 0.56rem 0; border-bottom: 1px solid var(--rule); }
   .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 600; }
   .doc-table td:first-child { font-weight: 600; color: var(--ink); }
   p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
@@ -61,7 +67,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.103 · <a href="intro.html">← Developer Intro</a></span>
+    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.104 · <a href="intro.html">← Developer Intro</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -75,89 +81,121 @@
     <a class="md-pill" href="principles.md">principles.md ↗</a>
   </nav>
 
-  <p class="doc-kicker">Architectural Doctrine · Zero Hub → Local Hub → Cloud Hub → Enterprise</p>
-  <h1>The eight principles behind ConfigHub.</h1>
-  <p class="lede">How Spaces, Variants, Sandboxes, AppConfigs, Services, Access, and Promotions fit together as one coherent system — from a single laptop to an organization's AI Operations Factory.</p>
+  <p class="doc-kicker">Two-Part Doctrine · User Outcomes + Architectural Invariants</p>
+  <h1>The principles behind ConfigHub.</h1>
+  <p class="lede">What developers want to accomplish across Apps, Access, Agents, Stories, and Starters — and the eight architectural laws that guarantee it from a single laptop to an Enterprise AI Operations Factory.</p>
 
   <div class="thesis-band">Compute is disposable. Code is versioned in Git. Operational memory belongs in a ConfigHub Space.</div>
 
   <nav class="toc" aria-label="Sections">
-    <a href="#p1">01 Zero → Cloud</a>
-    <a href="#p2">02 Operational Memory</a>
-    <a href="#p3">03 Spaces &amp; Variants</a>
-    <a href="#p4">04 Sandbox Bindings</a>
-    <a href="#p5">05 AppConfigs &amp; Services</a>
-    <a href="#p6">06 Deterministic Holds</a>
-    <a href="#p7">07 Two-Loop Promotions</a>
-    <a href="#p8">08 Keep Your Stack</a>
+    <a href="#part1">Part I · User Principles (U1–U3)</a>
+    <a href="#part2">Part II · Architectural Principles (A1–A8)</a>
+    <a href="#part3">Part III · Principle → cub Map</a>
     <a href="#glossary">What Is What</a>
   </nav>
 
-  <section class="cap-sec" id="p1">
-    <p class="sec-num">Principle 01</p>
-    <h2>One product, one CLI, one API — smooth flow from Zero to Cloud.</h2>
-    <p>ConfigHub scales continuously along two axes without forcing a rewrite, a migration, or a second mental model:</p>
+  <div class="part-banner" id="part1">Part I · User Principles — Apps · Access · Agents</div>
+
+  <section class="cap-sec first-in-part" id="u1">
+    <p class="sec-num">User Principle U1 · Stories, Previews &amp; Undo</p>
+    <h2>Rehearse safely before touching live state.</h2>
+    <p>Every first step is read-only, isolated, or reversible. Evaluate a repo read-only (<code>mini.md</code> Step 0), verify hooks in 2 seconds (<code>cub agent test</code>), or play any workflow live in an isolated <code>/tmp</code> Space (<code>cub agent story 3-agents</code>, or <code>--from-repo .</code> on a secret-free copy of your repo). Experiment in named previews (<code>cub agent preview</code>), inspect with <code>--dry-run</code>, and roll back uncommitted config edits without resetting code (<code>cub agent undo</code>).</p>
+  </section>
+
+  <section class="cap-sec" id="u2">
+    <p class="sec-num">User Principle U2 · Starters, Share &amp; PR Notes</p>
+    <h2>What works once becomes a reusable blueprint and a safe handoff.</h2>
+    <p>Getting App #1 working should make App #2 and Teammate #2 dramatically faster and safer:</p>
     <ul>
-      <li><strong>Runtime axis:</strong> <strong>Zero Hub</strong> (<code>&lt;7 MB</code> offline MIT binary on a laptop) → optional offline <strong>Local Hub</strong> (<code>cub server local up</code>, solo self-contained evaluation without SaaS) → <strong>Cloud Hub</strong> (<code>cub auth login</code>) → Enterprise <strong>AI Operations Factory</strong>.</li>
-      <li><strong>Organizational axis:</strong> <strong>Individual</strong> → <strong>Team</strong> → <strong>Organization</strong>.</li>
+      <li><strong>Portable blueprints:</strong> Save a Space's secret-free defaults, attached services, and lock reasons into one file (<code>cub agent starter --save</code> → <code>confighub.starter.yaml</code>) so any clone restores the same guardrails with <code>cub agent starter apply</code>.</li>
+      <li><strong>Zero-secret handoffs:</strong> Share staging plus capped, revocable test API proxies strictly in memory with zero <code>.env</code> files on disk (<code>cub agent share --mode test --proxy</code> → <code>cub agent join</code>), and post redacted config diffs + <em>why</em> to PRs with zero install for reviewers (<code>--export-md</code> / <code>review@v0</code>).</li>
     </ul>
-    <p>Every stage speaks one CLI (<code>cub</code>) and one conceptual API (<code>Space</code>, <code>Unit</code>, <code>Variant</code>, <code>ChangeOrder</code>). Developer ergonomics are MIT open source; commercial tiers begin naturally when operational state and authority cross machines, teammates, or production fleets.</p>
   </section>
 
-  <section class="cap-sec" id="p2">
-    <p class="sec-num">Principle 02</p>
+  <section class="cap-sec" id="u3">
+    <p class="sec-num">User Principle U3 · Invisible Plumbing, Visible Actions</p>
+    <h2>Natural language in, deterministic <code>cub</code> out — zero hidden magic.</h2>
+    <p>Speak plain English in Claude, Codex, or Antigravity — or type <code>cub agent ...</code> directly. Every action echoes <code>❯ cub ...</code> in cyan on stdout with its concrete effect, <code>cub agent card</code> surfaces explicit <code>● ConfigHub ON / ○ OFF / ⛔ HALTED</code> status plus every AppConfig, attached Service, bound Sandbox, and active lock, and <code>cub agent halt</code> stops every active agent session immediately.</p>
+  </section>
+
+  <div class="part-banner" id="part2">Part II · Architectural Principles — System Laws (A1–A8)</div>
+
+  <section class="cap-sec first-in-part" id="a1">
+    <p class="sec-num">Architectural Principle A1</p>
+    <h2>One product, one CLI, one API — smooth flow from Zero to Cloud.</h2>
+    <p>Scale smoothly across <strong>Zero Hub</strong> (<code>&lt;7 MB</code> MIT) → optional offline <strong>Local Hub</strong> (<code>cub server local up</code>, solo self-contained eval without SaaS) → <strong>Cloud Hub</strong> (<code>cub auth login</code>) → Enterprise <strong>AI Operations Factory</strong>, and from <strong>Individual → Team → Organization</strong> — using one CLI (<code>cub</code>) and one API model (<code>Space</code>, <code>Unit</code>, <code>Variant</code>, <code>ChangeOrder</code>) with zero rewrite.</p>
+  </section>
+
+  <section class="cap-sec" id="a2">
+    <p class="sec-num">Architectural Principle A2</p>
     <h2>Operational memory is distinct from code and chat context.</h2>
-    <p>AI workflows involve six distinct kinds of context with different lifetimes and authority rules: <strong>Session</strong> (agent transcripts, Entire), <strong>Workspace</strong> (Git, worktrees, ephemeral sandboxes), <strong>Work</strong> (Linear, Jira, Beads), <strong>Execution</strong> (Temporal, Hatchet), <strong>Operational Memory</strong> (ConfigHub + live systems), and <strong>Collective Knowledge</strong> (starters, skills, and enforceable policy rules).</p>
-    <p>ConfigHub owns <strong>Operational Memory</strong> — what should run, where, why, under what constraints and locks, who may change it, and what actually happened — and coordinates with the other layers via IDs (<code>session_id</code>, ChangeOrder ID, commit SHA) rather than co-locating transcripts. An agent can forget its entire conversation; production still has to run safely.</p>
+    <p>Six contexts have different lifetimes and authority: <strong>Session</strong> (agent transcripts, Entire), <strong>Workspace</strong> (Git, worktrees, sandboxes), <strong>Work</strong> (Linear, Jira, Beads), <strong>Execution</strong> (Temporal, Hatchet), <strong>Operational Memory</strong> (ConfigHub + live systems), and <strong>Collective Knowledge</strong> (starters, skills, policy rules). ConfigHub owns Operational Memory and coordinates by ID rather than co-locating transcripts. An agent can forget its entire chat; production still has to run safely.</p>
   </section>
 
-  <section class="cap-sec" id="p3">
-    <p class="sec-num">Principle 03</p>
+  <section class="cap-sec" id="a3">
+    <p class="sec-num">Architectural Principle A3</p>
     <h2>Spaces are namespaces and variants — not OS sandboxes.</h2>
     <ul>
-      <li><strong>Locally in Zero Hub:</strong> A Space is an <em>insecure scope</em> — a logical namespace stored outside Git (<code>~/.confighub/agent-changes/</code>) that gives sibling worktrees and fresh chats shared operational memory, field locks, and pre-write hooks. It does not provide kernel or OS isolation.</li>
-      <li><strong>On a Hub (Local or Cloud):</strong> That exact same Space becomes a cryptographic <strong>RBAC and authority boundary</strong> enforced server-side (scoped Ed25519 <code>ServiceAccount</code> keys, server-side field guards, real <code>HTTP 403</code> on unauthorized writes or prod self-approval).</li>
-      <li><strong>Spaces are Variants:</strong> <code>base</code>, <code>preview</code>, <code>staging</code>, <code>prod</code>, and regional or tenant copies are modeled as Spaces connected by explicit lineage (<code>base → staging → prod</code>) instead of copy-pasted directory trees that drift silently.</li>
+      <li><strong>In Zero Hub:</strong> A Space is an <em>insecure scope</em> — a local namespace outside Git (<code>~/.confighub/agent-changes/</code>) providing shared memory, field locks, and pre-write hooks across fresh chats and sibling worktrees (not kernel isolation).</li>
+      <li><strong>On a Hub (Local or Cloud):</strong> That exact Space becomes a cryptographic <strong>RBAC and authority boundary</strong> enforced server-side (scoped Ed25519 keys, server field guards, real <code>HTTP 403</code> on unauthorized writes).</li>
+      <li><strong>Spaces are Variants:</strong> <code>base</code>, <code>preview</code>, <code>staging</code>, <code>prod</code>, and regional/tenant copies are Spaces connected by explicit lineage rather than copy-pasted directory trees.</li>
     </ul>
   </section>
 
-  <section class="cap-sec" id="p4">
-    <p class="sec-num">Principle 04</p>
+  <section class="cap-sec" id="a4">
+    <p class="sec-num">Architectural Principle A4</p>
     <h2>Spaces bind to real sandboxes.</h2>
-    <p>OS, filesystem, process, and network isolation belong to <strong>real Sandboxes</strong> (<code>nono</code>, Coder, Daytona, Dev Containers, Docker, Firecracker).</p>
-    <p>A Sandbox is disposable compute; a Space is durable operational memory. Binding them (<code>--in nono | coder:WS | daytona:SB</code>, or <code>CONFIGHUB_SPACE</code> + <code>cub agent pull-locks</code>) means you can destroy and recreate sandboxes freely without losing tuned settings, field locks, or recorded reasons — and fresh containers automatically inherit live Space locks at boot.</p>
+    <p>OS, filesystem, process, and network isolation live in <strong>real Sandboxes</strong> (<code>nono</code>, Coder, Daytona, Dev Containers, Docker, Firecracker). Binding a Space to a Sandbox (<code>--in nono | coder:WS | daytona:SB</code>, or <code>CONFIGHUB_SPACE</code> + <code>cub agent pull-locks</code>) makes compute freely disposable while tuned config, locks, and reasons endure and sync automatically into fresh containers.</p>
   </section>
 
-  <section class="cap-sec" id="p5">
-    <p class="sec-num">Principle 05</p>
+  <section class="cap-sec" id="a5">
+    <p class="sec-num">Architectural Principle A5</p>
     <h2>AppConfigs and service bindings live inside Spaces; raw secrets stay external.</h2>
-    <ul>
-      <li><strong>Inside a Space (versioned Units):</strong> Structured <strong>AppConfigs</strong> (<code>.env</code>, <code>AppConfig/YAML</code>, TOML, JSON/JSONC, Kubernetes/Helm manifests), field locks, policy guards, and <strong>non-secret Service bindings &amp; references</strong> (Vercel projects, Stripe mode, Supabase branch refs, Kubernetes <code>ExternalSecret</code> / CSI refs).</li>
-      <li><strong>Attached to a Space (external):</strong> <strong>Services</strong> (databases, payment APIs, cloud hosts, Vault, AWS Secrets Manager, 1Password, Doppler) attach to a Space to create governed <strong>Access</strong> — test-mode or read-only brokered proxies in preview/staging (refusing <code>sk_live_*</code> at boot), and approval-gated live bindings in production.</li>
-    </ul>
-    <p>Raw production secret values never need to live inside a Space, inside Git, or inside agent chat logs.</p>
+    <p>Structured <strong>AppConfigs</strong> (<code>.env</code>, <code>AppConfig/YAML</code>, TOML, JSON/JSONC, K8s/Helm) and <strong>non-secret Service bindings/refs</strong> (Vercel projects, Stripe mode, Supabase branch refs, <code>ExternalSecret</code>/CSI refs) live inside Spaces as versioned Units. External <strong>Services</strong> and secret managers attach to create governed <strong>Access</strong> — test-mode or capped proxies in preview/staging (blocking <code>sk_live_*</code> at boot), approval-gated bindings in production. Raw secret values stay external.</p>
   </section>
 
-  <section class="cap-sec" id="p6">
-    <p class="sec-num">Principle 06</p>
+  <section class="cap-sec" id="a6">
+    <p class="sec-num">Architectural Principle A6</p>
     <h2>Deterministic holds over prompt wishes.</h2>
-    <p>Advisory notes in <code>CLAUDE.md</code> or <code>AGENTS.md</code> degrade under context compaction, across sibling worktrees, and under conflicting prompts. ConfigHub enforces operational boundaries mechanically: sub-20 ms local pre-write holds and field locks (<code>cub agent lock</code>), boot-time live-key refusal, and server-side RBAC (<code>proposer != approver</code>) returning <code>HTTP 403</code>.</p>
-    <p>Trust boundaries stay explicit: local hooks guard coding assistants that invoke them; hard production enforcement always pairs credential separation with Hub-side authority.</p>
+    <p>Advisory prose in <code>CLAUDE.md</code> or <code>AGENTS.md</code> fails under compaction, across worktrees, and under conflicting prompts. ConfigHub enforces boundaries mechanically via sub-20 ms local pre-write holds (<code>cub agent lock</code>), boot-time live-key refusal, and server-side RBAC (<code>proposer != approver</code>) returning <code>HTTP 403</code>.</p>
   </section>
 
-  <section class="cap-sec" id="p7">
-    <p class="sec-num">Principle 07</p>
+  <section class="cap-sec" id="a7">
+    <p class="sec-num">Architectural Principle A7</p>
     <h2>Promotions compound in two loops: variant promotion and lesson promotion.</h2>
     <ul>
-      <li><strong>Inner Loop (Space-to-Space Variant Promotion):</strong> Changes promote across Variant Spaces (<code>preview → staging → prod</code>, or <code>base → fleet</code>) via <strong>revision-pinned</strong> <code>ChangeOrder</code>s and <code>ChangeSet</code>s. Promotions preserve local locks and exceptions, reject stale approvals if live head moved, and enforce <strong>agents propose; humans or policy approve production</strong>.</li>
-      <li><strong>Outer Loop (Lesson-to-Fleet Promotion):</strong> Every incident or discovered exception promotes upward into shared starters, guards, or <code>vet-cel</code> rules whose <strong>reach across downstream Spaces is explicitly tracked and verified</strong> (<code>cub space update --refresh-triggers</code>).</li>
+      <li><strong>Inner Loop (Space-to-Space Variant Promotion):</strong> Revision-pinned <code>ChangeOrder</code>s / <code>ChangeSet</code>s promote across Variant Spaces (<code>preview → staging → prod</code>) while preserving local locks and exceptions, invalidating stale approvals if live head moves, and enforcing <strong>agents propose; humans or policy approve production</strong>.</li>
+      <li><strong>Outer Loop (Lesson-to-Fleet Promotion):</strong> Discovered exceptions promote upward — locally via <code>cub agent lock</code> and <code>cub agent starter --save</code>, and across fleets via <code>vet-cel</code> rules whose reach is explicitly verified (<code>cub space update --refresh-triggers</code>).</li>
     </ul>
   </section>
 
-  <section class="cap-sec" id="p8">
-    <p class="sec-num">Principle 08</p>
+  <section class="cap-sec" id="a8">
+    <p class="sec-num">Architectural Principle A8</p>
     <h2>Delivery-neutral and additive — keep your stack.</h2>
-    <p>ConfigHub owns operational memory and write-plane authority cleanly above whichever reconciler or deployer you already use: Git, Flux, Argo CD, Sveltos, Terraform, Temporal, Vercel, Fly.io, Cloudflare, Heroku, or Kubernetes 1.36+ OCI Image Volumes (<code>cub bundle</code>). Start read-only on one repository with zero lock-in and zero rip-and-replace.</p>
+    <p>ConfigHub sits cleanly above Git, Flux, Argo CD, Sveltos, Terraform, Temporal, Vercel, Fly.io, Cloudflare, Heroku, and Kubernetes 1.36+ OCI Image Volumes (<code>cub bundle</code>). Adopt incrementally with zero lock-in.</p>
+  </section>
+
+  <div class="part-banner" id="part3">Part III · Muscle-Memory Map — Principles → cub agent</div>
+
+  <section class="cap-sec first-in-part">
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Principle</th><th>How <code>cub agent</code> enacts it (<code>v0.99.104</code>)</th></tr></thead>
+        <tbody>
+          <tr><td>U1 · Rehearse safely</td><td><code>cub agent test</code> · <code>cub agent story 3-agents [--from-repo .]</code> · <code>cub agent preview</code> · <code>cub agent undo --dry-run</code></td></tr>
+          <tr><td>U2 · Blueprints &amp; handoffs</td><td><code>cub agent starter --save</code> / <code>apply</code> · <code>cub agent share --mode test --proxy</code> / <code>join</code> · <code>--export-md</code> · <code>review@v0</code></td></tr>
+          <tr><td>U3 · Plain English → visible <code>cub</code></td><td>Cyan <code>❯ cub ...</code> echoes · <code>cub agent card</code> (<code>● ON / ○ OFF / ⛔ HALTED</code>) · <code>cub agent halt</code> / <code>resume</code></td></tr>
+          <tr><td>A1 · One CLI, Zero → Cloud</td><td>Single <code>&lt;7 MB</code> <code>install.sh</code> · <code>cub agent push --cloud</code> (or optional <code>--local</code>) · progressive full <code>cub</code></td></tr>
+          <tr><td>A2 · Operational memory</td><td><code>cub agent why &lt;KEY&gt;</code> · <code>cub agent changes [--verify]</code> · stored outside Git at <code>~/.confighub/agent-changes/</code></td></tr>
+          <tr><td>A3 · Spaces = namespaces &amp; variants</td><td><code>cub agent card</code> (<code>Space</code> + <code>variants</code>) · <code>cub agent preview --staging|--production</code> · Hub RBAC</td></tr>
+          <tr><td>A4 · Spaces bind to sandboxes</td><td><code>cub agent claude --in nono|coder:WS|daytona:SB</code> · <code>cub agent sandbox</code> · <code>cub agent pull-locks</code></td></tr>
+          <tr><td>A5 · AppConfigs inside; Services attach</td><td><code>cub agent card</code> (<code>appconfigs</code> · <code>services</code> · <code>sandbox</code>) · <code>cub agent connect vercel stripe</code> · <code>cub secret list</code></td></tr>
+          <tr><td>A6 · Deterministic holds</td><td><code>cub agent lock &lt;KEY&gt; --reason "..."</code> · <code>PreToolUse</code> (~7 ms) · <code>cub agent require-approval</code> (<code>HTTP 403</code>)</td></tr>
+          <tr><td>A7 · Two-Loop Promotions</td><td><strong>Inner:</strong> <code>push</code> → <code>cub variant approve --change-order</code> → <code>deliver</code> · <strong>Outer:</strong> <code>lock</code> → <code>starter --save</code> → <code>--refresh-triggers</code></td></tr>
+          <tr><td>A8 · Keep your stack</td><td><code>cub agent inventory</code> · <code>cub agent drift</code> · <code>cub agent why KEY --vercel preview</code> · <code>cub bundle</code></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="cap-sec" id="glossary">
@@ -172,7 +210,8 @@
           <tr><td>Sandbox</td><td>Disposable compute &amp; OS isolation (<code>nono</code>, Coder, Daytona, Dev Container) bound to a Space</td><td>Not the durable home for tuned settings, locks, or reasons</td></tr>
           <tr><td>AppConfig</td><td>Structured config (<code>.env</code>, YAML, TOML, JSON/JSONC, K8s) stored as Units inside a Space</td><td>Not hardcoded production credentials</td></tr>
           <tr><td>Service &amp; Access</td><td>External runtime or secret store attached to a Space via non-secret refs + scoped creds or capped proxies</td><td>Not raw <code>.env</code> pasted in Slack or ambient prod admin tokens</td></tr>
-          <tr><td>Promotion</td><td>Revision-pinned movement across Variant Spaces (Inner Loop) and verified rule propagation (Outer Loop)</td><td>Not blind overwrites or agent self-approval into production</td></tr>
+          <tr><td>Blueprint (Starter)</td><td>Versioned <code>confighub.starter.yaml</code> promoting secret-free defaults, bindings, and lock reasons across repos</td><td>Not a private <code>.env</code> copy</td></tr>
+          <tr><td>Promotion</td><td>Revision-pinned movement across Variant Spaces (Inner Loop) and verified rule/blueprint propagation (Outer Loop)</td><td>Not blind overwrites or agent self-approval into production</td></tr>
         </tbody>
       </table>
     </div>
