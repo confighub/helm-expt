@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Moment-Zero journeys: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.104` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.104` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders actually accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that guarantee those outcomes from Zero Hub to an Enterprise AI Operations Factory), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -85,10 +85,11 @@ ConfigHub owns **Operational Memory** and coordinates via IDs (`session_id`, Cha
 ### A4. Spaces Bind to Real Sandboxes
 OS, filesystem, process, and network isolation live in **real Sandboxes**. A Sandbox is disposable compute; a Space is durable operational memory that outlives sandbox deletion.
 
-- **`cub agent` UX:** `cub agent claude --in nono | coder:WS | daytona:SB` and `cub agent sandbox nono --with stripe -- CMD` strip ambient prod tokens (`VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `CUB_CONFIG`) and refuse `sk_live_*`/`whsec_live_*` before boot. `cub agent card` renders `sandbox ✓ <name> (compute disposable · Space durable)`. `cub agent pull-locks` (and automatic 1.2s fail-open sync on `SessionStart`) pulls live Cloud Hub guards into fresh containers' `<7 ms` local hook cache.
+- **`cub agent` UX:** `cub agent claude --in nono | coder:WS | daytona:SB` and `cub agent sandbox nono --with stripe -- CMD` strip ambient prod tokens (`VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `CUB_TOKEN`, `CUB_CONFIG`) and refuse `sk_live_*`/`rk_live_*`/`pk_live_*`/`whsec_live_*` before boot. `cub agent card` renders `sandbox ✓ <name> (compute disposable · Space durable)`. `cub agent pull-locks` (and automatic 1.2s fail-open sync on `SessionStart`) pulls live Cloud Hub guards into fresh containers' sub-20 ms local hook cache.
 - **3rd-party integrated UX:** **`nono`** enforces kernel Seatbelt/Landlock isolation; **Coder & Daytona** (`examples/attach/{coder,daytona}`) wire `CUB_TOKEN`, `CONFIGHUB_SPACE`, hooks, and `cub agent pull-locks` at container boot so `coder delete` never wipes tuned config or locks; **Dev Containers / `c3agent` pods** enforce Cloud-Hub-only posture via `CUB_NO_LOCAL_HUB=1`.
 
 ### A5. AppConfigs and Service Bindings Live Inside Spaces; Raw Secrets Stay External
+Git versions code, Vault/1Password store raw secret values, and `CLAUDE.md` gives advisory hints — ConfigHub owns the structured non-secret AppConfigs, operational *why*, deterministic holds, and promotion approvals between them:
 - **Inside a Space (as versioned Units/Resources):** Structured **AppConfigs** (`.env`, `AppConfig/YAML`, TOML, JSON/JSONC, K8s/Helm manifests), active field locks, policy guards, and **non-secret Service bindings/references** (Vercel project links, Stripe mode, Supabase branch refs, `ExternalSecret` / CSI refs).
 - **Attached to a Space (external):** **Services** attach to a Space to create governed **Access** — test-mode or capped proxies in preview/staging, approval-gated live bindings in production. Raw secret values stay external.
 
@@ -139,9 +140,9 @@ ConfigHub owns operational memory and write-plane authority cleanly upstream of 
 
 ---
 
-## Start From Moment Zero
+## Start in 60 Seconds
 
-Ready to experience these principles live in under 60 seconds? Follow the Moment-Zero journeys in [**Developer Intro (`intro.md`)**](intro.md):
+Ready to experience these principles live? Follow the step-by-step journeys in [**Developer Intro (`intro.md`)**](intro.md):
 - **Read-only first (0 install):** Point Claude, Codex, or Antigravity at [`intro.md`](intro.md) / [`../mini.md`](../mini.md) for a strictly read-only repo check.
 - **One `<7 MB` install:** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh && cub agent test && cub agent story 3-agents`
 - **Explore further:** [Capabilities, Tiers & Limits (`capabilities.md`)](capabilities.md) · [Trust & Security Model (`trust.md`)](trust.md) · [CLI Reference (`reference.md`)](reference.md)

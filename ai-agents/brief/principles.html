@@ -89,7 +89,7 @@
       <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='#ba3d03'/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.104 · <a href="intro.html">← Moment-Zero Intro</a></span>
+    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.104 · <a href="intro.html">← Developer Intro</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -113,7 +113,7 @@
     <a href="#part1">Part I · User Principles (U1–U3)</a>
     <a href="#part2">Part II · Architectural Principles (A1–A8)</a>
     <a href="#glossary">What Is What (incl. Resource &amp; Deploy)</a>
-    <a href="#moment-zero">Moment-Zero Journeys</a>
+    <a href="#start-60s">Start in 60 Seconds</a>
   </nav>
 
   <div class="part-banner" id="part1">Part I · User Principles — Apps · Access · Agents</div>
@@ -223,7 +223,7 @@
     <div class="ux-pair">
       <div class="ux-box">
         <p class="ux-label">cub agent UX</p>
-        <p><code>cub agent claude --in nono|coder:WS|daytona:SB</code> and <code>cub agent sandbox nono --with stripe -- CMD</code> strip prod CLI tokens and refuse <code>sk_live_*</code> before boot. <code>cub agent card</code> renders <code>sandbox ✓ &lt;name&gt;</code>; <code>cub agent pull-locks</code> syncs Cloud Hub guards into fresh containers' <code>&lt;7 ms</code> hook cache.</p>
+        <p><code>cub agent claude --in nono|coder:WS|daytona:SB</code> and <code>cub agent sandbox nono --with stripe -- CMD</code> strip prod CLI tokens (<code>CUB_TOKEN</code>, <code>VERCEL_TOKEN</code>, <code>FLY_API_TOKEN</code>, <code>HEROKU_API_KEY</code>) and refuse <code>sk_live_*</code>/<code>rk_live_*</code>/<code>pk_live_*</code>/<code>whsec_live_*</code> before boot. <code>cub agent card</code> renders <code>sandbox ✓ &lt;name&gt;</code>; <code>cub agent pull-locks</code> syncs Cloud Hub guards into fresh containers' sub-20 ms hook cache.</p>
       </div>
       <div class="ux-box">
         <p class="ux-label">3rd-Party Integrated UX</p>
@@ -235,7 +235,7 @@
   <section class="cap-sec" id="a5">
     <p class="sec-num">Architectural Principle A5</p>
     <h2>AppConfigs and service bindings live inside Spaces; raw secrets stay external.</h2>
-    <p>Structured <strong>AppConfigs</strong> and <strong>non-secret Service bindings/refs</strong> live inside Spaces as versioned Units/Resources. External <strong>Services</strong> attach to create governed <strong>Access</strong> while raw secret values remain external.</p>
+    <p>Git versions code, Vault/1Password store raw secrets, and <code>CLAUDE.md</code> gives advisory hints — ConfigHub owns the structured non-secret <strong>AppConfigs</strong>, operational <em>why</em>, and <strong>non-secret Service bindings/refs</strong> inside Spaces as versioned Units/Resources. External <strong>Services</strong> attach to create governed <strong>Access</strong> while raw secret values remain external.</p>
     <div class="ux-pair">
       <div class="ux-box">
         <p class="ux-label">cub agent UX</p>
@@ -336,18 +336,18 @@
     </div>
   </section>
 
-  <section class="cap-sec" id="moment-zero">
-    <p class="sec-num">Next Step · Moment-Zero Journeys</p>
-    <h2>Try these principles live in under 60 seconds.</h2>
+  <section class="cap-sec" id="start-60s">
+    <p class="sec-num">Next Step · Start in 60 Seconds</p>
+    <h2>Try these principles live with zero risk.</h2>
     <div class="m0-box">
       <p><strong>1. Zero-install read-only check:</strong> Point Claude, Codex, or Antigravity at <a href="intro.html"><code>brief/intro.html</code></a> (or <a href="../mini.md"><code>mini.md</code></a>) for a filename-only config risk check.</p>
       <p><strong>2. One <code>&lt;7 MB</code> install + 60s live story:</strong> <code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh &amp;&amp; cub agent test &amp;&amp; cub agent story 3-agents</code></p>
-      <p><strong>3. Explore stack journeys:</strong> <a href="intro.html">Developer Intro &amp; Moment-Zero Journeys →</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a> · <a href="with/index.html">Stack Runbooks →</a></p>
+      <p><strong>3. Step-by-step developer walkthrough:</strong> <a href="intro.html">Developer Intro →</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a> · <a href="with/index.html">Stack Runbooks →</a></p>
     </div>
   </section>
 
   <footer class="foot-quiet">
-    <span><a href="intro.html">← Moment-Zero Intro</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a></span>
+    <span><a href="intro.html">← Developer Intro</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a></span>
     <span><a href="principles.md">Read as Markdown (.md)</a> · <a href="trust.html">Trust Model</a></span>
   </footer>
 </main>

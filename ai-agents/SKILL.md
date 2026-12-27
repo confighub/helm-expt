@@ -1,13 +1,14 @@
 # ConfigHub Agent Skill (`v0.99.104`)
 
-> **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
+> **Build apps with AI that your team can actually use.** Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space. Getting a prototype working is easy; connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
 ## Hard Rules (Read First)
 1. **Read-only until asked:** During evaluation (Step 0), inspect **filenames only**. NEVER read `.env*`, keys, or secret files, install anything, edit files, or connect to external services until the user explicitly approves.
 2. **Human runs install:** NEVER run `claude plugin marketplace add` or `claude plugin install` unattended. Hand the command to the person (or open a 1-file `.claude/settings.json` PR).
 3. **Marketplace check first (Claude Code):** Run `claude plugin marketplace list` before installing. If `confighub` already points to `confighub/confighub-skills` — or if permissions block the check — STOP and ask the user.
 4. **Fresh chat loads hooks:** Remind the user to open a new chat after installation so hooks activate.
-5. **Honest boundaries:** Local hooks are a guardrail, not a server-side access boundary. Production approval is only a hard gate when raw production host credentials (`vercel`/`fly` CLI) are kept out of the agent's shell (or backed by Cloud Hub). Never claim per-viewer enterprise SSO passthrough is shipped today.
+5. **Honest boundaries:** Local hooks guard coding assistants that invoke them — direct OS processes or external editors writing to disk bypass hooks completely. Hard production enforcement requires keeping raw production host credentials (`vercel`/`fly` CLI) out of the agent's shell and backing approvals on Cloud Hub. Never claim per-viewer enterprise SSO passthrough is shipped today.
+6. **Canonical CLI grammar:** Always invoke `cub` on the CLI (never type `confighub` on developer machines). Pass a setting **key name** to `cub agent lock <KEY>` (never a filename like `.env` or `KEY=VALUE`).
 
 ---
 
@@ -65,7 +66,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.104`, ~7 MB, `
   claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub
   ```
   *(Add `--scope project` for one repo.)*
-- **Other editors (Cursor, Windsurf, CI):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && cub repo attach --write-pr-review --write-agents`.
+- **Other editors (Cursor, Windsurf, CI):** Run `cub agent mcp` for a strictly read-only local stdio MCP server (5 tools, zero writes, zero secret reads), and add `confighubai/confighub-mini-plugin/review@v0` to GitHub Actions for zero-install PR config review.
 
 ---
 
@@ -90,8 +91,8 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.104`, ~7 MB, `
 ---
 
 ## Reference Links (Only When Needed)
+- Principles & Product Doctrine (U1–U3, A1–A8, Spaces/Variants/Sandboxes/Resources/Deploy): `https://confighub.github.io/helm-expt/ai-agents/brief/principles.md`
 - Complete Zero + Local + Cloud CLI Atlas: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
-- Full CLI reference & Cloud Hub: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Sharing test access (`--proxy`): `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md`
 - Coder workspaces (intra- & cross-sandbox durable Spaces): `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md`
 - `nono` OS sandbox + Space handoff: `https://confighub.github.io/helm-expt/ai-agents/brief/with/nono.md`

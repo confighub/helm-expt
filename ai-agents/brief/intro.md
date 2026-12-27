@@ -3,10 +3,10 @@
 > Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.104` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
-> 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
-> 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, `trust.md`, `starters.md`) before answering.
-> 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox eks-inference`, `cub package install`, `cub flux plan`). Non-Kubernetes apps stay strictly in `ai-agents/`.
-> 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS`, `storefront`, or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using `cub agent` CLI directly or Claude Code / Codex / Antigravity.
+> 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
+> 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`with/coder.md`, `with/nono.md`, `with/vercel-stripe.md`, `with/env-share.md`, `with/multi-agent.md`, `with/helm-fleet.md`, `trust.md`, `starters.md`) before answering.
+> 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits one of the 6 Kubernetes/Helm Workshop triggers (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, Kubara catalogs, or local k3d/kind Workshop sandboxes), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox eks-inference`, `cub package install`, `cub flux plan`). Non-Kubernetes apps stay strictly in `ai-agents/`.
+> 4. **Always use `cub` on the CLI (never type `confighub`) and ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS`, `storefront`, or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename or `KEY=VALUE`). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using `cub agent` CLI directly or Claude Code / Codex / Antigravity.
 > 5. **Hard safety & completeness rules:** inspect **filenames only** read-only, NEVER read `.env*` or secret values, NEVER install unattended — ask explicit permission, state local privacy (`~/.confighub/agent-changes`, zero outbound hook calls) + exact hooks-only uninstall + `cub agent test`, and state candid limits (direct OS writes bypass hooks → use `nono`/Cloud Hub; optional Local Hub = Apple Silicon Mac; cross-machine Coder/Daytona requires paid Cloud Hub; hosted anonymous auth = `[PROVISIONAL]`; synthetic 440-session benchmark scope; zero per-viewer end-user SSO).
 
 ## Durable configuration for coding agents and the apps they build
@@ -25,7 +25,7 @@ When a second machine, a teammate, or a production fleet joins, you do not rewri
 
 ## 01 · The mental model: one object all the way up
 
-**Sandbox = disposable compute. Space = operational memory.**
+**Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
 
 Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable operational memory that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
 
@@ -97,11 +97,11 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 
 | When | Plain-English prompt | What runs under the hood (`❯ cub ...`) |
 |---|---|---|
-| **Day 1** | *"Walk me through David's 3-agent story live in a scratch repo."* | `cub agent story 3-agents` (or `/cub:story 3-agents`) |
+| **Day 1** | *"Walk me through the 3-agent story live in a scratch repo."* | `cub agent story 3-agents` (or `/cub:story 3-agents`) |
 | **Day 1** | *"Lock `DB_MAX_CONNS` at 50 because of our RDS ceiling."* | `cub agent lock DB_MAX_CONNS --reason "RDS ceiling"` |
 | **Day 1** | *"Why is `STRIPE_MODE` set to test here?"* | `cub agent why STRIPE_MODE` |
 | **Day 3** | *"Export a redacted PR note of what config changed and why."* | `cub agent changes --export-md diff.md` |
-| **Day 7** | *"Share this staging branch with Sam using a capped OpenAI test proxy."* | `cub agent share <app> --for sam --mode test --proxy openai=OPENAI_API_KEY --approve-wait` |
+| **Day 7** | *"Share this staging branch with a teammate using a capped OpenAI test proxy."* | `cub agent share <app> --for reviewer@team --mode test --proxy openai=OPENAI_API_KEY --approve-wait` |
 | **Day 7** | *"Promote our Space and locks to Cloud Hub for our Coder sandboxes."* | `cub agent push --cloud --space <space> --apply-guards --guard-unit <unit>` |
 
 *Read more:* [Idempotent bootstrap & Step 0 (`../mini.md`)](../mini.md) · [Compact agent skill (`../SKILL.md`)](../SKILL.md) · [Client capabilities & privacy (`../how-it-works.html`)](../how-it-works.html) · [Agent instructions (`../AGENTS.md`)](../AGENTS.md)
@@ -170,11 +170,11 @@ Bringing a colleague into the loop requires zero account — zero local install 
 cub agent changes --export-md diff.md
 
 # 2. Share a capped test proxy strictly in process memory (1st-time recipient uses --no-setup, zero IDE edits)
-cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-# Sam joins in one paste (PATH-safe, zero .env on disk, zero global hook edits):
+cub agent share shop --for reviewer --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
+# Teammate joins in one paste (PATH-safe, zero .env on disk, zero global hook edits):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
   export PATH="$HOME/.local/bin:$PATH" && \
-  cub agent join <invite-url> --as sam -- npm run dev
+  cub agent join <invite-url> --as reviewer -- npm run dev
 ```
 
 For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; zero secrets uploaded; reads committed PR diffs and pulls "why" from PR commit messages out of the box, enriched with AI-session intent when devs opt into local hooks with `CUB_MINI_RECORD_IN_REPO=1` or `cub agent changes --export-md diff.md`), drop `.github/workflows/config-review.yml` into the repo:
@@ -255,6 +255,7 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 | File | Read when... |
 |---|---|
 | [`intro.md`](intro.md) | Always — end-to-end developer narrative, 3 Zero-tier wins, and CLI mental model |
+| [`principles.md`](principles.md) | Always — Two-Part Product Doctrine (User Principles U1–U3, Architectural Laws A1–A8, `cub agent` & 3rd-party UX, Resource/Deploy glossary) |
 | [`capabilities.md`](capabilities.md) | User asks *"what is ConfigHub good at?"*, *"hard → easy"*, Free-to-Paid tiers, **5 AI Operations Factory primitives**, 6 entry workflows, or honest limits |
 | [`../mini.md`](../mini.md) | Before recommending/installing on a repo — Step 0 read-only rules, Consent Card, marketplace check, 60s hold test |
 | [`../SKILL.md`](../SKILL.md) | You want the compact single-file agent skill rules and client capability matrix |
