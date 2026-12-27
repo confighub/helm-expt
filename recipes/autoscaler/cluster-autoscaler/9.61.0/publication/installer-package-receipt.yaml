@@ -1,0 +1,70 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "autoscaler-cluster-autoscaler-9-61-0"
+spec:
+  chart:
+    repository: "autoscaler"
+    name: "cluster-autoscaler"
+    version: "9.61.0"
+  deterministicBundle:
+    command: "cub installer package packages/autoscaler/cluster-autoscaler/9.61.0 -o <tmp>/autoscaler-cluster-autoscaler-9.61.0.tgz"
+    sha256: "98411cfb0b9b068bbf22c9cd9d8e0c95ce18f2c60b24b64d71a4dfc1ee6bd59f"
+    byteIdenticalAcrossTwoLocalBundles: true
+  package:
+    path: "packages/autoscaler/cluster-autoscaler/9.61.0"
+    name: "autoscaler-cluster-autoscaler"
+    version: "9.61.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "96770e21696f4c8dbe6cf429b9696ec91515d0ad882706c0f0b9a1792d4944ed"
+        bytes: 210
+      -
+        path: "bases/controller-default-reviewed/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/controller-default-reviewed/upstream.yaml"
+        sha256: "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b"
+        bytes: 8698
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa"
+        bytes: 6697
+      -
+        path: "installer.yaml"
+        sha256: "436279d880a2bbcba7bc64e3cebdfa8d2ec18ea891c540e77390bf3f88b7d84c"
+        bytes: 1674
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cluster-autoscaler"
+      base: "default"
+      command: "cub installer setup --pull packages/autoscaler/cluster-autoscaler/9.61.0 --base default --work-dir <tmp> --non-interactive --namespace cluster-autoscaler"
+      cubInstallObjectCountIncludingSupport: 8
+      helmReleaseObjectCount: 7
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 2
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 5
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "7/7"
+      separatedSecretCount: 0
+      variant: "default"
+    -
+      variant: "controller-default-reviewed"
+      base: "controller-default-reviewed"
+      command: "cub installer setup --pull packages/autoscaler/cluster-autoscaler/9.61.0 --base controller-default-reviewed --work-dir <tmp> --non-interactive --namespace cluster-autoscaler"
+      helmReleaseObjectCount: 8
+      cubInstallObjectCountIncludingSupport: 9
+      semanticObjectMatches: "8/8"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||cluster-autoscaler"

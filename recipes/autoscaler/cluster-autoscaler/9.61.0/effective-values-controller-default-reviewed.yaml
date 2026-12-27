@@ -1,0 +1,14 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "autoscaler-cluster-autoscaler-9.61.0-controller-default-reviewed"
+  labels:
+    confighub.io/chart: "autoscaler/cluster-autoscaler"
+    confighub.io/version: "9.61.0"
+    confighub.io/variant: "controller-default-reviewed"
+spec:
+  profile: "controller-default-reviewed"
+  renderDelta: "autoDiscovery.clusterName=kind; awsRegion=us-east-1"
+  mergedValuesCaptured: false
+  values:
+    {}

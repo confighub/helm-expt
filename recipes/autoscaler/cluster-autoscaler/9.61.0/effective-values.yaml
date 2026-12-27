@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "autoscaler-cluster-autoscaler-9-61-0-default"
+  labels:
+    confighub.io/chart-ref: "autoscaler/cluster-autoscaler"
+    confighub.io/chart-version: "9.61.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults"
+  defaultValuesSHA256: "8077960fdc3278d8d6cd5f27852eb323e7f80ffecd6056c35a529fe70991f6c2"
+  mergedValuesCaptured: false
+  values:
+    {}

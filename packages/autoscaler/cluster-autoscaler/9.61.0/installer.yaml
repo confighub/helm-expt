@@ -1,0 +1,35 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "autoscaler-cluster-autoscaler"
+  version: "v9.61.0"
+spec:
+  bases:
+    -
+      default: true
+      description: "autoscaler/cluster-autoscaler default variant rendered from autoscaler/cluster-autoscaler@9.61.0"
+      name: "default"
+      path: "bases/default"
+    -
+      description: "autoscaler/cluster-autoscaler controller-default-reviewed variant rendered from autoscaler/cluster-autoscaler@9.61.0"
+      name: "controller-default-reviewed"
+      path: "bases/controller-default-reviewed"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "Write the install namespace into the fields set-namespace does not reach: Deployment cluster-autoscaler-aws-cluster-autoscaler (spec.template.spec.containers[name=aws-cluster-autoscaler].command[2])."
+      invocations:
+        -
+          name: "set-yq"
+          args:
+            - "(select(.apiVersion == \"apps/v1\" and .kind == \"Deployment\" and .metadata.name == \"cluster-autoscaler-aws-cluster-autoscaler\") | .spec.template.spec.containers[] | select(.name == \"aws-cluster-autoscaler\") | .command[] | select((.) == \"--namespace=cluster-autoscaler\")) = \"--namespace={{ .Namespace }}\""
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment' AND ConfigHub.ResourceNameWithoutScope = 'cluster-autoscaler-aws-cluster-autoscaler'"

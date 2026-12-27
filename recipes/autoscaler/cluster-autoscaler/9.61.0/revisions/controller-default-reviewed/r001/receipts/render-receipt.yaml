@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "controller-default-reviewed-r001"
+  labels:
+    confighub.io/chart: "autoscaler/cluster-autoscaler"
+    confighub.io/version: "9.61.0"
+    confighub.io/variant: "controller-default-reviewed"
+spec:
+  renderer: "helm"
+  inputs:
+    sourceLockSHA256: "fdd6483505fe7de973e10f3edcfc0e25d828f74a885bca327935157bfc4c8c02"
+    dependencyLockSHA256: "9d5cc49c39ee6b15d4df8ea33e9e48a57bb1d89490ef2541bfc0ecd2075e057c"
+  outputs:
+    renderedObjectSetSHA256: "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b"
+    objectCount: 8
+    deterministicAcrossTwoLocalRenders: true

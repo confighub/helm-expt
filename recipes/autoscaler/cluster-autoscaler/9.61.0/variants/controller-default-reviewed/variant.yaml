@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Variant"
+metadata:
+  name: "controller-default-reviewed"
+  labels:
+    confighub.io/chart: "autoscaler/cluster-autoscaler"
+    confighub.io/version: "9.61.0"
+    confighub.io/variant: "controller-default-reviewed"
+spec:
+  recipe: "../../recipe.yaml"
+  namespace: "cluster-autoscaler"
+  releaseName: "cluster-autoscaler"
+  valuesProfile: "../../effective-values-controller-default-reviewed.yaml"
+  capabilityProfile:
+    kubeVersion: "1.30.0"
+    apiVersions:
+      []
+  hookPolicy: "no-hooks"

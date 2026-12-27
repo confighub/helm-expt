@@ -173,7 +173,8 @@ spec:
       repositoryURL: "https://kubernetes.github.io/autoscaler"
       chart: "cluster-autoscaler"
       ref: "autoscaler/cluster-autoscaler"
-      version: "9.57.0"
+      version: "9.61.0"
+      namespace: "cluster-autoscaler"
       proofFocus: "cluster autoscaler, RBAC, cloud provider knobs"
     - rank: 44
       repository: "autoscaler"

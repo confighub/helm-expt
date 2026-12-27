@@ -1,0 +1,34 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ScanReceipt"
+metadata:
+  name: "controller-default-reviewed-r001"
+  labels:
+    confighub.io/chart: "autoscaler/cluster-autoscaler"
+    confighub.io/version: "9.61.0"
+    confighub.io/variant: "controller-default-reviewed"
+spec:
+  renderedObjectSetSHA256: "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b"
+  result: "warn"
+  scanner:
+    name: "helm-expt-local-rendered-object-scan"
+    version: "0.2.0"
+  policyBundleDigest: "d4913c44f60cee40b376761c82c0c5b84e3f65043012ae875d8f376330dabc35"
+  findingCounts:
+    critical: 0
+    high: 0
+    medium: 2
+    low: 0
+    info: 0
+  findings:
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRole||cluster-autoscaler-aws-cluster-autoscaler"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRole||cluster-autoscaler-aws-cluster-autoscaler"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRoleBinding||cluster-autoscaler-aws-cluster-autoscaler"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||cluster-autoscaler-aws-cluster-autoscaler"
+      message: "Cluster-scoped RBAC requires production review"
