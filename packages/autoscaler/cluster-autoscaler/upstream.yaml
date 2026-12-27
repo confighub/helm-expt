@@ -7,10 +7,11 @@ type: helm
 repository: https://kubernetes.github.io/autoscaler
 chart: cluster-autoscaler
 # The newest chart version packaged here.
-version: 9.57.0
+version: 9.61.0
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:<tag> --space <space>
 name: cluster-autoscaler
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 9.57.0, tag: v9.57.0}
+  - {directory: 9.61.0, tag: v9.61.0}

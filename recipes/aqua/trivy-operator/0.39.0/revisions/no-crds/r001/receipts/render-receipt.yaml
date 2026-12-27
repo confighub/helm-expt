@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "aqua/trivy-operator"
+    confighub.io/version: "0.39.0"
+    confighub.io/variant: "no-crds"
+spec:
+  renderer: "helm"
+  inputs:
+    sourceLockSHA256: "41df2885a1dd17fdd924e13f7b84936ac9ab2c0191814a6c524a9d3f323ca007"
+    dependencyLockSHA256: "49bc848dd0e46c2a220f6f0cdc13edd746568f0073422a1eb4928f96a675cd67"
+  outputs:
+    renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+    objectCount: 21
+    deterministicAcrossTwoLocalRenders: true

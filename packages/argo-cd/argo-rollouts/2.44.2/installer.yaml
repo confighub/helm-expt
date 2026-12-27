@@ -1,0 +1,26 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "argo-cd-argo-rollouts"
+  version: "v2.44.2"
+spec:
+  bases:
+    -
+      default: true
+      description: "argo-cd/argo-rollouts default variant rendered from argo-cd/argo-rollouts@2.44.2"
+      name: "default"
+      path: "bases/default"
+    -
+      name: "no-crds"
+      path: "bases/no-crds"
+      description: "argo-cd/argo-rollouts no-crds variant rendered from argo-cd/argo-rollouts@2.44.2"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""

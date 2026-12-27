@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "argo-cd-no-crds-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "b5342211c673be069fe199af388ec58a3a064b44fb8a947b082b9f890ff41452"
+    dependencyLockSHA256: "b7129580cb0f0aeee0d3c956555d6217cdb7f82b0c97c64026ffaa665f0ce6db"
+    effectiveValuesSHA256: "b9d3d39ad1048990fb91a7f8b1a1f945789da26010b7b037f2495363ec2e050f"
+  outputs:
+    renderedObjectSetSHA256: "961fa6e987e16d4f0f7984b3519d3d1149cf82c5f923b1ff3bb0099695391e2d"
+    renderedObjectInventorySHA256: "9b216525b93d8b3343948b3bcef83172a6ee07256113df86773b1c03064ef7c0"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 51
+    renderedSecretCount: 2
+    secretCountSeparatedByCubInstall: 2

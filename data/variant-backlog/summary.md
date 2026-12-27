@@ -8,17 +8,17 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 214
-charts needing variant work: 138
-charts already variant-complete: 76
-total variants to build: 167
+charts: 222
+charts needing variant work: 143
+charts already variant-complete: 79
+total variants to build: 176
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
-- `existing-secret`: 83 charts
-- `no-crds`: 56 charts
-- `ha`: 24 charts
+- `existing-secret`: 88 charts
+- `no-crds`: 59 charts
+- `ha`: 25 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
 
@@ -27,9 +27,11 @@ total variants to build: 167
 | Chart | Has | Build next |
 | --- | ---: | --- |
 | `aqua/trivy-operator@0.32.1` | 2 | existing-secret |
+| `aqua/trivy-operator@0.39.0` | 2 | existing-secret |
 | `argo-cd/argo-cd@10.1.3` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.2.1` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.20.0` | 2 | existing-secret, ha |
+| `argo-cd/argo-cd@10.20.14` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.20.9` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.7.0` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@9.5.15` | 2 | existing-secret, ha |
@@ -37,10 +39,13 @@ total variants to build: 167
 | `argo-cd/argocd-image-updater@1.2.2` | 1 | existing-secret, no-crds |
 | `argo-cd/argocd-image-updater@1.5.0` | 1 | existing-secret, no-crds |
 | `argo-cd/argocd-image-updater@1.5.1` | 1 | existing-secret, no-crds |
+| `argo-cd/argocd-image-updater@1.5.4` | 1 | existing-secret, no-crds |
 | `autoscaler/vertical-pod-autoscaler@0.9.0` | 2 | existing-secret |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | existing-secret, no-crds |
+| `aws-controllers-k8s/ec2-chart@1.28.0` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/eks-chart@1.29.0` | 2 | existing-secret, no-crds |
+| `aws-controllers-k8s/eks-chart@1.29.2` | 2 | existing-secret, no-crds |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 2 | existing-secret, no-crds |
 | `bitnami/apache@11.4.29` | 2 | existing-secret |
 | `bitnami/contour@21.1.4` | 3 | existing-secret |

@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argocd-image-updater-1-5-4"
+spec:
+  chart:
+    repository: "argo-cd"
+    name: "argocd-image-updater"
+    version: "1.5.4"
+  package:
+    path: "packages/argo-cd/argocd-image-updater/1.5.4"
+    name: "argo-cd-argocd-image-updater"
+    version: "v1.5.4"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "f6e6e818d924a67940f3531f5fa87b610d96aacbb347cc6c8b7911b71ae72e0e"
+        bytes: 208
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "31f9118dd2fe52c8dc461a6237d97061f5ece801e87d1c466fc25333bd014924"
+        bytes: 61658
+      -
+        path: "installer.yaml"
+        sha256: "f0ac0ff158f80561427f5b2159b8f6525e51d564e808e92e553e6b42b52c1c6a"
+        bytes: 619
+  deterministicBundle:
+    command: "cub installer package packages/argo-cd/argocd-image-updater/1.5.4 -o <tmp>/argo-cd-argocd-image-updater-1-5-4.tgz"
+    sha256: "ec411c800ddd0df8fc9f8e33eeee1176f8d6a1f42af794cec07a58cdde723d75"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argocd-image-updater/1.5.4 --base default --work-dir <tmp> --non-interactive --namespace argocd-image-updater"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd-image-updater"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 8
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 3
+        fieldsUnlikeHelmInProbeNamespace: 0

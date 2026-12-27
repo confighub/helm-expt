@@ -26,6 +26,7 @@ const chart = {
 
 const versionExpectations = {
   "1.18.4": { defaultObjects: 32, eksInferenceObjects: 32, crdCount: 22, packageSHA256: "17c082eac9ef1f859fdf72d4e86788ab7add27876da9f2ba7cd145eeea75bc20", manifestDigest: "sha256:93640fb691b06390968decea288af2d67457ca9bf42ffd933f973240fbb04728" },
+  "1.28.0": { defaultObjects: 32, eksInferenceObjects: 32, crdCount: 22, packageSHA256: "76644864d4c4ebf7f3193d395ee3380129dbc08490a32810c69a8ad23665dc90", manifestDigest: "sha256:84bdcf90143b80519e01d14343f3ad6b7d4e2b02675acb1e769080e32467bd17" },
 };
 const expected = reviewedExpectations("ack ec2-chart", chart.version, versionExpectations, import.meta.url);
 // The archive's digest and its OCI manifest's are facts of one version, so

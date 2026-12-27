@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "autoscaler-cluster-autoscaler-9-61-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "autoscaler"
+  repositoryURL: "https://kubernetes.github.io/autoscaler"
+  chart: "cluster-autoscaler"
+  ref: "autoscaler/cluster-autoscaler"
+  version: "9.61.0"
+  appVersion: "1.37.0"
+  packageSHA256: "53a7e45c346626b9d0ff026f3aca9835b67f5abf95afbb9ef1318027ed528779"
+  packageBytes: 33580
+  capturedAt: "generated-by-next80-full-proof-harness"

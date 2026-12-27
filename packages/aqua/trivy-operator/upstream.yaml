@@ -7,10 +7,11 @@ type: helm
 repository: https://aquasecurity.github.io/helm-charts/
 chart: trivy-operator
 # The newest chart version packaged here.
-version: 0.32.1
+version: 0.39.0
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/trivy-operator:<tag> --space <space>
 name: trivy-operator
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 0.32.1, tag: v0.32.1}
+  - {directory: 0.39.0, tag: v0.39.0}

@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 239 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 254 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 220 |
+| `blocked-needs-confighub-proof` | 235 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 220 |
+| `todo` | 235 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,31 +74,46 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (220)
+## Blocked — needs the ConfigHub proof first (235)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
 | Chart | Base | Next action |
 | --- | --- | --- |
+| aqua/trivy-operator@0.39.0 | default | run the ConfigHub proof lane first |
+| aqua/trivy-operator@0.39.0 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.1.3 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.1.3 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.2.1 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.2.1 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.0 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.0 | no-crds | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.20.14 | default | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.20.14 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.9 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.9 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.7.0 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.7.0 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@9.5.17 | no-crds | run the ConfigHub proof lane first |
+| argo-cd/argo-events@2.5.1 | default | run the ConfigHub proof lane first |
+| argo-cd/argo-events@2.5.1 | no-crds | run the ConfigHub proof lane first |
+| argo-cd/argo-rollouts@2.44.2 | default | run the ConfigHub proof lane first |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argocd-image-updater@1.5.0 | default | run the ConfigHub proof lane first |
 | argo-cd/argocd-image-updater@1.5.1 | default | run the ConfigHub proof lane first |
+| argo-cd/argocd-image-updater@1.5.4 | default | run the ConfigHub proof lane first |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | run the ConfigHub proof lane first |
+| autoscaler/cluster-autoscaler@9.61.0 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/ec2-chart@1.18.4 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | run the ConfigHub proof lane first |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | run the ConfigHub proof lane first |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.16.3 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.16.3 | eks-inference | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.29.0 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | run the ConfigHub proof lane first |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | run the ConfigHub proof lane first |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | run the ConfigHub proof lane first |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | run the ConfigHub proof lane first |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | run the ConfigHub proof lane first |

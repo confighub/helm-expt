@@ -1,12 +1,16 @@
 path,chart,variant,revision,state,render_state,next_action
 recipes/aqua/trivy-operator/0.32.1/revisions/default/r001/variant-revision.yaml,aqua/trivy-operator/0.32.1,default,r001,attached,matches,
 recipes/aqua/trivy-operator/0.32.1/revisions/no-crds/r001/variant-revision.yaml,aqua/trivy-operator/0.32.1,no-crds,r001,absent,matches,re-render this variant through the proof kit so the revision records its digest inputs
+recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml,aqua/trivy-operator/0.39.0,default,r001,attached,matches,
+recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml,aqua/trivy-operator/0.39.0,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.1.3/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.1.3,default,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.1.3/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/10.1.3,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.2.1/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.2.1,default,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.2.1/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/10.2.1,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.20.0/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.0,default,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.0,no-crds,r001,attached,matches,
+recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.14,default,r001,attached,matches,
+recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.14,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.20.9/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.9,default,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.20.9/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/10.20.9,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-cd/10.7.0/revisions/default/r001/variant-revision.yaml,argo-cd/argo-cd/10.7.0,default,r001,attached,matches,
@@ -17,24 +21,35 @@ recipes/argo-cd/argo-cd/9.5.17/revisions/default/r001/variant-revision.yaml,argo
 recipes/argo-cd/argo-cd/9.5.17/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-cd/9.5.17,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-events/2.4.21/revisions/default/r001/variant-revision.yaml,argo-cd/argo-events/2.4.21,default,r001,attached,matches,
 recipes/argo-cd/argo-events/2.4.21/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-events/2.4.21,no-crds,r001,absent,matches,re-render this variant through the proof kit so the revision records its digest inputs
+recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml,argo-cd/argo-events/2.5.1,default,r001,attached,matches,
+recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-events/2.5.1,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-rollouts/2.40.9/revisions/default/r001/variant-revision.yaml,argo-cd/argo-rollouts/2.40.9,default,r001,attached,matches,
 recipes/argo-cd/argo-rollouts/2.40.9/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-rollouts/2.40.9,no-crds,r001,absent,matches,re-render this variant through the proof kit so the revision records its digest inputs
+recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml,argo-cd/argo-rollouts/2.44.2,default,r001,attached,matches,
+recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml,argo-cd/argo-rollouts/2.44.2,no-crds,r001,attached,matches,
 recipes/argo-cd/argo-workflows/1.0.14/revisions/controller-default-reviewed/r001/variant-revision.yaml,argo-cd/argo-workflows/1.0.14,controller-default-reviewed,r001,frozen,matches,"leave the record alone and re-record it in the next Kubara catalog release, because this file is inside the pinned release baseline"
 recipes/argo-cd/argo-workflows/1.0.14/revisions/default/r001/variant-revision.yaml,argo-cd/argo-workflows/1.0.14,default,r001,frozen,matches,"leave the record alone and re-record it in the next Kubara catalog release, because this file is inside the pinned release baseline"
 recipes/argo-cd/argo-workflows/1.0.14/revisions/minimal-crds/r001/variant-revision.yaml,argo-cd/argo-workflows/1.0.14,minimal-crds,r001,absent,matches,re-render this variant through the proof kit so the revision records its digest inputs
 recipes/argo-cd/argocd-image-updater/1.2.2/revisions/default/r001/variant-revision.yaml,argo-cd/argocd-image-updater/1.2.2,default,r001,attached,matches,
 recipes/argo-cd/argocd-image-updater/1.5.0/revisions/default/r001/variant-revision.yaml,argo-cd/argocd-image-updater/1.5.0,default,r001,attached,matches,
 recipes/argo-cd/argocd-image-updater/1.5.1/revisions/default/r001/variant-revision.yaml,argo-cd/argocd-image-updater/1.5.1,default,r001,attached,matches,
+recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml,argo-cd/argocd-image-updater/1.5.4,default,r001,attached,matches,
 recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/controller-default-reviewed/r001/variant-revision.yaml,autoscaler/cluster-autoscaler/9.57.0,controller-default-reviewed,r001,attached,matches,
 recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/default/r001/variant-revision.yaml,autoscaler/cluster-autoscaler/9.57.0,default,r001,attached,matches,
+recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml,autoscaler/cluster-autoscaler/9.61.0,controller-default-reviewed,r001,attached,matches,
+recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml,autoscaler/cluster-autoscaler/9.61.0,default,r001,attached,matches,
 recipes/autoscaler/vertical-pod-autoscaler/0.9.0/revisions/default/r001/variant-revision.yaml,autoscaler/vertical-pod-autoscaler/0.9.0,default,r001,frozen,matches,"leave the record alone and re-record it in the next Kubara catalog release, because this file is inside the pinned release baseline"
 recipes/autoscaler/vertical-pod-autoscaler/0.9.0/revisions/no-crds/r001/variant-revision.yaml,autoscaler/vertical-pod-autoscaler/0.9.0,no-crds,r001,absent,matches,re-render this variant through the proof kit so the revision records its digest inputs
 recipes/aws-controllers-k8s/ec2-chart/1.18.4/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/ec2-chart/1.18.4,default,r001,attached,matches,
 recipes/aws-controllers-k8s/ec2-chart/1.18.4/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/ec2-chart/1.18.4,eks-inference,r001,attached,matches,
+recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/ec2-chart/1.28.0,default,r001,attached,matches,
+recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/ec2-chart/1.28.0,eks-inference,r001,attached,matches,
 recipes/aws-controllers-k8s/eks-chart/1.16.3/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.16.3,default,r001,attached,matches,
 recipes/aws-controllers-k8s/eks-chart/1.16.3/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.16.3,eks-inference,r001,attached,matches,
 recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.29.0,default,r001,attached,matches,
 recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.29.0,eks-inference,r001,attached,matches,
+recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.29.2,default,r001,attached,matches,
+recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/eks-chart/1.29.2,eks-inference,r001,attached,matches,
 recipes/aws-controllers-k8s/iam-chart/1.7.3/revisions/default/r001/variant-revision.yaml,aws-controllers-k8s/iam-chart/1.7.3,default,r001,attached,matches,
 recipes/aws-controllers-k8s/iam-chart/1.7.3/revisions/eks-inference/r001/variant-revision.yaml,aws-controllers-k8s/iam-chart/1.7.3,eks-inference,r001,attached,matches,
 recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0/revisions/aicr-eks-training-v0-20-0/r001/variant-revision.yaml,aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0,aicr-eks-training-v0-20-0,r001,attached,matches,

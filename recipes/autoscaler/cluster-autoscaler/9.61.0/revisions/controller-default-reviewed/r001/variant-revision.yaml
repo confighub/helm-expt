@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "controller-default-reviewed-r001"
+  labels:
+    confighub.io/chart: "autoscaler/cluster-autoscaler"
+    confighub.io/version: "9.61.0"
+    confighub.io/variant: "controller-default-reviewed"
+spec:
+  variant: "../../../variants/controller-default-reviewed/variant.yaml"
+  revision: "r001"
+  digestInputs:
+    rendererSHA256: "ba79fcab7c93c102de93969d97ccfcd4b6e07b1276ab45f2fc137c239dce0631"
+    renderedObjectSetSHA256: "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b"
+    variantSHA256: "511716b291ae8f895eb702f05ea2873c9abe905bcfc3cbf535b14fa4c84b07ed"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 8

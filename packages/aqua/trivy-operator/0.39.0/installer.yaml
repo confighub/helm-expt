@@ -1,0 +1,35 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "aqua-trivy-operator"
+  version: "v0.39.0"
+spec:
+  bases:
+    -
+      default: true
+      description: "aqua/trivy-operator default variant rendered from aqua/trivy-operator@0.39.0"
+      name: "default"
+      path: "bases/default"
+    -
+      name: "no-crds"
+      path: "bases/no-crds"
+      description: "aqua/trivy-operator no-crds variant rendered from aqua/trivy-operator@0.39.0"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+    -
+      description: "Write the install namespace into the fields set-namespace does not reach: Deployment trivy-operator (spec.template.spec.containers[name=trivy-operator].env[name=OPERATOR_NAMESPACE].value)."
+      invocations:
+        -
+          args:
+            - "(select(.apiVersion == \"apps/v1\" and .kind == \"Deployment\" and .metadata.name == \"trivy-operator\") | .spec.template.spec.containers[] | select(.name == \"trivy-operator\") | .env[] | select(.name == \"OPERATOR_NAMESPACE\") | .value | select((.) == \"trivy-operator\")) = \"{{ .Namespace }}\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment' AND ConfigHub.ResourceNameWithoutScope = 'trivy-operator'"

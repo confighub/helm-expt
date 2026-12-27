@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "aqua-trivy-operator-0-39-0-default"
+  labels:
+    confighub.io/chart-ref: "aqua/trivy-operator"
+    confighub.io/chart-version: "0.39.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults"
+  defaultValuesSHA256: "6c8a380fe23835bf2c712b894619905a1cb900ddde3b5bf9d707d9a64f8050e9"
+  mergedValuesCaptured: false
+  values:
+    {}

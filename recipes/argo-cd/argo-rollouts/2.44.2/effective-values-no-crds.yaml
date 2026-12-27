@@ -1,0 +1,14 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "argo-cd-argo-rollouts-2.44.2-no-crds"
+  labels:
+    confighub.io/chart: "argo-cd/argo-rollouts"
+    confighub.io/version: "2.44.2"
+    confighub.io/variant: "no-crds"
+spec:
+  profile: "no-crds"
+  renderDelta: "installCRDs=false"
+  mergedValuesCaptured: false
+  values:
+    {}

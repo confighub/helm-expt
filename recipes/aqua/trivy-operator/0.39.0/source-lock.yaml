@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "aqua-trivy-operator-0-39-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "aqua"
+  repositoryURL: "https://aquasecurity.github.io/helm-charts/"
+  chart: "trivy-operator"
+  ref: "aqua/trivy-operator"
+  version: "0.39.0"
+  appVersion: "0.37.0"
+  packageSHA256: "4a0ba2c97dd546fad3d4cd13ebe8139b007876a30904ad50e92b779017bd8aca"
+  packageBytes: 52055
+  capturedAt: "generated-by-next80-full-proof-harness"

@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "argo-cd-argo-rollouts-2-44-2-default-r001"
+  labels:
+    confighub.io/chart-ref: "argo-cd/argo-rollouts"
+    confighub.io/chart-version: "2.44.2"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "45883f5f66753fdccb668a4d1b14b1c6581af4b54744ccad1d70b2cca36a0aec"
+    dependencyLockSHA256: "fa484ef0c58d257cd74b3a6056dd63ebb429994d10d441f1b86e28e19306b5a6"
+    effectiveValuesSHA256: "38fb35d0617feeccde00091b8d76482d9e5f804e46116cdbd8e8ffacb79120e5"
+  outputs:
+    renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+    renderedObjectInventorySHA256: "2b0f2f3aed0d5f768378e309b6109db60ef0fa3e690f2d9a3fca2c22197a310c"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 14
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

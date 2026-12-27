@@ -1,0 +1,12 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "aqua/trivy-operator"
+    confighub.io/version: "0.39.0"
+    confighub.io/variant: "no-crds"
+spec:
+  renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+  decision: "warn"
+  separatedSecretCount: 2

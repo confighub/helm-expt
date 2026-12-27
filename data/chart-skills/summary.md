@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-130 of 214 charts have at least one applicable skill. A chart
+130 of 222 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -40,24 +40,32 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | Chart | Skills | Top | Signals |
 | --- | --- | --- | --- |
 | aqua/trivy-operator@0.32.1 | 1 | live-parity | live |
+| aqua/trivy-operator@0.39.0 | 0 | none | — |
 | argo-cd/argo-cd@10.1.3 | 0 | none | — |
 | argo-cd/argo-cd@10.2.1 | 0 | none | — |
 | argo-cd/argo-cd@10.20.0 | 0 | none | — |
+| argo-cd/argo-cd@10.20.14 | 0 | none | — |
 | argo-cd/argo-cd@10.20.9 | 0 | none | — |
 | argo-cd/argo-cd@10.7.0 | 0 | none | — |
 | argo-cd/argo-cd@9.5.15 | 1 | live-parity | live |
 | argo-cd/argo-cd@9.5.17 | 1 | live-parity | live |
 | argo-cd/argo-events@2.4.21 | 1 | live-parity | live |
+| argo-cd/argo-events@2.5.1 | 0 | none | — |
 | argo-cd/argo-rollouts@2.40.9 | 1 | live-parity | live |
+| argo-cd/argo-rollouts@2.44.2 | 0 | none | — |
 | argo-cd/argo-workflows@1.0.14 | 2 | hook-and-secret-lifecycle | hooks:1; live |
 | argo-cd/argocd-image-updater@1.2.2 | 1 | live-parity | live |
 | argo-cd/argocd-image-updater@1.5.0 | 0 | none | — |
 | argo-cd/argocd-image-updater@1.5.1 | 0 | none | — |
+| argo-cd/argocd-image-updater@1.5.4 | 0 | none | — |
 | autoscaler/cluster-autoscaler@9.57.0 | 1 | live-parity | live |
+| autoscaler/cluster-autoscaler@9.61.0 | 0 | none | — |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | 1 | live-parity | live |
 | aws-controllers-k8s/ec2-chart@1.18.4 | 0 | none | — |
+| aws-controllers-k8s/ec2-chart@1.28.0 | 0 | none | — |
 | aws-controllers-k8s/eks-chart@1.16.3 | 0 | none | — |
 | aws-controllers-k8s/eks-chart@1.29.0 | 0 | none | — |
+| aws-controllers-k8s/eks-chart@1.29.2 | 0 | none | — |
 | aws-controllers-k8s/iam-chart@1.7.3 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | 0 | none | — |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1 | 0 | none | — |

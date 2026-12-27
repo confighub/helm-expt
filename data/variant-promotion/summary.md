@@ -23,7 +23,7 @@ Status values:
 | Status | Rows |
 | --- | ---: |
 | blocked | 2 |
-| missing-confighub-proof | 220 |
+| missing-confighub-proof | 235 |
 | proven | 179 |
 | proven-with-watch | 17 |
 
@@ -32,7 +32,7 @@ Matrix values:
 | Matrix value | Rows |
 | --- | ---: |
 | no | 2 |
-| todo | 220 |
+| todo | 235 |
 | watch | 17 |
 | yes | 179 |
 
@@ -64,26 +64,26 @@ show the changeset-bound path passing.
 
 | Row | Status | Next action |
 | --- | --- | --- |
+| `aqua/trivy-operator@0.39.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `aqua/trivy-operator@0.39.0/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.1.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.1.3/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.2.1/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.2.1/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.0/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-cd@10.20.14/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-cd@10.20.14/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.9/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.9/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.7.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.7.0/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@9.5.17/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-events@2.5.1/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-events@2.5.1/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-rollouts@2.44.2/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-rollouts@2.44.2/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argocd-image-updater@1.5.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `argo-cd/argocd-image-updater@1.5.1/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/ec2-chart@1.18.4/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/ec2-chart@1.18.4/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/eks-chart@1.16.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/eks-chart@1.16.3/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/eks-chart@1.29.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/eks-chart@1.29.0/eks-inference` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `aws-controllers-k8s/iam-chart@1.7.3/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 
 ## Regenerate
 

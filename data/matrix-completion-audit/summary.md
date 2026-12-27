@@ -18,29 +18,29 @@ columns). It changes no status and runs nothing.
 
 ## Completion classes
 
-1803 non-green cells:
+1876 non-green cells:
 
 | Class | Cells | Meaning |
 | --- | ---: | --- |
-| `needs-target-or-prereq-fix` | 1568 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
+| `needs-target-or-prereq-fix` | 1641 | Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change. |
 | `already-decided` | 124 | A watch row with a recorded product decision: evidence plus a named residue. Usable today with the caveat. |
 | `needs-run` | 66 | A command exists — just run it (the burn-down / run-block surfaces have the exact command). |
 | `needs-modeling` | 45 | The catalog/model has to change before this can pass. |
 
 | Lane | Cells |
 | --- | ---: |
-| `promotion` | 712 |
-| `G` | 279 |
-| `P` | 279 |
-| `L` | 270 |
-| `K` | 197 |
+| `promotion` | 735 |
+| `G` | 294 |
+| `P` | 294 |
+| `L` | 285 |
+| `K` | 202 |
 | `lifecycle` | 66 |
 
 | State | Cells |
 | --- | ---: |
-| `missing` | 791 |
-| `blocked` | 331 |
-| `not-applicable-source` | 214 |
+| `missing` | 840 |
+| `blocked` | 347 |
+| `not-applicable-source` | 222 |
 | `proven` | 179 |
 | `watch` | 124 |
 | `not-applicable-candidate` | 67 |
@@ -121,7 +121,7 @@ A command exists — just run it (the burn-down / run-block surfaces have the ex
 | strimzi/strimzi-kafka-operator@1.0.0 | no-crds | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 | traefik/traefik@41.4.0 | default | lifecycle | todo | chart has hook/lifecycle behavior with no live observation yet | decide and record the lifecycle route, then observe it live |
 
-## needs-target-or-prereq-fix (1568)
+## needs-target-or-prereq-fix (1641)
 
 Blocked on a target prerequisite, image, or tooling — a user/target action, not a model change.
 
@@ -130,6 +130,15 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | aqua/trivy-operator@0.32.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | aqua/trivy-operator@0.32.1 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | aqua/trivy-operator@0.32.1 | no-crds | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| aqua/trivy-operator@0.39.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| aqua/trivy-operator@0.39.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aqua/trivy-operator@0.39.0 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aqua/trivy-operator@0.39.0 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.1.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | argo-cd/argo-cd@10.1.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argo-cd@10.1.3 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -157,6 +166,15 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | argo-cd/argo-cd@10.20.0 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argo-cd@10.20.0 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argo-cd@10.20.0 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.20.14 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| argo-cd/argo-cd@10.20.14 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.20.14 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-cd@10.20.14 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.9 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | argo-cd/argo-cd@10.20.9 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argo-cd@10.20.9 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -185,9 +203,27 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | argo-cd/argo-events@2.4.21 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | argo-cd/argo-events@2.4.21 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | argo-cd/argo-events@2.4.21 | no-crds | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| argo-cd/argo-events@2.5.1 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| argo-cd/argo-events@2.5.1 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argo-events@2.5.1 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-events@2.5.1 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | argo-cd/argo-rollouts@2.40.9 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | argo-cd/argo-rollouts@2.40.9 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | argo-cd/argo-rollouts@2.40.9 | no-crds | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| argo-cd/argo-rollouts@2.44.2 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| argo-cd/argo-rollouts@2.44.2 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argo-rollouts@2.44.2 | no-crds | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | argo-cd/argo-workflows@1.0.14 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | argo-cd/argo-workflows@1.0.14 | controller-default-reviewed | L | blocked | local-live blocked: runtime-readiness: target fact: required CRD clusterworkflowtemplates.argoproj.io missing | Inspect pod logs/events, decide whether the issue is target policy, lifecycle, chart configuration, or a better base, then rerun. |
 | argo-cd/argo-workflows@1.0.14 | controller-default-reviewed | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
@@ -206,10 +242,25 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | argo-cd/argocd-image-updater@1.5.1 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argocd-image-updater@1.5.1 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | argo-cd/argocd-image-updater@1.5.1 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| argo-cd/argocd-image-updater@1.5.4 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| argo-cd/argocd-image-updater@1.5.4 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.4 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.4 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| argo-cd/argocd-image-updater@1.5.4 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | autoscaler/cluster-autoscaler@9.57.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | autoscaler/cluster-autoscaler@9.57.0 | controller-default-reviewed | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | autoscaler/cluster-autoscaler@9.57.0 | default + review | promotion | not-applicable-candidate | candidate rows are planning rows, not server-side promotion evidence | turn this candidate into a real base or derived variant before server-side promotion applies |
 | autoscaler/cluster-autoscaler@9.57.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
+| autoscaler/cluster-autoscaler@9.61.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | K | blocked | variant-keyed K rig: the chart-variant's only two-cluster kind parity receipt is on 9.57.0 and is blocked (blocked: inspect receipt), so no version has a passing K proof — runs/live-kind-parity/autoscaler-cluster-autoscaler-controller-default-reviewed/receipt.yaml | resolve the variant's K blocker on 9.57.0; the K rig keys receipts by chart-variant, so re-running this version would overwrite that receipt |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | controller-default-reviewed | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| autoscaler/cluster-autoscaler@9.61.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| autoscaler/cluster-autoscaler@9.61.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | default | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | no-crds | promotion | proven | server-side promotion receipt passed | keep receipt fresh when the upstream base changes |
@@ -224,6 +275,17 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aws-controllers-k8s/ec2-chart@1.28.0 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.16.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | aws-controllers-k8s/eks-chart@1.16.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/eks-chart@1.16.3 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
@@ -246,6 +308,17 @@ Blocked on a target prerequisite, image, or tooling — a user/target action, no
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aws-controllers-k8s/eks-chart@1.29.2 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | default | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | L | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | P | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
+| aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | promotion | blocked | promotion depends on upstream and downstream ConfigHub Spaces; the ConfigHub proof lane is missing | run the ConfigHub proof lane first |
 | aws-controllers-k8s/iam-chart@1.7.3 | (source) | promotion | not-applicable-source | source rows are upstream chart inputs, not server-side promotion evidence | choose or create an F2 base before server-side variant promotion applies |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | G | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | K | missing | no recorded disposition and no rule applies yet | record this lane or declare it n/a/refused |
