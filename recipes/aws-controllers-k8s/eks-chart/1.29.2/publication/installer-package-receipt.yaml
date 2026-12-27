@@ -1,0 +1,71 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "aws-controllers-k8s-eks-chart-1.29.2"
+spec:
+  chart:
+    name: "eks-chart"
+    repository: "aws-controllers-k8s"
+    version: "1.29.2"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/aws-controllers-k8s/eks-chart/1.29.2 -o <tmp>/ack-eks-1.29.2.tgz"
+    sha256: "1008d583b718133d6df39c0470238d285a68f2bd11f57d521ec0e1451ff18b50"
+  package:
+    name: "aws-controllers-k8s-eks-chart"
+    path: "packages/aws-controllers-k8s/eks-chart/1.29.2"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "c76faaa9ec297043567f9b89bcfb5a65f394defeb0278579a14527ca2ad70f75"
+        bytes: 294
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "02e264d25f01014f51cb07a3854fb2494328ea77d35922a9588e0a2afa846b6e"
+        bytes: 169130
+      -
+        path: "bases/eks-inference/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/eks-inference/upstream.yaml"
+        sha256: "d560746232fb90437e7389ec9ce401aca5ebf6bee9ade2ad94c3ef9551943b30"
+        bytes: 169512
+      -
+        path: "collector/target-facts.sh"
+        sha256: "219191a858d19f3e7c28163febeb92e2e70a39db6b5f834be9e26f4bf394cca7"
+        bytes: 2514
+      -
+        path: "installer.yaml"
+        sha256: "03c2e27c9cf3c44bc1ba9a28a82810c36719786a44d3c2cdda8b8ab7e46f8731"
+        bytes: 2199
+    version: "v1.29.2"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||ack-system"
+      base: "default"
+      command: "cub installer setup --pull packages/aws-controllers-k8s/eks-chart/1.29.2 --base default --work-dir <tmp> --non-interactive --namespace ack-system"
+      cubInstallObjectCountIncludingSupport: 21
+      helmReleaseObjectCount: 20
+      semanticObjectMatches: "20/20"
+      separatedSecretCount: 0
+      targetFactMode: "not-required"
+      targetFactsBound: false
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||ack-system"
+      base: "eks-inference"
+      command: "cub installer setup --pull packages/aws-controllers-k8s/eks-chart/1.29.2 --base eks-inference --work-dir <tmp> --non-interactive --namespace ack-system"
+      cubInstallObjectCountIncludingSupport: 21
+      helmReleaseObjectCount: 20
+      semanticObjectMatches: "20/20"
+      separatedSecretCount: 0
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "eks-inference"

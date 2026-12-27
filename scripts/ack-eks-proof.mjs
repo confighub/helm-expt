@@ -27,6 +27,7 @@ const chart = {
 const versionExpectations = {
   "1.16.3": { defaultObjects: 20, eksInferenceObjects: 20, packageSHA256: "3d76c60ddb8f3272236e0408899eddbb1710f6f59c6464bda43162d94d8a6054", manifestDigest: "sha256:77d88dd5a04ccc913da49bdb19dc962c83ac67579c0ae061f8c2aaf5ed12365c" },
   "1.29.0": { defaultObjects: 20, eksInferenceObjects: 20, packageSHA256: "3c63e06ce524349e4e444630a095ab325f50fd7009dbc36fc76b87b924ff2552", manifestDigest: "sha256:68e77c7b4e3b92404948d7bd6d010932e418c55172bf630303c91917bd60835b" },
+  "1.29.2": { defaultObjects: 20, eksInferenceObjects: 20, packageSHA256: "776b919b19be2d7c4bd20a28204a91327b8d7e19ba512d33eeee3a63003e118c", manifestDigest: "sha256:b5a0fa1c9f7b26eddcbd266de1000d232b90c1b17fd39b05aa375bc482ac47eb" },
 };
 const expected = reviewedExpectations("ack-eks", chart.version, versionExpectations, import.meta.url);
 // The archive's digest and its OCI manifest's are facts of one version, so
