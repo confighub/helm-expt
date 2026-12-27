@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ConfigHub Two-Part Doctrine: User Principles (Safe Rehearsal, Reusable Blueprints & Handoffs, Plain English In / Visible cub Out) and Eight Architectural Principles (Zero to Cloud, Operational Memory, Spaces & Variants, Sandboxes, AppConfigs & Services, Deterministic Holds, Two-Loop Promotions).">
-<title>ConfigHub — Principles &amp; Doctrine</title>
+<meta name="description" content="ConfigHub Two-Part Doctrine and Product Description: User Principles (U1-U3), Architectural Principles (A1-A8), cub agent UX, 3rd-party integrated UX, and What Is What glossary including Resources/Units and Deploy/Release.">
+<title>ConfigHub — Principles &amp; Product Doctrine</title>
 <link rel="alternate" type="text/markdown" href="principles.md" title="Markdown version for developers and AI agents">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="editorial.css?v=vo3">
 <style>
   html, body { max-width: 100%; overflow-x: clip; }
-  .sheet { max-width: 880px; width: 100%; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 5rem; }
+  .sheet { max-width: 900px; width: 100%; padding-top: clamp(1.4rem, 3vw, 2.3rem); padding-bottom: 5rem; }
   .mast { margin-bottom: 0.9rem; flex-wrap: wrap; gap: 0.5rem 1rem; }
   .pager-top { margin-bottom: 2rem; padding-bottom: 0.75rem; }
   .md-pill {
@@ -22,7 +22,7 @@
   .md-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
   .doc-kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.6rem; }
   h1 { font-family: var(--display); font-size: clamp(1.8rem, 3.8vw, 2.4rem); line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 0.9rem; }
-  .lede { font-size: 1.02rem; line-height: 1.68; color: #2f2c29; margin: 0 0 1.45rem; max-width: 68ch; }
+  .lede { font-size: 1.02rem; line-height: 1.68; color: #2f2c29; margin: 0 0 1.45rem; max-width: 70ch; }
   .thesis-band {
     background: var(--paper-warm); border-left: 3px solid var(--accent);
     padding: 0.95rem 1.2rem; margin: 0 0 1.8rem;
@@ -41,20 +41,42 @@
   .cap-sec.first-in-part { border-top: 0; padding-top: 0.3rem; margin-top: 0; }
   .sec-num { font-family: var(--mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin: 0 0 0.28rem; }
   .cap-sec h2 { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.44rem); line-height: 1.24; margin: 0 0 0.65rem; }
-  .cap-sec p, .cap-sec li { font-size: 0.95rem; line-height: 1.65; color: #2f2c29; max-width: 72ch; }
-  .cap-sec p { margin: 0 0 0.8rem; }
-  .cap-sec ul { margin: 0.35rem 0 0.9rem 1.2rem; padding: 0; }
-  .cap-sec li { margin-bottom: 0.4rem; }
+  .cap-sec p, .cap-sec li { font-size: 0.94rem; line-height: 1.64; color: #2f2c29; max-width: 74ch; }
+  .cap-sec p { margin: 0 0 0.75rem; }
+  .cap-sec ul { margin: 0.35rem 0 0.85rem 1.2rem; padding: 0; }
+  .cap-sec li { margin-bottom: 0.38rem; }
+  .ux-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+    margin: 0.9rem 0 0.35rem;
+  }
+  @media (max-width: 720px) { .ux-pair { grid-template-columns: 1fr; } }
+  .ux-box {
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    padding: 0.8rem 0.95rem;
+  }
+  .ux-label {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 0.4rem;
+  }
+  .ux-box p { font-size: 0.86rem; line-height: 1.56; margin: 0; color: #36322e; }
   .doc-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.15rem; }
   .doc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; line-height: 1.5; min-width: 600px; }
   .doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 0.56rem 0.75rem 0.56rem 0; border-bottom: 1px solid var(--rule); }
   .doc-table th { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 600; }
-  .doc-table td:first-child { font-weight: 600; color: var(--ink); }
+  .doc-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
   p code, li code, td code { font-family: var(--mono); font-size: 0.84em; background: var(--paper-warm); padding: 0.07rem 0.28rem; border-radius: 2px; }
+  .ux-box code { background: #ede7de; }
   .anti-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.9rem; margin-top: 0.85rem; }
   .anti-card { background: var(--paper-warm); border: 1px solid var(--rule); padding: 0.85rem 1rem; }
   .anti-card h3 { font-family: var(--display); font-size: 0.96rem; margin: 0 0 0.35rem; color: var(--ink); }
   .anti-card p { font-size: 0.86rem; line-height: 1.52; margin: 0; color: #3d3834; }
+  .m0-box {
+    background: var(--paper-warm); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem; margin-top: 1.4rem;
+  }
+  .m0-box p { font-size: 0.9rem; margin: 0 0 0.55rem; }
+  .m0-box p:last-child { margin-bottom: 0; }
   .foot-quiet { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.2rem; }
   .foot-quiet a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
   .foot-quiet a:hover { color: var(--accent); }
@@ -64,10 +86,10 @@
 <main class="sheet">
   <header class="mast">
     <a class="mast-brand" href="../index.html">
-      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='#ba3d03'/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.104 · <a href="intro.html">← Developer Intro</a></span>
+    <span class="mast-right">PRINCIPLES &amp; DOCTRINE · MIT v0.99.104 · <a href="intro.html">← Moment-Zero Intro</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -81,17 +103,17 @@
     <a class="md-pill" href="principles.md">principles.md ↗</a>
   </nav>
 
-  <p class="doc-kicker">Two-Part Doctrine · User Outcomes + Architectural Invariants</p>
+  <p class="doc-kicker">Product Description &amp; Two-Part Doctrine · CLI UX + 3rd-Party Integrations</p>
   <h1>The principles behind ConfigHub.</h1>
-  <p class="lede">What developers want to accomplish across Apps, Access, Agents, Stories, and Starters — and the eight architectural laws that guarantee it from a single laptop to an Enterprise AI Operations Factory.</p>
+  <p class="lede">What builders accomplish across Apps, Access, Agents, Stories, and Starters — and the eight architectural laws that guarantee it from a single laptop to an Enterprise AI Operations Factory, paired with both the <code>cub agent</code> UX and 3rd-party integrated UX.</p>
 
   <div class="thesis-band">Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.</div>
 
   <nav class="toc" aria-label="Sections">
     <a href="#part1">Part I · User Principles (U1–U3)</a>
     <a href="#part2">Part II · Architectural Principles (A1–A8)</a>
-    <a href="#part3">Part III · Principle → cub Map</a>
-    <a href="#glossary">What Is What</a>
+    <a href="#glossary">What Is What (incl. Resource &amp; Deploy)</a>
+    <a href="#moment-zero">Moment-Zero Journeys</a>
   </nav>
 
   <div class="part-banner" id="part1">Part I · User Principles — Apps · Access · Agents</div>
@@ -99,23 +121,49 @@
   <section class="cap-sec first-in-part" id="u1">
     <p class="sec-num">User Principle U1 · Stories, Previews &amp; Undo</p>
     <h2>Rehearse safely before touching live state.</h2>
-    <p>Every first step is read-only, isolated, or reversible. Evaluate a repo read-only (<code>mini.md</code> Step 0), verify hooks in 2 seconds (<code>cub agent test</code>), or play any workflow live in an isolated <code>/tmp</code> Space (<code>cub agent story 3-agents</code>, or <code>--from-repo .</code> on a secret-free copy of your repo). Experiment in named previews (<code>cub agent preview</code>), inspect with <code>--dry-run</code>, and roll back uncommitted config edits without resetting code (<code>cub agent undo</code>).</p>
+    <p>Every first step is read-only, isolated, or reversible so you can feel the guardrail before trusting a tool with your repo or credentials.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent test</code> (2s offline self-test), <code>cub agent story 3-agents</code> (isolated <code>/tmp</code> sample) or <code>--from-repo .</code> (secret-free <code>/tmp</code> copy of your own repo), <code>cub agent preview --set 'K=V'</code>, <code>--dry-run</code> everywhere, and config-only <code>cub agent undo</code> without resetting Git code.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Claude Code / Codex / Antigravity:</strong> Paste the read-only <code>mini.md</code> Step 0 prompt — the agent inspects filenames only (never reads <code>.env*</code>) and installs nothing without consent. In Claude Code, <code>/cub:story 3-agents</code> runs an AI-led rehearsal right in chat.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="u2">
     <p class="sec-num">User Principle U2 · Starters, Share &amp; PR Notes</p>
     <h2>What works once becomes a reusable blueprint and a safe handoff.</h2>
-    <p>Getting App #1 working should make App #2 and Teammate #2 dramatically faster and safer:</p>
-    <ul>
-      <li><strong>Portable blueprints:</strong> Save a Space's secret-free defaults, attached services, and lock reasons into one file (<code>cub agent starter --save</code> → <code>confighub.starter.yaml</code>) so any clone restores the same guardrails with <code>cub agent starter apply</code>.</li>
-      <li><strong>Zero-secret handoffs:</strong> Share staging plus capped, revocable test API proxies strictly in memory with zero <code>.env</code> files on disk (<code>cub agent share --mode test --proxy</code> → <code>cub agent join</code>), and post redacted config diffs + <em>why</em> to PRs with zero install for reviewers (<code>--export-md</code> / <code>review@v0</code>).</li>
-    </ul>
+    <p>Getting App #1 working should make App #2 and Teammate #2 dramatically faster and safer — without pasting <code>.env</code> into Slack.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent starter --save</code> writes one versioned <code>confighub.starter.yaml</code> restored on clone via <code>cub agent starter apply</code>. <code>cub agent share --for reviewer@team --mode test --proxy ...</code> prints the recipient card to <code>stdout</code> (revoke token on <code>stderr</code>); <code>cub agent join</code> injects memory-only vars with 16-char X25519 fingerprint verification and zero <code>.env</code> on disk. <code>cub agent changes --export-md</code> exports scrubbed GFM PR tables.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Slack:</strong> Invite URLs unfurl cleanly with a 1-click zero-IDE-edit bootstrap (<code>install.sh | sh -s -- --no-setup &amp;&amp; cub agent join ...</code>). <strong>GitHub PRs (<code>review@v0</code>):</strong> Posts redacted config diffs + <em>why</em> directly on PRs with zero install for reviewers and stays silent on code-only PRs.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="u3">
     <p class="sec-num">User Principle U3 · Invisible Plumbing, Visible Actions</p>
     <h2>Natural language in, deterministic <code>cub</code> out — zero hidden magic.</h2>
-    <p>Speak plain English in Claude, Codex, or Antigravity — or type <code>cub agent ...</code> directly. Every action echoes <code>❯ cub ...</code> in cyan on stdout with its concrete effect, <code>cub agent card</code> surfaces explicit <code>● ConfigHub ON / ○ OFF / ⛔ HALTED</code> status plus every AppConfig, attached Service, bound Sandbox, and active lock, and <code>cub agent halt</code> stops every active agent session immediately.</p>
+    <p>Speak plain English without memorizing flags — while keeping every action transparent, inspectable, and interruptible.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p>Every action echoes <code>❯ cub ...</code> in cyan on <code>stdout</code> with its concrete effect. <code>cub agent card</code> shows explicit <code>● ConfigHub ON / ○ OFF / ⛔ HALTED</code> status plus <code>appconfigs</code>, attached <code>services</code>, bound <code>sandbox</code>, <code>memory</code>, <code>locks</code>, and <code>variants</code>. <code>cub agent halt</code> / <code>resume</code> stops all active sessions immediately.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Claude Code &amp; Desktop (Code tab), Codex CLI &amp; Desktop, Antigravity:</strong> Plain English (<em>"Lock DB_MAX_CONNS at 50 because of RDS"</em>) runs deterministic <code>cub agent</code> commands visibly in chat. <strong>Cursor / Windsurf:</strong> <code>cub agent mcp</code> exposes 5 strictly read-only stdio tools with zero writes and zero secret reads.</p>
+      </div>
+    </div>
   </section>
 
   <div class="part-banner" id="part2">Part II · Architectural Principles — System Laws (A1–A8)</div>
@@ -123,78 +171,128 @@
   <section class="cap-sec first-in-part" id="a1">
     <p class="sec-num">Architectural Principle A1</p>
     <h2>One product, one CLI, one API — smooth flow from Zero to Cloud.</h2>
-    <p>Scale smoothly across <strong>Zero Hub</strong> (<code>&lt;7 MB</code> MIT) → optional offline <strong>Local Hub</strong> (<code>cub server local up</code>, solo self-contained eval without SaaS) → <strong>Cloud Hub</strong> (<code>cub auth login</code>) → Enterprise <strong>AI Operations Factory</strong>, and from <strong>Individual → Team → Organization</strong> — using one CLI (<code>cub</code>) and one API model (<code>Space</code>, <code>Unit</code>, <code>Variant</code>, <code>ChangeOrder</code>) with zero rewrite.</p>
+    <p>Scale across <strong>Zero Hub</strong> (<code>&lt;7 MB</code> MIT) → optional offline <strong>Local Hub</strong> (<code>cub server local up</code>) → <strong>Cloud Hub</strong> (<code>cub auth login</code>) → Enterprise <strong>AI Operations Factory</strong>, and from <strong>Individual → Team → Organization</strong> with one CLI (<code>cub</code>) and one API model.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p>One <code>install.sh</code> installs <code>cub</code> and symlinks Claude, Codex, and Antigravity to a single stable binary. <code>cub agent push</code> bridges Zero → Cloud (or optional Mac Local Hub); full-Hub commands download full <code>cub</code> progressively on first use.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Homebrew</strong> (<code>confighub/tap/confighub-plugin</code>), native <strong><code>cub plugin install</code></strong>, and <strong>Claude Marketplace (<code>cub@confighub</code>)</strong> all converge onto the exact same <code>cub</code> grammar and <code>/cub:*</code> shortcuts.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a2">
     <p class="sec-num">Architectural Principle A2</p>
     <h2>Operational memory is distinct from code and chat context.</h2>
-    <p>Six contexts have different lifetimes and authority: <strong>Session</strong> (agent transcripts, Entire), <strong>Workspace</strong> (Git, worktrees, sandboxes), <strong>Work</strong> (Linear, Jira, Beads), <strong>Execution</strong> (Temporal, Hatchet), <strong>Operational Memory</strong> (ConfigHub + live systems), and <strong>Collective Knowledge</strong> (starters, skills, policy rules). ConfigHub owns Operational Memory and coordinates by ID rather than co-locating transcripts. An agent can forget its entire chat; production still has to run safely.</p>
+    <p>Six contexts have different lifetimes and authority: <strong>Session</strong>, <strong>Workspace</strong>, <strong>Work</strong>, <strong>Execution</strong>, <strong>Operational Memory</strong> (ConfigHub + live systems), and <strong>Collective Knowledge</strong>. ConfigHub owns Operational Memory and coordinates by ID rather than co-locating transcripts.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p>Local Spaces live outside Git at <code>~/.confighub/agent-changes/</code> (shared across sibling worktrees via <code>--git-common-dir</code>), tracking git-ignored <code>.env</code> and uncommitted edits with zero repo clutter. <code>cub agent why &lt;KEY&gt;</code> and <code>cub agent changes --verify</code> run offline in ~15 ms.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Git &amp; Worktrees</strong> own source code; <strong>Entire</strong> coexists joined automatically on <code>session_id</code> (<a href="proof-entire-coexistence.html">proof →</a>); <strong>Temporal / Hatchet</strong> resume killed workers while ConfigHub checks revision-specific authority (<a href="proof-temporal-rollout.html">17/17 proof →</a>).</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a3">
     <p class="sec-num">Architectural Principle A3</p>
     <h2>Spaces are namespaces and variants — not OS sandboxes.</h2>
-    <ul>
-      <li><strong>In Zero Hub:</strong> A Space is an <em>insecure scope</em> — a local namespace outside Git (<code>~/.confighub/agent-changes/</code>) providing shared memory, field locks, and pre-write hooks across fresh chats and sibling worktrees (not kernel isolation).</li>
-      <li><strong>On a Hub (Local or Cloud):</strong> That exact Space becomes a cryptographic <strong>RBAC and authority boundary</strong> enforced server-side (scoped Ed25519 keys, server field guards, real <code>HTTP 403</code> on unauthorized writes).</li>
-      <li><strong>Spaces are Variants:</strong> <code>base</code>, <code>preview</code>, <code>staging</code>, <code>prod</code>, and regional/tenant copies are Spaces connected by explicit lineage rather than copy-pasted directory trees.</li>
-    </ul>
+    <p>Locally in Zero Hub a Space is an <em>insecure scope</em> providing shared memory and pre-write hooks; on a Hub it becomes a cryptographic <strong>RBAC and authority boundary</strong> (real <code>HTTP 403</code>). Environments and copies (<code>base → preview → staging → prod</code>) are modeled as Variant Spaces with explicit lineage.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent card</code> shows both active Space scope and <code>variants · local Space -&gt; promote to staging/prod</code>. <code>--space &lt;NAME&gt;</code> / <code>CONFIGHUB_SPACE</code> works uniformly across commands; on a Hub, <code>cub agent preview --staging|--production|--from-live Friday</code> runs any Variant Space cleanly.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Team Repos &amp; Dev Containers:</strong> Checking in <code>CONFIGHUB_SPACE</code> or <code>.claude/settings.json</code> puts every developer, Desktop worktree, and cloud workspace into the exact right Space automatically.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a4">
     <p class="sec-num">Architectural Principle A4</p>
     <h2>Spaces bind to real sandboxes.</h2>
-    <p>OS, filesystem, process, and network isolation live in <strong>real Sandboxes</strong> (<code>nono</code>, Coder, Daytona, Dev Containers, Docker, Firecracker). Binding a Space to a Sandbox (<code>--in nono | coder:WS | daytona:SB</code>, or <code>CONFIGHUB_SPACE</code> + <code>cub agent pull-locks</code>) makes compute freely disposable while tuned config, locks, and reasons endure and sync automatically into fresh containers.</p>
+    <p>OS, filesystem, process, and network isolation live in <strong>real Sandboxes</strong>. Compute is freely disposable while tuned settings, field locks, and reasons stay durable in the bound Space.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent claude --in nono|coder:WS|daytona:SB</code> and <code>cub agent sandbox nono --with stripe -- CMD</code> strip prod CLI tokens and refuse <code>sk_live_*</code> before boot. <code>cub agent card</code> renders <code>sandbox ✓ &lt;name&gt;</code>; <code>cub agent pull-locks</code> syncs Cloud Hub guards into fresh containers' <code>&lt;7 ms</code> hook cache.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong><code>nono</code></strong> enforces kernel Seatbelt/Landlock confinement; <strong>Coder &amp; Daytona</strong> templates bind <code>CUB_TOKEN</code> + <code>CONFIGHUB_SPACE</code> + <code>pull-locks</code> so <code>coder delete</code> wipes compute without losing operational memory; <strong>Dev Containers / pods</strong> enforce Cloud-Hub-only via <code>CUB_NO_LOCAL_HUB=1</code>.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a5">
     <p class="sec-num">Architectural Principle A5</p>
     <h2>AppConfigs and service bindings live inside Spaces; raw secrets stay external.</h2>
-    <p>Structured <strong>AppConfigs</strong> (<code>.env</code>, <code>AppConfig/YAML</code>, TOML, JSON/JSONC, K8s/Helm) and <strong>non-secret Service bindings/refs</strong> (Vercel projects, Stripe mode, Supabase branch refs, <code>ExternalSecret</code>/CSI refs) live inside Spaces as versioned Units. External <strong>Services</strong> and secret managers attach to create governed <strong>Access</strong> — test-mode or capped proxies in preview/staging (blocking <code>sk_live_*</code> at boot), approval-gated bindings in production. Raw secret values stay external.</p>
+    <p>Structured <strong>AppConfigs</strong> and <strong>non-secret Service bindings/refs</strong> live inside Spaces as versioned Units/Resources. External <strong>Services</strong> attach to create governed <strong>Access</strong> while raw secret values remain external.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent card</code> splits <code>appconfigs</code> (in Space) from <code>services</code> (attached access · live keys blocked). <code>cub agent connect vercel stripe</code> attaches stack bindings; <code>cub agent push</code> promotes all <code>AppConfig/*</code> formats + guards; <code>cub agent why KEY --vercel preview</code> compares live Vercel vars read-only.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Vercel / Fly / Cloudflare / Heroku / Unikraft</strong> direct prod env writes are held until approved and delivered 1:1; <strong>OpenAI / Anthropic / Stripe / Resend / Supabase</strong> connect via capped <code>--proxy</code> presets; <strong>Vault / AWS SM / ESO / CSI</strong> index refs via <code>cub secret list</code> with zero plaintext secrets stored.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a6">
     <p class="sec-num">Architectural Principle A6</p>
     <h2>Deterministic holds over prompt wishes.</h2>
-    <p>Advisory prose in <code>CLAUDE.md</code> or <code>AGENTS.md</code> fails under compaction, across worktrees, and under conflicting prompts. ConfigHub enforces boundaries mechanically via sub-20 ms local pre-write holds (<code>cub agent lock</code>), boot-time live-key refusal, and server-side RBAC (<code>proposer != approver</code>) returning <code>HTTP 403</code>.</p>
+    <p>Advisory prose in <code>CLAUDE.md</code> or <code>AGENTS.md</code> degrades under compaction and across worktrees. ConfigHub enforces operational boundaries mechanically.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent lock DB_MAX_CONNS --reason "RDS ceiling"</code> (refuses <code>KEY=VAL</code> or filenames; lift with <code>cub agent unlock</code>) holds conflicting writes in ~7 ms. <code>require-approval</code>, <code>reach</code>, and <code>revoke</code> manage scoped Ed25519 keys; <code>permissions</code> and <code>checks</code> tighten tool allowlists and MCP calls.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Claude Code (<code>PreToolUse</code>) &amp; Codex CLI (<code>apply_patch</code> <code>deny</code>)</strong> stop silent reverts pre-write (measured <code>144/190 → 0/190</code>); <strong>Cloud Hub API</strong> returns server-side <code>HTTP 403</code> when scoped agent keys attempt to write or self-approve production.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a7">
     <p class="sec-num">Architectural Principle A7</p>
     <h2>Promotions compound in two loops: variant promotion and lesson promotion.</h2>
-    <ul>
-      <li><strong>Inner Loop (Space-to-Space Variant Promotion):</strong> Revision-pinned <code>ChangeOrder</code>s / <code>ChangeSet</code>s promote across Variant Spaces (<code>preview → staging → prod</code>) while preserving local locks and exceptions, invalidating stale approvals if live head moves, and enforcing <strong>agents propose; humans or policy approve production</strong>.</li>
-      <li><strong>Outer Loop (Lesson-to-Fleet Promotion):</strong> Discovered exceptions promote upward — locally via <code>cub agent lock</code> and <code>cub agent starter --save</code>, and across fleets via <code>vet-cel</code> rules whose reach is explicitly verified (<code>cub space update --refresh-triggers</code>).</li>
-    </ul>
+    <p><strong>Inner Loop:</strong> revision-pinned <code>ChangeOrder</code>s/<code>ChangeSet</code>s move across Variant Spaces (<code>preview → staging → prod</code>) preserving locks, rejecting stale approvals if live head moves, and separating proposer from approver. <strong>Outer Loop:</strong> exceptions promote upward into reusable guardrails with verified fleet reach.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><strong>Inner:</strong> <code>push</code> → <code>cub changeorder list</code> → owner <code>cub variant approve --change-order</code> → <code>cub agent deliver</code> (or <code>rollback --dry-run</code> → <code>rollback</code>). <strong>Outer:</strong> <code>lock</code> → <code>starter --save</code> → fleet <code>cub space update --refresh-triggers</code> (<a href="proof-rule-later-100-apps.html">100-app proof →</a>). Rehearse offline: <code>cub agent story cold-handoff</code>.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>ConfigHub Web GUI &amp; Slack approvals:</strong> Owners inspect exact field diffs, agent <code>session_id</code> attribution, and quoted reasons to approve production releases with 1 tap without handing admin credentials to agents.</p>
+      </div>
+    </div>
   </section>
 
   <section class="cap-sec" id="a8">
     <p class="sec-num">Architectural Principle A8</p>
     <h2>Delivery-neutral and additive — keep your stack.</h2>
-    <p>ConfigHub sits cleanly above Git, Flux, Argo CD, Sveltos, Terraform, Temporal, Vercel, Fly.io, Cloudflare, Heroku, and Kubernetes 1.36+ OCI Image Volumes (<code>cub bundle</code>). Adopt incrementally with zero lock-in.</p>
-  </section>
-
-  <div class="part-banner" id="part3">Part III · Muscle-Memory Map — Principles → cub agent</div>
-
-  <section class="cap-sec first-in-part">
-    <div class="doc-table-wrap">
-      <table class="doc-table">
-        <thead><tr><th>Principle</th><th>How <code>cub agent</code> enacts it (<code>v0.99.104</code>)</th></tr></thead>
-        <tbody>
-          <tr><td>U1 · Rehearse safely</td><td><code>cub agent test</code> · <code>cub agent story 3-agents [--from-repo .]</code> · <code>cub agent preview</code> · <code>cub agent undo --dry-run</code></td></tr>
-          <tr><td>U2 · Blueprints &amp; handoffs</td><td><code>cub agent starter --save</code> / <code>apply</code> · <code>cub agent share --mode test --proxy</code> / <code>join</code> · <code>--export-md</code> · <code>review@v0</code></td></tr>
-          <tr><td>U3 · Plain English → visible <code>cub</code></td><td>Cyan <code>❯ cub ...</code> echoes · <code>cub agent card</code> (<code>● ON / ○ OFF / ⛔ HALTED</code>) · <code>cub agent halt</code> / <code>resume</code></td></tr>
-          <tr><td>A1 · One CLI, Zero → Cloud</td><td>Single <code>&lt;7 MB</code> <code>install.sh</code> · <code>cub agent push --cloud</code> (or optional <code>--local</code>) · progressive full <code>cub</code></td></tr>
-          <tr><td>A2 · Operational memory</td><td><code>cub agent why &lt;KEY&gt;</code> · <code>cub agent changes [--verify]</code> · stored outside Git at <code>~/.confighub/agent-changes/</code></td></tr>
-          <tr><td>A3 · Spaces = namespaces &amp; variants</td><td><code>cub agent card</code> (<code>Space</code> + <code>variants</code>) · <code>cub agent preview --staging|--production</code> · Hub RBAC</td></tr>
-          <tr><td>A4 · Spaces bind to sandboxes</td><td><code>cub agent claude --in nono|coder:WS|daytona:SB</code> · <code>cub agent sandbox</code> · <code>cub agent pull-locks</code></td></tr>
-          <tr><td>A5 · AppConfigs inside; Services attach</td><td><code>cub agent card</code> (<code>appconfigs</code> · <code>services</code> · <code>sandbox</code>) · <code>cub agent connect vercel stripe</code> · <code>cub secret list</code></td></tr>
-          <tr><td>A6 · Deterministic holds</td><td><code>cub agent lock &lt;KEY&gt; --reason "..."</code> · <code>PreToolUse</code> (~7 ms) · <code>cub agent require-approval</code> (<code>HTTP 403</code>)</td></tr>
-          <tr><td>A7 · Two-Loop Promotions</td><td><strong>Inner:</strong> <code>push</code> → <code>cub variant approve --change-order</code> → <code>deliver</code> · <strong>Outer:</strong> <code>lock</code> → <code>starter --save</code> → <code>--refresh-triggers</code></td></tr>
-          <tr><td>A8 · Keep your stack</td><td><code>cub agent inventory</code> · <code>cub agent drift</code> · <code>cub agent why KEY --vercel preview</code> · <code>cub bundle</code></td></tr>
-        </tbody>
-      </table>
+    <p>ConfigHub owns durable operational memory and write-plane authority cleanly above whichever reconciler or host executes your workloads.</p>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">cub agent UX</p>
+        <p><code>cub agent inventory</code> maps Kustomize, Helm, Argo CD, and Flux offline; <code>cub agent drift</code> reports read-only K8s <code>managedFields</code> drift; <code>cub bundle init|validate|build|inspect|podspec</code> builds deterministic OCI Config Bundles past etcd's 1 MiB limit.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">3rd-Party Integrated UX</p>
+        <p><strong>Flux / Argo CD / Sveltos / Helm</strong> stay untouched as cluster reconcilers consuming immutable OCI artifacts; <strong>Kubernetes 1.36+ (<code>volumes[].image</code>)</strong> mounts OCI Config Bundles read-only via CRI.</p>
+      </div>
     </div>
   </section>
 
@@ -208,10 +306,12 @@
           <tr><td>Space</td><td>Durable operational namespace &amp; Variant (insecure scope locally; RBAC authority boundary on a Hub)</td><td>Not an OS/kernel sandbox; not a Git repo; not a chat transcript store</td></tr>
           <tr><td>Variant</td><td>A Space positioned in promotion lineage (<code>base → preview → staging → prod</code>, or per-region/tenant)</td><td>Not an untracked copy-pasted directory tree</td></tr>
           <tr><td>Sandbox</td><td>Disposable compute &amp; OS isolation (<code>nono</code>, Coder, Daytona, Dev Container) bound to a Space</td><td>Not the durable home for tuned settings, locks, or reasons</td></tr>
-          <tr><td>AppConfig</td><td>Structured config (<code>.env</code>, YAML, TOML, JSON/JSONC, K8s) stored as Units inside a Space</td><td>Not hardcoded production credentials</td></tr>
+          <tr><td>Resource / Unit</td><td>An individual addressable, versioned config object inside a Space (<code>AppConfig/YAML</code>, K8s <code>Deployment</code>/<code>ConfigMap</code>, <code>.env</code> unit, or service binding ref) with typed fields, schema validation, and revision history</td><td>Not an opaque text blob or untracked file on one laptop</td></tr>
+          <tr><td>AppConfig</td><td>Structured application &amp; deployment config (<code>.env</code>, YAML, TOML, JSON/JSONC, K8s) stored as Units inside a Space</td><td>Not hardcoded production credentials</td></tr>
           <tr><td>Service &amp; Access</td><td>External runtime or secret store attached to a Space via non-secret refs + scoped creds or capped proxies</td><td>Not raw <code>.env</code> pasted in Slack or ambient prod admin tokens</td></tr>
           <tr><td>Blueprint (Starter)</td><td>Versioned <code>confighub.starter.yaml</code> promoting secret-free defaults, bindings, and lock reasons across repos</td><td>Not a private <code>.env</code> copy</td></tr>
-          <tr><td>Promotion</td><td>Revision-pinned movement across Variant Spaces (Inner Loop) and verified rule/blueprint propagation (Outer Loop)</td><td>Not blind overwrites or agent self-approval into production</td></tr>
+          <tr><td>Promotion</td><td>Revision-pinned ChangeOrder/ChangeSet movement across Variant Spaces (Inner Loop) and verified rule/blueprint propagation (Outer Loop)</td><td>Not blind overwrites or agent self-approval into production</td></tr>
+          <tr><td>Deploy / Release</td><td>Delivering an approved, revision-pinned Space/Unit release 1:1 to a live host (<code>cub agent deliver</code> to Vercel/Fly/Heroku/Unikraft) or immutable <code>@sha256:...</code> OCI artifact for Flux/Argo/Sveltos/K8s <code>volumes[].image</code>, verified separately against live state</td><td>Not an unreviewed direct mutation (<code>vercel env add ... production</code>, <code>kubectl apply</code>) that bypasses approval and operational memory</td></tr>
         </tbody>
       </table>
     </div>
@@ -236,8 +336,18 @@
     </div>
   </section>
 
+  <section class="cap-sec" id="moment-zero">
+    <p class="sec-num">Next Step · Moment-Zero Journeys</p>
+    <h2>Try these principles live in under 60 seconds.</h2>
+    <div class="m0-box">
+      <p><strong>1. Zero-install read-only check:</strong> Point Claude, Codex, or Antigravity at <a href="intro.html"><code>brief/intro.html</code></a> (or <a href="../mini.md"><code>mini.md</code></a>) for a filename-only config risk check.</p>
+      <p><strong>2. One <code>&lt;7 MB</code> install + 60s live story:</strong> <code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh &amp;&amp; cub agent test &amp;&amp; cub agent story 3-agents</code></p>
+      <p><strong>3. Explore stack journeys:</strong> <a href="intro.html">Developer Intro &amp; Moment-Zero Journeys →</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a> · <a href="with/index.html">Stack Runbooks →</a></p>
+    </div>
+  </section>
+
   <footer class="foot-quiet">
-    <span><a href="intro.html">← Developer Intro</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a></span>
+    <span><a href="intro.html">← Moment-Zero Intro</a> · <a href="capabilities.html">Capabilities &amp; Tiers →</a></span>
     <span><a href="principles.md">Read as Markdown (.md)</a> · <a href="trust.html">Trust Model</a></span>
   </footer>
 </main>
