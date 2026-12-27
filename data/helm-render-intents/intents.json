@@ -678,6 +678,304 @@
       "apiVersion": "helm-expt.confighub.com/v1alpha1",
       "kind": "HelmRenderIntent",
       "metadata": {
+        "name": "aqua-trivy-operator-0-39-0-default",
+        "labels": {
+          "component": "aqua/trivy-operator",
+          "chart": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "aqua/trivy-operator",
+        "chart": {
+          "name": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "sourceRepository": "https://aquasecurity.github.io/helm-charts/",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/aqua/trivy-operator/0.39.0",
+          "variant": "recipes/aqua/trivy-operator/0.39.0/variants/default/variant.yaml",
+          "revision": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aqua/trivy-operator/0.39.0/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aqua/trivy-operator/0.39.0/source-lock.yaml",
+          "namespace": "trivy-operator",
+          "releaseName": "trivy-operator",
+          "valuesProfile": "recipes/aqua/trivy-operator/0.39.0/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aqua/trivy-operator/0.39.0/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aqua/trivy-operator/0.39.0/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aqua/trivy-operator/0.39.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aqua/trivy-operator/0.39.0/bases/default",
+          "fullModelPath": [
+            "chart/version: aqua/trivy-operator@0.39.0",
+            "recipe: recipes/aqua/trivy-operator/0.39.0",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml",
+            "rendered revision: recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aqua/trivy-operator/0.39.0/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "aqua-trivy-operator-0-39-0-no-crds",
+        "labels": {
+          "component": "aqua/trivy-operator",
+          "chart": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "base": "no-crds",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "aqua/trivy-operator",
+        "chart": {
+          "name": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "sourceRepository": "https://aquasecurity.github.io/helm-charts/",
+          "sourceContent": ""
+        },
+        "baseVariant": "no-crds",
+        "renderInputs": {
+          "recipe": "recipes/aqua/trivy-operator/0.39.0",
+          "variant": "recipes/aqua/trivy-operator/0.39.0/variants/no-crds/variant.yaml",
+          "revision": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/aqua/trivy-operator/0.39.0/bases/no-crds",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aqua/trivy-operator/0.39.0/source-lock.yaml",
+          "namespace": "trivy-operator",
+          "releaseName": "trivy-operator",
+          "valuesProfile": "recipes/aqua/trivy-operator/0.39.0/effective-values-no-crds.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/aqua/trivy-operator/0.39.0/bases/no-crds"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aqua/trivy-operator/0.39.0/effective-values-no-crds.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aqua/trivy-operator/0.39.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aqua/trivy-operator/0.39.0/bases/no-crds",
+          "fullModelPath": [
+            "chart/version: aqua/trivy-operator@0.39.0",
+            "recipe: recipes/aqua/trivy-operator/0.39.0",
+            "base variant: no-crds",
+            "render intent: data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml",
+            "rendered revision: recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aqua/trivy-operator/0.39.0/bases/no-crds",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
         "name": "argo-cd-argo-cd-10-1-3-default",
         "labels": {
           "component": "argo-cd/argo-cd",
@@ -2127,6 +2425,506 @@
             "full rendered YAML: recipes/argo-cd/argo-cd/10.20.0/revisions/no-crds/r001/rendered/release-objects.yaml",
             "installer package OCI: oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.0@sha256:c2b3d56b46a6cf53a09ccec757755f31a3060ac0549fdd1af4b9bec2ab6f0f29",
             "package base: packages/argo-cd/argo-cd/10.20.0/bases/no-crds",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "argo-cd-argo-cd-10-20-14-default",
+        "labels": {
+          "component": "argo-cd/argo-cd",
+          "chart": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-cd",
+        "chart": {
+          "name": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-cd/10.20.14",
+          "variant": "recipes/argo-cd/argo-cd/10.20.14/variants/default/variant.yaml",
+          "revision": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-cd/10.20.14/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-cd/10.20.14/source-lock.yaml",
+          "namespace": "argocd",
+          "releaseName": "argo-cd",
+          "valuesProfile": "recipes/argo-cd/argo-cd/10.20.14/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-cd/10.20.14/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "declared-target-facts",
+          "declared": {
+            "requiredSecrets": [
+              {
+                "deliveryLanes": [
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "keys": [
+                  "auth"
+                ],
+                "name": "argocd-redis",
+                "namespace": "argocd",
+                "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            ]
+          },
+          "requirements": [
+            {
+              "category": "secret",
+              "name": "argocd/argocd-redis",
+              "namespace": "argocd",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly",
+              "check": "",
+              "declarationPath": "recipes/argo-cd/argo-cd/10.20.14/variants/default/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [
+                "cubInstallerApply",
+                "configHubKubectlApply",
+                "configHubOciArgo"
+              ],
+              "evidence": [
+                "recipes/argo-cd/argo-cd/10.20.14/variants/default/variant.yaml"
+              ]
+            }
+          ],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "attached",
+            "reason": "1 target prerequisite declared by this base.",
+            "declarationSource": "recipes/argo-cd/argo-cd/10.20.14/variants/default/variant.yaml",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-cd/10.20.14/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "recorded",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 1,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-cd/10.20.14",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-cd/10.20.14/bases/default",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-cd@10.20.14",
+            "recipe: recipes/argo-cd/argo-cd/10.20.14",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml",
+            "rendered revision: recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-cd/10.20.14/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "argo-cd-argo-cd-10-20-14-no-crds",
+        "labels": {
+          "component": "argo-cd/argo-cd",
+          "chart": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "base": "no-crds",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-cd",
+        "chart": {
+          "name": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "no-crds",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-cd/10.20.14",
+          "variant": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+          "revision": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-cd/10.20.14/bases/no-crds",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-cd/10.20.14/source-lock.yaml",
+          "namespace": "argocd",
+          "releaseName": "argo-cd",
+          "valuesProfile": "recipes/argo-cd/argo-cd/10.20.14/effective-values-no-crds.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-cd/10.20.14/bases/no-crds"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "no",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "declared-target-facts",
+          "declared": {
+            "requiredCRDs": [
+              {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "applications.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              },
+              {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "applicationsets.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              },
+              {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "appprojects.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              }
+            ],
+            "requiredSecrets": [
+              {
+                "deliveryLanes": [
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "keys": [
+                  "auth"
+                ],
+                "name": "argocd-redis",
+                "namespace": "argocd",
+                "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            ]
+          },
+          "requirements": [
+            {
+              "category": "crd",
+              "name": "applications.argoproj.io",
+              "namespace": "",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "Argo CD CRD managed outside this no-crds base",
+              "check": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml",
+              "declarationPath": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+              "sourceVariant": "default",
+              "sourcePath": "",
+              "deliveryLanes": [
+                "regularHelm",
+                "cubInstallerApply",
+                "configHubKubectlApply",
+                "configHubOciArgo"
+              ],
+              "evidence": [
+                "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+                "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              ]
+            },
+            {
+              "category": "crd",
+              "name": "applicationsets.argoproj.io",
+              "namespace": "",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "Argo CD CRD managed outside this no-crds base",
+              "check": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml",
+              "declarationPath": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+              "sourceVariant": "default",
+              "sourcePath": "",
+              "deliveryLanes": [
+                "regularHelm",
+                "cubInstallerApply",
+                "configHubKubectlApply",
+                "configHubOciArgo"
+              ],
+              "evidence": [
+                "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+                "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              ]
+            },
+            {
+              "category": "crd",
+              "name": "appprojects.argoproj.io",
+              "namespace": "",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "Argo CD CRD managed outside this no-crds base",
+              "check": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+              "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml",
+              "declarationPath": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+              "sourceVariant": "default",
+              "sourcePath": "",
+              "deliveryLanes": [
+                "regularHelm",
+                "cubInstallerApply",
+                "configHubKubectlApply",
+                "configHubOciArgo"
+              ],
+              "evidence": [
+                "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+                "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              ]
+            },
+            {
+              "category": "secret",
+              "name": "argocd/argocd-redis",
+              "namespace": "argocd",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly",
+              "check": "",
+              "declarationPath": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [
+                "cubInstallerApply",
+                "configHubKubectlApply",
+                "configHubOciArgo"
+              ],
+              "evidence": [
+                "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml"
+              ]
+            }
+          ],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "attached",
+            "reason": "4 target prerequisites declared by this base.",
+            "declarationSource": "recipes/argo-cd/argo-cd/10.20.14/variants/no-crds/variant.yaml",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-cd/10.20.14/effective-values-no-crds.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "recorded",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 4,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-cd/10.20.14",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-cd/10.20.14/bases/no-crds",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-cd@10.20.14",
+            "recipe: recipes/argo-cd/argo-cd/10.20.14",
+            "base variant: no-crds",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml",
+            "rendered revision: recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-cd/10.20.14/bases/no-crds",
             "ConfigHub Units: created when the package is uploaded",
             "managed variants: created after upload with cub variant create/promote",
             "targets and observations: recorded by the live lanes when run"
@@ -4446,6 +5244,304 @@
       "apiVersion": "helm-expt.confighub.com/v1alpha1",
       "kind": "HelmRenderIntent",
       "metadata": {
+        "name": "argo-cd-argo-events-2-5-1-default",
+        "labels": {
+          "component": "argo-cd/argo-events",
+          "chart": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-events",
+        "chart": {
+          "name": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-events/2.5.1",
+          "variant": "recipes/argo-cd/argo-events/2.5.1/variants/default/variant.yaml",
+          "revision": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-events/2.5.1/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-events/2.5.1/source-lock.yaml",
+          "namespace": "argo-events",
+          "releaseName": "argo-events",
+          "valuesProfile": "recipes/argo-cd/argo-events/2.5.1/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-events/2.5.1/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-events/2.5.1/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-events/2.5.1",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-events/2.5.1/bases/default",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-events@2.5.1",
+            "recipe: recipes/argo-cd/argo-events/2.5.1",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml",
+            "rendered revision: recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-events/2.5.1/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "argo-cd-argo-events-2-5-1-no-crds",
+        "labels": {
+          "component": "argo-cd/argo-events",
+          "chart": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "base": "no-crds",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-events",
+        "chart": {
+          "name": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "no-crds",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-events/2.5.1",
+          "variant": "recipes/argo-cd/argo-events/2.5.1/variants/no-crds/variant.yaml",
+          "revision": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-events/2.5.1/bases/no-crds",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-events/2.5.1/source-lock.yaml",
+          "namespace": "argo-events",
+          "releaseName": "argo-events",
+          "valuesProfile": "recipes/argo-cd/argo-events/2.5.1/effective-values-no-crds.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-events/2.5.1/bases/no-crds"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-events/2.5.1/effective-values-no-crds.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-events/2.5.1",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-events/2.5.1/bases/no-crds",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-events@2.5.1",
+            "recipe: recipes/argo-cd/argo-events/2.5.1",
+            "base variant: no-crds",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml",
+            "rendered revision: recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-events/2.5.1/bases/no-crds",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
         "name": "argo-cd-argo-rollouts-2-40-9-default",
         "labels": {
           "component": "argo-cd/argo-rollouts",
@@ -4723,6 +5819,304 @@
             "full rendered YAML: recipes/argo-cd/argo-rollouts/2.40.9/revisions/no-crds/r001/rendered/release-objects.yaml",
             "installer package OCI: oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.40.9@sha256:8dd6969b19930a78f7a4976ac13f0a6e02fb2aa2c5d4d9eeeb1d14f1f1ed30b7",
             "package base: packages/argo-cd/argo-rollouts/2.40.9/bases/no-crds",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "argo-cd-argo-rollouts-2-44-2-default",
+        "labels": {
+          "component": "argo-cd/argo-rollouts",
+          "chart": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-rollouts",
+        "chart": {
+          "name": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-rollouts/2.44.2",
+          "variant": "recipes/argo-cd/argo-rollouts/2.44.2/variants/default/variant.yaml",
+          "revision": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-rollouts/2.44.2/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-rollouts/2.44.2/source-lock.yaml",
+          "namespace": "argo-rollouts",
+          "releaseName": "argo-rollouts",
+          "valuesProfile": "recipes/argo-cd/argo-rollouts/2.44.2/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-rollouts/2.44.2/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-rollouts/2.44.2/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-rollouts/2.44.2",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-rollouts/2.44.2/bases/default",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-rollouts@2.44.2",
+            "recipe: recipes/argo-cd/argo-rollouts/2.44.2",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml",
+            "rendered revision: recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-rollouts/2.44.2/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "argo-cd-argo-rollouts-2-44-2-no-crds",
+        "labels": {
+          "component": "argo-cd/argo-rollouts",
+          "chart": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "base": "no-crds",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argo-rollouts",
+        "chart": {
+          "name": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "no-crds",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argo-rollouts/2.44.2",
+          "variant": "recipes/argo-cd/argo-rollouts/2.44.2/variants/no-crds/variant.yaml",
+          "revision": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argo-rollouts/2.44.2/source-lock.yaml",
+          "namespace": "argo-rollouts",
+          "releaseName": "argo-rollouts",
+          "valuesProfile": "recipes/argo-cd/argo-rollouts/2.44.2/effective-values-no-crds.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argo-rollouts/2.44.2/effective-values-no-crds.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argo-rollouts/2.44.2",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds",
+          "fullModelPath": [
+            "chart/version: argo-cd/argo-rollouts@2.44.2",
+            "recipe: recipes/argo-cd/argo-rollouts/2.44.2",
+            "base variant: no-crds",
+            "render intent: data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml",
+            "rendered revision: recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds",
             "ConfigHub Units: created when the package is uploaded",
             "managed variants: created after upload with cub variant create/promote",
             "targets and observations: recorded by the live lanes when run"
@@ -6436,6 +7830,155 @@
       "apiVersion": "helm-expt.confighub.com/v1alpha1",
       "kind": "HelmRenderIntent",
       "metadata": {
+        "name": "argo-cd-argocd-image-updater-1-5-4-default",
+        "labels": {
+          "component": "argo-cd/argocd-image-updater",
+          "chart": "argo-cd/argocd-image-updater",
+          "version": "1.5.4",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "argo-cd/argocd-image-updater",
+        "chart": {
+          "name": "argo-cd/argocd-image-updater",
+          "version": "1.5.4",
+          "sourceRepository": "https://argoproj.github.io/argo-helm",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/argo-cd/argocd-image-updater/1.5.4",
+          "variant": "recipes/argo-cd/argocd-image-updater/1.5.4/variants/default/variant.yaml",
+          "revision": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argocd-image-updater/1.5.4/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/argo-cd/argocd-image-updater/1.5.4/source-lock.yaml",
+          "namespace": "argocd-image-updater",
+          "releaseName": "argocd-image-updater",
+          "valuesProfile": "recipes/argo-cd/argocd-image-updater/1.5.4/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/argo-cd/argocd-image-updater/1.5.4/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/argo-cd/argocd-image-updater/1.5.4/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/argo-cd/argocd-image-updater/1.5.4",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/argo-cd/argocd-image-updater/1.5.4/bases/default",
+          "fullModelPath": [
+            "chart/version: argo-cd/argocd-image-updater@1.5.4",
+            "recipe: recipes/argo-cd/argocd-image-updater/1.5.4",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml",
+            "rendered revision: recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/argo-cd/argocd-image-updater/1.5.4/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
         "name": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
         "labels": {
           "component": "autoscaler/cluster-autoscaler",
@@ -6789,6 +8332,304 @@
             "full rendered YAML: recipes/autoscaler/cluster-autoscaler/9.57.0/revisions/default/r001/rendered/release-objects.yaml",
             "installer package OCI: oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa",
             "package base: packages/autoscaler/cluster-autoscaler/9.57.0/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed",
+        "labels": {
+          "component": "autoscaler/cluster-autoscaler",
+          "chart": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "base": "controller-default-reviewed",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "autoscaler/cluster-autoscaler",
+        "chart": {
+          "name": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "sourceRepository": "https://kubernetes.github.io/autoscaler",
+          "sourceContent": ""
+        },
+        "baseVariant": "controller-default-reviewed",
+        "renderInputs": {
+          "recipe": "recipes/autoscaler/cluster-autoscaler/9.61.0",
+          "variant": "recipes/autoscaler/cluster-autoscaler/9.61.0/variants/controller-default-reviewed/variant.yaml",
+          "revision": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml",
+          "packageBase": "packages/autoscaler/cluster-autoscaler/9.61.0/bases/controller-default-reviewed",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/autoscaler/cluster-autoscaler/9.61.0/source-lock.yaml",
+          "namespace": "cluster-autoscaler",
+          "releaseName": "cluster-autoscaler",
+          "valuesProfile": "recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values-controller-default-reviewed.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml",
+          "packageBase": "packages/autoscaler/cluster-autoscaler/9.61.0/bases/controller-default-reviewed"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values-controller-default-reviewed.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/autoscaler/cluster-autoscaler/9.61.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/autoscaler/cluster-autoscaler/9.61.0/bases/controller-default-reviewed",
+          "fullModelPath": [
+            "chart/version: autoscaler/cluster-autoscaler@9.61.0",
+            "recipe: recipes/autoscaler/cluster-autoscaler/9.61.0",
+            "base variant: controller-default-reviewed",
+            "render intent: data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml",
+            "rendered revision: recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/autoscaler/cluster-autoscaler/9.61.0/bases/controller-default-reviewed",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "autoscaler-cluster-autoscaler-9-61-0-default",
+        "labels": {
+          "component": "autoscaler/cluster-autoscaler",
+          "chart": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "autoscaler/cluster-autoscaler",
+        "chart": {
+          "name": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "sourceRepository": "https://kubernetes.github.io/autoscaler",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/autoscaler/cluster-autoscaler/9.61.0",
+          "variant": "recipes/autoscaler/cluster-autoscaler/9.61.0/variants/default/variant.yaml",
+          "revision": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/autoscaler/cluster-autoscaler/9.61.0/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/autoscaler/cluster-autoscaler/9.61.0/source-lock.yaml",
+          "namespace": "cluster-autoscaler",
+          "releaseName": "cluster-autoscaler",
+          "valuesProfile": "recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.30.0"
+          },
+          "hookPolicy": "no-hooks"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/autoscaler/cluster-autoscaler/9.61.0/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/autoscaler/cluster-autoscaler/9.61.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/autoscaler/cluster-autoscaler/9.61.0/bases/default",
+          "fullModelPath": [
+            "chart/version: autoscaler/cluster-autoscaler@9.61.0",
+            "recipe: recipes/autoscaler/cluster-autoscaler/9.61.0",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml",
+            "rendered revision: recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/autoscaler/cluster-autoscaler/9.61.0/bases/default",
             "ConfigHub Units: created when the package is uploaded",
             "managed variants: created after upload with cub variant create/promote",
             "targets and observations: recorded by the live lanes when run"
@@ -7555,6 +9396,363 @@
       "apiVersion": "helm-expt.confighub.com/v1alpha1",
       "kind": "HelmRenderIntent",
       "metadata": {
+        "name": "aws-controllers-k8s-ec2-chart-1-28-0-default",
+        "labels": {
+          "component": "aws-controllers-k8s/ec2-chart",
+          "chart": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "aws-controllers-k8s/ec2-chart",
+        "chart": {
+          "name": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "sourceRepository": "oci://public.ecr.aws/aws-controllers-k8s",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+          "variant": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/default/variant.yaml",
+          "revision": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/source-lock.yaml",
+          "namespace": "ack-system",
+          "releaseName": "ack-ec2",
+          "valuesProfile": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.31.0"
+          },
+          "hookPolicy": "hooks-rendered-visible"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/default",
+          "fullModelPath": [
+            "chart/version: aws-controllers-k8s/ec2-chart@1.28.0",
+            "recipe: recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml",
+            "rendered revision: recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "aws-controllers-k8s-ec2-chart-1-28-0-eks-inference",
+        "labels": {
+          "component": "aws-controllers-k8s/ec2-chart",
+          "chart": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "base": "eks-inference",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "aws-controllers-k8s/ec2-chart",
+        "chart": {
+          "name": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "sourceRepository": "oci://public.ecr.aws/aws-controllers-k8s",
+          "sourceContent": ""
+        },
+        "baseVariant": "eks-inference",
+        "renderInputs": {
+          "recipe": "recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+          "variant": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml",
+          "revision": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/eks-inference",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/source-lock.yaml",
+          "namespace": "ack-system",
+          "releaseName": "ack-ec2",
+          "valuesProfile": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values-eks-inference.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.31.0"
+          },
+          "hookPolicy": "hooks-rendered-visible"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/eks-inference"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "declared-target-facts",
+          "declared": {
+            "requiredSecrets": [
+              {
+                "keys": [
+                  "credentials"
+                ],
+                "name": "aws-creds",
+                "namespace": "ack-system",
+                "purpose": "AWS shared-credentials file mounted read-only at /var/run/secrets/aws"
+              }
+            ],
+            "requiredValues": [
+              {
+                "installerInput": "awsRegion",
+                "path": "aws.region",
+                "purpose": "AWS region for the controller; rendered as the ConfigHub sentinel so an unbound environment fails vet-placeholders instead of reaching a cluster",
+                "source": "environment-platform-profile",
+                "stage": "pre-render"
+              }
+            ]
+          },
+          "requirements": [
+            {
+              "category": "secret",
+              "name": "ack-system/aws-creds",
+              "namespace": "ack-system",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "AWS shared-credentials file mounted read-only at /var/run/secrets/aws",
+              "check": "",
+              "declarationPath": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [],
+              "evidence": [
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml"
+              ]
+            },
+            {
+              "category": "value",
+              "name": "aws.region",
+              "namespace": "",
+              "requiredBefore": "render",
+              "freshness": {
+                "policy": "recheck-before-render",
+                "maxAge": "one-render"
+              },
+              "purpose": "AWS region for the controller; rendered as the ConfigHub sentinel so an unbound environment fails vet-placeholders instead of reaching a cluster",
+              "check": "",
+              "declarationPath": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [],
+              "evidence": [
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml"
+              ]
+            }
+          ],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "attached",
+            "reason": "2 target prerequisites declared by this base.",
+            "declarationSource": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/variants/eks-inference/variant.yaml",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values-eks-inference.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "recorded",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 2,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/eks-inference",
+          "fullModelPath": [
+            "chart/version: aws-controllers-k8s/ec2-chart@1.28.0",
+            "recipe: recipes/aws-controllers-k8s/ec2-chart/1.28.0",
+            "base variant: eks-inference",
+            "render intent: data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml",
+            "rendered revision: recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aws-controllers-k8s/ec2-chart/1.28.0/bases/eks-inference",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
         "name": "aws-controllers-k8s-eks-chart-1-16-3-default",
         "labels": {
           "component": "aws-controllers-k8s/eks-chart",
@@ -8246,6 +10444,362 @@
             "full rendered YAML: recipes/aws-controllers-k8s/eks-chart/1.29.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
             "installer package OCI: oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.0@sha256:af9e7502ed53aefb01bfb89d1f1704ad877170993f5dd32abe3c126f08d5ff44",
             "package base: packages/aws-controllers-k8s/eks-chart/1.29.0/bases/eks-inference",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "aws-controllers-k8s-eks-chart-1-29-2-default",
+        "labels": {
+          "component": "aws-controllers-k8s/eks-chart",
+          "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "base": "default",
+          "catalogLayer": "F2a"
+        }
+      },
+      "spec": {
+        "component": "aws-controllers-k8s/eks-chart",
+        "chart": {
+          "name": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "sourceRepository": "oci://public.ecr.aws/aws-controllers-k8s",
+          "sourceContent": ""
+        },
+        "baseVariant": "default",
+        "renderInputs": {
+          "recipe": "recipes/aws-controllers-k8s/eks-chart/1.29.2",
+          "variant": "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/default/variant.yaml",
+          "revision": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/eks-chart/1.29.2/bases/default",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aws-controllers-k8s/eks-chart/1.29.2/source-lock.yaml",
+          "namespace": "ack-system",
+          "releaseName": "ack-eks",
+          "valuesProfile": "recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.31.0"
+          },
+          "hookPolicy": "hooks-rendered-visible"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/eks-chart/1.29.2/bases/default"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "none-declared-or-observed",
+          "declared": {},
+          "requirements": [],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "actionable-gap",
+            "reason": "This base has not recorded whether it needs a Secret, CRD, namespace, value, storage service, external API, or target topology.",
+            "declarationSource": "",
+            "evidence": [],
+            "nextAction": "Review the base and record its target prerequisites. When none are required, add an explicit no-prerequisite decision with its checked scope and evidence."
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "review-required",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 0,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2a",
+          "customizationLayer": "F2a honest default base",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aws-controllers-k8s/eks-chart/1.29.2",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aws-controllers-k8s/eks-chart/1.29.2/bases/default",
+          "fullModelPath": [
+            "chart/version: aws-controllers-k8s/eks-chart@1.29.2",
+            "recipe: recipes/aws-controllers-k8s/eks-chart/1.29.2",
+            "base variant: default",
+            "render intent: data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml",
+            "rendered revision: recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aws-controllers-k8s/eks-chart/1.29.2/bases/default",
+            "ConfigHub Units: created when the package is uploaded",
+            "managed variants: created after upload with cub variant create/promote",
+            "targets and observations: recorded by the live lanes when run"
+          ]
+        }
+      },
+      "status": {
+        "disposition": "real-base-render-intent",
+        "claim": "This intent describes a committed real base variant and its render inputs. It is not a claim that every live delivery lane is green.",
+        "limits": [
+          "Candidate and custom-discussion rows are not emitted as runnable render intents.",
+          "Declared target facts are copied from the base variant. Observed action records appear only when committed failure evidence exists; their absence does not erase the declaration.",
+          "Missing lifecycle route data is not treated as proof that no route is needed.",
+          "ConfigHub server objects and managed variants are created after upload. This file records the render intent, not a live server object."
+        ]
+      }
+    },
+    {
+      "apiVersion": "helm-expt.confighub.com/v1alpha1",
+      "kind": "HelmRenderIntent",
+      "metadata": {
+        "name": "aws-controllers-k8s-eks-chart-1-29-2-eks-inference",
+        "labels": {
+          "component": "aws-controllers-k8s/eks-chart",
+          "chart": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "base": "eks-inference",
+          "catalogLayer": "F2b"
+        }
+      },
+      "spec": {
+        "component": "aws-controllers-k8s/eks-chart",
+        "chart": {
+          "name": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "sourceRepository": "oci://public.ecr.aws/aws-controllers-k8s",
+          "sourceContent": ""
+        },
+        "baseVariant": "eks-inference",
+        "renderInputs": {
+          "recipe": "recipes/aws-controllers-k8s/eks-chart/1.29.2",
+          "variant": "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml",
+          "revision": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/eks-chart/1.29.2/bases/eks-inference",
+          "installerPackageOciRef": "",
+          "sourceLock": "recipes/aws-controllers-k8s/eks-chart/1.29.2/source-lock.yaml",
+          "namespace": "ack-system",
+          "releaseName": "ack-eks",
+          "valuesProfile": "recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values-eks-inference.yaml",
+          "capabilityProfile": {
+            "apiVersions": [],
+            "kubeVersion": "1.31.0"
+          },
+          "hookPolicy": "hooks-rendered-visible"
+        },
+        "renderOutput": {
+          "renderedObjects": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/release-objects.yaml",
+          "objectInventory": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/object-inventory.yaml",
+          "revision": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml",
+          "packageBase": "packages/aws-controllers-k8s/eks-chart/1.29.2/bases/eks-inference"
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "lifecycle": {
+          "routeContract": "n/a",
+          "routeCount": "0",
+          "dispositions": "n/a",
+          "executionModes": "n/a",
+          "safeAutomatic": "n/a",
+          "contractPath": "",
+          "jsonPath": "",
+          "variantRoutes": [],
+          "coverage": {
+            "state": "no-route-required",
+            "reason": "The current catalog record has no source hook or separate lifecycle step for this base.",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "targetFacts": {
+          "status": "declared-target-facts",
+          "declared": {
+            "requiredSecrets": [
+              {
+                "keys": [
+                  "credentials"
+                ],
+                "name": "aws-creds",
+                "namespace": "ack-system",
+                "purpose": "AWS shared credentials file mounted read-only at /var/run/secrets/aws"
+              }
+            ],
+            "requiredValues": [
+              {
+                "installerInput": "awsRegion",
+                "path": "aws.region",
+                "purpose": "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target",
+                "stage": "setup"
+              }
+            ]
+          },
+          "requirements": [
+            {
+              "category": "secret",
+              "name": "ack-system/aws-creds",
+              "namespace": "ack-system",
+              "requiredBefore": "apply",
+              "freshness": {
+                "policy": "recheck-before-apply",
+                "maxAge": "one-apply"
+              },
+              "purpose": "AWS shared credentials file mounted read-only at /var/run/secrets/aws",
+              "check": "",
+              "declarationPath": "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [],
+              "evidence": [
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml"
+              ]
+            },
+            {
+              "category": "value",
+              "name": "aws.region",
+              "namespace": "",
+              "requiredBefore": "render",
+              "freshness": {
+                "policy": "recheck-before-render",
+                "maxAge": "one-render"
+              },
+              "purpose": "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target",
+              "check": "",
+              "declarationPath": "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml",
+              "sourceVariant": "",
+              "sourcePath": "",
+              "deliveryLanes": [],
+              "evidence": [
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml"
+              ]
+            }
+          ],
+          "actions": [],
+          "review": {
+            "status": "not-recorded",
+            "decision": "not-reviewed",
+            "scope": "",
+            "evidence": []
+          },
+          "coverage": {
+            "state": "attached",
+            "reason": "2 target prerequisites declared by this base.",
+            "declarationSource": "recipes/aws-controllers-k8s/eks-chart/1.29.2/variants/eks-inference/variant.yaml",
+            "evidence": [],
+            "nextAction": ""
+          }
+        },
+        "settingSources": {
+          "helmValues": {
+            "status": "recorded",
+            "valuesProfile": "recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values-eks-inference.yaml",
+            "controls": "base-render"
+          },
+          "configHubChanges": {
+            "status": "none-in-catalog-base",
+            "controls": "post-render-fields",
+            "recordsAfterUpload": [
+              "Unit revisions",
+              "derived variants",
+              "promotion receipts"
+            ]
+          },
+          "installWork": {
+            "status": "recorded",
+            "controls": "prerequisites-and-lifecycle",
+            "targetRequirementCount": 2,
+            "lifecycleRouteCount": 0
+          },
+          "liveCluster": {
+            "status": "observation-only",
+            "controls": "observed-state"
+          },
+          "overlapPolicy": "review-required"
+        },
+        "provenance": {
+          "matrixRowKind": "base",
+          "catalogLayer": "F2b",
+          "customizationLayer": "F2b rendered standard fork",
+          "rowStatus": "real",
+          "githubRecipeUrl": "https://github.com/confighub/helm-expt/tree/main/recipes/aws-controllers-k8s/eks-chart/1.29.2",
+          "githubPackageBaseUrl": "https://github.com/confighub/helm-expt/tree/main/packages/aws-controllers-k8s/eks-chart/1.29.2/bases/eks-inference",
+          "fullModelPath": [
+            "chart/version: aws-controllers-k8s/eks-chart@1.29.2",
+            "recipe: recipes/aws-controllers-k8s/eks-chart/1.29.2",
+            "base variant: eks-inference",
+            "render intent: data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml",
+            "rendered revision: recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml",
+            "full rendered YAML: recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "installer package OCI: ",
+            "package base: packages/aws-controllers-k8s/eks-chart/1.29.2/bases/eks-inference",
             "ConfigHub Units: created when the package is uploaded",
             "managed variants: created after upload with cub variant create/promote",
             "targets and observations: recorded by the live lanes when run"

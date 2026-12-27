@@ -15,29 +15,29 @@ Catalog support must come from explicit catalog-status.yaml files.
 ## Summary
 
 ```text
-recipes reviewed: 214
-machine checks pass: 214
+recipes reviewed: 222
+machine checks pass: 222
 machine checks fail: 0
-proof-grade: 119
-catalog-candidate: 75
+proof-grade: 124
+catalog-candidate: 78
 catalog-supported: 20
 blocked: 0
-default-only recipes: 70
-multi-variant recipes: 144
-recipes with warning gates: 197
+default-only recipes: 71
+multi-variant recipes: 151
+recipes with warning gates: 205
 recipes with non-current executable fixture path: 0
 ```
 
 ## Proof Tiers
 
-- `bespoke-top20`: 119
-- `next80-full`: 87
+- `bespoke-top20`: 122
+- `next80-full`: 92
 - `successor-full`: 8
 
 ## Support Levels
 
-- `machine-proof-only`: 119
-- `promotion-review-needed`: 75
+- `machine-proof-only`: 124
+- `promotion-review-needed`: 78
 - `supported-for-declared-scopes`: 20
 
 ## Catalog Candidates
@@ -51,12 +51,15 @@ proof work.
 | `argo-cd/argo-cd@10.1.3` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.2.1` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.20.0` | 2 | warn | run human catalog promotion review |
+| `argo-cd/argo-cd@10.20.14` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.20.9` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.7.0` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@9.5.17` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | warn | run human catalog promotion review |
+| `aws-controllers-k8s/ec2-chart@1.28.0` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/eks-chart@1.29.0` | 2 | warn | run human catalog promotion review |
+| `aws-controllers-k8s/eks-chart@1.29.2` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 2 | warn | run human catalog promotion review |
 | `aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0` | 3 | warn | run human catalog promotion review |
 | `bitnami/mongodb@19.0.9` | 2 | warn | run human catalog promotion review |
@@ -65,9 +68,6 @@ proof work.
 | `bitnami/mongodb@20.0.26` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@24.0.4` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@25.0.0` | 2 | warn | run human catalog promotion review |
-| `bitnami/nginx@25.2.19` | 2 | warn | run human catalog promotion review |
-| `bitnami/nginx@25.2.22` | 2 | warn | run human catalog promotion review |
-| `bitnami/postgresql@18.12.28` | 2 | warn | run human catalog promotion review |
 
 ## Main Gaps
 

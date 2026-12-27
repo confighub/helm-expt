@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-12-25**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-12-27**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**55 of 214 retained charts** publish a Helm provenance file, which is
-26% of the catalog. 95 publish none, and 64 could not be asked, mostly
+**59 of 222 retained charts** publish a Helm provenance file, which is
+27% of the catalog. 97 publish none, and 66 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -30,8 +30,8 @@ never done it.
 
 | Repository | Retained charts | Signed | Verdict |
 | --- | --- | --- | --- |
-| https://aquasecurity.github.io/helm-charts | 1 | 0 | publishes none |
-| https://argoproj.github.io/argo-helm | 13 | 13 | signs every retained chart |
+| https://aquasecurity.github.io/helm-charts | 2 | 0 | publishes none |
+| https://argoproj.github.io/argo-helm | 17 | 17 | signs every retained chart |
 | https://aws.github.io/eks-charts | 1 | 0 | publishes none |
 | https://bitnami-labs.github.io/sealed-secrets | 1 | 0 | could not be asked |
 | https://charts.bitnami.com/bitnami | 29 | 0 | OCI-hosted, no provenance convention |
@@ -66,7 +66,7 @@ never done it.
 | https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/node-feature-discovery/charts | 2 | 2 | signs every retained chart |
 | https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts | 1 | 0 | publishes none |
-| https://kubernetes.github.io/autoscaler | 2 | 0 | publishes none |
+| https://kubernetes.github.io/autoscaler | 3 | 0 | publishes none |
 | https://kubernetes.github.io/ingress-nginx | 2 | 0 | publishes none |
 | https://kyverno.github.io/kyverno | 6 | 0 | publishes none |
 | https://kyverno.github.io/policy-reporter | 2 | 2 | signs every retained chart |
@@ -92,7 +92,7 @@ never done it.
 | oci://ghcr.io/nvidia | 7 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia/nodewright/charts | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
-| oci://public.ecr.aws/aws-controllers-k8s | 4 | 0 | OCI-hosted, no provenance convention |
+| oci://public.ecr.aws/aws-controllers-k8s | 6 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/karpenter | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/nginx | 1 | 0 | OCI-hosted, no provenance convention |
 | oci://registry-1.docker.io/cloudpirates/rabbitmq | 1 | 0 | OCI-hosted, no provenance convention |
@@ -105,16 +105,20 @@ never done it.
 | `argo-cd` | 10.1.3 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.2.1 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.20.0 | https://argoproj.github.io/argo-helm |
+| `argo-cd` | 10.20.14 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.20.9 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 10.7.0 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.15 | https://argoproj.github.io/argo-helm |
 | `argo-cd` | 9.5.17 | https://argoproj.github.io/argo-helm |
 | `argo-events` | 2.4.21 | https://argoproj.github.io/argo-helm |
+| `argo-events` | 2.5.1 | https://argoproj.github.io/argo-helm |
 | `argo-rollouts` | 2.40.9 | https://argoproj.github.io/argo-helm |
+| `argo-rollouts` | 2.44.2 | https://argoproj.github.io/argo-helm |
 | `argo-workflows` | 1.0.14 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.2.2 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.5.0 | https://argoproj.github.io/argo-helm |
 | `argocd-image-updater` | 1.5.1 | https://argoproj.github.io/argo-helm |
+| `argocd-image-updater` | 1.5.4 | https://argoproj.github.io/argo-helm |
 | `cert-manager` | v1.20.2 | https://charts.jetstack.io |
 | `cert-manager` | v1.20.5 | https://charts.jetstack.io |
 | `cert-manager` | v1.21.0 | https://charts.jetstack.io |
@@ -171,8 +175,8 @@ check at the point they pull the chart.
 
 ## Why the rest could not be asked
 
+- **30** sit in an OCI repository, which has no index and no provenance convention.
 - **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
-- **28** sit in an OCI repository, which has no index and no provenance convention.
 - **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.

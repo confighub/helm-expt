@@ -1,14 +1,14 @@
 chart,version,default_base,bakes_shared_password,password_keys,password_fix_base,password_fix_command,ships_crds,crd_count,crd_separable_base,universal_caveats
-aqua/trivy-operator,0.32.1,default,no,,no-crds,package://prerequisites/target-facts/no-crds-crds.yaml,yes,12,no-crds,customize;prune;ssa-conflict
+aqua/trivy-operator,0.39.0,default,no,,,,yes,12,no-crds,customize;prune;ssa-conflict
 argo-cd/argo-cd,9.5.17,default,no,,default,kubectl -n argocd create secret generic argocd-redis --from-literal=auth=<value>,yes,3,,customize;prune;ssa-conflict
-argo-cd/argo-events,2.4.21,default,no,,,,yes,3,no-crds,customize;prune;ssa-conflict
-argo-cd/argo-rollouts,2.40.9,default,no,,,,yes,5,no-crds,customize;prune;ssa-conflict
+argo-cd/argo-events,2.5.1,default,no,,,,yes,3,no-crds,customize;prune;ssa-conflict
+argo-cd/argo-rollouts,2.44.2,default,no,,,,yes,5,no-crds,customize;prune;ssa-conflict
 argo-cd/argo-workflows,1.0.14,default,no,,,,yes,8,,customize;prune;ssa-conflict
-argo-cd/argocd-image-updater,1.5.1,default,no,,,,yes,1,,customize;prune;ssa-conflict
-autoscaler/cluster-autoscaler,9.57.0,default,no,,,,no,0,,customize;prune;ssa-conflict
+argo-cd/argocd-image-updater,1.5.4,default,no,,,,yes,1,,customize;prune;ssa-conflict
+autoscaler/cluster-autoscaler,9.61.0,default,no,,,,no,0,,customize;prune;ssa-conflict
 autoscaler/vertical-pod-autoscaler,0.9.0,default,no,,default,Run the chart certgen lifecycle action or stage a valid vpa-tls-certs Secret before waiting for the admission controller,yes,2,no-crds,customize;prune;ssa-conflict
-aws-controllers-k8s/ec2-chart,1.18.4,default,no,,eks-inference,kubectl -n ack-system create secret generic aws-creds --from-literal=credentials=<value>,yes,22,,customize;prune;ssa-conflict
-aws-controllers-k8s/eks-chart,1.29.0,default,no,,eks-inference,kubectl -n ack-system create secret generic aws-creds --from-literal=credentials=<value>,yes,10,,customize;prune;ssa-conflict
+aws-controllers-k8s/ec2-chart,1.28.0,default,no,,eks-inference,kubectl -n ack-system create secret generic aws-creds --from-literal=credentials=<value>,yes,22,,customize;prune;ssa-conflict
+aws-controllers-k8s/eks-chart,1.29.2,default,no,,eks-inference,kubectl -n ack-system create secret generic aws-creds --from-literal=credentials=<value>,yes,10,,customize;prune;ssa-conflict
 aws-controllers-k8s/iam-chart,1.7.3,default,no,,eks-inference,kubectl -n ack-system create secret generic aws-creds --from-literal=credentials=<value>,yes,9,,customize;prune;ssa-conflict
 aws-ebs-csi-driver/aws-ebs-csi-driver,2.69.0,default,no,,,,no,0,,customize;prune;ssa-conflict
 bitnami/apache,11.4.29,default,no,,,,no,0,,customize;prune;ssa-conflict
