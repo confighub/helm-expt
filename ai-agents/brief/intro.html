@@ -376,20 +376,20 @@
     <a href="../index.html">Home</a>
     <a href="intro.html" aria-current="page">Intro</a>
     <a href="principles.html">Principles</a>
-    <a href="capabilities.html">Capabilities</a>
+    <a href="../how-it-works.html">How it works</a>
     <a href="with/index.html">Guides</a>
     <a href="trust.html">Trust</a>
-    <a href="reference.html">Reference</a>
+    <a href="reference.html">Docs</a>
     <a class="md-pill" href="intro.md">intro.md ↗</a>
   </nav>
-
-  <p class="agent-whisper">
-    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="principles.md"><code>principles.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
-  </p>
 
   <h1>Durable configuration for coding agents and the apps they build.</h1>
 
   <p class="lede">Git tracks code. ConfigHub tracks live configuration — <code>.env</code>, YAML, TOML, <code>wrangler.jsonc</code>, and Kubernetes — so agents remember <em>why</em> settings exist and stop before breaking them.</p>
+
+  <p class="agent-whisper">
+    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="principles.md"><code>principles.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
+  </p>
 
   <div class="hero-term" role="region" aria-label="ConfigHub terminal example">
     <div class="hero-term-bar">
@@ -451,9 +451,9 @@
       <li><span class="tier-tag">Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
     </ul>
 
-    <p>On the CLI, <strong><code>cub agent</code></strong> is the single primary Agents Tier noun added to classic <code>cub</code> (plus <code>cub bundle</code> as a narrow K8s 1.36+ Image Volumes preview). Code, AI session/workspace context (Git, Entire session checkpoints, Cloudflare Artifacts, Temporal), and <strong>operational memory</strong> are coordinated, not co-located — keep your tools while ConfigHub owns config authority underneath.</p>
+    <p>Every workflow starts from one CLI prefix — <strong><code>cub agent</code></strong> (plus <code>cub bundle</code> for structured Kubernetes configs). Keep Git for code and your existing session or workflow tools alongside it — ConfigHub owns durable operational memory underneath.</p>
 
-    <p class="more-links">Read more: <a href="principles.html">Principles &amp; product doctrine</a> (<a href="principles.md">.md</a>) · <a href="capabilities.html">Tiers, 6-context authority boundary, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
+    <p class="more-links">Read more: <a href="principles.html">Principles &amp; product doctrine</a> (<a href="principles.md">.md</a>) · <a href="capabilities.html">Tiers, context boundaries, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
   </section>
 
   <!-- 02 -->
@@ -558,7 +558,7 @@ cub agent claude --in coder:agent-2 --with cloudflare   # or --in daytona:dev-bo
   <section class="step-sec" id="sharing">
     <p class="sec-num">05 · Review &amp; share</p>
     <h2>Explain config in PRs and share test branches without <code>.env</code> in Slack.</h2>
-    <p>Teammates need zero account — zero local install for PR config reviews, and a 1-line <code>&lt;7 MB</code> install (no signup) to run your staging branch in memory via an X25519-verified, request-capped test proxy (zero <code>.env</code> written to disk):</p>
+    <p>Teammates need zero account — zero local install for PR config reviews, and a 1-line <code>&lt;7 MB</code> install (no signup) to run your staging branch in memory via a cryptographically verified, request-capped test proxy (zero <code>.env</code> written to disk):</p>
 
     <pre><code>cub agent changes --export-md diff.md
 cub agent share &lt;app&gt; --for &lt;teammate&gt; --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
@@ -609,7 +609,7 @@ cub auth login &amp;&amp; export CONFIGHUB_SPACE=shop-staging &amp;&amp; cub age
     <p>When services outgrow flat environment variables, package structured <code>AppConfig/YAML</code> and dashboards into digest-pinned OCI Image Layouts for Kubernetes 1.36+ <code>volumes[].image</code> — keeping Flux, Argo CD, or Sveltos as your cluster reconcilers:</p>
 
     <pre><code>cub bundle init --app &lt;service&gt; &amp;&amp; cub bundle validate ./cfg &amp;&amp; cub bundle build ./cfg --out dist/bundle.oci
-cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (zero plaintext secrets)</code></pre>
+cub secret list -o wide   # External Secrets &amp; CSI secret references via confighub/cub-secret (zero plaintext secrets)</code></pre>
 
     <details class="quiet-drawer">
       <summary>Deep Kubernetes / Helm problems? (ConfigHub Workshop handoff)</summary>

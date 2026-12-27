@@ -89,7 +89,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.104`, ~7 MB, `
 
 ---
 
-## Complete Zero Hub & Local Hub Capability Quick-Map (Full Atlas: `brief/reference.md`)
+## Complete Zero Hub, Local Hub & Cloud Hub Capability Quick-Map (Full Atlas: `brief/reference.md`)
 
 - **Zero Hub (100% offline, MIT, zero server, Space at `~/.confighub/agent-changes/` outside Git):**
   - Memory, locks & compare: `cub agent why KEY [--vercel production|preview|development]`, `cub agent lock KEY --reason "WHY"`, `cub agent undo [--dry-run]`, `cub agent changes [--export-md diff.md] [--verify] [--signing-key]` (cryptographic signed-record verification).
