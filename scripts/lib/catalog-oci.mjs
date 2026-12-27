@@ -46,7 +46,8 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { check, readYamlFiles, readYamlText, repoRoot, serializeYaml, trackedExists } from "./proof-common.mjs";
@@ -154,10 +155,38 @@ compressor = zlib.compressobj(6, zlib.DEFLATED, -15, 8, 0)
 body = compressor.compress(data) + compressor.flush()
 sys.stdout.buffer.write(b"\\x1f\\x8b\\x08\\x00\\x00\\x00\\x00\\x00\\x00\\x03" + body + struct.pack("<II", zlib.crc32(data) & 0xffffffff, len(data) & 0xffffffff))`;
 
+// Python's standard input and output are temporary files, not pipes. With a
+// pipe, about one child in 600 on macOS never finished reading its tar (sizes
+// from 92 KB to 4.5 MB, Node 25.9.0, 2026-12-25), and the run failed when the
+// timeout stopped it. The bytes written are the same either way.
 export function referenceZlibGzip(data) {
-  const result = spawnSync("python3", ["-I", "-c", PYTHON_GZIP], { input: data, maxBuffer: 1024 * 1024 * 1024, timeout: 120000 });
-  check(result.status === 0, `python3 could not gzip a certified bundle: ${String(result.stderr || result.error || "").trim()}`);
-  return result.stdout;
+  const dir = mkdtempSync(join(tmpdir(), "catalog-oci-gzip-"));
+  const descriptors = [];
+  try {
+    const source = join(dir, "bundle.tar");
+    const target = join(dir, "bundle.tar.gz");
+    writeFileSync(source, data);
+    descriptors.push(openSync(source, "r"), openSync(target, "w"));
+    const result = spawnSync("python3", ["-I", "-c", PYTHON_GZIP], { stdio: [...descriptors, "pipe"], timeout: 120000 });
+    check(result.status === 0, `python3 could not gzip a certified bundle: ${spawnFailure(result)}`);
+    return readFileSync(target);
+  } finally {
+    for (const descriptor of descriptors) closeSync(descriptor);
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// Why a spawnSync child failed: what it wrote to standard error, or, when it
+// wrote nothing, the error code, signal and exit status Node recorded. An empty
+// standard error is a truthy Buffer, so it is read as text before it is tested.
+export function spawnFailure(result) {
+  const stderr = String(result.stderr ?? "").trim();
+  if (stderr) return stderr;
+  return [
+    result.error && `error ${result.error.code ?? result.error.message}`,
+    result.signal && `signal ${result.signal}`,
+    Number.isInteger(result.status) && `exit status ${result.status}`,
+  ].filter(Boolean).join(", ") || "no error was reported";
 }
 
 // Where publish-certified-bundles.mjs staged each file of a receipt.
