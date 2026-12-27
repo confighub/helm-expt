@@ -7,10 +7,11 @@ type: helm
 repository: oci://public.ecr.aws/aws-controllers-k8s
 chart: ec2-chart
 # The newest chart version packaged here.
-version: 1.18.4
+version: 1.28.0
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:<tag> --space <space>
 name: ack-ec2-controller
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 1.18.4, tag: v1.18.4}
+  - {directory: 1.28.0, tag: v1.28.0}

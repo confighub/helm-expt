@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "ack-ec2-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "b98d84c2cf7159fcaf946782217a221533e1817cb9b50dbcfb66001505312368"
+    objectCount: 32
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 33
+    uploadedManifestFiles: 33
+    separatedSecretFiles: 0
+    semanticObjectMatches: "32/32"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||ack-system"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run ack-ec2:compare"

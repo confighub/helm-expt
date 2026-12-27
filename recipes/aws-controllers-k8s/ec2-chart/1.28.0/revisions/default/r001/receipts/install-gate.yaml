@@ -1,0 +1,18 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "ack-ec2-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "b98d84c2cf7159fcaf946782217a221533e1817cb9b50dbcfb66001505312368"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for default"
+    - "audit base: renders empty AWS_REGION and no credential wiring, so the controller cannot reach AWS as rendered"
+    - "deletionPolicy is the chart default delete; a pruning reconciler that prunes a manifest deletes the AWS resource behind it"
+    - "cluster-scoped RBAC needs production review"
+    - "audit base only: renders empty AWS_REGION and no credentials, so the controller cannot reach AWS as rendered"
