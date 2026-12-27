@@ -1,6 +1,6 @@
 # ConfigHub Agent Skill (`v0.99.104`)
 
-> **Build apps with AI that your team can actually use.** Getting a prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
+> **Build apps with AI that your team can actually use.** Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space. Getting a prototype working is easy; connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
 ## Hard Rules (Read First)
 1. **Read-only until asked:** During evaluation (Step 0), inspect **filenames only**. NEVER read `.env*`, keys, or secret files, install anything, edit files, or connect to external services until the user explicitly approves.
@@ -90,6 +90,7 @@ Before installing, show a 4-line summary: MIT open source (`v0.99.104`, ~7 MB, `
 ---
 
 ## Reference Links (Only When Needed)
+- Principles & Product Doctrine (U1–U3, A1–A8, Spaces/Variants/Sandboxes/Resources/Deploy): `https://confighub.github.io/helm-expt/ai-agents/brief/principles.md`
 - Complete Zero + Local + Cloud CLI Atlas: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Full CLI reference & Cloud Hub: `https://confighub.github.io/helm-expt/ai-agents/brief/reference.md`
 - Sharing test access (`--proxy`): `https://confighub.github.io/helm-expt/ai-agents/brief/with/env-share.md`

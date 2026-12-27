@@ -382,7 +382,7 @@
   </nav>
 
   <p class="agent-whisper">
-    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
+    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="principles.md"><code>principles.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
   </p>
 
   <h1>Durable configuration for coding agents and the apps they build.</h1>
@@ -438,7 +438,7 @@
   <!-- 01 -->
   <section class="step-sec" id="model">
     <p class="sec-num">01 · Mental model</p>
-    <h2>Sandbox = disposable compute. Space = operational memory.</h2>
+    <h2>Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.</h2>
     <p>Worktrees, containers, <code>nono</code>, Coder workspaces, and Daytona sandboxes are meant to be destroyed freely. A <strong>ConfigHub Space</strong> is the durable operational memory that outlives them — holding your structured settings, decision reasons, field locks, and connected stack metadata from laptop to fleet.</p>
 
     <p><strong>Where the Space lives in Zero Hub (outside Git):</strong> Git is <em>not</em> the backup source of truth for your Space. Your config files stay in your workspace while your Space's operational memory (reasons, <code>locks.json</code>, <code>connections.json</code>, undo snapshots) lives locally outside Git at <code>~/.confighub/agent-changes/</code> — shared across sibling Git worktrees via <code>--git-common-dir</code>, covering git-ignored <code>.env</code> and uncommitted edits with zero repo clutter (only opt-in <code>confighub.starter.yaml</code> or <code>CUB_MINI_RECORD_IN_REPO=1</code> ever writes into Git). When a second machine or cloud sandbox joins, <code>cub agent push --cloud</code> moves that exact Space to Cloud Hub.</p>
@@ -451,7 +451,7 @@
 
     <p>On the CLI, <strong><code>cub agent</code></strong> is the single primary Agents Tier noun added to classic <code>cub</code> (plus <code>cub bundle</code> as a narrow K8s 1.36+ Image Volumes preview). Code, AI session/workspace context (Git, Entire, Cloudflare Artifacts, Temporal), and <strong>operational memory</strong> are coordinated, not co-located — keep your tools while ConfigHub owns config authority underneath.</p>
 
-    <p class="more-links">Read more: <a href="capabilities.html">Tiers, 6-context authority boundary, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
+    <p class="more-links">Read more: <a href="principles.html">Principles &amp; product doctrine</a> (<a href="principles.md">.md</a>) · <a href="capabilities.html">Tiers, 6-context authority boundary, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
   </section>
 
   <!-- 02 -->
@@ -623,12 +623,13 @@ cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (
     </ul>
 
     <details class="quiet-drawer">
-      <summary>Complete Markdown reading map (all 24 companions + selective Workshop handoff)</summary>
+      <summary>Complete Markdown reading map (all 25 companions + selective Workshop handoff)</summary>
       <div class="drawer-body">
         <table class="md-index">
           <tbody>
             <tr class="md-cat"><td colspan="2">A · Core model, full offering &amp; onboarding (read first)</td></tr>
             <tr><td><a href="intro.md">brief/intro.md</a></td><td>Exact Markdown twin of this introduction &amp; 1-hop agent contract</td></tr>
+            <tr><td><a href="principles.md">brief/principles.md</a></td><td>Two-part product doctrine (User Principles U1–U3, Architectural Laws A1–A8, CLI &amp; 3rd-party UX, Resource/Deploy glossary)</td></tr>
             <tr><td><a href="capabilities.md">brief/capabilities.md</a></td><td>10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, Outer/Inner loops &amp; candid limits</td></tr>
             <tr><td><a href="../mini.md">mini.md</a></td><td>Step 0 read-only rules, Consent Card, Claude marketplace pre-check &amp; 60s hold test</td></tr>
             <tr><td><a href="../SKILL.md">SKILL.md</a></td><td>Compact single-file agent skill &amp; client matrix</td></tr>

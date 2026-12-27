@@ -3,7 +3,7 @@
 > Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.104` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
-> 1. **Do not stop after reading only this page.** Always also read [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands) AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
+> 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
 > 2. **Fetch the 1 matching stack runbook** from the Trigger-Routed Reading Map in Section 08 (`coder.md`, `nono.md`, `vercel-stripe.md`, `env-share.md`, `multi-agent.md`, `helm-fleet.md`, `trust.md`, `starters.md`) before answering.
 > 3. **Selective Kubernetes Workshop handoff:** If — and ONLY if — the user's question hits a Kubernetes/Helm Workshop trigger (silent Helm `values.yaml` override bugs, Bitnami chart breakage, Flux/Argo cluster drift planning, NVIDIA AICR / EKS GPU inference stacks, or Kubara), also read [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) and route them to ConfigHub Workshop (`confighub/workshop`: `cub config values|diff`, `cub stack sandbox eks-inference`, `cub package install`, `cub flux plan`). Non-Kubernetes apps stay strictly in `ai-agents/`.
 > 4. **Ground every command & diagram in the user's actual repo files/keys** (never copy doc example names like `LATE_ORDER_HOURS`, `storefront`, or `oncall-router`; note that `cub agent lock <KEY_NAME>` locks a **setting key name** such as `DB_MAX_CONNS` or `API_MODE`, NOT a filename). If the repo has no config/deploy/env surface, candidly advise skipping ConfigHub (and add 1 line on when to revisit). For standalone Gemini CLI, state it is unsupported and offer using `cub agent` CLI directly or Claude Code / Codex / Antigravity.
@@ -25,7 +25,7 @@ When a second machine, a teammate, or a production fleet joins, you do not rewri
 
 ## 01 · The mental model: one object all the way up
 
-**Sandbox = disposable compute. Space = operational memory.**
+**Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
 
 Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable operational memory that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
 
@@ -255,6 +255,7 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 | File | Read when... |
 |---|---|
 | [`intro.md`](intro.md) | Always — end-to-end developer narrative, 3 Zero-tier wins, and CLI mental model |
+| [`principles.md`](principles.md) | Always — Two-Part Product Doctrine (User Principles U1–U3, Architectural Laws A1–A8, `cub agent` & 3rd-party UX, Resource/Deploy glossary) |
 | [`capabilities.md`](capabilities.md) | User asks *"what is ConfigHub good at?"*, *"hard → easy"*, Free-to-Paid tiers, **5 AI Operations Factory primitives**, 6 entry workflows, or honest limits |
 | [`../mini.md`](../mini.md) | Before recommending/installing on a repo — Step 0 read-only rules, Consent Card, marketplace check, 60s hold test |
 | [`../SKILL.md`](../SKILL.md) | You want the compact single-file agent skill rules and client capability matrix |
