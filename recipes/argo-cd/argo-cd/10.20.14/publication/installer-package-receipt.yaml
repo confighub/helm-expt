@@ -1,0 +1,85 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argo-cd-10.20.14"
+spec:
+  chart:
+    name: "argo-cd"
+    repository: "argo-cd"
+    version: "10.20.14"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/argo-cd/argo-cd/10.20.14 -o <tmp>/argo-cd-10.20.14.tgz"
+    sha256: "bb5f1cd164391497527f2268e305af84636389945ca94df9d42ded071e67a500"
+  namespaceFieldSteps:
+    -
+      description: "Write the install namespace into the fields set-namespace does not reach: Deployment argo-cd-argocd-notifications-controller (spec.template.spec.containers[name=notifications-controller].args[2])."
+      invocations:
+        -
+          args:
+            - "(select(.apiVersion == \"apps/v1\" and .kind == \"Deployment\" and .metadata.name == \"argo-cd-argocd-notifications-controller\") | .spec.template.spec.containers[] | select(.name == \"notifications-controller\") | .args[] | select((.) == \"--namespace=argocd\")) = \"--namespace={{ .Namespace }}\""
+          name: "set-yq"
+      toolchain: "Kubernetes/YAML"
+      whereResource: "ConfigHub.ResourceType = 'apps/v1/Deployment' AND ConfigHub.ResourceNameWithoutScope = 'argo-cd-argocd-notifications-controller'"
+  package:
+    name: "argo-cd-argo-cd"
+    path: "packages/argo-cd/argo-cd/10.20.14"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "2625f15da854967ca5edf1c4582579a5e9a74f0602ca99286e6f89604c3e9343"
+        bytes: 258
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "480c32bde4e3361a89dca0b98ff7c4a85fb0567a2ca91e9ef1d1c5ff43bf5c97"
+        bytes: 2131220
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "961fa6e987e16d4f0f7984b3519d3d1149cf82c5f923b1ff3bb0099695391e2d"
+        bytes: 119051
+      -
+        path: "collector/target-facts.sh"
+        sha256: "b277d3619608f3466855acec1967d7e90adaa529533a4580d3884340613d341a"
+        bytes: 3976
+      -
+        path: "installer.yaml"
+        sha256: "00968427b3455708a6a0ebe3b07f1c4618caf1527cbefac3b9c2b3e4a17ac48b"
+        bytes: 2745
+      -
+        path: "prerequisites/target-facts/no-crds-crds.yaml"
+        sha256: "7efbf84684c43caa445b469805ce968e7a5d529f6a9ae5209ad25981d2c56646"
+        bytes: 1965705
+    version: "v10.20.14"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argo-cd/10.20.14 --base default --work-dir <tmp> --non-interactive --namespace argocd"
+      cubInstallObjectCountIncludingSupport: 55
+      helmReleaseObjectCount: 54
+      semanticObjectMatches: "54/54"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "default"
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argocd"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/argo-cd/argo-cd/10.20.14 --base no-crds --work-dir <tmp> --non-interactive --namespace argocd"
+      cubInstallObjectCountIncludingSupport: 52
+      helmReleaseObjectCount: 51
+      semanticObjectMatches: "51/51"
+      separatedSecretCount: 2
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
+      variant: "no-crds"
