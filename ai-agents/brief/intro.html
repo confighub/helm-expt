@@ -6,6 +6,7 @@
 <meta name="description" content="A calm, step-by-step developer introduction to ConfigHub: durable configuration memory, pre-write holds, and Spaces from Zero Hub to Cloud Hub.">
 <link rel="alternate" type="text/markdown" href="../mini.md" title="ConfigHub Step 0 Agent Bootstrap (mini.md)">
 <link rel="alternate" type="text/markdown" href="intro.md" title="ConfigHub Developer Introduction (Markdown)">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="ConfigHub AI Agent Router (llms.txt)">
 <title>ConfigHub — A Developer’s Introduction</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z' fill='%23ba3d03'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z' fill='%23ba3d03'/%3E%3Cpath d='M14 6V20M14 20L19.5 13.5M14 20L9 13.5' stroke='%23ba3d03' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z' stroke='%23ba3d03' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -375,19 +376,20 @@
     <a href="../index.html">Home</a>
     <a href="intro.html" aria-current="page">Intro</a>
     <a href="principles.html">Principles</a>
-    <a href="capabilities.html">Capabilities</a>
+    <a href="../how-it-works.html">How it works</a>
     <a href="with/index.html">Guides</a>
-    <a href="reference.html">Reference</a>
+    <a href="trust.html">Trust</a>
+    <a href="reference.html">Docs</a>
     <a class="md-pill" href="intro.md">intro.md ↗</a>
   </nav>
-
-  <p class="agent-whisper">
-    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="principles.md"><code>principles.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
-  </p>
 
   <h1>Durable configuration for coding agents and the apps they build.</h1>
 
   <p class="lede">Git tracks code. ConfigHub tracks live configuration — <code>.env</code>, YAML, TOML, <code>wrangler.jsonc</code>, and Kubernetes — so agents remember <em>why</em> settings exist and stop before breaking them.</p>
+
+  <p class="agent-whisper">
+    Pointing an AI agent here? Hand it this URL — it links straight to <a href="intro.md"><code>intro.md</code></a>, <a href="principles.md"><code>principles.md</code></a>, <a href="../mini.md"><code>mini.md</code></a>, <a href="capabilities.md"><code>capabilities.md</code></a>, and the <a href="#index">complete <code>.md</code> map</a>.
+  </p>
 
   <div class="hero-term" role="region" aria-label="ConfigHub terminal example">
     <div class="hero-term-bar">
@@ -449,9 +451,9 @@
       <li><span class="tier-tag">Ops Factory</span>Enterprise annual — multi-cluster Flux/Argo/Sveltos rollouts, OIDC/SPIFFE, SSO/SCIM, signed OCI, <code>cub audit</code>.</li>
     </ul>
 
-    <p>On the CLI, <strong><code>cub agent</code></strong> is the single primary Agents Tier noun added to classic <code>cub</code> (plus <code>cub bundle</code> as a narrow K8s 1.36+ Image Volumes preview). Code, AI session/workspace context (Git, Entire, Cloudflare Artifacts, Temporal), and <strong>operational memory</strong> are coordinated, not co-located — keep your tools while ConfigHub owns config authority underneath.</p>
+    <p>Every workflow starts from one CLI prefix — <strong><code>cub agent</code></strong> (plus <code>cub bundle</code> for structured Kubernetes configs). Keep Git for code and your existing session or workflow tools alongside it — ConfigHub owns durable operational memory underneath.</p>
 
-    <p class="more-links">Read more: <a href="principles.html">Principles &amp; product doctrine</a> (<a href="principles.md">.md</a>) · <a href="capabilities.html">Tiers, 6-context authority boundary, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
+    <p class="more-links">Read more: <a href="principles.html">Principles &amp; product doctrine</a> (<a href="principles.md">.md</a>) · <a href="capabilities.html">Tiers, context boundaries, Inner/Outer loops &amp; limits</a> (<a href="capabilities.md">.md</a>) · <a href="reference.html">CLI reference</a> (<a href="reference.md">.md</a>) · <a href="spec.html">Open spec</a> (<a href="spec.md">.md</a>) · Live proof: <code>cub agent story cold-handoff</code></p>
   </section>
 
   <!-- 02 -->
@@ -471,7 +473,7 @@ and suggest the smallest useful step without changing anything yet.</code></pre>
 
     <pre><code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
-# Instant 60-second proof (zero repo files modified):
+# Instant 60-second proof in /tmp (zero repo files modified; add --from-repo . for a secret-free copy of your own repo):
 cub agent test &amp;&amp; cub agent story 3-agents   # or in a fresh Claude Code / Desktop Code tab chat: /cub:story 3-agents</code></pre>
 
     <ul class="clean-list">
@@ -556,7 +558,7 @@ cub agent claude --in coder:agent-2 --with cloudflare   # or --in daytona:dev-bo
   <section class="step-sec" id="sharing">
     <p class="sec-num">05 · Review &amp; share</p>
     <h2>Explain config in PRs and share test branches without <code>.env</code> in Slack.</h2>
-    <p>Teammates need zero account — zero local install for PR config reviews, and a 1-line <code>&lt;7 MB</code> install (no signup) to run your staging branch in memory via an X25519-verified, request-capped test proxy (zero <code>.env</code> written to disk):</p>
+    <p>Teammates need zero account — zero local install for PR config reviews, and a 1-line <code>&lt;7 MB</code> install (no signup) to run your staging branch in memory via a cryptographically verified, request-capped test proxy (zero <code>.env</code> written to disk):</p>
 
     <pre><code>cub agent changes --export-md diff.md
 cub agent share &lt;app&gt; --for &lt;teammate&gt; --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
@@ -589,7 +591,7 @@ jobs:
   <section class="step-sec" id="hub">
     <p class="sec-num">06 · Graduate to a Hub</p>
     <h2>Promote the exact same Space to Cloud Hub (or optional offline Local Hub).</h2>
-    <p>One command promotes <code>.env</code>, structured <code>AppConfig/YAML</code> (into ConfigHub Units &amp; Kubernetes <code>ConfigMap</code>s), TOML, JSON/JSONC, and converts local locks into server-enforced guards. If no Hub is active yet, it offers a 1-choice bridge to <strong>Cloud Hub</strong> (for teams &amp; multi-host sandboxes) or optional offline <strong>Local Hub</strong> (Apple Silicon Mac solo eval, no SaaS). Once in a Hub, each environment is a <strong>variant</strong> whose production changes wait in a <strong>ChangeOrder</strong> for a human sign-off:</p>
+    <p>One command promotes <code>.env</code>, structured <code>AppConfig/YAML</code> (into versioned ConfigHub Units &amp; Kubernetes <code>ConfigMap</code>s), TOML, JSON/JSONC, and converts local locks into server-enforced guards. If no Hub is active yet, it offers a 1-choice bridge to <strong>Cloud Hub</strong> (for teams &amp; multi-host sandboxes) or optional offline <strong>Local Hub</strong> (Apple Silicon Mac solo eval, no SaaS). Once in a Hub, each environment is a <strong>variant</strong> whose production changes wait in a <strong>ChangeOrder</strong> for a human sign-off:</p>
 
     <pre><code>cub agent push                                                                   # interactive Cloud Hub / Local Hub bridge
 cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
@@ -607,7 +609,7 @@ cub auth login &amp;&amp; export CONFIGHUB_SPACE=shop-staging &amp;&amp; cub age
     <p>When services outgrow flat environment variables, package structured <code>AppConfig/YAML</code> and dashboards into digest-pinned OCI Image Layouts for Kubernetes 1.36+ <code>volumes[].image</code> — keeping Flux, Argo CD, or Sveltos as your cluster reconcilers:</p>
 
     <pre><code>cub bundle init --app &lt;service&gt; &amp;&amp; cub bundle validate ./cfg &amp;&amp; cub bundle build ./cfg --out dist/bundle.oci
-cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (zero plaintext secrets)</code></pre>
+cub secret list -o wide   # External Secrets &amp; CSI secret references via confighub/cub-secret (zero plaintext secrets)</code></pre>
 
     <details class="quiet-drawer">
       <summary>Deep Kubernetes / Helm problems? (ConfigHub Workshop handoff)</summary>
@@ -627,7 +629,7 @@ cub secret list -o wide   # ESO &amp; CSI secret refs via confighub/cub-secret (
     <ul class="clean-list">
       <li><strong>Hooks vs. hard server walls:</strong> Local hooks guard edits inside Claude Code, Codex CLI (<code>0.163.0</code> tested, after <code>/hooks</code>), and Google Antigravity. Ordinary OS processes writing directly to disk bypass hooks; pair <code>nono</code> or Cloud Hub + separated credentials for hard production enforcement.</li>
       <li><strong>Clients &amp; platforms:</strong> Standalone <strong>Gemini CLI is not supported</strong> (Google Antigravity's plugin lives under <code>~/.gemini/config/plugins/confighub</code> — separate product; Gemini CLI users should run the <code>cub agent</code> CLI directly or use Claude Code / Codex / Antigravity). Local Hub requires Apple Silicon Mac; Linux and Intel Macs use Cloud Hub.</li>
-      <li><strong>Privacy &amp; scope:</strong> Local records live in <code>~/.confighub/agent-changes</code> (open JSONL, 30-day retention, pattern redaction, zero outbound hook calls; recalled reasons enter your AI provider's chat context). Hosted anonymous auth on <code>confighub.com</code> is <code>[PROVISIONAL]</code>; per-viewer end-user SSO is not shipped.</li>
+      <li><strong>Privacy &amp; scope:</strong> Local records live in <code>~/.confighub/agent-changes</code> (open JSONL, 30-day retention, pattern redaction, zero outbound hook calls; recalled reasons enter your AI provider's chat context). Hosted anonymous auth on <code>confighub.com</code> is still provisional (use offline Zero Hub or explicit Cloud Hub login today); per-viewer end-user SSO is not shipped.</li>
       <li><strong>Pause or clean uninstall:</strong> <code>cub agent halt</code> / <code>cub agent resume</code> to pause/unpause; <code>cub agent setup --remove</code> or <code>claude plugin uninstall cub@confighub</code> to remove hooks (optional binary &amp; history removal: <code>rm -f ~/.local/bin/cub &amp;&amp; rm -rf ~/.confighub/agent-changes</code>).</li>
     </ul>
 

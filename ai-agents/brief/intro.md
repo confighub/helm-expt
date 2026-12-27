@@ -68,14 +68,14 @@ Inspect filenames only, pick one concrete config risk, draw a short before-and-a
 and suggest the smallest useful step without changing anything yet.
 ```
 
-When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires `<7 ms` hooks + `SKILL.md` + 9 `/cub:*` commands (`/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
+When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires sub-20 ms hooks + `SKILL.md` + 9 `/cub:*` commands (`/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
 
 ```sh
 # 1. Recommended one-command install (<7 MB MIT; use `--no-setup` for this-session-only, `--full` for upfront full cub)
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
-# Instant 60-second proof right after install (zero repo files modified):
+# Instant 60-second proof in /tmp (zero repo files modified; add --from-repo . for a secret-free copy of your own repo):
 cub agent test && cub agent story 3-agents   # or in a fresh Claude Code / Desktop Code tab chat: /cub:story 3-agents
 
 # 2. Existing cub CLI users
@@ -150,7 +150,7 @@ cub agent claude --in coder:agent-2 --with cloudflare   # launches inside Coder 
 cub agent sandbox nono -- npm test                      # runs any command in nono with live-key refusal
 ```
 
-Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) are present in the process environment or local `.env`/`.env.local` (pass `--allow-live` to override explicitly).
+Whenever `--in` or a payment/API `--with` stack is active, ConfigHub automatically strips inherited production tokens (`CUB_TOKEN`, `CUB_CONFIG`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`) and refuses to boot if live production keys (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`) are present in the process environment or local `.env`/`.env.local` (pass `--allow-live` to override explicitly).
 
 **Local vs. multi-machine sandboxes:** Zero Hub and Local Hub (Apple Silicon Mac only) live on one laptop. When parallel agents run across separate remote Coder or Daytona hosts, push the Space to Cloud Hub (`cub agent push --cloud`) and bind `CONFIGHUB_SPACE` in the workspace template so every sandbox shares the same live locks and history.
 
@@ -300,4 +300,4 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 #### F · Selective Kubernetes Workshop handoff *(ONLY for these 6 K8s/Helm triggers)*
 | Resource | Read & route here ONLY when... |
 |---|---|
-| [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) | **1.** Silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`) · **2.** Bitnami chart breakage / OCI chart catalog (`site/charts/`, `cub package install`) · **3.** Flux / Argo CD fleet drift planning (`cub flux plan`, `cub argo plan`) · **4.** **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox eks-inference` — laptop sandbox runs without AWS/GPU, `cub package install`) · **5.** Kubara multi-cluster catalogs (`cub kubara`) · **6.** Local k3d/kind Workshop sandbox (`site/redis-walkthrough.html`) |
+| [`../../site/llms.txt`](../../site/llms.txt) (`https://confighub.github.io/helm-expt/site/llms.txt`) | **1.** Silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`) · **2.** Bitnami chart breakage / OCI chart catalog (`site/charts/`, `cub package install`) · **3.** Flux / Argo CD fleet drift planning (`cub flux plan`, `cub argo plan`) · **4.** **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox eks-inference` — laptop sandbox runs without AWS/GPU, `cub package install`) · **5.** Kubara multi-cluster catalogs (`cub kubara`) · **6.** Local k3d/kind Workshop sandbox ([`../../site/redis-walkthrough.html`](../../site/redis-walkthrough.html)) |

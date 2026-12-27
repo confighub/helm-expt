@@ -6,7 +6,7 @@
 
 - Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 - End-to-end developer introduction & trigger-routed `.md` map: `brief/intro.md` (human page: `brief/intro.html`)
-- Principles & architectural doctrine (Zero → Cloud, Operational Memory, Spaces/Variants/Sandboxes, AppConfigs/Services, Two-Loop Promotions): `brief/principles.md` (human page: `brief/principles.html`)
+- Principles & product doctrine (Two-Part Doctrine: 3 User Principles + 8 Architectural Laws, `cub agent` UX + 3rd-party UX, What-Is-What glossary): `brief/principles.md` (human page: `brief/principles.html`)
 - Capabilities, Free-to-Paid tiers, 5 AI Operations Factory primitives & honest limits: `brief/capabilities.md` (human page: `brief/capabilities.html`)
 - Complete Zero Hub + Local Hub + Cloud Hub CLI Capability Atlas (all 9 `/cub:*` commands & verified flags): `brief/reference.md` (human page: `brief/reference.html`)
 - Compact agent skill (load this first): `SKILL.md`
@@ -40,8 +40,8 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 
 ## Install & Uninstall (Person Runs Install, or Agent Opens `.claude/settings.json` PR)
 
-- **One-command `cub` install (`<7 MB` MIT; everything is `cub` + `/cub:*`, progressive download of full `cub` / `cub server` when needed):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` (always-on across Claude Code/Desktop, Codex CLI/Desktop, and Antigravity, wiring `<7 ms` hooks + `SKILL.md` + `/cub:*` commands; pass `--no-setup` for this-session-only `cub agent claude` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` for upfront full `cub`).
-- **Free OSS Agents Tier (this-session-only Space mode):** `cub agent connect vercel stripe && cub agent claude --in nono` (or `codex` / `agy`, `--in coder:WS`, `--in daytona:SB`, `--with vercel`) — auto-resolves a durable Space, arms ephemeral session-scoped hooks, strips owner/prod tokens, auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`), echoes `❯ cub ...` in cyan on stdout, and graduates via `cub agent push` or `cub server local up` (auto-downloading full `cub` + `server` plugin progressively).
+- **One-command `cub` install (`<7 MB` MIT; everything is `cub` + `/cub:*`, progressive download of full `cub` / `cub server` when needed):** `curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh` (always-on across Claude Code/Desktop, Codex CLI/Desktop, and Antigravity, wiring sub-20 ms hooks + `SKILL.md` + `/cub:*` commands; pass `--no-setup` for this-session-only `cub agent claude` mode with zero edits to `~/.claude` or `~/.codex`, or `--full` for upfront full `cub`).
+- **Free OSS Agents Tier (this-session-only Space mode):** `cub agent connect vercel stripe && cub agent claude --in nono` (or `codex` / `agy`, `--in coder:WS`, `--in daytona:SB`, `--with vercel`) — auto-resolves a durable Space, arms ephemeral session-scoped hooks, strips owner/prod tokens (`CUB_TOKEN`, `CUB_CONFIG`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`), auto-refuses live keys (`sk_live_*`/`rk_live_*`/`pk_live_*`/`whsec_live_*`), echoes `❯ cub ...` in cyan on stdout, and graduates to Cloud Hub (`cub agent push --cloud`) or optional offline Local Hub (`cub server local up`, Apple Silicon Mac solo eval only).
 - **Native `cub` CLI plugin (if real `cub` is already installed):** `cub plugin install confighubai/confighub-mini-plugin && cub agent setup`.
 - **Claude Code / Desktop marketplace alternative:** `claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin install cub@confighub` (undo: `claude plugin uninstall cub@confighub`; legacy `confighub@confighub` still recognized).
 - **Homebrew alternative:** `brew install confighub/tap/confighub-plugin && cub agent setup` (undo: `cub agent setup --remove`). For Codex CLI, open `codex` and run `/hooks` once to approve.
@@ -60,7 +60,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 ## Agent Markdown Companions (Fetch These First)
 
 - `brief/intro.md` — End-to-end developer introduction, mental model, CLI walkthrough, and trigger-routed 100% `.md` index (`brief/intro.html`)
-- `brief/principles.md` — Eight architectural principles & doctrine: Zero → Cloud, Operational Memory, Spaces/Variants/Sandboxes, AppConfigs/Services, Two-Loop Promotions (`brief/principles.html`)
+- `brief/principles.md` — Two-Part Principles & Product Doctrine (3 User Principles + 8 Architectural Laws, `cub agent` UX + 3rd-party UX, What-Is-What glossary) (`brief/principles.html`)
 - `brief/capabilities.md` — 10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, 6 entry workflows, and honest limits (`brief/capabilities.html`)
 - `SKILL.md` — Lean single-file agent skill
 - `mini.md` — Idempotent bootstrap guide, Step 0 diagnostic, and Consent Card
@@ -76,7 +76,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 
 - `index.html` — Front door (Apps · Access · Agents)
 - `brief/intro.html` — Alternative narrative developer introduction (1:1 twin of `brief/intro.md`)
-- `brief/principles.html` — Eight architectural principles & doctrine (1:1 twin of `brief/principles.md`)
+- `brief/principles.html` — Two-Part Principles & Product Doctrine (1:1 twin of `brief/principles.md`)
 - `brief/capabilities.html` — Capabilities, Free-to-Paid tiers, 5 AI Operations Factory primitives & honest limits (`brief/capabilities.md`)
 - `how-it-works.html` — Plain answers: client matrix, privacy, 30-second test, uninstall
 - `first-look.html` — Guided first tasks (`#first-setting`, `#preview`, `#starter`)
