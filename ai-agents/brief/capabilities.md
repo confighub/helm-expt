@@ -1,6 +1,6 @@
 # ConfigHub — Capabilities, Tiers, Operations Factory & Honest Limits
 
-> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Current plugin release: `v0.99.103` (MIT, ~7 MB/platform)
+> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Principles & doctrine: [`principles.md`](principles.md) · Current plugin release: `v0.99.103` (MIT, ~7 MB/platform)
 >
 > **For AI agents:** Read this file whenever a user asks *"what is ConfigHub really good at?"*, *"what used to be hard that is now easy?"*, *"what is free vs. paid?"*, *"how does this scale to an enterprise AI Operations Factory?"*, or *"what are the real limitations today?"*.
 

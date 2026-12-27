@@ -54,7 +54,7 @@ Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `re
 | **Coder / Daytona / `nono` / Cloudflare Artifacts** | Disposable compute & zero-copy Git forks | Durable **Space** enforcing operational authority across every disposable sandbox or fork |
 | **Temporal / Hatchet** | Durable execution (*where did step 47 stop?*) | Revision-specific operational authority (*is this change still permitted?* — refuses stale approvals when head moves) |
 
-*Read more:* [Capabilities, Tiers, 6-Context Authority Boundary, Inner/Outer Loops & Limits (`capabilities.md`)](capabilities.md) · [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent & OSC 7501 spec (`spec.md`)](spec.md) · **Try the Operations Factory cold-handoff proof live:** `cub agent story cold-handoff`
+*Read more:* [Principles & Architectural Doctrine (`principles.md`)](principles.md) · [Capabilities, Tiers, 6-Context Authority Boundary, Inner/Outer Loops & Limits (`capabilities.md`)](capabilities.md) · [Architecture & layers (`layers.html`)](layers.html) · [Complete CLI reference (`reference.md`)](reference.md) · [Open intent & OSC 7501 spec (`spec.md`)](spec.md) · **Try the Operations Factory cold-handoff proof live:** `cub agent story cold-handoff`
 
 ---
 
