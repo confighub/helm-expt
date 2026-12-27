@@ -170,11 +170,11 @@ Bringing a colleague into the loop requires zero account — zero local install 
 cub agent changes --export-md diff.md
 
 # 2. Share a capped test proxy strictly in process memory (1st-time recipient uses --no-setup, zero IDE edits)
-cub agent share shop --for sam --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
-# Sam joins in one paste (PATH-safe, zero .env on disk, zero global hook edits):
+cub agent share shop --for reviewer --mode test --proxy openai=OPENAI_API_KEY --max-requests 50 --approve-wait
+# Teammate joins in one paste (PATH-safe, zero .env on disk, zero global hook edits):
 curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh -s -- --no-setup && \
   export PATH="$HOME/.local/bin:$PATH" && \
-  cub agent join <invite-url> --as sam -- npm run dev
+  cub agent join <invite-url> --as reviewer -- npm run dev
 ```
 
 For zero-install GitHub PR review cards (no laptop install required for any developer or reviewer; zero secrets uploaded; reads committed PR diffs and pulls "why" from PR commit messages out of the box, enriched with AI-session intent when devs opt into local hooks with `CUB_MINI_RECORD_IN_REPO=1` or `cub agent changes --export-md diff.md`), drop `.github/workflows/config-review.yml` into the repo:
