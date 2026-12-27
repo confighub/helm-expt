@@ -46,7 +46,8 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { check, readYamlFiles, readYamlText, repoRoot, serializeYaml, trackedExists } from "./proof-common.mjs";
@@ -575,6 +576,21 @@ export function runAsync(command, args, { input, env } = {}) {
   });
 }
 
+// Runs cosign with a trust cache of its own, removed afterwards. cosign saves
+// Sigstore's trust metadata under TUF_ROOT (~/.sigstore/root by default),
+// reads each file back, and stops with "failed to persist metadata" when the
+// bytes differ. Two runs that share the cache can write the same file at the
+// same moment, so checks made side by side failed now and then although every
+// signature was good (#2436).
+export async function runCosign(args, { env = process.env } = {}) {
+  const cache = mkdtempSync(join(tmpdir(), "cosign-trust-"));
+  try {
+    return await runAsync("cosign", args, { env: { ...env, TUF_ROOT: cache } });
+  } finally {
+    rmSync(cache, { recursive: true, force: true });
+  }
+}
+
 // An empty registry configuration and an empty home, so a read cannot borrow
 // the credential a push used.
 export function anonymousEnv(dir) {
@@ -648,14 +664,14 @@ export async function tagDigest(artifact) {
 }
 
 export async function signDigest(artifact) {
-  const result = await runAsync("cosign", ["sign", "--yes", artifact.immutableReference]);
+  const result = await runCosign(["sign", "--yes", artifact.immutableReference]);
   check(result.status === 0, `cosign sign ${artifact.immutableReference} failed: ${(result.stderr || result.stdout).trim().slice(0, 600)}`);
 }
 
 // cosign verify against the workflow identity. Returns the result word the
 // receipt records.
 export async function verifySignature(artifact, { anonymous }) {
-  const result = await runAsync("cosign", [
+  const result = await runCosign([
     "verify",
     "--certificate-identity-regexp", CATALOG_OCI_IDENTITY_REGEXP,
     "--certificate-oidc-issuer", CATALOG_OCI_OIDC_ISSUER,
