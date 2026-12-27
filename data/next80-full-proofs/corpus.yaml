@@ -93,7 +93,8 @@ spec:
       repositoryURL: "https://aquasecurity.github.io/helm-charts/"
       chart: "trivy-operator"
       ref: "aqua/trivy-operator"
-      version: "0.32.1"
+      version: "0.39.0"
+      namespace: "trivy-operator"
       proofFocus: "security scanner operator, CRDs, RBAC, scan report lifecycle"
     - rank: 34
       repository: "dex"

@@ -1,0 +1,28 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Recipe"
+metadata:
+  labels:
+    confighub.io/chart-ref: "aqua/trivy-operator"
+    confighub.io/chart-version: "0.39.0"
+    confighub.io/proof-tier: "next80-full"
+  name: "aqua-trivy-operator"
+  version: "0.39.0"
+spec:
+  chartRef:
+    dependencyLock: "dependency-lock.yaml"
+    sourceLock: "source-lock.yaml"
+  currentExecutableFixture:
+    installerPackage: "packages/aqua/trivy-operator/0.39.0"
+    setupCommand:
+      - "cub"
+      - "installer"
+      - "setup"
+      - "--pull"
+      - "packages/aqua/trivy-operator/0.39.0"
+      - "--non-interactive"
+      - "--namespace"
+      - "trivy-operator"
+  importMode: "render-and-vendor"
+  variants:
+    - "variants/default/variant.yaml"
+    - "variants/no-crds/variant.yaml"

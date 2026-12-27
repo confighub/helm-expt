@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "aqua-trivy-operator-0-39-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "aqua/trivy-operator"
+    confighub.io/chart-version: "0.39.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "41df2885a1dd17fdd924e13f7b84936ac9ab2c0191814a6c524a9d3f323ca007"
+    dependencyLockSHA256: "49bc848dd0e46c2a220f6f0cdc13edd746568f0073422a1eb4928f96a675cd67"
+    effectiveValuesSHA256: "65833435d0ac5afeb916619786abfd5a797c5386c986658c521c1c0169b5f6ac"
+  outputs:
+    renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+    renderedObjectInventorySHA256: "f0319547b2858a5fc1a59443bd4d85df3c80cabf1d4da882f7c9f63335392251"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 33
+    renderedSecretCount: 2
+    secretCountSeparatedByCubInstall: 2

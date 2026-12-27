@@ -1,0 +1,28 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "aqua-trivy-operator-0-39-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "aqua/trivy-operator"
+    confighub.io/chart-version: "0.39.0"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+    objectCount: 33
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 34
+    uploadedManifestFiles: 34
+    separatedSecretFiles: 2
+    semanticObjectMatches: "33/33"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||trivy-operator"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run next80:verify-packages"

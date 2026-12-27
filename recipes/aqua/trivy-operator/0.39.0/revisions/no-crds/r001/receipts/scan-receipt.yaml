@@ -1,0 +1,64 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ScanReceipt"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "aqua/trivy-operator"
+    confighub.io/version: "0.39.0"
+    confighub.io/variant: "no-crds"
+spec:
+  renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+  result: "warn"
+  scanner:
+    name: "helm-expt-local-rendered-object-scan"
+    version: "0.2.0"
+  policyBundleDigest: "d4913c44f60cee40b376761c82c0c5b84e3f65043012ae875d8f376330dabc35"
+  findingCounts:
+    critical: 0
+    high: 0
+    medium: 7
+    low: 0
+    info: 0
+  findings:
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRole||aggregate-config-audit-reports-view"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRole||aggregate-config-audit-reports-view"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRole||aggregate-exposed-secret-reports-view"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRole||aggregate-exposed-secret-reports-view"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRole||aggregate-vulnerability-reports-view"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRole||aggregate-vulnerability-reports-view"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRole||trivy-operator"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRole||trivy-operator"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "cluster-rbac-review:rbac.authorization.k8s.io/v1|ClusterRoleBinding||trivy-operator"
+      rule: "cluster-rbac-review"
+      severity: "medium"
+      object: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||trivy-operator"
+      message: "Cluster-scoped RBAC requires production review"
+    -
+      id: "rendered-secret-review:v1|Secret|trivy-operator|trivy-operator"
+      rule: "rendered-secret-review"
+      severity: "medium"
+      object: "v1|Secret|trivy-operator|trivy-operator"
+      message: "Rendered Secret material or references require review before production promotion"
+    -
+      id: "rendered-secret-review:v1|Secret|trivy-operator|trivy-operator-trivy-config"
+      rule: "rendered-secret-review"
+      severity: "medium"
+      object: "v1|Secret|trivy-operator|trivy-operator-trivy-config"
+      message: "Rendered Secret material or references require review before production promotion"

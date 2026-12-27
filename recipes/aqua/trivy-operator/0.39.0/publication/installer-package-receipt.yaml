@@ -1,0 +1,70 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "aqua-trivy-operator-0-39-0"
+spec:
+  chart:
+    repository: "aqua"
+    name: "trivy-operator"
+    version: "0.39.0"
+  deterministicBundle:
+    command: "cub installer package packages/aqua/trivy-operator/0.39.0 -o <tmp>/aqua-trivy-operator-0.39.0.tgz"
+    sha256: "486bd586291f03bac860539d7154c828e19b947e77cf991e102d662659018786"
+    byteIdenticalAcrossTwoLocalBundles: true
+  package:
+    path: "packages/aqua/trivy-operator/0.39.0"
+    name: "aqua-trivy-operator"
+    version: "0.39.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "556d512bcc516576575f850dc0a7b288272c0c3a6664b83d4a34808146bae036"
+        bytes: 200
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+        bytes: 180335
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+        bytes: 66941
+      -
+        path: "installer.yaml"
+        sha256: "8b71b067465999d769e2c7dd4840d0b7b0e2599e9a68bfa8d8b8b0b33295b0ea"
+        bytes: 1510
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||trivy-operator"
+      base: "default"
+      command: "cub installer setup --pull packages/aqua/trivy-operator/0.39.0 --base default --work-dir <tmp> --non-interactive --namespace trivy-operator"
+      cubInstallObjectCountIncludingSupport: 34
+      helmReleaseObjectCount: 33
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 4
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 16
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "33/33"
+      separatedSecretCount: 2
+      variant: "default"
+    -
+      variant: "no-crds"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/aqua/trivy-operator/0.39.0 --base no-crds --work-dir <tmp> --non-interactive --namespace trivy-operator"
+      helmReleaseObjectCount: 21
+      cubInstallObjectCountIncludingSupport: 22
+      semanticObjectMatches: "21/21"
+      separatedSecretCount: 2
+      allowedCubOnlyObjects:
+        - "v1|Namespace||trivy-operator"
