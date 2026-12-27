@@ -40,7 +40,7 @@
 //   node scripts/publish-catalog-oci.mjs --generate | --verify | --self-test
 
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { appendFileSync, chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -73,6 +73,7 @@ import {
   pushUntagged,
   readCatalogOciIndex,
   referenceZlibGzip,
+  runCosign,
   signDigest,
   tagDigest,
   verifySignature,
@@ -281,7 +282,7 @@ function generateOrVerify() {
   console.log(`verified ${rows.size} catalog OCI artifact(s): ${[...rows.values()].filter((row) => row.ghcr_state === CATALOG_OCI_PUBLISHED).length} with a GHCR receipt, ${[...rows.values()].filter((row) => row.ghcr_state === CATALOG_OCI_AWAITING).length} awaiting the workflow`);
 }
 
-function selfTest() {
+async function selfTest() {
   const artifacts = catalogOciArtifacts();
   const count = (predicate) => artifacts.filter(predicate).length;
   // Everything published to the Google registry is either rebuilt to the same
@@ -340,6 +341,15 @@ function selfTest() {
     write(join(dir, "data/catalog-oci/artifacts.csv"), catalogOciIndexCsv(rows));
     const read = readCatalogOciIndex({ root: dir }).get("r,1");
     check(read && read.verify_command === rows[0].verify_command, "self-test: the index did not read back");
+    // Side-by-side cosign runs never share a trust cache. This stand-in names
+    // the cache it was given and fails when another run has used it.
+    const standIn = join(dir, "cosign");
+    writeFileSync(standIn, '#!/bin/sh\n[ -n "$TUF_ROOT" ] && mkdir "$TUF_ROOT/used" && printf %s "$TUF_ROOT"\n');
+    chmodSync(standIn, 0o755);
+    const env = { ...process.env, PATH: `${dir}:${process.env.PATH}`, TUF_ROOT: dir };
+    const runs = await Promise.all(Array.from({ length: 6 }, () => runCosign(["verify"], { env })));
+    check(runs.every((run) => run.status === 0) && new Set(runs.map((run) => run.stdout)).size === runs.length, "self-test: two cosign runs shared a trust cache");
+    check(runs.every((run) => !existsSync(run.stdout)), "self-test: a cosign trust cache was left behind");
   } finally {
     cleanDir(dir);
   }
@@ -347,5 +357,5 @@ function selfTest() {
 }
 
 if (["--generate", "--verify"].includes(mode)) generateOrVerify();
-else if (mode === "--self-test") selfTest();
+else if (mode === "--self-test") await selfTest();
 else await registryModes();

@@ -49,7 +49,7 @@ import { appendFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { anonymousEnv, runAsync } from "./lib/catalog-oci.mjs";
+import { anonymousEnv, runAsync, runCosign } from "./lib/catalog-oci.mjs";
 import {
   GHCR_PACKAGES_IDENTITY_REGEXP,
   GHCR_PACKAGES_OIDC_ISSUER,
@@ -164,7 +164,7 @@ async function observeVersion(identity, anonymous) {
   const layers = JSON.parse(manifest.stdout).layers ?? [];
   if (layers.length !== 1) return { status: "failed", message: `${ref} has ${layers.length} layers; an installer package has one` };
   const immutableReference = `${identity.repository}@${manifestDigest}`;
-  const verified = await runAsync("cosign", [
+  const verified = await runCosign([
     "verify",
     "--certificate-identity-regexp", GHCR_PACKAGES_IDENTITY_REGEXP,
     "--certificate-oidc-issuer", GHCR_PACKAGES_OIDC_ISSUER,
