@@ -1,4 +1,4 @@
-# ConfigHub Agent Skill (`v0.99.104`)
+# ConfigHub Agent Skill (`v0.99.105`)
 
 > **Build apps with AI that your team can actually use.** Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space. Getting a prototype working is easy; connecting it to real services, sharing it with colleagues, and keeping it working as your AI makes changes is harder. ConfigHub helps you do all three from your favourite AI coding assistant (MIT open source, ~7 MB, starts locally offline with no account).
 
@@ -7,7 +7,7 @@
 2. **Human runs install:** NEVER run `claude plugin marketplace add` or `claude plugin install` unattended. Hand the command to the person (or open a 1-file `.claude/settings.json` PR).
 3. **Marketplace check first (Claude Code):** Run `claude plugin marketplace list` before installing. If `confighub` already points to `confighub/confighub-skills` — or if permissions block the check — STOP and ask the user.
 4. **Fresh chat loads hooks:** Remind the user to open a new chat after installation so hooks activate.
-5. **Honest boundaries:** Local hooks guard coding assistants that invoke them — direct OS processes or external editors writing to disk bypass hooks completely. Hard production enforcement requires keeping raw production host credentials (`vercel`/`fly` CLI) out of the agent's shell and backing approvals on Cloud Hub. Never claim per-viewer enterprise SSO passthrough is shipped today.
+5. **Honest boundaries:** Local hooks & locks prevent mistakes across folders, shell edits, and agent self-unlock attempts — they are **not** a kernel wall against a hostile process or direct OS edits outside the coding assistant. Hard production enforcement requires keeping raw prod credentials out of agent shells and backing approvals on Cloud Hub. In `cub agent share --proxy`, the relay receives and holds the proxied API key in RAM for the invite's TTL so it can forward capped requests (the recipient never sees the key; self-host `agentauth-server` via `--server` if preferred). `install.sh` verifies `SHA256SUMS` for Zero Hub; progressive full-`cub` downloads do not yet verify a checksum (`CUB_NO_AUTO_DOWNLOAD=1` disables auto-download). Never claim per-viewer enterprise SSO passthrough is shipped today.
 6. **Canonical CLI grammar:** Always invoke `cub` on the CLI (never type `confighub` on developer machines). Pass a setting **key name** to `cub agent lock <KEY>` (never a filename like `.env` or `KEY=VALUE`).
 
 ---
@@ -31,7 +31,7 @@ Structure your reply in **4 short parts**:
 
 ---
 
-## Client Capabilities (`v0.99.104`)
+## Client Capabilities (`v0.99.105`)
 
 | Client | Status | Records | Pre-write pause / refusal | Hooks-only remove |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Structure your reply in **4 short parts**:
 
 ## Step 1: Consent Summary & Install (Only After User Approval)
 
-Before installing, show a 4-line summary: MIT open source (`v0.99.104`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
+Before installing, show a 4-line summary: MIT open source (`v0.99.105`, ~7 MB, `SHA256SUMS` checked, fail-open hooks), writes only `~/.confighub/agent-changes` locally (zero outbound hook calls, earlier transcripts off), no app code changes, and the exact hooks-only removal command above (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
 
 - **One-command `cub` install (`<7 MB` MIT to `~/.local/bin/cub`, never overwrites an existing real `cub` binary or Cloud Hub login; wires Always-on sub-20 ms hooks + `cub` skill across Claude, Codex, and Antigravity, plus 9 `/cub:*` commands in Claude Code; progressive `cub server` / `cub auth` download):**
   ```sh

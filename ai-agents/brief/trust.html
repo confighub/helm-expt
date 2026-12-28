@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.104</code>)</h2>
+  <h2 class="section-hd" id="self-test">2-second CLI proof &amp; 60-second 2-prompt self-test (<code>v0.99.105</code>)</h2>
   <p class="section-sub">Run <code>cub agent test</code> right after installing to verify wired hooks and both Claude <code>Edit</code> &amp; Codex <code>apply_patch</code> pre-write holds in a disposable temp folder (0 repo files touched) — or run the live 2-chat test below with zero servers, no MCP server, and no accounts required.</p>
 
   <div class="prompt-pair">
@@ -164,9 +164,19 @@
         <td>Does not replace code review for arbitrary application source edits outside config.</td>
       </tr>
       <tr>
-        <td>Silent overwrite across sessions</td>
-        <td>Local hooks surface prior uncommitted reasons before overwrite and refuse locked keys (<code>cub agent lock</code>).</td>
-        <td>Hook-level controls can be bypassed by a local owner with full shell access; use scoped keys + Cloud Hub for hard enforcement.</td>
+        <td>Silent overwrite &amp; field locks across sessions</td>
+        <td>Local hooks surface prior uncommitted reasons before overwrite and refuse locked keys (<code>cub agent lock</code>) across folders, shell mutations, and agent self-unlock attempts.</td>
+        <td>Prevents mistakes and ordinary agent edits — not a kernel wall against a hostile OS process or local owner with full shell access. Pair <code>nono</code> or Cloud Hub + scoped keys for hard enforcement.</td>
+      </tr>
+      <tr>
+        <td><code>cub agent share --proxy</code> relay</td>
+        <td>Mints short-lived, request-capped proxy tokens in recipient process memory (zero <code>.env</code> on disk; recipient never sees upstream key).</td>
+        <td><strong>Relay key disclosure:</strong> in <code>--proxy</code> mode, the relay receives and holds the owner's proxied API key in RAM for the invite's TTL (default 2 h) to forward upstream calls. Self-host <code>agentauth-server</code> via <code>--server</code> if you prefer not to trust the default relay.</td>
+      </tr>
+      <tr>
+        <td>Installer supply chain</td>
+        <td><code>install.sh</code> verifies <code>SHA256SUMS</code> before installing the <code>&lt;7 MB</code> Zero Hub binary.</td>
+        <td>Progressive download of the full <code>cub</code> CLI (<code>hub.confighub.com/cub/install.sh</code>) does not yet verify a checksum (tracked in <code>#556</code>; set <code>CUB_NO_AUTO_DOWNLOAD=1</code> for air-gapped/MDM policy).</td>
       </tr>
       <tr>
         <td>Tampered local history</td>
