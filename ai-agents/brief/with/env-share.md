@@ -16,7 +16,7 @@ curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh
 cub plugin install confighubai/confighub-mini-plugin
 ```
 
-## 1. Security Invariants (Enforced in Go, `v0.99.104`)
+## 1. Security Invariants (Enforced in Go, `v0.99.105`)
 
 - `--mode test` is mandatory; live production patterns (`sk_live_*`, `rk_live_*`, `pk_live_*`, `whsec_live_*`, `prod_secret`, `production_key`, or keys containing `prod`) are structurally refused before leaving the owner's machine.
 - **Stream isolation (`stdout` vs. `stderr`):** `cub agent share` writes **only** the recipient-safe invite card to `stdout` (safe to pipe or copy). Private owner controls (`X-Owner-Token`, proxy revoke URLs, and approval logs) go strictly to `stderr`.
@@ -27,7 +27,7 @@ cub plugin install confighubai/confighub-mini-plugin
   - Answering **`y` / `yes`** seals and delivers settings/proxy tokens strictly into child-process memory (zero `.env` written to disk).
   - Answering **`n`** (or pressing Enter) sends `Action: "decline"` to the relay and verifies `status == "declined"`, immediately delivering an explicit `"was declined"` refusal to the recipient with zero credentials released and zero command execution.
   - Non-interactive `--approve-wait` refuses silent auto-approval unless `--yes` is explicitly passed for CI/scripts.
-- Tier-3 `--proxy` grants mint short-lived, request-capped `ch_proxy_...` tokens on the relay so neither teammates nor sandboxes ever possess the owner's real upstream API key.
+- **Tier-3 `--proxy` key handling (honest relay disclosure):** `--proxy` mints short-lived, request-capped `ch_proxy_...` tokens on the relay so **recipients and AI sandboxes never receive, see, or store the owner's real upstream API key**. However, **the relay itself receives and holds the owner's proxied API key in RAM for the invite's TTL** (default 2 h, never written to disk) so it can inject the key on forwarded upstream requests. If you do not want the default hosted relay (`https://confighub-env-relay.fly.dev`) holding a proxied key in RAM, self-host `cmd/agentauth-server` and pass `--server` (or `CONFIGHUB_AUTH_SERVER`).
 
 ## 2. Built-In `--proxy` Service Presets
 

@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.104` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.105` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders actually accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that guarantee those outcomes from Zero Hub to an Enterprise AI Operations Factory), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -31,7 +31,7 @@ Getting App #1 working should make App #2 and Teammate #2 dramatically faster an
 
 - **`cub agent` UX:**
   - **Blueprints (`Starters`):** `cub agent starter --save` promotes a Space's secret-free defaults, attached services, and lock reasons into one versioned `confighub.starter.yaml`. Any colleague cloning the repo sees an auto-detected prompt on `SessionStart` and restores the exact guardrails via `cub agent starter apply` (or picks from 19 built-in stacks via `cub agent starter vercel`).
-  - **Zero-secret branch handoffs:** Owner runs `cub agent share storefront --for reviewer@team --mode test --proxy openai=OPENAI_API_KEY --max-requests 50`; `stdout` prints the clean recipient invite card while private revoke tokens stay strictly on `stderr`. Recipient runs `cub agent join <url> --as reviewer@team -- npm run dev` — both terminals verify the same 16-char X25519 key fingerprint, credentials stay strictly in process memory, and zero `.env` file is written to disk.
+  - **Zero-secret branch handoffs:** Owner runs `cub agent share storefront --for reviewer@team --mode test --proxy openai=OPENAI_API_KEY --max-requests 50`; `stdout` prints the clean recipient invite card (showing shared key names, `<7 MB` install, and 1-line uninstall) while private revoke tokens stay strictly on `stderr`. Recipient runs `cub agent join <url> --as reviewer@team -- npm run dev` — both terminals verify the same 16-char X25519 key fingerprint, credentials stay strictly in process memory, and zero `.env` file is written to disk. *(Honest relay note: in `--proxy` mode, the relay holds the owner's proxied API key in RAM for the invite TTL to forward capped calls — the recipient never sees it; self-host `agentauth-server` via `--server` if you prefer not to use the default relay.)*
   - **PR review cards:** `cub agent changes --export-md` outputs a compact, secret-scrubbed Markdown table (`| Setting | Change | Why |`) scoped to the latest session with basename-only paths (no local home-directory path leaks).
 - **3rd-party integrated UX:**
   - **Slack:** Pasting the invite URL unfurls a clean invite card (`GET /env/{code}`) showing exactly what non-secret vars and capped proxies unlock, with a 1-click recipient bootstrap (`install.sh | sh -s -- --no-setup && cub agent join ...`) that makes zero edits to the recipient's IDE.

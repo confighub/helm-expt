@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.104` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.105` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -242,7 +242,8 @@ cub secret list -o wide
 ## 08 · Honest boundaries & complete Markdown index
 
 ### Honest boundaries
-- **Local hooks vs. hard server walls:** Local hooks run inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity (~6–19 ms). Ordinary OS processes or external editors writing directly to disk bypass client hooks. For a hard production boundary, keep raw production credentials out of agent shells and enforce approvals on Cloud Hub.
+- **Local hooks vs. hard server walls:** Local hooks & field locks prevent mistakes across folders, shell edits, and agent self-unlock attempts inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity (sub-20 ms) — they are not a kernel wall against a hostile OS process writing directly to disk. For a hard production boundary, keep raw production credentials out of agent shells (`nono`) and enforce approvals on Cloud Hub.
+- **`--proxy` relay & installer supply chain:** In `cub agent share --proxy`, the relay receives and holds the owner's proxied API key in RAM for the invite's TTL (default 2 h) so it can forward capped requests — the recipient never sees the key, but the relay does hold it in RAM (self-host `agentauth-server` via `--server` if preferred). `install.sh` verifies `SHA256SUMS` for Zero Hub; progressive full-`cub` downloads (`hub.confighub.com/cub/install.sh`) do not yet verify a checksum (`#556`; disable with `CUB_NO_AUTO_DOWNLOAD=1`).
 - **Supported clients:** Claude Code & Claude Desktop (Code tab), Codex CLI & Codex Desktop (pre-write `apply_patch` holds after one-time `/hooks` approval), and Google Antigravity (native `hooks.json` at `~/.gemini/config/plugins/confighub`). Standalone **Gemini CLI is not supported** (separate from Antigravity).
 - **Privacy defaults:** Local records live in `~/.confighub/agent-changes` (open JSONL, 30-day retention, pattern-based secret redaction, zero outbound hook calls, earlier chat transcripts off by default). Recalled reasons enter your AI provider's chat context.
 - **Pause or clean uninstall:** `cub agent halt` / `cub agent resume` to pause/unpause; `cub agent setup --remove` or `claude plugin uninstall cub@confighub` to remove hooks (optional history deletion: `rm -rf ~/.confighub/agent-changes`).
