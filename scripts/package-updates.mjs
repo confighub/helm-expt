@@ -961,8 +961,12 @@ export function regenerationCommand(gate, output) {
   return `node ${gate.script} --generate`;
 }
 
+// Node prints the source line that threw above the message, and that line reads
+// "throw new Error(message)", so the message line is looked for first.
 function firstErrorLine(output) {
-  return String(output).split("\n").find((line) => /error|stale|missing|mismatch/i.test(line))?.trim().slice(0, 300) ?? "";
+  const lines = String(output).split("\n").map((line) => line.trim());
+  const line = lines.find((row) => /^\w*Error( \[\w+\])?: /.test(row)) ?? lines.find((row) => /error|stale|missing|mismatch/i.test(row));
+  return line?.slice(0, 300) ?? "";
 }
 
 // ---------------------------------------------------------------- counts
@@ -1579,6 +1583,9 @@ data:
     check(!refreshed.has(script), `the view refresh would run ${script}, which calls the installer`);
   }
 
+  const thrown = "    throw new Error(message);\n          ^\n\nError: a.yaml is stale; run npm run a\n    at check (x.mjs:1:1)";
+  check(firstErrorLine(thrown) === "Error: a.yaml is stale; run npm run a", `firstErrorLine named ${firstErrorLine(thrown)}`);
+  check(firstErrorLine("ok\nb.yaml is missing\n") === "b.yaml is missing", "firstErrorLine missed a message printed without an Error prefix");
   console.log(`self-test passed: ${charts.length} charts in ${new Set(charts.map((chart) => chart.family)).size} families`);
 }
 
