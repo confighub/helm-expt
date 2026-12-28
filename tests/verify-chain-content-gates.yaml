@@ -31,6 +31,7 @@ spec:
     - "scripts/lib/*guides*.mjs"
   steps:
     - "node scripts/verify-source-catalog-imports.mjs --verify"
+    - "node scripts/generate-model-entry-counts.mjs --verify"
     - "node scripts/verify-config-processing-model.mjs"
     - "node scripts/verify-installer-command-surface.mjs"
     - "node scripts/verify-variant-command-surface.mjs"
