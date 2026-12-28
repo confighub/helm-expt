@@ -192,7 +192,9 @@ function selfTestHelmSources() {
 }
 
 function selfTestSemanticNormalization() {
-  const chart = { ref: "cloudpirates/redis", version: "0.34.11" };
+  // The rule belongs to the version the corpus holds, and the nightly moves it.
+  const redis = readYaml(join(repoRoot, "data", "successor-track", "corpus.yaml")).spec.charts.find((entry) => entry.key === "cloudpirates/redis");
+  const chart = { ref: redis.key, version: String(redis.version), namespace: redis.namespace };
   const recipeRoot = join(repoRoot, "recipes", chart.ref, chart.version);
   const normalization = loadLeadingBlankLineNormalization({ chart, recipeRoot });
   check(Boolean(normalization), "declared Redis normalization was not loaded");
@@ -206,7 +208,7 @@ function selfTestSemanticNormalization() {
   const extraStructure = JSON.parse(cub);
   extraStructure.extra = true;
   check(!leadingBlankLinePruneMatches(helm, JSON.stringify(extraStructure), ["spec.template.spec.containers[0].livenessProbe.exec.command[2]"]).allowed, "extra structure was accepted");
-  check(loadLeadingBlankLineNormalization({ chart: { ...chart, version: "0.34.10" }, recipeRoot }) === null, "wrong chart version received a normalization");
+  check(loadLeadingBlankLineNormalization({ chart: { ...chart, version: `${chart.version}-other` }, recipeRoot }) === null, "wrong chart version received a normalization");
   let unboundRejected = false;
   try {
     loadLeadingBlankLineNormalization({ chart, recipeRoot: join(repoRoot, "recipes", "bitnami", "redis", "25.5.3") });
