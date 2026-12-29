@@ -149,13 +149,15 @@ function verifyOne(item) {
 // version runs even when one fails.
 async function verifySideBySide(names) {
   const jobs = Math.max(1, Math.min(4, availableParallelism() - 1));
+  const setIndex = process.argv.indexOf("--set");
+  const setArgs = setIndex === -1 ? [] : process.argv.slice(setIndex, setIndex + 2);
   const queue = [...names];
   const failed = [];
   const worker = async () => {
     while (queue.length) {
       const name = queue.shift();
       const { status, output } = await new Promise((done) => {
-        const child = spawn(process.execPath, [process.argv[1], ...process.argv.slice(2).filter((arg) => arg !== "--verify"), "--verify", "--only", name], {
+        const child = spawn(process.execPath, [process.argv[1], ...setArgs, "--verify", "--only", name], {
           cwd: repoRoot,
           stdio: ["ignore", "pipe", "pipe"],
         });
