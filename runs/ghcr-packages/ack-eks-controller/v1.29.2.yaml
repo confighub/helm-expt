@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "ack-eks-controller"
+spec:
+  chart: "aws-controllers-k8s/eks-chart"
+  version: "1.29.2"
+  packagePath: "packages/aws-controllers-k8s/eks-chart/1.29.2"
+  tag: "v1.29.2"
+  reference: "ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/ack-eks-controller@sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7"
+  manifestDigest: "sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7"
+  layerDigest: "sha256:e3170b83512326587ffb7820a0e7a70fc1697916a4d1f344f6dfbc27d4d01029"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7"
+  observedAt: "2026-12-29T13:03:51.873Z"
+status:
+  result: "pass"

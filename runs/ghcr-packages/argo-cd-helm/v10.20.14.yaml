@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "argo-cd-helm"
+spec:
+  chart: "argo-cd/argo-cd"
+  version: "10.20.14"
+  packagePath: "packages/argo-cd/argo-cd/10.20.14"
+  tag: "v10.20.14"
+  reference: "ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.14"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-cd-helm@sha256:08c3deca40744b6c5f8df50bd053675699e70b4ad7905584ddba2ca3e6608dd1"
+  manifestDigest: "sha256:08c3deca40744b6c5f8df50bd053675699e70b4ad7905584ddba2ca3e6608dd1"
+  layerDigest: "sha256:14f0cb842d2cdb374386455f9ad04867400accc69731ca1c3d6d55963526e523"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.14 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:08c3deca40744b6c5f8df50bd053675699e70b4ad7905584ddba2ca3e6608dd1"
+  observedAt: "2026-12-29T13:03:49.516Z"
+status:
+  result: "pass"

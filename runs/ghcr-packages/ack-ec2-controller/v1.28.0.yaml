@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "ack-ec2-controller"
+spec:
+  chart: "aws-controllers-k8s/ec2-chart"
+  version: "1.28.0"
+  packagePath: "packages/aws-controllers-k8s/ec2-chart/1.28.0"
+  tag: "v1.28.0"
+  reference: "ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/ack-ec2-controller@sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc"
+  manifestDigest: "sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc"
+  layerDigest: "sha256:a45acfe2e5f6a6d2e69e6eb99a78c8d460407ceb3dd33423be9ea8507b0407b4"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc"
+  observedAt: "2026-12-29T13:03:51.654Z"
+status:
+  result: "pass"
