@@ -30,7 +30,7 @@ Inside a single Coder workspace (`coder create agent-1 --template confighub-agen
 ## 3. Cross-Sandbox Case (Cloud Hub Space — Survives `coder delete`)
 
 Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space across hosts:
-1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply; pass explicit `--guard-space` and `--guard-unit` matching your config unit slug, e.g. `deploy-config` for `deploy-config.yaml`):
+1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (omit `--yes` to preview safely without writing, then pass `--yes` to apply; pass explicit `--guard-space` and `--guard-unit` matching your config unit slug, e.g. `deploy-config` for `deploy-config.yaml`):
    ```bash
    cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
    ```
@@ -76,7 +76,7 @@ cub agent sandbox daytona:dev-box --space api-staging -- pytest
 cub agent push --cloud --space api-staging --apply-guards --guard-space api-staging --guard-unit app-config --yes
 ```
 
-- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.107` boot inside Daytona images.
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.108` boot inside Daytona images.
 - **Credential hygiene (important distinction):**
   - `--in` / `--with` automatically strip inherited production CLI/API tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `STRIPE_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
   - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:

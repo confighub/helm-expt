@@ -1,8 +1,8 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.107` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.108` (MIT)
 >
-> **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders actually accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that guarantee those outcomes from Zero Hub to an Enterprise AI Operations Factory), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
+> **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that carry the exact same Space from a single laptop to team sandboxes and fleets), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
 ---
 
@@ -10,7 +10,7 @@
 
 > **Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
 
-Coding agents move fast when sandboxes can be created and destroyed freely. Operations stay safe only when configuration, constraints, access boundaries, and promotion history outlive every chat session and every container.
+**Your agent's sandbox gets thrown away, so the reason for a setting can't live there.** Coding agents move fast when sandboxes can be created and destroyed freely; operations stay safe only when configuration, constraints, access boundaries, and approvals outlive every chat session and container.
 
 ### Verify the Core Principles Live in 30 Seconds (Zero Hub · Offline)
 
@@ -126,13 +126,30 @@ ConfigHub owns operational memory and write-plane authority cleanly upstream of 
 
 ---
 
-## The 4-Layer Agentic Stack & Engineering Discipline
+## The 4-Layer Agentic Stack: `Sandbox + Agents + Workflow + Durable Config`
 
-The modern agentic stack has collapsed to **four clean layers**:
-1. **Frontier model & coding harness** — Claude Code, Codex CLI, Google Antigravity.
-2. **Deterministic CLIs, APIs & durable workflows** — small, verifiable tool surfaces (few skills, rarely MCP; rules in code, not prompts) paired with durable execution engines (e.g., Temporal) for step retries and recovery.
-3. **Disposable sandbox control plane** — ephemeral compute (`microVMs`, `nono`, Coder, Daytona, or K8s + Agent Sandbox / `google/ax`) attached per task or tool call to forkable workspace state (`session / artifacts / drafts`).
-4. **Durable operational memory & authority (ConfigHub)** — *the one layer you cannot simply fork*: live config, constraints, field locks, service bindings, and revision-pinned approvals organized as **Spaces and Variants** across every forked workspace and swappable microVM.
+> **Agents act. Workflows retry. Sandboxes get thrown away. Config decisions stay.**
+
+Your agent's sandbox gets thrown away, so the reason for a setting can't live there. The modern agentic stack separates into **four clean layers**:
+1. **Sandbox** — disposable compute (`microVMs`, `nono`, Coder, Daytona, or K8s Agent Sandboxes) attached per task or tool call to forkable workspace state (`session / artifacts / drafts`).
+2. **Agents** — frontier model + coding harness (Claude Code, Codex CLI, Google Antigravity) using small, verifiable CLIs/APIs (few skills, rarely MCP; rules in code, not prompts).
+3. **Workflow** — durable execution engines (e.g., Temporal, Hatchet) that survive worker crashes, wait for approvals, and retry steps.
+4. **Durable Config (ConfigHub)** — active write-plane memory & authority across sandboxes: **stops a bad config write before it lands with the original reason attached**, rejects stale approvals when live head moves, and enforces **server-side production approvals an agent cryptographically cannot give itself** (`HTTP 403`).
+
+**How Durable Config differs from tools you already run:**
+
+| Tool | What it does well | What it does NOT do for coding agents |
+|---|---|---|
+| **Git + `CLAUDE.md`** | Versions committed source code and advisory notes | Does not block an agent from silently reverting an uncommitted setting across chats/worktrees, or stop self-approval |
+| **Doppler / AWS AppConfig / Parameter Store** | Passive secret & key-value storage / feature flags | Does not attach per-edit operational *why* to local coding-agent PreToolUse hooks, pause silent reverts before disk, or block stale revision-pinned approvals when live head moves |
+| **Temporal / Hatchet** | Durable execution (*where did step 47 stop?*) | Knows where execution paused, not whether a proposed config change is still permissible after live head mutated |
+| **ConfigHub Space** | Active operational memory & authority (*why is this 50, who locked it, is rev-2 still valid?*) | Not a secret vault, not a Git host, and not a kernel sandbox — pairs cleanly alongside all three |
+
+**Try the 60-second side-by-side proof offline right now:**
+```sh
+cub agent story 4-layer --cli
+```
+Locks `db_max_conns=50`, deletes Sandbox 1, resumes a cold agent in Sandbox 2, proves pre-write hold with reason + stale `rev-2` approval refusal + direct prod write denial (`HTTP 403`), and prints a side-by-side **Git + `CLAUDE.md` baseline** where the exact same reset silently overwrites config.
 
 **Two non-negotiable engineering disciplines:**
 - **Fast, zero-daemon, stateless at attach time:** Keep `cub` as a `<7 MB` static Go binary with ~12 ms local hook latency, zero background daemon, and stateless Space attach (`CONFIGHUB_SPACE` + scoped Ed25519 key + `cub agent pull-locks`) so it works natively even when compute attaches per tool call.
