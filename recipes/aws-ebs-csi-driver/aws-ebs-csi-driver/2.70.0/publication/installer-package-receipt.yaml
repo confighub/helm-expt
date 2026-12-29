@@ -1,0 +1,53 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0"
+spec:
+  chart:
+    repository: "aws-ebs-csi-driver"
+    name: "aws-ebs-csi-driver"
+    version: "2.70.0"
+  package:
+    path: "packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0"
+    name: "aws-ebs-csi-driver-aws-ebs-csi-driver"
+    version: "v2.70.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "85687c0cb4b65a39cde844e82f842c172a09ddbfa48c0ce84388985c6b8b8e23"
+        bytes: 218
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c"
+        bytes: 38306
+      -
+        path: "installer.yaml"
+        sha256: "931b617e1a0124af1215f5dae7524578e0d25dafbbabada491fafe95467c4279"
+        bytes: 1222
+  deterministicBundle:
+    command: "cub installer package packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0 -o <tmp>/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0.tgz"
+    sha256: "a1a1efb373b755127e76e0e9c270b893cea23433cfda0dd637ab2adab183993f"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0 --base default --work-dir <tmp> --non-interactive --namespace aws-ebs-csi-driver"
+      helmReleaseObjectCount: 19
+      cubInstallObjectCountIncludingSupport: 20
+      semanticObjectMatches: "19/19"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||aws-ebs-csi-driver"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 10
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        ebsNodePolicyPrincipalMatchesInstallNamespace: true
+        namespaceDependentFields: 6
+        fieldsUnlikeHelmInProbeNamespace: 0
