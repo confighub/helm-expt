@@ -27,6 +27,7 @@ const chart = {
 
 const versionExpectations = {
   "1.7.3": { defaultObjects: 19, eksInferenceObjects: 19, crdCount: 9 },
+  "1.14.0": { defaultObjects: 21, eksInferenceObjects: 21, crdCount: 11 },
 };
 const expected = reviewedExpectations("aws-controllers-k8s/iam-chart", chart.version, versionExpectations, import.meta.url);
 

@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "ack-iam-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for default"
+    - "deletionPolicy must be a deliberate per-target choice: delete removes the AWS-side resource when the Kubernetes resource is pruned"
+    - "Cluster-scoped RBAC needs production review"
+    - "audits chart defaults: AWS_REGION renders with an empty value, deletionPolicy renders delete, and no credentials mount renders"

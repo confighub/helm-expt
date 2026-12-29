@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "ack-iam-eks-inference-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderedObjectSetSHA256: "1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190"
+  decision: "warn"
+  allowedScopes:
+    - "local-test"
+  blockedScopes:
+    - "production"
+  reasons:
+    - "Helm equivalence passed for eks-inference"
+    - "deletionPolicy must be a deliberate per-target choice: delete removes the AWS-side resource when the Kubernetes resource is pruned"
+    - "Cluster-scoped RBAC needs production review"
+    - "requires target Secret ack-system/aws-creds with key credentials mounted read-only at /var/run/secrets/aws, and an aws.region value filled per environment before the confighubplaceholder sentinel clears vet-placeholders"
