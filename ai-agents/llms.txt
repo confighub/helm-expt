@@ -1,11 +1,12 @@
 # ConfigHub Agentic Tools — Durable Configuration for Coding Agents
 
-> **Current plugin release: `v0.99.106`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable operational memory where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub — and the operational memory of the Enterprise **AI Operations Factory** (coordinated with Git/Entire/Temporal/sandboxes, never co-located).
+> **Current plugin release: `v0.99.107`** (`https://github.com/confighubai/confighub-mini-plugin`, MIT, ~7 MB/platform) — the open-source developer entrance to **ConfigHub** (`https://confighub.com` · Cloud Hub `https://hub.confighub.com`). **One product, one flow:** a sandbox (`nono`, Coder, Daytona, worktree) is disposable compute; a **ConfigHub Space** is the durable operational memory where local `.env`, TOML, YAML, and JSON decisions and locks live from Zero Hub to Cloud Hub — and the operational memory of the Enterprise **AI Operations Factory** (coordinated with Git/Entire/Temporal/sandboxes, never co-located).
 
 > **Apps · Access · Agents:** Getting an AI-built prototype working is easy. Connecting it to real services, sharing it with colleagues, and keeping AI agents from undoing each other's config changes is harder.
 
 - Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 - End-to-end developer introduction & trigger-routed `.md` map: `brief/intro.md` (human page: `brief/intro.html`)
+- Teams pricing, security & verified 4-step second-developer path: `brief/teams.md` (human page: `brief/teams.html`)
 - Principles & product doctrine (Two-Part Doctrine: 3 User Principles + 8 Architectural Laws, `cub agent` UX + 3rd-party UX, What-Is-What glossary): `brief/principles.md` (human page: `brief/principles.html`)
 - Capabilities, Free-to-Paid tiers, 5 AI Operations Factory primitives & honest limits: `brief/capabilities.md` (human page: `brief/capabilities.html`)
 - Complete Zero Hub + Local Hub + Cloud Hub CLI Capability Atlas (all 9 `/cub:*` commands & verified flags): `brief/reference.md` (human page: `brief/reference.html`)
@@ -26,7 +27,7 @@
 - **Named previews & human-approved production (Hub):** `first-look.html#try-a-change-in-my-app` · `hub.html` · `docs/approvals.html` (`cub changeorder list` → `cub variant approve --change-order BASE/ORDER`).
 - **Selective Kubernetes / Helm Workshop handoff (`../site/llms.txt`):** ONLY when hitting silent Helm `values.yaml` override bugs (`cub config values`, `cub config diff`), Bitnami chart breakage (`site/charts/`, `cub package install`), Flux/Argo cluster drift planning (`cub flux plan`, `cub argo plan`), **NVIDIA AICR / EKS GPU inference stacks** (`cub stack sandbox`, `cub eksinf`, `cub package install`), Kubara catalogs (`cub kubara`), or local k3d/kind Workshop sandboxes, route to the ConfigHub Workshop at `https://confighub.github.io/helm-expt/site/llms.txt` (`confighub/workshop` plugin; zero command collisions with `cub agent`/`cub bundle`; Redis handoff: `https://confighub.github.io/helm-expt/site/redis-walkthrough.html#local-to-shared`).
 
-## Client Capabilities & Honest Boundaries (`v0.99.106`)
+## Client Capabilities & Honest Boundaries (`v0.99.107`)
 
 Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works.html#client-capabilities`.
 
@@ -61,6 +62,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 ## Agent Markdown Companions (Fetch These First)
 
 - `brief/intro.md` — End-to-end developer introduction, mental model, CLI walkthrough, and trigger-routed 100% `.md` index (`brief/intro.html`)
+- `brief/teams.md` — Teams pricing posture, security/self-hosting facts, and verified 4-step second-developer + prod-wall path (`brief/teams.html`)
 - `brief/principles.md` — Two-Part Principles & Product Doctrine (3 User Principles + 8 Architectural Laws, `cub agent` UX + 3rd-party UX, What-Is-What glossary) (`brief/principles.html`)
 - `brief/capabilities.md` — 10 Hard→1-Command wins, Free-to-Paid tiers, 5 AI Operations Factory primitives, 6 entry workflows, and honest limits (`brief/capabilities.html`)
 - `SKILL.md` — Lean single-file agent skill
@@ -77,6 +79,7 @@ Canonical matrix: `docs/how-it-works.html#client-capabilities` and `how-it-works
 
 - `index.html` — Front door (Apps · Access · Agents)
 - `brief/intro.html` — Alternative narrative developer introduction (1:1 twin of `brief/intro.md`)
+- `brief/teams.html` — Teams pricing, security/self-hosting & verified 4-step second-developer path (1:1 twin of `brief/teams.md`)
 - `brief/principles.html` — Two-Part Principles & Product Doctrine (1:1 twin of `brief/principles.md`)
 - `brief/capabilities.html` — Capabilities, Free-to-Paid tiers, 5 AI Operations Factory primitives & honest limits (`brief/capabilities.md`)
 - `how-it-works.html` — Plain answers: client matrix, privacy, 30-second test, uninstall
