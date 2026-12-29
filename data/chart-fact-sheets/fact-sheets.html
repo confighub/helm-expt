@@ -224,14 +224,14 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>aqua/trivy-operator</b><br><span class="v">0.32.1</span></td>
+<td><b>aqua/trivy-operator</b><br><span class="v">0.39.0</span></td>
 <td><span class="pill warn">Works with prerequisites</span></td>
 <td>not-yet-public-catalog-proof-ready</td>
-<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 2/2, live parity 2/2)</td>
+<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base)</td>
 <td>crds;existing-secret;extension-slots — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; extension slots routed to reviewed bases</td>
-<td>live-parity (docs/skills/live-parity.md)</td>
+<td>none ()</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
@@ -378,7 +378,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="warn">
-<td><b>argo-cd/argocd-image-updater</b><br><span class="v">1.5.1</span></td>
+<td><b>argo-cd/argocd-image-updater</b><br><span class="v">1.5.4</span></td>
 <td><span class="pill warn">Needs a better base</span></td>
 <td>not-yet-user-ready</td>
 <td class="ev">proof-grade-needs-user-shaped-variant (render parity 1/1, local live 0/1, live parity 0/1)</td>
@@ -939,25 +939,25 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>argo-cd/argo-events</b><br><span class="v">2.4.21</span></td>
+<td><b>argo-cd/argo-events</b><br><span class="v">2.5.1</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>not-yet-public-catalog-proof-ready</td>
-<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 2/2, live parity 2/2)</td>
+<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>a CRD ownership choice (crds vs no-crds base)</td>
 <td>crds;extension-slots — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; extension slots routed to reviewed bases</td>
-<td>live-parity (docs/skills/live-parity.md)</td>
+<td>none ()</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>argo-cd/argo-rollouts</b><br><span class="v">2.40.9</span></td>
+<td><b>argo-cd/argo-rollouts</b><br><span class="v">2.44.2</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>not-yet-public-catalog-proof-ready</td>
-<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 2/2, live parity 2/2)</td>
+<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>a CRD ownership choice (crds vs no-crds base)</td>
 <td>crds;extension-slots — exact rendered objects with render parity and receipts; CRD handling split into explicit bases; extension slots routed to reviewed bases</td>
-<td>live-parity (docs/skills/live-parity.md)</td>
+<td>none ()</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
@@ -972,18 +972,18 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>autoscaler/cluster-autoscaler</b><br><span class="v">9.57.0</span></td>
+<td><b>autoscaler/cluster-autoscaler</b><br><span class="v">9.61.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>not-yet-public-catalog-proof-ready</td>
-<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 2/2, live parity 2/2)</td>
+<td class="ev">proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)</td>
 <td><code>default</code></td>
 <td>nothing beyond a cluster and namespace</td>
 <td>extension-slots — exact rendered objects with render parity and receipts; extension slots routed to reviewed bases</td>
-<td>live-parity (docs/skills/live-parity.md)</td>
+<td>none ()</td>
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>aws-controllers-k8s/ec2-chart</b><br><span class="v">1.18.4</span></td>
+<td><b>aws-controllers-k8s/ec2-chart</b><br><span class="v">1.28.0</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>
@@ -994,7 +994,7 @@ code{background:#161b22;padding:.05rem .3rem;border-radius:.3rem}
 <td class="cs">After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.</td>
 </tr>
 <tr class="unknown">
-<td><b>aws-controllers-k8s/eks-chart</b><br><span class="v">1.29.0</span></td>
+<td><b>aws-controllers-k8s/eks-chart</b><br><span class="v">1.29.2</span></td>
 <td><span class="pill unknown">works-with-operator-review</span></td>
 <td>review-needed</td>
 <td class="ev">not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)</td>

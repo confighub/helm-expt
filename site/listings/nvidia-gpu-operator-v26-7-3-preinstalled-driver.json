@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -113,7 +113,9 @@
         "ghcr": {
           "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-preinstalled-driver:r001-39a8bf9866d6@sha256:39a8bf9866d6ea80ac6d0edcd80d421db677d727ad43db3cc2f506ce5d0ed7f2",
           "manifestDigest": "sha256:39a8bf9866d6ea80ac6d0edcd80d421db677d727ad43db3cc2f506ce5d0ed7f2",
-          "state": "awaits-workflow-publication",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-nvidia-gpu-operator-v26-7-3-preinstalled-driver/r001-39a8bf9866d6.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-nvidia-gpu-operator-v26-7-3-preinstalled-driver/r001-39a8bf9866d6.yaml",
           "publisher": ".github/workflows/catalog-oci-publish.yml",
           "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-nvidia-gpu-operator-v26-7-3-preinstalled-driver@sha256:39a8bf9866d6ea80ac6d0edcd80d421db677d727ad43db3cc2f506ce5d0ed7f2"
         }

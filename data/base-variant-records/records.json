@@ -80459,6 +80459,498 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "aqua-trivy-operator-0-39-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aqua/trivy-operator",
+          "sourceVersion": "0.39.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "37381eb0587639a0ab704c4949d06f05422a3077cdb4f5a4d01a4e287a08512c",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 33,
+          "digest": "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f",
+            "record": "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aqua/trivy-operator@0.39.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aqua/trivy-operator",
+            "version=0.39.0",
+            "base=default",
+            "valuesProfile=recipes/aqua/trivy-operator/0.39.0/effective-values.yaml",
+            "namespace=trivy-operator",
+            "releaseName=trivy-operator",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aqua-trivy-operator-0-39-0-no-crds",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aqua/trivy-operator",
+          "sourceVersion": "0.39.0",
+          "base": "no-crds"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aqua/trivy-operator",
+          "version": "0.39.0",
+          "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7",
+          "selection": {
+            "name": "no-crds",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "no-crds",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "objectCount": 21,
+          "digest": "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59",
+            "record": "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aqua/trivy-operator@0.39.0/no-crds; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/release-objects.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml",
+                "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aqua/trivy-operator",
+            "version=0.39.0",
+            "base=no-crds",
+            "valuesProfile=recipes/aqua/trivy-operator/0.39.0/effective-values-no-crds.yaml",
+            "namespace=trivy-operator",
+            "releaseName=trivy-operator",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aqua-trivy-operator-0-39-0-no-crds.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "argo-cd-argo-cd-10-1-3-default",
         "labels": {
           "sourceType": "helm",
@@ -82817,6 +83309,709 @@
           "deliveryProtected": [],
           "records": [
             "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-0-no-crds.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "no"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "no",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argo-cd-10-20-14-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-cd",
+          "sourceVersion": "10.20.14",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.14@sha256:08c3deca40744b6c5f8df50bd053675699e70b4ad7905584ddba2ca3e6608dd1",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "927f57b2c0b769722ee09f3926db8c05832e9ecb812aea0a5dcf474642733535",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 54,
+          "digest": "480c32bde4e3361a89dca0b98ff7c4a85fb0567a2ca91e9ef1d1c5ff43bf5c97",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "480c32bde4e3361a89dca0b98ff7c4a85fb0567a2ca91e9ef1d1c5ff43bf5c97",
+            "record": "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-cd@10.20.14/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-cd",
+            "version=10.20.14",
+            "base=default",
+            "valuesProfile=recipes/argo-cd/argo-cd/10.20.14/effective-values.yaml",
+            "namespace=argocd",
+            "releaseName=argo-cd",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "argocd-redis",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "deliveryLanes": [
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "keys": [
+                  "auth"
+                ],
+                "name": "argocd-redis",
+                "namespace": "argocd",
+                "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "argocd/argocd-redis",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "deliveryLanes": [
+                    "cubInstallerApply",
+                    "configHubKubectlApply",
+                    "configHubOciArgo"
+                  ],
+                  "keys": [
+                    "auth"
+                  ],
+                  "name": "argocd-redis",
+                  "namespace": "argocd",
+                  "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "argocd/argocd-redis"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "argocd/argocd-redis"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argo-cd-10-20-14-no-crds",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-cd",
+          "sourceVersion": "10.20.14",
+          "base": "no-crds"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-cd",
+          "version": "10.20.14",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-cd-helm:v10.20.14@sha256:08c3deca40744b6c5f8df50bd053675699e70b4ad7905584ddba2ca3e6608dd1",
+          "selection": {
+            "name": "no-crds",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "no-crds",
+          "revision": "r001",
+          "digest": "dc5d6aae92f0b7281afe0f46f70b2e1b8ad4917d642ce146760297f5243fd99b",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "objectCount": 51,
+          "digest": "961fa6e987e16d4f0f7984b3519d3d1149cf82c5f923b1ff3bb0099695391e2d",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "961fa6e987e16d4f0f7984b3519d3d1149cf82c5f923b1ff3bb0099695391e2d",
+            "record": "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-cd@10.20.14/no-crds; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml",
+                "recipes/argo-cd/argo-cd/10.20.14/revisions/no-crds/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-cd",
+            "version=10.20.14",
+            "base=no-crds",
+            "valuesProfile=recipes/argo-cd/argo-cd/10.20.14/effective-values-no-crds.yaml",
+            "namespace=argocd",
+            "releaseName=argo-cd",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "applications.argoproj.io",
+              "type": "requiredCRDs",
+              "required": true,
+              "details": {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "applications.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              }
+            },
+            {
+              "name": "applicationsets.argoproj.io",
+              "type": "requiredCRDs",
+              "required": true,
+              "details": {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "applicationsets.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              }
+            },
+            {
+              "name": "appprojects.argoproj.io",
+              "type": "requiredCRDs",
+              "required": true,
+              "details": {
+                "deliveryLanes": [
+                  "regularHelm",
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "name": "appprojects.argoproj.io",
+                "purpose": "Argo CD CRD managed outside this no-crds base",
+                "sourceVariant": "default",
+                "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+              }
+            },
+            {
+              "name": "argocd-redis",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "deliveryLanes": [
+                  "cubInstallerApply",
+                  "configHubKubectlApply",
+                  "configHubOciArgo"
+                ],
+                "keys": [
+                  "auth"
+                ],
+                "name": "argocd-redis",
+                "namespace": "argocd",
+                "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "applications.argoproj.io",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Argo CD CRD managed outside this no-crds base"
+              },
+              {
+                "id": "applicationsets.argoproj.io",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Argo CD CRD managed outside this no-crds base"
+              },
+              {
+                "id": "appprojects.argoproj.io",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Argo CD CRD managed outside this no-crds base"
+              },
+              {
+                "id": "argocd/argocd-redis",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredCRDs": [
+                {
+                  "deliveryLanes": [
+                    "regularHelm",
+                    "cubInstallerApply",
+                    "configHubKubectlApply",
+                    "configHubOciArgo"
+                  ],
+                  "name": "applications.argoproj.io",
+                  "purpose": "Argo CD CRD managed outside this no-crds base",
+                  "sourceVariant": "default",
+                  "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                  "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+                },
+                {
+                  "deliveryLanes": [
+                    "regularHelm",
+                    "cubInstallerApply",
+                    "configHubKubectlApply",
+                    "configHubOciArgo"
+                  ],
+                  "name": "applicationsets.argoproj.io",
+                  "purpose": "Argo CD CRD managed outside this no-crds base",
+                  "sourceVariant": "default",
+                  "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                  "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+                },
+                {
+                  "deliveryLanes": [
+                    "regularHelm",
+                    "cubInstallerApply",
+                    "configHubKubectlApply",
+                    "configHubOciArgo"
+                  ],
+                  "name": "appprojects.argoproj.io",
+                  "purpose": "Argo CD CRD managed outside this no-crds base",
+                  "sourceVariant": "default",
+                  "packageSource": "package://prerequisites/target-facts/no-crds-crds.yaml",
+                  "packagePath": "packages/argo-cd/argo-cd/10.20.14/prerequisites/target-facts/no-crds-crds.yaml"
+                }
+              ],
+              "requiredSecrets": [
+                {
+                  "deliveryLanes": [
+                    "cubInstallerApply",
+                    "configHubKubectlApply",
+                    "configHubOciArgo"
+                  ],
+                  "keys": [
+                    "auth"
+                  ],
+                  "name": "argocd-redis",
+                  "namespace": "argocd",
+                  "purpose": "Redis auth Secret normally generated by the chart secret-init hook; config-only delivery lanes stage it explicitly"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "applications.argoproj.io",
+              "applicationsets.argoproj.io",
+              "appprojects.argoproj.io",
+              "argocd/argocd-redis"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "applications.argoproj.io",
+            "applicationsets.argoproj.io",
+            "appprojects.argoproj.io",
+            "argocd/argocd-redis"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-cd-10-20-14-no-crds.yaml"
           ],
           "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
         },
@@ -86742,6 +87937,498 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "argo-cd-argo-events-2-5-1-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-events",
+          "sourceVersion": "2.5.1",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "9064788997a32b988ac2d00d336d4e98937494fab35c0e5190fbaefe8926bb67",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 9,
+          "digest": "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0",
+            "record": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-events@2.5.1/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-events",
+            "version=2.5.1",
+            "base=default",
+            "valuesProfile=recipes/argo-cd/argo-events/2.5.1/effective-values.yaml",
+            "namespace=argo-events",
+            "releaseName=argo-events",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argo-events-2-5-1-no-crds",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-events",
+          "sourceVersion": "2.5.1",
+          "base": "no-crds"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-events",
+          "version": "2.5.1",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba",
+          "selection": {
+            "name": "no-crds",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "no-crds",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "objectCount": 6,
+          "digest": "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd",
+            "record": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-events@2.5.1/no-crds; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml",
+                "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-events",
+            "version=2.5.1",
+            "base=no-crds",
+            "valuesProfile=recipes/argo-cd/argo-events/2.5.1/effective-values-no-crds.yaml",
+            "namespace=argo-events",
+            "releaseName=argo-events",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-events-2-5-1-no-crds.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "argo-cd-argo-rollouts-2-40-9-default",
         "labels": {
           "sourceType": "helm",
@@ -87292,6 +88979,498 @@
           "liveDualParity": "yes",
           "twoClusterKind": "yes",
           "variantPromotion": "proven"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argo-rollouts-2-44-2-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-rollouts",
+          "sourceVersion": "2.44.2",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "6f069a9385b8b41c7eb085f1d95443385cb53a2fec08c923f62435a1a0e8179a",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 14,
+          "digest": "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5",
+            "record": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-rollouts@2.44.2/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-rollouts",
+            "version=2.44.2",
+            "base=default",
+            "valuesProfile=recipes/argo-cd/argo-rollouts/2.44.2/effective-values.yaml",
+            "namespace=argo-rollouts",
+            "releaseName=argo-rollouts",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argo-rollouts-2-44-2-no-crds",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argo-rollouts",
+          "sourceVersion": "2.44.2",
+          "base": "no-crds"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argo-rollouts",
+          "version": "2.44.2",
+          "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a",
+          "selection": {
+            "name": "no-crds",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "no-crds",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/object-inventory.yaml",
+          "objectCount": 9,
+          "digest": "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585",
+            "record": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argo-rollouts@2.44.2/no-crds; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml",
+                "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argo-rollouts",
+            "version=2.44.2",
+            "base=no-crds",
+            "valuesProfile=recipes/argo-cd/argo-rollouts/2.44.2/effective-values-no-crds.yaml",
+            "namespace=argo-rollouts",
+            "releaseName=argo-rollouts",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argo-rollouts-2-44-2-no-crds.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
         },
         "operations": {
           "resourceClass": "not-yet-classified",
@@ -89684,6 +91863,252 @@
           "renderParity": "yes",
           "confighubScanOps": "todo",
           "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "argo-cd-argocd-image-updater-1-5-4-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "argo-cd/argocd-image-updater",
+          "sourceVersion": "1.5.4",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "argo-cd/argocd-image-updater",
+          "version": "1.5.4",
+          "record": "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/argocd-image-updater:v1.5.4@sha256:8173f0d2cdaddee1694a102882e6a102735b836042b30a38325f0e88e49cb813",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "ea720019f2623234c26a9a5b42fd1c138a05def9cf83d434b62eb607cbab99ef",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 11,
+          "digest": "31f9118dd2fe52c8dc461a6237d97061f5ece801e87d1c466fc25333bd014924",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "31f9118dd2fe52c8dc461a6237d97061f5ece801e87d1c466fc25333bd014924",
+            "record": "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "argo-cd/argocd-image-updater@1.5.4/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml",
+                "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml",
+                "recipes/argo-cd/argocd-image-updater/1.5.4/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=argo-cd/argocd-image-updater",
+            "version=1.5.4",
+            "base=default",
+            "valuesProfile=recipes/argo-cd/argocd-image-updater/1.5.4/effective-values.yaml",
+            "namespace=argocd-image-updater",
+            "releaseName=argocd-image-updater",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/argo-cd-argocd-image-updater-1-5-4-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
           "lifecycleObserved": "todo",
           "gitopsOciLive": "todo",
           "liveDualParity": "todo",
@@ -90252,6 +92677,498 @@
           "liveDualParity": "yes",
           "twoClusterKind": "watch",
           "variantPromotion": "proven"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed",
+        "labels": {
+          "sourceType": "helm",
+          "component": "autoscaler/cluster-autoscaler",
+          "sourceVersion": "9.61.0",
+          "base": "controller-default-reviewed"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0@sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb",
+          "selection": {
+            "name": "controller-default-reviewed",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "controller-default-reviewed",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/object-inventory.yaml",
+          "objectCount": 8,
+          "digest": "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b",
+            "record": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "autoscaler/cluster-autoscaler@9.61.0/controller-default-reviewed; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=autoscaler/cluster-autoscaler",
+            "version=9.61.0",
+            "base=controller-default-reviewed",
+            "valuesProfile=recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values-controller-default-reviewed.yaml",
+            "namespace=cluster-autoscaler",
+            "releaseName=cluster-autoscaler",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "autoscaler-cluster-autoscaler-9-61-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "autoscaler/cluster-autoscaler",
+          "sourceVersion": "9.61.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "autoscaler/cluster-autoscaler",
+          "version": "9.61.0",
+          "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0@sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "6bc7b3007a05e329ac7377d7273245949a694f8bf1b7ee38be9d7cd05d9c2551",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 7,
+          "digest": "81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa",
+            "record": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "autoscaler/cluster-autoscaler@9.61.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml",
+                "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=autoscaler/cluster-autoscaler",
+            "version=9.61.0",
+            "base=default",
+            "valuesProfile=recipes/autoscaler/cluster-autoscaler/9.61.0/effective-values.yaml",
+            "namespace=cluster-autoscaler",
+            "releaseName=cluster-autoscaler",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/autoscaler-cluster-autoscaler-9-61-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
         },
         "operations": {
           "resourceClass": "not-yet-classified",
@@ -91676,6 +94593,563 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "aws-controllers-k8s-ec2-chart-1-28-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/ec2-chart",
+          "sourceVersion": "1.28.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0@sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "d308902342e537624de771741d973d08b80bbddab5b8af9e0cdb04aea3ab2a7b",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 32,
+          "digest": "b98d84c2cf7159fcaf946782217a221533e1817cb9b50dbcfb66001505312368",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "b98d84c2cf7159fcaf946782217a221533e1817cb9b50dbcfb66001505312368",
+            "record": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/ec2-chart@1.28.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/ec2-chart",
+            "version=1.28.0",
+            "base=default",
+            "valuesProfile=recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-ec2",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aws-controllers-k8s-ec2-chart-1-28-0-eks-inference",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/ec2-chart",
+          "sourceVersion": "1.28.0",
+          "base": "eks-inference"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/ec2-chart",
+          "version": "1.28.0",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0@sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc",
+          "selection": {
+            "name": "eks-inference",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "eks-inference",
+          "revision": "r001",
+          "digest": "3551137fe1da81d7d50056f214ca09d691b28d91c7459f79a5ba7d940929a8da",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/object-inventory.yaml",
+          "objectCount": 32,
+          "digest": "b1f7cdea3cad8d74883d06c776925192a601039cd69963fb1436d39d2375ffd0",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "b1f7cdea3cad8d74883d06c776925192a601039cd69963fb1436d39d2375ffd0",
+            "record": "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/ec2-chart@1.28.0/eks-inference; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/ec2-chart/1.28.0/revisions/eks-inference/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/ec2-chart",
+            "version=1.28.0",
+            "base=eks-inference",
+            "valuesProfile=recipes/aws-controllers-k8s/ec2-chart/1.28.0/effective-values-eks-inference.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-ec2",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "aws-creds",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "credentials"
+                ],
+                "name": "aws-creds",
+                "namespace": "ack-system",
+                "purpose": "AWS shared-credentials file mounted read-only at /var/run/secrets/aws"
+              }
+            },
+            {
+              "name": "requiredValues-1",
+              "type": "requiredValues",
+              "required": true,
+              "details": {
+                "installerInput": "awsRegion",
+                "path": "aws.region",
+                "purpose": "AWS region for the controller; rendered as the ConfigHub sentinel so an unbound environment fails vet-placeholders instead of reaching a cluster",
+                "source": "environment-platform-profile",
+                "stage": "pre-render"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "ack-system/aws-creds",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS shared-credentials file mounted read-only at /var/run/secrets/aws"
+              },
+              {
+                "id": "aws.region",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS region for the controller; rendered as the ConfigHub sentinel so an unbound environment fails vet-placeholders instead of reaching a cluster"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "credentials"
+                  ],
+                  "name": "aws-creds",
+                  "namespace": "ack-system",
+                  "purpose": "AWS shared-credentials file mounted read-only at /var/run/secrets/aws"
+                }
+              ],
+              "requiredValues": [
+                {
+                  "installerInput": "awsRegion",
+                  "path": "aws.region",
+                  "purpose": "AWS region for the controller; rendered as the ConfigHub sentinel so an unbound environment fails vet-placeholders instead of reaching a cluster",
+                  "source": "environment-platform-profile",
+                  "stage": "pre-render"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "ack-system/aws-creds",
+              "aws.region"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "ack-system/aws-creds",
+            "aws.region"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "aws-controllers-k8s-eks-chart-1-16-3-default",
         "labels": {
           "sourceType": "helm",
@@ -92866,6 +96340,561 @@
           "deliveryProtected": [],
           "records": [
             "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aws-controllers-k8s-eks-chart-1-29-2-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/eks-chart",
+          "sourceVersion": "1.29.2",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2@sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "2a36cbe0d07985f06f85bc203d25d406ce14033217faf0e8acfb40adb7e282a9",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 20,
+          "digest": "02e264d25f01014f51cb07a3854fb2494328ea77d35922a9588e0a2afa846b6e",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "02e264d25f01014f51cb07a3854fb2494328ea77d35922a9588e0a2afa846b6e",
+            "record": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/eks-chart@1.29.2/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/eks-chart",
+            "version=1.29.2",
+            "base=default",
+            "valuesProfile=recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-eks",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aws-controllers-k8s-eks-chart-1-29-2-eks-inference",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/eks-chart",
+          "sourceVersion": "1.29.2",
+          "base": "eks-inference"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/eks-chart",
+          "version": "1.29.2",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2@sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7",
+          "selection": {
+            "name": "eks-inference",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "eks-inference",
+          "revision": "r001",
+          "digest": "72b8947bc6360e1a81b793a1ba03dfdd97ff58fc525c1397867b253db64d8611",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/object-inventory.yaml",
+          "objectCount": 20,
+          "digest": "d560746232fb90437e7389ec9ce401aca5ebf6bee9ade2ad94c3ef9551943b30",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "d560746232fb90437e7389ec9ce401aca5ebf6bee9ade2ad94c3ef9551943b30",
+            "record": "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/eks-chart@1.29.2/eks-inference; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/eks-chart/1.29.2/revisions/eks-inference/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/eks-chart",
+            "version=1.29.2",
+            "base=eks-inference",
+            "valuesProfile=recipes/aws-controllers-k8s/eks-chart/1.29.2/effective-values-eks-inference.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-eks",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "aws-creds",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "credentials"
+                ],
+                "name": "aws-creds",
+                "namespace": "ack-system",
+                "purpose": "AWS shared credentials file mounted read-only at /var/run/secrets/aws"
+              }
+            },
+            {
+              "name": "requiredValues-1",
+              "type": "requiredValues",
+              "required": true,
+              "details": {
+                "installerInput": "awsRegion",
+                "path": "aws.region",
+                "purpose": "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target",
+                "stage": "setup"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "ack-system/aws-creds",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS shared credentials file mounted read-only at /var/run/secrets/aws"
+              },
+              {
+                "id": "aws.region",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "credentials"
+                  ],
+                  "name": "aws-creds",
+                  "namespace": "ack-system",
+                  "purpose": "AWS shared credentials file mounted read-only at /var/run/secrets/aws"
+                }
+              ],
+              "requiredValues": [
+                {
+                  "installerInput": "awsRegion",
+                  "path": "aws.region",
+                  "purpose": "AWS region for the controller's API calls; rendered as the confighubplaceholder sentinel and filled per target",
+                  "stage": "setup"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "ack-system/aws-creds",
+              "aws.region"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "ack-system/aws-creds",
+            "aws.region"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.yaml"
           ],
           "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
         },

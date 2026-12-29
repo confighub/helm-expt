@@ -8,7 +8,7 @@ are the next rows to work, not the whole corpus.
 
 ```text
 gap-review first rows:             9
-strict promotion-review rows:      26
+strict promotion-review rows:      22
 latest-version promotion rows:     7
 variant-build rows:                5
 production-disposition first rows: 5
@@ -48,11 +48,7 @@ receipts before the follow-up runtime/GitOps and image-digest lanes run.
 
 | Priority | Chart | Variants | Scan high | Scan medium | Next |
 | --- | --- | --- | --- | --- | --- |
-| 2 | aqua/trivy-operator@0.32.1 | default;no-crds | 0 | 19 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
-| 2 | argo-cd/argo-events@2.4.21 | default;no-crds | 0 | 5 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
-| 2 | argo-cd/argo-rollouts@2.40.9 | default;no-crds | 0 | 10 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
 | 2 | argo-cd/argo-workflows@1.0.14 | default;controller-default-reviewed;minimal-crds | 0 | 22 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
-| 2 | autoscaler/cluster-autoscaler@9.57.0 | default;controller-default-reviewed | 1 | 4 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
 | 2 | autoscaler/vertical-pod-autoscaler@0.9.0 | default;no-crds | 0 | 25 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
 | 2 | elastic/eck-operator@3.4.0 | default;ha;no-crds | 0 | 18 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |
 | 2 | elastic/logstash@8.5.1 | default;ha | 0 | 0 | review the existing variants, then write production disposition or support-decision artifacts before changing catalog status |

@@ -35,11 +35,7 @@ supported-refresh: 0
 | 1 | `limitation-decision` | `bitnami/spark@10.0.3` | 88% | f | decide whether to support, disclose, defer, or block: existing-secret (chart ships no Secret toggle) |
 | 1 | `limitation-decision` | `bitnami/zookeeper@13.8.7` | 88% | f | decide whether to support, disclose, defer, or block: existing-secret (chart ships no Secret toggle) |
 | 1 | `limitation-decision` | `grafana/pyroscope@2.0.2` | 88% | f | decide whether to support, disclose, defer, or block: existing-secret (chart ships no Secret toggle) |
-| 2 | `promotion-review` | `aqua/trivy-operator@0.32.1` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
-| 2 | `promotion-review` | `argo-cd/argo-events@2.4.21` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
-| 2 | `promotion-review` | `argo-cd/argo-rollouts@2.40.9` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `argo-cd/argo-workflows@1.0.14` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
-| 2 | `promotion-review` | `autoscaler/cluster-autoscaler@9.57.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `autoscaler/vertical-pod-autoscaler@0.9.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `elastic/eck-operator@3.4.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `elastic/logstash@8.5.1` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
@@ -48,6 +44,10 @@ supported-refresh: 0
 | 2 | `promotion-review` | `gatekeeper/gatekeeper@3.22.2` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `grafana/rollout-operator@0.49.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 | 2 | `promotion-review` | `jaegertracing/jaeger-operator@2.57.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
+| 2 | `promotion-review` | `jetstack/trust-manager@v0.22.1` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
+| 2 | `promotion-review` | `kedacore/keda@2.19.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
+| 2 | `promotion-review` | `nats/nack@0.34.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
+| 2 | `promotion-review` | `nats/nats@2.14.0` | 88% | f | run catalog promotion review, choose one supported base, then add selected live evidence |
 
 ## Files
 

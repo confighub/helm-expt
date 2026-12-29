@@ -11,12 +11,12 @@ offline against pinned trust material, bound to bytes this repository holds.
 The obvious next question is how far that can reach, and nobody had asked it.
 This asks once per retained chart.
 
-Surveyed **2026-12-27**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
+Surveyed **2026-12-29**. For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.
 
 ## The answer
 
-**59 of 222 retained charts** publish a Helm provenance file, which is
-27% of the catalog. 97 publish none, and 66 could not be asked, mostly
+**60 of 230 retained charts** publish a Helm provenance file, which is
+26% of the catalog. 98 publish none, and 72 could not be asked, mostly
 because their charts are hosted in a way this convention does not cover.
 
 That number is the ceiling on any provenance claim the catalog could make by
@@ -34,7 +34,7 @@ never done it.
 | https://argoproj.github.io/argo-helm | 17 | 17 | signs every retained chart |
 | https://aws.github.io/eks-charts | 1 | 0 | publishes none |
 | https://bitnami-labs.github.io/sealed-secrets | 1 | 0 | could not be asked |
-| https://charts.bitnami.com/bitnami | 29 | 0 | OCI-hosted, no provenance convention |
+| https://charts.bitnami.com/bitnami | 31 | 0 | OCI-hosted, no provenance convention |
 | https://charts.crossplane.io/stable | 1 | 0 | publishes none |
 | https://charts.dexidp.io | 1 | 0 | publishes none |
 | https://charts.external-secrets.io | 5 | 5 | signs every retained chart |
@@ -43,7 +43,7 @@ never done it.
 | https://charts.jetstack.io | 7 | 5 | signs some |
 | https://charts.longhorn.io | 3 | 0 | publishes none |
 | https://charts.rook.io/release | 2 | 0 | publishes none |
-| https://cloudnative-pg.github.io/charts | 3 | 3 | signs every retained chart |
+| https://cloudnative-pg.github.io/charts | 4 | 4 | signs every retained chart |
 | https://coredns.github.io/helm | 2 | 0 | publishes none |
 | https://docs.tigera.io/calico/charts | 1 | 0 | publishes none |
 | https://falcosecurity.github.io/charts | 2 | 0 | publishes none |
@@ -59,7 +59,7 @@ never done it.
 | https://jaegertracing.github.io/helm-charts | 2 | 0 | publishes none |
 | https://jmcgrath207.github.io/k8s-ephemeral-storage-metrics/chart | 2 | 0 | publishes none |
 | https://kedacore.github.io/charts | 1 | 0 | publishes none |
-| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 4 | 0 | publishes none |
+| https://kubernetes-sigs.github.io/aws-ebs-csi-driver | 5 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/descheduler | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/external-dns | 1 | 0 | publishes none |
 | https://kubernetes-sigs.github.io/metrics-server | 3 | 0 | publishes none |
@@ -92,11 +92,11 @@ never done it.
 | oci://ghcr.io/nvidia | 7 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/nvidia/nodewright/charts | 3 | 0 | OCI-hosted, no provenance convention |
 | oci://ghcr.io/traefik/helm | 2 | 0 | OCI-hosted, no provenance convention |
-| oci://public.ecr.aws/aws-controllers-k8s | 6 | 0 | OCI-hosted, no provenance convention |
+| oci://public.ecr.aws/aws-controllers-k8s | 7 | 0 | OCI-hosted, no provenance convention |
 | oci://public.ecr.aws/karpenter | 1 | 0 | OCI-hosted, no provenance convention |
-| oci://registry-1.docker.io/cloudpirates/nginx | 1 | 0 | OCI-hosted, no provenance convention |
-| oci://registry-1.docker.io/cloudpirates/rabbitmq | 1 | 0 | OCI-hosted, no provenance convention |
-| oci://registry-1.docker.io/cloudpirates/redis | 1 | 0 | OCI-hosted, no provenance convention |
+| oci://registry-1.docker.io/cloudpirates/nginx | 2 | 0 | OCI-hosted, no provenance convention |
+| oci://registry-1.docker.io/cloudpirates/rabbitmq | 2 | 0 | OCI-hosted, no provenance convention |
+| oci://registry-1.docker.io/cloudpirates/redis | 2 | 0 | OCI-hosted, no provenance convention |
 | oci://registry.k8s.io/dra-driver-nvidia/charts | 3 | 0 | OCI-hosted, no provenance convention |
 
 ## The charts that could carry a provenance claim today
@@ -127,6 +127,7 @@ never done it.
 | `cloudnative-pg` | 0.28.2 | https://cloudnative-pg.github.io/charts |
 | `cloudnative-pg` | 0.29.0 | https://cloudnative-pg.github.io/charts |
 | `cloudnative-pg` | 0.29.2 | https://cloudnative-pg.github.io/charts |
+| `cloudnative-pg` | 0.30.0 | https://cloudnative-pg.github.io/charts |
 | `consul` | 2.0.0 | https://helm.releases.hashicorp.com |
 | `external-secrets` | 2.10.0 | https://charts.external-secrets.io |
 | `external-secrets` | 2.15.0 | https://charts.external-secrets.io |
@@ -175,8 +176,8 @@ check at the point they pull the chart.
 
 ## Why the rest could not be asked
 
-- **30** sit in an OCI repository, which has no index and no provenance convention.
-- **29** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
+- **34** sit in an OCI repository, which has no index and no provenance convention.
+- **31** are listed in an HTTP index that points at an OCI reference rather than a tarball, which is the migration that followed one publisher's repricing.
 - **3** sit in a repository whose index could not be read.
 - **2** answered with a refusal rather than an answer.
 - **2** name a version the current index no longer lists.

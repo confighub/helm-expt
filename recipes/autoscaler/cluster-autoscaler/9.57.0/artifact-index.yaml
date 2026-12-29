@@ -49,18 +49,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "promote-after-review"
-    userStatus: "proof-grade-ready-for-promotion-review"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "2/2"
       inConfigHub: "2/2"
       localLive: "2/2"
       gitopsLive: "2/2"
       liveParity: "2/2"
-    featureSummary: "extension-slots"
-    hardGap: "-"
-    nextAction: "run catalog promotion review"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/autoscaler/cluster-autoscaler/9.57.0"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.57.0@sha256:bd6321569236ba1310d90223d45b5333acfd86c6111bdc39153bf6a1d025b1fa"

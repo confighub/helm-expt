@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 254 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 266 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 235 |
+| `blocked-needs-confighub-proof` | 247 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 235 |
+| `todo` | 247 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,7 +74,7 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (235)
+## Blocked — needs the ConfigHub proof first (247)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
@@ -114,6 +114,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.29.2 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | run the ConfigHub proof lane first |
+| aws-controllers-k8s/iam-chart@1.14.0 | default | run the ConfigHub proof lane first |
+| aws-controllers-k8s/iam-chart@1.14.0 | eks-inference | run the ConfigHub proof lane first |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | run the ConfigHub proof lane first |
 | aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | run the ConfigHub proof lane first |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | run the ConfigHub proof lane first |
@@ -121,7 +123,9 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | default | run the ConfigHub proof lane first |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | default | run the ConfigHub proof lane first |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | run the ConfigHub proof lane first |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.10 | default | run the ConfigHub proof lane first |
+| bitnami/memcached@8.8.11 | default | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.8 | default | run the ConfigHub proof lane first |
 | bitnami/mongodb@20.0.23 | existing-secret-replicaset | run the ConfigHub proof lane first |
 | bitnami/mongodb@20.0.23 | static-passwords | run the ConfigHub proof lane first |
@@ -135,13 +139,21 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | bitnami/postgresql@18.12.28 | static-passwords | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.33 | existing-secret | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.33 | static-passwords | run the ConfigHub proof lane first |
+| bitnami/postgresql@18.12.34 | existing-secret | run the ConfigHub proof lane first |
+| bitnami/postgresql@18.12.34 | static-passwords | run the ConfigHub proof lane first |
 | cloudnative-pg/cloudnative-pg@0.29.0 | default | run the ConfigHub proof lane first |
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | run the ConfigHub proof lane first |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | run the ConfigHub proof lane first |
 | cloudpirates/nginx@0.16.1 | default | run the ConfigHub proof lane first |
+| cloudpirates/nginx@0.16.23 | default | run the ConfigHub proof lane first |
 | cloudpirates/rabbitmq@0.21.13 | default | run the ConfigHub proof lane first |
 | cloudpirates/rabbitmq@0.21.13 | existing-secret | run the ConfigHub proof lane first |
+| cloudpirates/rabbitmq@0.22.0 | default | run the ConfigHub proof lane first |
+| cloudpirates/rabbitmq@0.22.0 | existing-secret | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.34.11 | default | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.34.11 | reuse-existing-secret | run the ConfigHub proof lane first |
+| cloudpirates/redis@0.42.11 | default | run the ConfigHub proof lane first |
+| cloudpirates/redis@0.42.11 | reuse-existing-secret | run the ConfigHub proof lane first |
 | coredns/coredns@1.50.8 | default | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | run the ConfigHub proof lane first |

@@ -10,7 +10,7 @@ works now, what works with help, and what still needs product or operator work.
 charts: 122
 top-20 catalog-supported: 20
 next-80 proof-grade: 102
-charts with live evidence on at least one variant: 74
+charts with live evidence on at least one variant: 70
 charts with named hard gaps: 22
 source top-100 charts with Helm hooks: 11
 maintained hook lifecycle rows: 5
@@ -45,7 +45,7 @@ source-reviewed hook routes not yet maintained: 8
 | Promote proof-grade charts | 34 | Run catalog review on the closest proof-grade rows. | A chart has reviewed variants, live evidence for selected bases, and an updated catalog status. | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
 | Design user-shaped variants | 44 | Add one realistic base variant that a Helm user would actually pick. | The chart stops being default-only and moves into promotion review or limitation review. | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6` |
 | Resolve limitations and compatibility blockers | 7 | Decide whether to support, disclose, defer, or refuse the named gap for the target scope. | The catalog page, compatibility decision, or hard-gap row agrees on the supported path. | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4` |
-| Expand live evidence | 48 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
+| Expand live evidence | 52 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
 | Promote reviewed hook routes | 8 | Open `data/hook-route-candidates/summary.md` and choose one candidate route. | The route has a maintained lifecycle receipt, runtime observation path, or explicit blocker. | `k8s-dashboard/kubernetes-dashboard@7.14.0`<br>`gitlab/gitlab@10.0.0`<br>`bitnami/kafka@32.4.3`<br>`bitnami/minio@17.0.21`<br>`datadog/datadog@3.214.0` |
 
 ## Proof-Focus Rows
@@ -141,9 +141,9 @@ decision before catalog promotion.
 | Evidence | Count | Meaning |
 | --- | ---: | --- |
 | `in-confighub-proof` | 12 | Rendered objects uploaded to ConfigHub and passed the ConfigHub proof lane. |
-| `live-helm-vs-confighub-parity` | 62 | Plain Helm and ConfigHub delivery reached equivalent live outcomes for at least one variant. |
+| `live-helm-vs-confighub-parity` | 58 | Plain Helm and ConfigHub delivery reached equivalent live outcomes for at least one variant. |
 | `local-kubernetes-live` | 7 | Rendered objects were applied to Kubernetes and observed for at least one variant. |
-| `render-parity` | 36 | Regular Helm and cub installer setup render-equivalent objects. |
+| `render-parity` | 40 | Regular Helm and cub installer setup render-equivalent objects. |
 | `two-cluster-kind-parity` | 5 | Plain Helm and cub installer output reached equivalent live outcomes in separate vanilla kind clusters. |
 
 ## How To Read This

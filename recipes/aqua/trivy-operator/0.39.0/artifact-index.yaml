@@ -1,0 +1,217 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "aqua-trivy-operator-0.39.0"
+  chart: "aqua/trivy-operator"
+  version: "0.39.0"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "aqua/trivy-operator"
+    version: "0.39.0"
+    appVersion: "0.37.0"
+    sourceLock: "recipes/aqua/trivy-operator/0.39.0/source-lock.yaml"
+    dependencyLock: "recipes/aqua/trivy-operator/0.39.0/dependency-lock.yaml"
+    repository: "https://aquasecurity.github.io/helm-charts/"
+    packageSHA256: "4a0ba2c97dd546fad3d4cd13ebe8139b007876a30904ad50e92b779017bd8aca"
+  recipe:
+    path: "recipes/aqua/trivy-operator/0.39.0/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/aqua/trivy-operator/0.39.0/helm-plan.yaml"
+    chartDossier: "recipes/aqua/trivy-operator/0.39.0/chart-dossier.yaml"
+    controlPoints: "recipes/aqua/trivy-operator/0.39.0/control-points.yaml"
+    valueModel: "recipes/aqua/trivy-operator/0.39.0/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/aqua/trivy-operator/0.39.0/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crds"
+      - "dependency-lock"
+      - "extension-slots"
+      - "helm-equivalence"
+      - "rendered-manifest-scan"
+      - "secret-material"
+      - "source-lock"
+      - "target-facts"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/aqua/trivy-operator/0.39.0/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "no-crds"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "promote-after-review"
+    userStatus: "proof-grade-ready-for-promotion-review"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "crds;extension-slots"
+    hardGap: "-"
+    nextAction: "run catalog promotion review"
+  installerPackage:
+    path: "packages/aqua/trivy-operator/0.39.0"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0"
+    manifestDigest: "sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+    layerDigest: "sha256:a7bbc17e61311b00d0fc334dda41a71c848408576493a2a9204d8c2d23650b52"
+    publicationReceipt: "runs/ghcr-packages/trivy-operator/v0.39.0.yaml"
+    name: "trivy-operator"
+    tag: "v0.39.0"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/trivy-operator@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+    installer: "packages/aqua/trivy-operator/0.39.0/installer.yaml"
+    receipt: "recipes/aqua/trivy-operator/0.39.0/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "486bd586291f03bac860539d7154c828e19b947e77cf991e102d662659018786"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/aqua/trivy-operator/0.39.0/bases/default"
+        default: true
+        description: "aqua/trivy-operator default variant rendered from aqua/trivy-operator@0.39.0"
+      -
+        name: "no-crds"
+        path: "packages/aqua/trivy-operator/0.39.0/bases/no-crds"
+        default: false
+        description: "aqua/trivy-operator no-crds variant rendered from aqua/trivy-operator@0.39.0"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/aqua/trivy-operator/0.39.0/variants/default/variant.yaml"
+      namespace: "trivy-operator"
+      releaseName: "trivy-operator"
+      valuesProfile: "recipes/aqua/trivy-operator/0.39.0/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/aqua/trivy-operator/0.39.0/bases/default"
+        default: true
+        description: "aqua/trivy-operator default variant rendered from aqua/trivy-operator@0.39.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7 --base default --work-dir <tmp> --non-interactive --namespace trivy-operator"
+        helmReleaseObjectCount: 33
+        cubInstallObjectCountIncludingSupport: 34
+        semanticObjectMatches: "33/33"
+        separatedSecretCount: 2
+        allowedCubOnlyObjects:
+          - "v1|Namespace||trivy-operator"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/variant-revision.yaml"
+          digest: "37381eb0587639a0ab704c4949d06f05422a3077cdb4f5a4d01a4e287a08512c"
+          renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+          renderedObjects: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 33
+          helmObjectCount: 33
+          cubInstallObjectCountIncludingSupport: 34
+          semanticObjectMatches: "33/33"
+          separatedSecretFiles: 2
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f"
+    -
+      name: "no-crds"
+      variant: "recipes/aqua/trivy-operator/0.39.0/variants/no-crds/variant.yaml"
+      namespace: "trivy-operator"
+      releaseName: "trivy-operator"
+      valuesProfile: "recipes/aqua/trivy-operator/0.39.0/effective-values-no-crds.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "no-crds"
+        path: "packages/aqua/trivy-operator/0.39.0/bases/no-crds"
+        default: false
+        description: "aqua/trivy-operator no-crds variant rendered from aqua/trivy-operator@0.39.0"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7 --base no-crds --work-dir <tmp> --non-interactive --namespace trivy-operator"
+        helmReleaseObjectCount: 21
+        cubInstallObjectCountIncludingSupport: 22
+        semanticObjectMatches: "21/21"
+        separatedSecretCount: 2
+        allowedCubOnlyObjects:
+          - "v1|Namespace||trivy-operator"
+      revisions:
+        -
+          name: "no-crds-r001"
+          revision: "r001"
+          variantRevision: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/variant-revision.yaml"
+          digest: ""
+          renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+          renderedObjects: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/rendered/object-inventory.yaml"
+          objectCount: 21
+          helmObjectCount: 21
+          cubInstallObjectCountIncludingSupport: ""
+          semanticObjectMatches: "21/21"
+          separatedSecretFiles: ""
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/aqua/trivy-operator/0.39.0/revisions/no-crds/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59"

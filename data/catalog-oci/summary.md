@@ -10,12 +10,12 @@ inputs is merged, and each manifest digest is signed keylessly as that
 workflow. The earlier copies in the Google registry stay where they are, with
 their receipts, as the recorded earlier location.
 
-278 artifacts: 277 rebuilt from committed files, 1 copied at their recorded digest, 265 with a GHCR receipt.
+278 artifacts: 277 rebuilt from committed files, 1 copied at their recorded digest, 278 with a GHCR receipt.
 
 | Kind | Artifacts | Rebuilt | Copied | Published earlier | GHCR receipt |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | certified-bundle | 185 | 185 | 0 | 185 | 185 |
-| nvidia-literal-bundle | 54 | 54 | 0 | 41 | 41 |
+| nvidia-literal-bundle | 54 | 54 | 0 | 41 | 54 |
 | nimservice-variant | 38 | 38 | 0 | 37 | 38 |
 | timoni-config | 1 | 0 | 1 | 1 | 1 |
 

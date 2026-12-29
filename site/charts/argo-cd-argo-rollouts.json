@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-rollouts.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-rollouts.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "2.44.2",
+      "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-rollouts-2-44-2.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "argo-cd-argo-rollouts-2-44-2-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-default.json"
+          },
+          "objectCount": 14,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5",
+            "objectSetDigest": "sha256:549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "argo-cd-argo-rollouts-2-44-2-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-no-crds.json"
+          },
+          "objectCount": 9,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585",
+            "objectSetDigest": "sha256:fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+          }
+        }
+      ]
+    },
     {
       "version": "2.40.9",
       "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-rollouts-2-40-9.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "2.40.9",
+        "base": "default",
+        "listing": "argo-cd-argo-rollouts-2-40-9-default"
+      },
+      "to": {
+        "version": "2.44.2",
+        "base": "default",
+        "listing": "argo-cd-argo-rollouts-2-44-2-default"
+      },
+      "added": 4,
+      "removed": 4,
+      "changed": 10,
+      "unchanged": 0,
+      "line": "From 2.40.9 to 2.44.2 on the default base, 10 of 14 objects change, 4 are added and 4 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

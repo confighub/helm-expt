@@ -19,27 +19,27 @@ For the cell-level completion count, use
 
 | Metric | Rows |
 | --- | ---: |
-| Matrix variant rows | 735 |
-| Variants needing at least one live command | 330 |
-| Live commands remaining | 610 |
-| GitOps/OCI + live Helm-vs-ConfigHub commands | 307 |
-| Two-cluster kind parity commands | 303 |
-| Watch/blocked/review rows | 246 |
-| Ready-to-run todo rows | 364 |
+| Matrix variant rows | 755 |
+| Variants needing at least one live command | 342 |
+| Live commands remaining | 634 |
+| GitOps/OCI + live Helm-vs-ConfigHub commands | 319 |
+| Two-cluster kind parity commands | 315 |
+| Watch/blocked/review rows | 251 |
+| Ready-to-run todo rows | 383 |
 
 ## By Work Type
 
 | Work type | Rows |
 | --- | ---: |
-| `kind-parity` | 303 |
-| `live-parity` | 307 |
+| `kind-parity` | 315 |
+| `live-parity` | 319 |
 
 ## By Current Status
 
 | Status | Rows |
 | --- | ---: |
 | `blocked` | 73 |
-| `todo` | 480 |
+| `todo` | 504 |
 | `watch` | 57 |
 
 ## By Run Readiness
@@ -48,8 +48,8 @@ For the cell-level completion count, use
 | --- | ---: |
 | `inspect-diff-first` | 16 |
 | `inspect-receipt-first` | 2 |
-| `model-or-stage-first` | 167 |
-| `ready-to-run` | 364 |
+| `model-or-stage-first` | 172 |
+| `ready-to-run` | 383 |
 | `review-target-first` | 61 |
 
 Rows marked `model-or-stage-first` are not safe copy-paste commands yet. For
@@ -92,26 +92,26 @@ generated priority. They are good candidates for a serial live block.
 
 | Chart | Version | Base | Catalog Tier | Lane Cells | Command |
 | --- | --- | --- | --- | --- | --- |
+| aqua/trivy-operator | 0.39.0 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aqua/trivy-operator/0.39.0 --base default |
+| aqua/trivy-operator | 0.39.0 | no-crds | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aqua/trivy-operator/0.39.0 --base no-crds |
+| argo-cd/argo-events | 2.5.1 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base default |
+| argo-cd/argo-events | 2.5.1 | no-crds | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base no-crds |
+| argo-cd/argo-rollouts | 2.44.2 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base default |
+| argo-cd/argo-rollouts | 2.44.2 | no-crds | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base no-crds |
+| autoscaler/cluster-autoscaler | 9.61.0 | controller-default-reviewed | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/autoscaler/cluster-autoscaler/9.61.0 --base controller-default-reviewed |
+| autoscaler/cluster-autoscaler | 9.61.0 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/autoscaler/cluster-autoscaler/9.61.0 --base default |
 | cloudpirates/rabbitmq | 0.21.13 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default |
 | cloudpirates/rabbitmq | 0.21.13 | existing-secret | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret |
 | cloudpirates/redis | 0.34.11 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base default |
 | cloudpirates/redis | 0.34.11 | reuse-existing-secret | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base reuse-existing-secret |
-| aqua/trivy-operator | 0.39.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aqua/trivy-operator/0.39.0 --base default |
-| aqua/trivy-operator | 0.39.0 | no-crds | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/aqua/trivy-operator/0.39.0 --base no-crds |
 | argo-cd/argo-cd | 10.1.3 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.1.3 --base default |
 | argo-cd/argo-cd | 10.2.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.2.1 --base default |
 | argo-cd/argo-cd | 10.20.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.0 --base default |
 | argo-cd/argo-cd | 10.20.14 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.14 --base default |
 | argo-cd/argo-cd | 10.20.9 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.20.9 --base default |
 | argo-cd/argo-cd | 10.7.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-cd/10.7.0 --base default |
-| argo-cd/argo-events | 2.5.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base default |
-| argo-cd/argo-events | 2.5.1 | no-crds | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-events/2.5.1 --base no-crds |
-| argo-cd/argo-rollouts | 2.44.2 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base default |
-| argo-cd/argo-rollouts | 2.44.2 | no-crds | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argo-rollouts/2.44.2 --base no-crds |
 | argo-cd/argocd-image-updater | 1.5.0 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.0 --base default |
-| argo-cd/argocd-image-updater | 1.5.1 | default | next80-proof-grade | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default |
-| argo-cd/argocd-image-updater | 1.5.4 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.4 --base default |
-| autoscaler/cluster-autoscaler | 9.61.0 | controller-default-reviewed | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/autoscaler/cluster-autoscaler/9.61.0 --base controller-default-reviewed |
+| argo-cd/argocd-image-updater | 1.5.1 | default | uncategorized | G=todo;P=todo | npm run live-parity:run -- --recipe recipes/argo-cd/argocd-image-updater/1.5.1 --base default |
 
 ## Full Queue
 

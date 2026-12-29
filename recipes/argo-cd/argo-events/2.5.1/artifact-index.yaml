@@ -1,0 +1,215 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "argo-cd-argo-events-2.5.1"
+  chart: "argo-cd/argo-events"
+  version: "2.5.1"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "argo-cd/argo-events"
+    version: "2.5.1"
+    appVersion: "v1.9.14"
+    sourceLock: "recipes/argo-cd/argo-events/2.5.1/source-lock.yaml"
+    dependencyLock: "recipes/argo-cd/argo-events/2.5.1/dependency-lock.yaml"
+    repository: "https://argoproj.github.io/argo-helm"
+    packageSHA256: "6a45fe8eabc6cb673ccd75ec09af54d0d9d88c5b9ec6924fdba09dd54fcbcde6"
+  recipe:
+    path: "recipes/argo-cd/argo-events/2.5.1/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/argo-cd/argo-events/2.5.1/helm-plan.yaml"
+    chartDossier: "recipes/argo-cd/argo-events/2.5.1/chart-dossier.yaml"
+    controlPoints: "recipes/argo-cd/argo-events/2.5.1/control-points.yaml"
+    valueModel: "recipes/argo-cd/argo-events/2.5.1/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/argo-cd/argo-events/2.5.1/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crds"
+      - "dependency-lock"
+      - "extension-slots"
+      - "helm-equivalence"
+      - "rendered-manifest-scan"
+      - "source-lock"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/argo-cd/argo-events/2.5.1/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "no-crds"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "promote-after-review"
+    userStatus: "proof-grade-ready-for-promotion-review"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "crds;extension-slots"
+    hardGap: "-"
+    nextAction: "run catalog promotion review"
+  installerPackage:
+    path: "packages/argo-cd/argo-events/2.5.1"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1"
+    manifestDigest: "sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+    layerDigest: "sha256:46d5d2d7272d575e6ec481001e3ea1057fe1f9859d248f0f00a2da295fda9222"
+    publicationReceipt: "runs/ghcr-packages/argo-events/v2.5.1.yaml"
+    name: "argo-events"
+    tag: "v2.5.1"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argo-events@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+    installer: "packages/argo-cd/argo-events/2.5.1/installer.yaml"
+    receipt: "recipes/argo-cd/argo-events/2.5.1/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "a0feaaf8ced101c3fa20d912da6fe9d43aa3f368701fc9396568a35c9f08e7a1"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/argo-cd/argo-events/2.5.1/bases/default"
+        default: true
+        description: "argo-cd/argo-events default variant rendered from argo-cd/argo-events@2.5.1"
+      -
+        name: "no-crds"
+        path: "packages/argo-cd/argo-events/2.5.1/bases/no-crds"
+        default: false
+        description: "argo-cd/argo-events no-crds variant rendered from argo-cd/argo-events@2.5.1"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/argo-cd/argo-events/2.5.1/variants/default/variant.yaml"
+      namespace: "argo-events"
+      releaseName: "argo-events"
+      valuesProfile: "recipes/argo-cd/argo-events/2.5.1/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/argo-cd/argo-events/2.5.1/bases/default"
+        default: true
+        description: "argo-cd/argo-events default variant rendered from argo-cd/argo-events@2.5.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba --base default --work-dir <tmp> --non-interactive --namespace argo-events"
+        helmReleaseObjectCount: 9
+        cubInstallObjectCountIncludingSupport: 10
+        semanticObjectMatches: "9/9"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||argo-events"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/variant-revision.yaml"
+          digest: "9064788997a32b988ac2d00d336d4e98937494fab35c0e5190fbaefe8926bb67"
+          renderedObjectSetSHA256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+          renderedObjects: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 9
+          helmObjectCount: 9
+          cubInstallObjectCountIncludingSupport: 10
+          semanticObjectMatches: "9/9"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+    -
+      name: "no-crds"
+      variant: "recipes/argo-cd/argo-events/2.5.1/variants/no-crds/variant.yaml"
+      namespace: "argo-events"
+      releaseName: "argo-events"
+      valuesProfile: "recipes/argo-cd/argo-events/2.5.1/effective-values-no-crds.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "no-crds"
+        path: "packages/argo-cd/argo-events/2.5.1/bases/no-crds"
+        default: false
+        description: "argo-cd/argo-events no-crds variant rendered from argo-cd/argo-events@2.5.1"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba --base no-crds --work-dir <tmp> --non-interactive --namespace argo-events"
+        helmReleaseObjectCount: 6
+        cubInstallObjectCountIncludingSupport: 7
+        semanticObjectMatches: "6/6"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||argo-events"
+      revisions:
+        -
+          name: "no-crds-r001"
+          revision: "r001"
+          variantRevision: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/variant-revision.yaml"
+          digest: ""
+          renderedObjectSetSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+          renderedObjects: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/object-inventory.yaml"
+          objectCount: 6
+          helmObjectCount: 6
+          cubInstallObjectCountIncludingSupport: ""
+          semanticObjectMatches: "6/6"
+          separatedSecretFiles: ""
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"

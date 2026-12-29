@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -526,6 +526,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed.yaml autoscaler-cluster-autoscaler-9-57-0-default.yaml --summary"
+        },
+        {
+          "comment": "fetch the controller-default-reviewed base at version 9.61.0",
+          "command": "curl -fsSL -o autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 9.57.0 to 9.61.0",
+          "command": "cub config diff autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed.yaml autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.yaml --summary"
         }
       ],
       "siblings": [
@@ -535,6 +543,20 @@
           "version": "9.57.0",
           "base": "default",
           "relation": "other-base"
+        },
+        {
+          "id": "autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed",
+          "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.json",
+          "version": "9.61.0",
+          "base": "controller-default-reviewed",
+          "relation": "other-version"
+        },
+        {
+          "id": "autoscaler-cluster-autoscaler-9-61-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-default.json",
+          "version": "9.61.0",
+          "base": "default",
+          "relation": "other-version"
         }
       ]
     },

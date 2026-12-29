@@ -50,7 +50,7 @@ One row per top-100 chart, in Helm-user language: can I try it, what must I prov
 | nats/nats@2.14.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); mandatory chart inputs | run catalog promotion review |
 | prometheus-community/prometheus-node-exporter@4.55.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); target facts at variant time; mandatory chart inputs | run catalog promotion review |
 | gatekeeper/gatekeeper@3.22.2 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base); webhook/cert readiness at delivery time | run catalog promotion review |
-| aqua/trivy-operator@0.32.1 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
+| aqua/trivy-operator@0.39.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
 | autoscaler/vertical-pod-autoscaler@0.9.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
 | bitnami/opensearch@2.0.10 | legacy (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | run catalog promotion review |
 | jetstack/trust-manager@v0.22.1 | no-crds (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
@@ -78,12 +78,12 @@ One row per top-100 chart, in Helm-user language: can I try it, what must I prov
 | strimzi/strimzi-kafka-operator@1.0.0 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
 | percona/pxc-operator@1.19.1 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base); target facts at variant time | run catalog promotion review |
 | node-feature-discovery/node-feature-discovery@0.20.1 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | review source/current-version drift and refresh recipe if needed |
-| argo-cd/argo-events@2.4.21 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
-| argo-cd/argo-rollouts@2.40.9 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
+| argo-cd/argo-events@2.5.1 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
+| argo-cd/argo-rollouts@2.44.2 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base) | run catalog promotion review |
 | argo-cd/argo-workflows@1.0.14 | minimal-crds (unreviewed first guess) | nothing beyond a cluster and namespace | run catalog promotion review |
-| autoscaler/cluster-autoscaler@9.57.0 | default (unreviewed first guess) | nothing beyond a cluster and namespace | run catalog promotion review |
-| aws-controllers-k8s/ec2-chart@1.18.4 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | review chart analysis and create a recipe candidate |
-| aws-controllers-k8s/eks-chart@1.29.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | review chart analysis and create a recipe candidate |
+| autoscaler/cluster-autoscaler@9.61.0 | default (unreviewed first guess) | nothing beyond a cluster and namespace | run catalog promotion review |
+| aws-controllers-k8s/ec2-chart@1.28.0 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | review chart analysis and create a recipe candidate |
+| aws-controllers-k8s/eks-chart@1.29.2 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | review chart analysis and create a recipe candidate |
 | aws-controllers-k8s/iam-chart@1.7.3 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run) | review chart analysis and create a recipe candidate |
 | cloudpirates/rabbitmq@0.21.13 | default (unreviewed first guess) | an existing Secret for some bases (built) | run catalog promotion review |
 | cloudpirates/redis@0.34.11 | default (unreviewed first guess) | an existing Secret for some bases (built) | run catalog promotion review |
@@ -136,7 +136,7 @@ One row per top-100 chart, in Helm-user language: can I try it, what must I prov
 | minio-operator/operator@7.1.1 | default (unreviewed first guess) | a CRD ownership choice (crds vs no-crds base); your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default (unreviewed first guess) | mandatory chart inputs; your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
 | falcosecurity/falcosidekick@0.13.1 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a StorageClass / storage decision; mandatory chart inputs; your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
-| argo-cd/argocd-image-updater@1.5.1 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base); your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
+| argo-cd/argocd-image-updater@1.5.4 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); a CRD ownership choice (crds vs no-crds base); your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
 | cloudpirates/nginx@0.16.1 | default (unreviewed first guess) | your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
 | crossplane-stable/crossplane@2.3.1 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |
 | grafana/promtail@6.17.1 | default (unreviewed first guess) | an existing Secret for some bases (buildable — not yet run); your wanted install shape, until a reviewed base exists | add at least one user-shaped variant before catalog promotion |

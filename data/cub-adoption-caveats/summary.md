@@ -26,8 +26,8 @@ If a chart appears here, its default base bakes a password Secret that is **the 
 | Chart | Default base | Password keys | Fix |
 | --- | --- | --- | --- |
 | bitnami/mongodb | `static-passwords` | 1 | use the `existing-secret-replicaset` base → `kubectl -n mongodb create secret generic mongodb-auth --from-literal=mongodb-root-password=<value> --from-literal=mongodb-replica-set-key=<value>` |
-| cloudpirates/rabbitmq | `default` | 1 | use the `existing-secret` base → `kubectl -n default create secret generic rabbitmq-consolidated --from-literal=rabbitmq-erlang-cookie=<value> --from-literal=rabbitmq-password=<value>` |
-| cloudpirates/redis | `default` | 1 | use the `reuse-existing-secret` base → `kubectl -n default create secret generic redis-existing-secret --from-literal=redis-password=<value>` |
+| cloudpirates/rabbitmq | `default` | 1 | use the `existing-secret` base → `kubectl -n rabbitmq create secret generic rabbitmq-consolidated --from-literal=rabbitmq-erlang-cookie=<value> --from-literal=rabbitmq-password=<value>` |
+| cloudpirates/redis | `default` | 1 | use the `reuse-existing-secret` base → `kubectl -n redis create secret generic redis-existing-secret --from-literal=redis-password=<value>` |
 | falcosecurity/falcosidekick | `default` | 1 | replace the placeholder before prod |
 | runix/pgadmin4 | `default` | 1 | replace the placeholder before prod |
 

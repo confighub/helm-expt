@@ -56,7 +56,7 @@ Some types have no generator, because they are already objects.
 
 | Type of config | Generator | What you choose | What the Catalog keeps | Entries |
 | --- | --- | --- | --- | --- |
-| Helm chart | `helm template` | A version and values | Plain objects, for each preset | 419 |
+| Helm chart | `helm template` | A version and values | Plain objects, for each preset | 434 |
 | NVIDIA AICR recipe | `aicr`, then `helm template` | Five criteria: service, accelerator, OS, intent and platform | Argo CD Applications. Most still name a chart that Argo CD renders later. | 177 |
 | Plain YAML | None | Which file | The objects as they are | 39 |
 | Timoni module | `timoni build` | A version and values | Plain objects | 2 |

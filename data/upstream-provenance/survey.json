@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-27T11:58:40.552Z",
+  "observedAt": "2026-12-29T13:57:33.400Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -320,6 +320,16 @@
       "detail": ""
     },
     {
+      "lock": "recipes/aws-controllers-k8s/iam-chart/1.14.0/source-lock.yaml",
+      "repositoryURL": "oci://public.ecr.aws/aws-controllers-k8s",
+      "chart": "iam-chart",
+      "version": "1.14.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/aws-controllers-k8s/iam-chart/1.7.3/source-lock.yaml",
       "repositoryURL": "oci://public.ecr.aws/aws-controllers-k8s",
       "chart": "iam-chart",
@@ -378,6 +388,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/source-lock.yaml",
+      "repositoryURL": "https://kubernetes-sigs.github.io/aws-ebs-csi-driver",
+      "chart": "aws-ebs-csi-driver",
+      "version": "2.70.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/releases/download/helm-chart-aws-ebs-csi-driver-2.70.0/aws-ebs-csi-driver-2.70.0.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/apache/11.4.29/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "apache",
@@ -428,6 +450,17 @@
       "version": "8.8.10",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.10",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/memcached/8.8.11/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "memcached",
+      "version": "8.8.11",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.11",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -609,6 +642,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/postgresql/18.12.34/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "postgresql",
+      "version": "18.12.34",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.12.34",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/postgresql/18.6.10/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "postgresql",
@@ -733,10 +777,32 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/source-lock.yaml",
+      "repositoryURL": "https://cloudnative-pg.github.io/charts",
+      "chart": "cloudnative-pg",
+      "version": "0.30.0",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/cloudnative-pg/charts/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/cloudpirates/nginx/0.16.1/source-lock.yaml",
       "repositoryURL": "oci://registry-1.docker.io/cloudpirates/nginx",
       "chart": "nginx",
       "version": "0.16.1",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/cloudpirates/nginx/0.16.23/source-lock.yaml",
+      "repositoryURL": "oci://registry-1.docker.io/cloudpirates/nginx",
+      "chart": "nginx",
+      "version": "0.16.23",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",
@@ -753,10 +819,30 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudpirates/rabbitmq/0.22.0/source-lock.yaml",
+      "repositoryURL": "oci://registry-1.docker.io/cloudpirates/rabbitmq",
+      "chart": "rabbitmq",
+      "version": "0.22.0",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/cloudpirates/redis/0.34.11/source-lock.yaml",
       "repositoryURL": "oci://registry-1.docker.io/cloudpirates/redis",
       "chart": "redis",
       "version": "0.34.11",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/cloudpirates/redis/0.42.11/source-lock.yaml",
+      "repositoryURL": "oci://registry-1.docker.io/cloudpirates/redis",
+      "chart": "redis",
+      "version": "0.42.11",
       "sourceType": "HelmChart",
       "provenance": "unknown",
       "reason": "oci",
