@@ -1,0 +1,30 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "cloudpirates-rabbitmq-0-22-0-default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/rabbitmq"
+    confighub.io/chart-version: "0.22.0"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "62b5f34200ed2f68784dd7d2386944f40067ad32037d331669ea6cf5c79401cd"
+    dependencyLockSHA256: "2a538c04682c3d973edf1f01bbf52c5a216c937b9e8d63ae6384cd82cbc59bf7"
+    effectiveValuesSHA256: "8fdfd8904b57c5ed5bade5e0d26b31e07072ddf3a0ddd2951998a0a7ccafc649"
+  outputs:
+    renderedObjectSetSHA256: "df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981"
+    renderedObjectInventorySHA256: "a0a312f069cf057e0dfc37cb00236b0ab0f6c25a0db96b8282e4a3ea826b1842"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 6
+    renderedSecretCount: 1
+    secretCountSeparatedByCubInstall: 1

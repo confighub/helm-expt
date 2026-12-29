@@ -1,0 +1,43 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "cloudpirates-rabbitmq-0.22.0-existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/rabbitmq"
+    confighub.io/version: "0.22.0"
+    confighub.io/variant: "existing-secret"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393"
+  objectCount: 5
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|StatefulSet|rabbitmq|rabbitmq"
+      kind: "StatefulSet"
+      name: "rabbitmq"
+      namespace: "rabbitmq"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|rabbitmq|rabbitmq-config"
+      kind: "ConfigMap"
+      name: "rabbitmq-config"
+      namespace: "rabbitmq"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|rabbitmq|rabbitmq-existing-secret"
+      kind: "ServiceAccount"
+      name: "rabbitmq-existing-secret"
+      namespace: "rabbitmq"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|rabbitmq|rabbitmq"
+      kind: "Service"
+      name: "rabbitmq"
+      namespace: "rabbitmq"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|rabbitmq|rabbitmq-headless"
+      kind: "Service"
+      name: "rabbitmq-headless"
+      namespace: "rabbitmq"

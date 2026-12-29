@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "cloudpirates-rabbitmq-0-22-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "cloudpirates"
+  repositoryURL: "oci://registry-1.docker.io/cloudpirates/rabbitmq"
+  chart: "rabbitmq"
+  ref: "cloudpirates/rabbitmq"
+  version: "0.22.0"
+  appVersion: "4.4.2"
+  packageSHA256: "93d02118556c2eb0ccc27be7a1d07a9dfe96196d213d06581f5a45e387d7e843"
+  packageBytes: 49122
+  capturedAt: "generated-by-successor-track-harness"
