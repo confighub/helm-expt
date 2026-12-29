@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.109` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.110` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that carry the exact same Space from a single laptop to team sandboxes and fleets), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -126,15 +126,15 @@ ConfigHub owns operational memory and write-plane authority cleanly upstream of 
 
 ---
 
-## The 4-Layer Agentic Stack: `Sandbox + Agents + Workflow + Durable Config`
+## Change Control for the Config Agents Edit (`Sandbox + Agents + Workflow + Durable Config`)
 
 > **Agents act. Workflows retry. Sandboxes get thrown away. Config decisions stay.**
 
-Your agent's sandbox gets thrown away, so the reason for a setting can't live there. The modern agentic stack separates into **four clean layers**:
+Your agent's sandbox gets thrown away, so the reason for a setting can't live there. ConfigHub provides **one lock enforced across all three places config changes** — **local agent edits** (`PreToolUse` hooks in ~12 ms), **pull requests** (`review@v0` with `fail-on-locked: "true"` reading `confighub.starter.yaml`), and **production deploys** (`cub agent push --cloud` + scoped `ServiceAccount` `HTTP 403` approval wall):
 1. **Sandbox** — disposable compute (`microVMs`, `nono`, Coder, Daytona, or K8s Agent Sandboxes) attached per task or tool call to forkable workspace state (`session / artifacts / drafts`).
 2. **Agents** — frontier model + coding harness (Claude Code, Codex CLI, Google Antigravity) using small, verifiable CLIs/APIs (few skills, rarely MCP; rules in code, not prompts).
 3. **Workflow** — durable execution engines (e.g., Temporal, Hatchet) that survive worker crashes, wait for approvals, and retry steps.
-4. **Durable Config (ConfigHub)** — active write-plane memory & authority across sandboxes: **stops a bad config write before it lands with the original reason attached**, rejects stale approvals when live head moves, and enforces **server-side production approvals an agent cryptographically cannot give itself** (`HTTP 403`).
+4. **Durable Config (ConfigHub)** — active change control across agent edits, PRs, and deploys: **stops a bad config write before it lands with the original reason attached**, fails PR checks when a locked key changes without lock review, rejects stale approvals when live head moves, and enforces **server-side production approvals an agent cryptographically cannot give itself** (`HTTP 403`).
 
 **How Durable Config differs from tools you already run:**
 

@@ -434,7 +434,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Stop AI coding agents from silently undoing your app’s config.</h1>
     <p class="lead">Claude Code, Codex, and Antigravity forget <em>why</em> a setting exists between chats and sibling Git worktrees — so a cleanup prompt quietly resets your tuned <code>.env</code>, JSON, TOML, or YAML back to defaults.</p>
-    <p class="lead-strong">ConfigHub remembers config decisions outside Git, pauses silent reverts before disk (~12 ms), and enforces key locks across edits and shell commands.</p>
+    <p class="lead-strong">Change control for the config agents edit: one lock enforced across local agent edits (~12 ms), pull requests (<code>review@v0</code>), and production deploys.</p>
 
     <div class="hero-cta-block" id="try-on-my-app" data-onboard-tabs>
       <div class="cta-row">
@@ -510,16 +510,16 @@
 
     <div class="pillar-list">
       <div class="pillar">
-        <h3>1. Memory lives outside Git &amp; chat</h3>
-        <p>Uncommitted <code>.env</code>, JSON, TOML, and YAML decisions live in a local Space (<code>~/.confighub/agent-changes</code>) shared across fresh chats and sibling Git worktrees — ask <code>cub agent why</code> or revert config without touching code via <code>cub agent undo --dry-run</code>.</p>
+        <h3>1. Prove it on your own repo first (watch-only or scan)</h3>
+        <p>Not sure if your repo has silent config reverts? Run <code>cub agent scan</code> (2-second read-only Git history scan for <code>A → B → A</code> config flip-flops, zero secrets read) or start in watch-only mode (<code>cub agent checks log</code>). Local Spaces live outside Git at <code>~/.confighub/agent-changes</code>, and hooks are strictly <strong>fail-open</strong> — if a hook ever crashes or times out, your edit is never bricked.</p>
       </div>
       <div class="pillar">
-        <h3>2. Mechanical holds beat <code>CLAUDE.md</code></h3>
-        <p>Prompt rules fade under compaction. Deterministic <code>PreToolUse</code> hooks pause silent reverts, locked fields (across folders, Git resets &amp; shell commands), agent self-unlock attempts, and direct <code>vercel --prod</code> / <code>fly deploy</code> runs before execution. Normal code edits never pause; un-locked holds let you reply "yes" once to override, or run <code>cub agent unlock KEY</code>.</p>
+        <h3>2. One lock enforced in agent edits AND pull requests</h3>
+        <p>Prompt rules fade under compaction. Lock a setting once (<code>cub agent lock DB_MAX_CONNS --reason "..."</code>) and enforce it deterministically in <code>PreToolUse</code> hooks (across folders, Git resets &amp; shell edits) <em>and</em> as a blocking GitHub PR check via <code>confighubai/confighub-mini-plugin/review@v0</code> (<code>fail-on-locked: "true"</code>) reading <code>confighub.starter.yaml</code>. Normal code edits never pause; lift any lock with <code>cub agent unlock KEY</code>.</p>
       </div>
       <div class="pillar">
         <h3>3. What works once becomes a safe handoff</h3>
-        <p>Save your locked repo guardrails into one versioned file (<code>cub agent starter --save</code> → teammates run <code>cub agent starter apply</code>), post redacted PR config notes (<code>review@v0</code>), or share a staging branch without pasting <code>.env</code> in Slack (<code>cub agent share --proxy</code>).</p>
+        <p>Save your locked repo guardrails into one versioned file (<code>cub agent starter --save</code> → teammates run <code>cub agent starter apply</code>), block locked-key regressions in PRs (<code>review@v0</code>), or share a staging branch without pasting <code>.env</code> in Slack (<code>cub agent share --proxy</code>).</p>
       </div>
       <div class="pillar">
         <h3>4. Same CLI from laptop to team sandboxes</h3>
@@ -533,7 +533,7 @@
   <!-- INSTALL (Per-project + Homebrew + SHA-256 install.sh) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
     <h2 class="section-hd" id="install-hd">Install locally (per-project or global)</h2>
-    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.109</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
+    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.110</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding assistant">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>

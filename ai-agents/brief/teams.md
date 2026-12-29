@@ -1,6 +1,6 @@
 # ConfigHub for Teams — Pricing, Security & Second-Developer Path
 
-> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.109` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.110` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 
 Zero Hub is free and MIT open source forever on a single laptop. When a second developer, a remote sandbox (Coder / Daytona / CI), or a production approval wall joins, you promote the exact same local **Space** to **Cloud Hub** with no rewrite.
 
@@ -28,14 +28,22 @@ Zero Hub is free and MIT open source forever on a single laptop. When a second d
 
 ## 3. One Verified Path: Add Developer #2 + Production Approval Wall
 
-Every flag below matches the live `cub` binary verbatim:
+Every command below is in the exact execution order matching the live `cub` binary:
 
-### Step 1 — Owner signs in and promotes the local Space + locks
+### Step 1 — Owner signs in and adopts the app (creates base, staging & live Units)
 
-Omit `--yes` to preview what would be promoted without writing, then re-run with `--yes` to promote `.env`, `AppConfig/YAML`, JSON/TOML decisions, and convert local locks into server-enforced guards (`--guard-unit` is the unit slug matching your config file, e.g. `deploy-config` for `deploy-config.yaml`):
+Adopt the app folder once so ConfigHub creates the app's base, staging, and approval-gated `live` Spaces and config Units:
 
 ```sh
 cub auth login
+cub agent adopt . --name shop
+```
+
+### Step 2 — Owner promotes local Space decisions & locks as server-enforced guards
+
+Omit `--yes` to preview what would be promoted without writing, then re-run with `--yes` to promote `.env`, `AppConfig/YAML`, JSON/TOML decisions, and attach server-enforced guards to the created unit (`--guard-unit` matches your config unit slug, e.g. `deploy-config` for `deploy-config.yaml`):
+
+```sh
 # Preview first (omit --yes):
 cub agent push --cloud --space shop-staging \
   --apply-guards --guard-space shop-staging --guard-unit deploy-config
@@ -44,22 +52,22 @@ cub agent push --cloud --space shop-staging \
   --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
 ```
 
-### Step 2 — Owner adopts the app and mints a scoped proposer key
+### Step 3 — Owner mints a scoped proposer key & token for Developer #2 / sandboxes
 
-Adopt the app folder once (creating base, staging, and approval-gated `live` variants), then mint a scoped Ed25519 key for Developer #2, CI, or a sandbox (`staging = write`, `live = HTTP 403` from ConfigHub):
+Gate production on human approval and mint a scoped Ed25519 proposer identity (`staging = write`, `live = HTTP 403` from ConfigHub):
 
 ```sh
-cub agent adopt . --name shop
 cub agent require-approval shop --variant live --agent dev-2
 ```
 
+- **Important local side-effect:** `require-approval --agent` scopes that repo folder's agent config so coding-agent sessions opened inside that folder run as the restricted agent (`dev-2`). The human owner approves production from their own owner terminal/context (`cub variant approve --change-order ...`).
 - **Local or Dev Container runs:** `require-approval` writes a scoped key (`~/.confighub/keys/dev-2.jwk`) and scoped `cub` context — pass `CUB_CONFIG` / `CUB_CONTEXT` directly.
 - **Remote Coder / Daytona containers (env-var only):** Mint a scoped `ServiceAccount` bearer token with classic `cub` (`cub serviceaccount token create <service-account> --space shop-staging`) and inject it as `CUB_TOKEN` alongside `CONFIGHUB_SPACE=shop-staging` (never inject a personal owner token).
 - **Important production wall boundary:** That HTTP `403` is enforced by **ConfigHub** (stopping agents from approving or mutating the `live` Space), **not** by Vercel or Fly.io. Keep raw `VERCEL_TOKEN` / `FLY_API_TOKEN` out of agent sandboxes (which `--in` strips automatically) so only the human owner or approved CI delivers approved changes to the host.
 
-### Step 3 — Developer #2 (or fresh Coder / Daytona container) joins the Space
+### Step 4 — Developer #2 (or fresh Coder / Daytona container) joins & owner approves 1:1
 
-Developer #2 signs in (or a Coder/Daytona template injects `CUB_TOKEN` + `CONFIGHUB_SPACE=shop-staging`) and syncs Cloud Hub locks into their local `<12 ms` hook cache:
+Developer #2 signs in (or a Coder/Daytona template injects `CUB_TOKEN` + `CONFIGHUB_SPACE=shop-staging`) and pulls live Cloud Hub locks into their local `<12 ms` hook cache:
 
 ```sh
 cub auth login
@@ -68,11 +76,9 @@ cub agent pull-locks --space shop-staging
 cub agent card
 ```
 
-If `CUB_TOKEN` or network sync fails inside a container, both `SessionStart` and `cub agent card` warn honestly (`⚠ ConfigHub local hooks ON · Cloud Hub locks NOT synced`) instead of pretending Cloud Hub locks are active.
+`cub agent card` shows `(Cloud Hub locks synced · YYYY-MM-DD HH:MM UTC)` along with who set each lock — or warns honestly (`⚠ ConfigHub local hooks ON · Cloud Hub locks NOT synced`) if sync failed.
 
-### Step 4 — Human owner reviews, approves, and delivers production 1:1
-
-When an agent or teammate proposes a production change, their key receives HTTP `403` on direct approval. The owner approves from their own terminal and delivers 1:1:
+When an agent or teammate proposes a production change, the human owner approves and delivers 1:1 from their own owner terminal (`cub variant approve` approves on Cloud Hub followed by `cub agent deliver`; on Local Hub `cub mini approve` approves & delivers in one step):
 
 ```sh
 cub changeorder list
@@ -80,6 +86,8 @@ cub variant approve --change-order shop-base/order-1 --note "Verified in staging
 cub agent deliver shop --compare
 cub agent deliver shop
 ```
+
+*(Want the exact same locks enforced on Pull Requests too? Add `confighubai/confighub-mini-plugin/review@v0` with `fail-on-locked: "true"` to GitHub Actions — it reads `confighub.starter.yaml` from the PR's base commit and fails the PR check if any locked key changes.)*
 
 ---
 
