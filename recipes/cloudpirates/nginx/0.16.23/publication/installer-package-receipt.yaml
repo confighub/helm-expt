@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "cloudpirates-nginx-0-16-23"
+spec:
+  chart:
+    repository: "cloudpirates"
+    name: "nginx"
+    version: "0.16.23"
+  package:
+    path: "packages/cloudpirates/nginx/0.16.23"
+    name: "cloudpirates-nginx"
+    version: "v0.16.23"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "da99e166d9ddfe58d4f6463453e5336102108695632d4b0ffa92115e6fa4f568"
+        bytes: 296
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a"
+        bytes: 3367
+      -
+        path: "installer.yaml"
+        sha256: "9f4887552eaed697f9d9c6809e5d2348a7941a82781af92fc820861306b56fb8"
+        bytes: 593
+  deterministicBundle:
+    command: "cub installer package packages/cloudpirates/nginx/0.16.23 -o <tmp>/cloudpirates-nginx-0-16-23.tgz"
+    sha256: "daa7d782efe0be9eb8e194da411826d43df088995cfc82acfba2e1c9a9a4835d"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/cloudpirates/nginx/0.16.23 --base default --work-dir <tmp> --non-interactive --namespace nginx"
+      helmReleaseObjectCount: 3
+      cubInstallObjectCountIncludingSupport: 4
+      semanticObjectMatches: "3/3"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||nginx"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 3
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 0
+        fieldsUnlikeHelmInProbeNamespace: 0

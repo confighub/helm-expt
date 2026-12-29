@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "cloudpirates-nginx-0-16-23"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "cloudpirates"
+  repositoryURL: "oci://registry-1.docker.io/cloudpirates/nginx"
+  chart: "nginx"
+  ref: "cloudpirates/nginx"
+  version: "0.16.23"
+  appVersion: "1.31.11"
+  packageSHA256: "2d5d100462ae2cb9a6c90ddfdcc744970aed8a2849a29ac2a7277365ed2f79cb"
+  packageBytes: 39828
+  capturedAt: "generated-by-successor-track-harness"
