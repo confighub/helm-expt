@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.110` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.111` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).

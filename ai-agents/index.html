@@ -510,8 +510,8 @@
 
     <div class="pillar-list">
       <div class="pillar">
-        <h3>1. Prove it on your own repo first (watch-only or scan)</h3>
-        <p>Not sure if your repo has silent config reverts? Run <code>cub agent scan</code> (2-second read-only Git history scan for <code>A → B → A</code> config flip-flops, zero secrets read) or start in watch-only mode (<code>cub agent checks log</code>). Local Spaces live outside Git at <code>~/.confighub/agent-changes</code>, and hooks are strictly <strong>fail-open</strong> — if a hook ever crashes or times out, your edit is never bricked.</p>
+        <h3>1. Prove it on your own repo first (read-only history scan)</h3>
+        <p>Not sure if your repo has silent config reverts? Run <code>cub agent scan</code> (fast read-only Git history scan for <code>A → B → A</code> app-config flip-flops; skips secrets, lockfiles, and build metadata) — or set <code>CUB_MINI_STOP_BEFORE_UNDO=0</code> to record changes without pausing on unlocked reverts. Local Spaces live outside Git at <code>~/.confighub/agent-changes</code>, and hooks are strictly <strong>fail-open</strong> — if a hook ever crashes or times out, your edit is never bricked.</p>
       </div>
       <div class="pillar">
         <h3>2. One lock enforced in agent edits AND pull requests</h3>
@@ -533,7 +533,7 @@
   <!-- INSTALL (Per-project + Homebrew + SHA-256 install.sh) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
     <h2 class="section-hd" id="install-hd">Install locally (per-project or global)</h2>
-    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.110</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
+    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.111</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding assistant">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>

@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.110` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.111` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that carry the exact same Space from a single laptop to team sandboxes and fleets), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -141,7 +141,7 @@ Your agent's sandbox gets thrown away, so the reason for a setting can't live th
 | Tool | What it does well | What it does NOT do for coding agents |
 |---|---|---|
 | **Git + `CLAUDE.md`** | Versions committed source code and advisory notes | Does not block an agent from silently reverting an uncommitted setting across chats/worktrees, or stop self-approval |
-| **Doppler / AWS AppConfig / Parameter Store** | Passive secret & key-value storage / feature flags | Does not attach per-edit operational *why* to local coding-agent PreToolUse hooks, pause silent reverts before disk, or block stale revision-pinned approvals when live head moves |
+| **Doppler / AWS AppConfig / Parameter Store** | Managed secret distribution, deploy-time config validators, and runtime rollout flags | Operates at secret-injection or deploy/runtime time — does not attach per-edit operational *why* to local coding-agent PreToolUse hooks across `.env`/JSON/YAML before commit, pause silent local reverts before disk, or block unreviewed PR edits to locked keys |
 | **Temporal / Hatchet** | Durable execution (*where did step 47 stop?*) | Knows where execution paused, not whether a proposed config change is still permissible after live head mutated |
 | **ConfigHub Space** | Active operational memory & authority (*why is this 50, who locked it, is rev-2 still valid?*) | Not a secret vault, not a Git host, and not a kernel sandbox — pairs cleanly alongside all three |
 
