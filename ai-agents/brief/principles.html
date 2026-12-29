@@ -310,6 +310,27 @@
     </div>
   </section>
 
+  <section class="cap-sec" id="stack-discipline">
+    <p class="sec-num">Stack Position &amp; Engineering Discipline</p>
+    <h2>The 4-layer agentic stack — and the two invariants we keep.</h2>
+    <ol style="margin:0.4rem 0 1rem;padding-left:1.35rem;line-height:1.65;">
+      <li><strong>Frontier model &amp; coding harness</strong> — Claude Code, Codex CLI, Google Antigravity.</li>
+      <li><strong>Deterministic CLIs, APIs &amp; durable workflows</strong> — small, verifiable tool surfaces (few skills, rarely MCP; rules in code, not prompts) paired with durable execution (e.g., Temporal) for retries and recovery.</li>
+      <li><strong>Disposable sandbox control plane</strong> — ephemeral compute (<code>microVMs</code>, <code>nono</code>, Coder, Daytona, or K8s + Agent Sandbox) attached per task or tool call to forkable workspace state (<code>session / artifacts / drafts</code>).</li>
+      <li><strong>Durable operational memory &amp; authority (ConfigHub)</strong> — <em>the layer you can't just fork</em>: live config, field locks, service bindings, and revision-pinned approvals organized as <strong>Spaces and Variants</strong> across every forked workspace and swappable microVM.</li>
+    </ol>
+    <div class="ux-pair">
+      <div class="ux-box">
+        <p class="ux-label">Discipline 1 · Fast, Zero-Daemon, Stateless Attach</p>
+        <p>Keep <code>cub</code> as a <code>&lt;7 MB</code> static Go binary with ~12 ms hooks, zero background daemon, and stateless Space attach (<code>CONFIGHUB_SPACE</code> + scoped Ed25519 key + <code>cub agent pull-locks</code>) so it works natively even when compute attaches per tool call.</p>
+      </div>
+      <div class="ux-box">
+        <p class="ux-label">Discipline 2 · Deterministic Code Over Longer Prompts</p>
+        <p>Keep skills minimal, CLI surface small, and MCP rare. Whenever testing exposes a slipping rule, enforce it deterministically in compiled Go or server-side RBAC — never by padding <code>SKILL.md</code> or <code>CLAUDE.md</code> with more prose.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="cap-sec" id="glossary">
     <p class="sec-num">Quick Reference</p>
     <h2>What is what — and what ConfigHub refuses to do.</h2>

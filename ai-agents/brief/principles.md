@@ -126,6 +126,20 @@ ConfigHub owns operational memory and write-plane authority cleanly upstream of 
 
 ---
 
+## The 4-Layer Agentic Stack & Engineering Discipline
+
+The modern agentic stack has collapsed to **four clean layers**:
+1. **Frontier model & coding harness** — Claude Code, Codex CLI, Google Antigravity.
+2. **Deterministic CLIs, APIs & durable workflows** — small, verifiable tool surfaces (few skills, rarely MCP; rules in code, not prompts) paired with durable execution engines (e.g., Temporal) for step retries and recovery.
+3. **Disposable sandbox control plane** — ephemeral compute (`microVMs`, `nono`, Coder, Daytona, or K8s + Agent Sandbox / `google/ax`) attached per task or tool call to forkable workspace state (`session / artifacts / drafts`).
+4. **Durable operational memory & authority (ConfigHub)** — *the one layer you cannot simply fork*: live config, constraints, field locks, service bindings, and revision-pinned approvals organized as **Spaces and Variants** across every forked workspace and swappable microVM.
+
+**Two non-negotiable engineering disciplines:**
+- **Fast, zero-daemon, stateless at attach time:** Keep `cub` as a `<7 MB` static Go binary with ~12 ms local hook latency, zero background daemon, and stateless Space attach (`CONFIGHUB_SPACE` + scoped Ed25519 key + `cub agent pull-locks`) so it works natively even when compute attaches per tool call.
+- **Deterministic code over longer prompt prose:** Never fix a behavioral gap by stuffing more paragraphs into `SKILL.md` or `CLAUDE.md` — keep skills minimal, CLI surface small, and enforce every critical boundary in compiled Go (`lockcheck.go`, `shellscan.go`, `hold.go`) or server-side RBAC.
+
+---
+
 ## Quick Reference: What Is What
 
 | Concept | What it is | What it is NOT |
