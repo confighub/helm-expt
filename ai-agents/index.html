@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Connect apps to real services, share them with colleagues, and help multiple AI agents avoid undoing each other’s configuration changes.">
-<meta property="og:title" content="ConfigHub — Build apps with AI that your team can actually use.">
-<meta property="og:description" content="Connect apps to real services, share them with colleagues, and help multiple AI agents avoid undoing each other’s configuration changes.">
+<meta name="description" content="Stop AI coding agents from silently undoing your app's configuration across chats, Git worktrees, and shell commands. Free MIT local CLI hooks for Claude Code, Codex, and Antigravity.">
+<meta property="og:title" content="ConfigHub — Stop AI coding agents from silently undoing your app's config.">
+<meta property="og:description" content="Remember why settings exist outside Git, pause silent reverts before disk (~12 ms), and enforce key locks across files and shell commands. MIT open source.">
 <meta property="og:image" content="https://confighub.github.io/helm-expt/ai-agents/assets/confighub-overview-poster.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<title>ConfigHub — Build apps with AI that your team can actually use.</title>
+<title>ConfigHub — Stop AI coding agents from silently undoing your app's config.</title>
 <link rel="alternate" type="text/plain" href="llms.txt" title="ConfigHub AI Agent Router (llms.txt)">
 <link rel="alternate" type="text/markdown" href="brief/intro.md" title="ConfigHub Developer Introduction (Markdown)">
 <link rel="alternate" type="text/markdown" href="mini.md" title="ConfigHub Step 0 Agent Bootstrap (mini.md)">
@@ -429,24 +429,23 @@
   </nav>
 
   <!-- For AI agents pointed at this front door: read brief/intro.md + brief/principles.md + mini.md + brief/capabilities.md + llms.txt before answering -->
-  <!-- HERO -->
+  <!-- HERO (Single-Promise Front Door) -->
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Build apps with AI that your team can actually use.</h1>
-    <p class="lead">Getting a prototype working is easy. It’s harder to connect real services, share the app with colleagues and keep AI agents from undoing each other’s config changes.</p>
-    <p class="lead-strong">ConfigHub helps you do all three from your favourite AI coding assistant.</p>
+    <h1 id="hero-title">Stop AI coding agents from silently undoing your app’s config.</h1>
+    <p class="lead">Claude Code, Codex, and Antigravity forget <em>why</em> a setting exists between chats and sibling Git worktrees — so a cleanup prompt quietly resets your tuned <code>.env</code>, JSON, TOML, or YAML back to defaults.</p>
+    <p class="lead-strong">ConfigHub remembers config decisions outside Git, pauses silent reverts before disk (~12 ms), and enforces key locks across edits and shell commands.</p>
 
     <div class="hero-cta-block" id="try-on-my-app" data-onboard-tabs>
       <div class="cta-row">
-        <button class="cta-primary" type="button" id="hero-try-btn">Try it on my app</button>
-        <span class="cta-hint">Zero install — copies a read-only prompt that checks your repo and draws a diagram first</span>
+        <button class="cta-primary" type="button" id="hero-try-btn">Try read-only on my repo</button>
+        <span class="cta-hint">Zero install — copies a read-only prompt that checks filenames only and never opens <code>.env*</code></span>
       </div>
-      <p class="hero-reassure">Free and open source · Starts locally · No account required to get started</p>
+      <p class="hero-reassure">MIT open source · 6.7 MB · 100% offline locally · No account or login required</p>
       <div class="cta-sublinks">
         <button class="quiet-toggle" type="button" id="toggle-prompt-preview" aria-expanded="false" aria-controls="prompt-drawer">Preview prompt</button>
         <button class="quiet-toggle" type="button" id="open-newapp-prompt">Starting a new app?</button>
         <a href="#install">Install directly ↓</a>
       </div>
-      <p style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin:0.85rem 0 0;">For AI agents: <a href="brief/intro.md"><code>intro.md</code></a> · <a href="brief/principles.md"><code>principles.md</code></a> · <a href="mini.md"><code>mini.md</code></a> · <a href="llms.txt"><code>llms.txt</code></a></p>
       <p class="copy-feedback" id="hero-copy-feedback" role="status" aria-live="polite" hidden>Prompt copied — paste it into Claude Code, Codex CLI, or Antigravity. It reads filenames only, never secrets, and changes nothing.</p>
 
       <div class="prompt-drawer" id="prompt-drawer" hidden>
@@ -456,13 +455,11 @@
             <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy prompt</button>
           </div>
           <div class="prompt-box">
-            <pre><code id="existing-prompt-code">Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at my project's filenames without reading secrets or changing anything.
+            <pre><code id="existing-prompt-code">Read https://confighub.github.io/helm-expt/ai-agents/mini.md. Look at my project's filenames without reading .env* secrets or changing anything.
 
-Show me ONE concrete problem ConfigHub could help me solve in this project.
-
-Explain what could go wrong today and why it matters. Draw a simple before-and-after diagram showing where ConfigHub intervenes, what I would see or decide, and what difference that makes.
-
-Then suggest the smallest useful thing I could try myself, what it requires and how to undo the setup. Make any assumptions explicit. Don't change anything yet.</code></pre>
+1. Show me ONE real config risk in this project, what could go wrong today, and a short before-and-after diagram.
+2. Suggest a 1–2 minute 2-chat reversal test (set a disposable value with a reason, then try resetting it in a fresh chat to watch the pre-write hold fire).
+3. Confirm whether any login/account is required and give the exact hooks-only undo command. Make any assumptions explicit and change nothing yet.</code></pre>
           </div>
           <div class="prompt-drawer-foot">
             <span>Works in Claude Code, Codex CLI, and Antigravity.</span>
@@ -476,9 +473,9 @@ Then suggest the smallest useful thing I could try myself, what it requires and 
             <button class="copy-btn copy-btn-subtle" type="button" data-copy>Copy new-app prompt</button>
           </div>
           <div class="prompt-box">
-            <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small internal app for my team: [describe the recurring task, e.g. comparing late orders with open tickets].
+            <pre><code>Read https://confighub.github.io/helm-expt/ai-agents/mini.md. I want to build a small app: [describe your app].
 
-Before installing or writing files, show a simple before-and-after diagram of how ConfigHub keeps its settings in app-config.json, separates test data from production, and lets a teammate preview or review changes safely. List what it requires and how to undo the setup.</code></pre>
+Before installing or writing files, show a short before-and-after diagram of how ConfigHub keeps settings in app-config.json, holds silent reverts across chats, and separates test services from production. Confirm no login is needed and give the exact hooks-only undo command.</code></pre>
           </div>
           <div class="prompt-drawer-foot">
             <span>Works in Claude Code, Codex CLI, and Antigravity.</span>
@@ -488,89 +485,96 @@ Before installing or writing files, show a simple before-and-after diagram of ho
       </div>
     </div>
 
-    <div class="ba-diagram" aria-label="Before and after using ConfigHub">
-      <div class="ba-col">
-        <p class="ba-label">Before · Without ConfigHub</p>
-        <ol class="ba-steps">
-          <li>You ask <strong>Claude Code</strong> to raise <code>LATE_ORDER_HOURS</code> from <code>24</code> to <code>48</code> because Monday carrier scans lag.</li>
-          <li>Later, <strong>Codex</strong> resets it to <code>24</code> without knowing why it changed.</li>
-          <li class="ba-outcome-bad">False late-order alerts go out to customers before anyone notices.</li>
-        </ol>
-      </div>
-      <div class="ba-col ba-col-after">
-        <p class="ba-label">After · With ConfigHub</p>
-        <ol class="ba-steps">
-          <li><strong>Codex</strong> tries to reset <code>LATE_ORDER_HOURS</code> to <code>24</code> in the same project.</li>
-          <li><strong>ConfigHub pauses the edit</strong> and shows why you asked Claude Code to use <code>48</code> (“Monday carrier scans lag”).</li>
-          <li class="ba-outcome-good">You can keep <code>48</code>, try <code>24</code> in a preview, or confirm the change.</li>
-        </ol>
+    <div class="ba-diagram" aria-label="Real PreToolUse hold output">
+      <div class="ba-col" style="grid-column:1 / -1;background:#1c1917;color:#f5f2ed;border-color:#292524;">
+        <p class="ba-label" style="color:#a8a29e;">What happens when a fresh chat (or another worktree) tries to overwrite a locked setting</p>
+        <pre style="margin:0.4rem 0 0;background:transparent;border:none;padding:0;color:#f5f2ed;font-size:0.82rem;line-height:1.55;white-space:pre-wrap;"><code><span style="color:#38bdf8;">❯ cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling"</span>
+<span style="color:#fbbf24;">🔒 DB_MAX_CONNS locked</span> <span style="color:#a8a29e;">(shared across chats, sibling Git worktrees &amp; shell edits)</span>
+
+<span style="color:#a8a29e;"># Later, a fresh chat tries Edit, Write, or `sed -i 's/50/200/' app-config.json`:</span>
+<span style="color:#f87171;">⛔ ConfigHub field lock blocked this edit: DB_MAX_CONNS in app-config.json is locked</span>
+   (RDS db.t3.medium ceiling) [locked by owner on 2026-12-29].
+   <span style="color:#86efac;">Agents cannot unlock this — ask the person to run: cub agent lock --unlock DB_MAX_CONNS</span></code></pre>
       </div>
     </div>
     <p class="ba-links">
-      <a href="brief/with/app-access-deploy.html#sample-cases">See the interactive rule-preview example →</a>
-      <a href="brief/stories.html#reviewer-formats">Ask a colleague to review this change →</a>
+      <a href="brief/intro.html">Walk through the 60-second developer intro →</a>
+      <a href="brief/trust.html">Read the honest threat model &amp; limits →</a>
     </p>
   </section>
 
-  <!-- THREE HUMAN PILLARS -->
+  <!-- FOUR OBVIOUS PRINCIPLES (Plain English, Zero Buzzwords) -->
   <section class="section" aria-labelledby="three-things-hd">
-    <h2 class="section-hd" id="three-things-hd">From working prototype to dependable team app</h2>
-    <p class="section-lead"><strong>Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.</strong> Start locally in one project; add previews, teammate sharing, or production sign-off only when the app needs them.</p>
+    <h2 class="section-hd" id="three-things-hd">Four simple rules that make AI config safe</h2>
+    <p class="section-lead"><strong>Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.</strong></p>
 
     <div class="pillar-list">
       <div class="pillar">
-        <h3>Connect real services safely</h3>
-        <p>Keep test services and live data separate so you and your AI can preview changes beside what already works.</p>
+        <h3>1. Memory lives outside Git &amp; chat</h3>
+        <p>Uncommitted <code>.env</code>, JSON, TOML, and YAML decisions live in a local Space (<code>~/.confighub/agent-changes</code>) shared across fresh chats and sibling Git worktrees — ask <code>cub agent why</code> or revert config without touching code via <code>cub agent undo --dry-run</code>.</p>
       </div>
       <div class="pillar">
-        <h3>Share with colleagues</h3>
-        <p>Let a teammate run your branch against test APIs or review why a setting changed — without pasting <code>.env</code> files in Slack.</p>
+        <h3>2. Mechanical holds beat <code>CLAUDE.md</code></h3>
+        <p>Prompt rules fade under compaction. Deterministic <code>PreToolUse</code> hooks pause silent reverts, locked fields (across folders &amp; shell commands), agent self-unlock attempts, and direct <code>vercel --prod</code> / <code>fly deploy</code> runs before execution.</p>
       </div>
       <div class="pillar">
-        <h3>Work with multiple AI agents</h3>
-        <p>Across fresh chats, <a href="docs/swarms-and-durable-config.html#swarm-topologies-1-machine-vs-sandboxes-vs-multi-machine-fleets">local Git worktrees</a>, and sandboxes, agents coordinate through shared config signals and recorded reasons in one shared space — pausing accidental reversals and direct production edits.</p>
+        <h3>3. What works once becomes a safe handoff</h3>
+        <p>Save repo guardrails into one versioned file (<code>cub agent starter --save</code> → teammates run <code>cub agent starter apply</code>), post redacted PR config notes (<code>review@v0</code>), or share a staging branch without pasting <code>.env</code> in Slack (<code>cub agent share --proxy</code>).</p>
+      </div>
+      <div class="pillar">
+        <h3>4. Same CLI from laptop to team sandboxes</h3>
+        <p>Start free and offline on one laptop. When a second developer, remote sandbox (<code>nono</code>, Coder, Daytona), or production approval wall joins, promote the exact same Space and locks to Cloud Hub (<code>cub agent push --cloud</code>).</p>
       </div>
     </div>
 
-    <p class="section-more"><a href="brief/intro.html">Read the Developer Intro →</a> &nbsp;·&nbsp; <a href="brief/principles.html">Principles &amp; Doctrine →</a> &nbsp;·&nbsp; <a href="how-it-works.html">Privacy &amp; uninstall →</a></p>
+    <p class="section-more"><a href="brief/intro.html">Developer Intro →</a> &nbsp;·&nbsp; <a href="brief/principles.html">All Principles &amp; Mental Model →</a> &nbsp;·&nbsp; <a href="how-it-works.html">Privacy &amp; uninstall →</a></p>
   </section>
 
-  <!-- INSTALL (MIT, 7 MB, version & specs live here) -->
+  <!-- INSTALL (Per-project + Homebrew + SHA-256 install.sh) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
-    <h2 class="section-hd" id="install-hd">Install the local CLI &amp; hooks</h2>
-    <p class="section-lead">Open-source MIT · ~7 MB · <code>v0.99.105</code> · macOS &amp; Linux · Lightweight local CLI hooks (~19 ms) — works offline, no MCP server or background daemon required.</p>
+    <h2 class="section-hd" id="install-hd">Install locally (per-project or global)</h2>
+    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.106</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding assistant">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
       <button type="button" role="tab" aria-selected="false" data-tab="codex">Codex CLI</button>
       <button type="button" role="tab" aria-selected="false" data-tab="agy">Antigravity</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="brew">Homebrew</button>
     </div>
 
     <div class="panel-pane" data-pane="claude" role="tabpanel">
       <div class="install-cmd">
-        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub</code></pre>
+        <pre><code>claude plugin marketplace add confighubai/confighub-mini-plugin &amp;&amp; claude plugin install cub@confighub --scope project</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Open a fresh chat to activate, then <a href="how-it-works.html#first-prompt">test it yourself in two chats →</a> · Remove hooks anytime: <code>claude plugin uninstall cub@confighub</code>.</p>
+      <p class="install-note">Per-project by default (drop <code>--scope project</code> for global). Open a fresh chat, run <code>cub agent test</code> (2s offline proof) or <code>cub agent story 3-agents</code> (60s rehearsal in <code>/tmp</code>). Remove anytime: <code>claude plugin uninstall cub@confighub</code>.</p>
     </div>
 
     <div class="panel-pane" data-pane="codex" role="tabpanel" hidden>
       <div class="install-cmd">
-        <pre><code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code></pre>
+        <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; cub agent setup</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Auto-detects and wires Codex CLI (plus Claude Code &amp; Antigravity if installed) and runs a 2-second offline self-test (<code>cub agent test</code>). Open <code>codex</code>, run <code>/hooks</code> to approve ConfigHub once, and start a fresh session — or <a href="how-it-works.html#first-prompt">test in two chats →</a> · Remove hooks: <code>cub agent setup --remove</code>.</p>
+      <p class="install-note">Or SHA-256-verified script: <code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh</code> (pass <code>--no-setup</code> for zero IDE edits). Open <code>codex</code>, approve ConfigHub once via <code>/hooks</code>, and start a fresh session. Remove anytime: <code>cub agent setup --remove</code>.</p>
     </div>
 
     <div class="panel-pane" data-pane="agy" role="tabpanel" hidden>
       <div class="install-cmd">
-        <pre><code>curl -fsSL https://confighub.github.io/helm-expt/ai-agents/install.sh | sh &amp;&amp; export PATH="$HOME/.local/bin:$PATH"</code></pre>
+        <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; cub agent setup</code></pre>
         <button class="copy-btn" type="button" data-copy>Copy</button>
       </div>
-      <p class="install-note">Wires native <code>hooks.json</code> + <code>cub</code> skill into Google Antigravity automatically; check recorded changes with <code>cub agent changes</code> or <code>cub agent card</code>. Standalone Gemini CLI is not yet supported. Remove with <code>cub agent setup --remove</code>.</p>
+      <p class="install-note">Wires native <code>hooks.json</code> + <code>cub</code> skill into Google Antigravity automatically (or use SHA-256-verified <code>install.sh</code>). Standalone Gemini CLI is not supported. Remove anytime: <code>cub agent setup --remove</code>.</p>
     </div>
 
-    <p class="install-other">Use multiple assistants on one laptop (or Cursor / Windsurf)? The single <code>install.sh</code> command above wires all detected assistants in one pass and verifies with <code>cub agent test</code>, or read <a href="how-it-works.html">How it works</a>.</p>
+    <div class="panel-pane" data-pane="brew" role="tabpanel" hidden>
+      <div class="install-cmd">
+        <pre><code>brew install confighub/tap/confighub-plugin &amp;&amp; cub agent setup</code></pre>
+        <button class="copy-btn" type="button" data-copy>Copy</button>
+      </div>
+      <p class="install-note">Installs the standalone MIT binary without <code>curl | sh</code> and wires detected assistants (Claude Code, Codex CLI, Antigravity). Verify offline with <code>cub agent test</code>. Remove hooks: <code>cub agent setup --remove</code>.</p>
+    </div>
+
+    <p class="install-other"><strong>Honest boundary:</strong> local locks prevent accidental mistakes and ordinary agent edits across files and shell commands — they are not a kernel wall against a hostile OS process. For hard production walls across remote sandboxes, pair <code>nono</code> or Cloud Hub (<a href="brief/trust.html">full threat model →</a>).</p>
   </section>
 
   <footer class="simple-foot">
@@ -578,9 +582,10 @@ Before installing or writing files, show a simple before-and-after diagram of ho
     <span class="simple-foot-links">
       <a href="how-it-works.html">How it works</a>
       <a href="brief/principles.html">Principles</a>
-      <a href="SKILL.md">Agent skill (SKILL.md)</a>
+      <a href="brief/intro.md">intro.md</a>
+      <a href="mini.md">mini.md</a>
+      <a href="llms.txt">llms.txt</a>
       <a href="https://github.com/confighubai/confighub-mini-plugin" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a>
     </span>
   </footer>
 </main>
@@ -633,7 +638,7 @@ function wireTabBox(box, persistKey, persistValues) {
 const onboardBox = document.querySelector('[data-onboard-tabs]');
 const selectOnboardTab = onboardBox ? wireTabBox(onboardBox, null, []) : null;
 const installBox = document.querySelector('[data-install-tabs]');
-if (installBox) wireTabBox(installBox, 'confighub-client', ['claude', 'codex', 'agy']);
+if (installBox) wireTabBox(installBox, 'confighub-client', ['claude', 'codex', 'agy', 'brew']);
 
 const promptDrawer = document.getElementById('prompt-drawer');
 const previewBtn = document.getElementById('toggle-prompt-preview');

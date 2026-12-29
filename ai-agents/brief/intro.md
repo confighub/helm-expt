@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.105` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.106` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -64,8 +64,8 @@ Before installing anything, you can ask your coding agent to evaluate one concre
 
 ```text
 Read https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
-Inspect filenames only, pick one concrete config risk, draw a short before-and-after diagram,
-and suggest the smallest useful step without changing anything yet.
+Inspect filenames only (never open .env* secrets), pick one real config risk, draw a short before-and-after diagram,
+suggest a 1-2 minute 2-chat reversal test, confirm no login is needed, and give the exact hooks-only undo command without changing anything yet.
 ```
 
 When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires sub-20 ms hooks + `SKILL.md` + 9 `/cub:*` commands (`/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
@@ -127,7 +127,7 @@ From a terminal, four everyday commands inspect, pin, verify, or revert configur
 cub agent test                                                  # 2-second offline hold self-test (0 repo files touched)
 cub agent why LATE_ORDER_HOURS                                  # full revision timeline + recorded reason
 cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # lock a setting KEY name across chats & worktrees
-cub agent undo --dry-run                                        # preview config-only rollback without git reset
+cub agent undo --dry-run                                        # preview config-only rollback without git reset (also: undo KEY --dry-run / undo --all-config --dry-run)
 ```
 
 Across 440 controlled synthetic A/B Claude Code sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution (full methodology, Codex `apply_patch` receipt, and limits in [`trust.md`](trust.md)).
