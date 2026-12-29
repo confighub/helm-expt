@@ -1,6 +1,6 @@
 # ConfigHub for Teams — Pricing, Security & Second-Developer Path
 
-> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.108` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.109` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 
 Zero Hub is free and MIT open source forever on a single laptop. When a second developer, a remote sandbox (Coder / Daytona / CI), or a production approval wall joins, you promote the exact same local **Space** to **Cloud Hub** with no rewrite.
 
@@ -54,7 +54,7 @@ cub agent require-approval shop --variant live --agent dev-2
 ```
 
 - **Local or Dev Container runs:** `require-approval` writes a scoped key (`~/.confighub/keys/dev-2.jwk`) and scoped `cub` context — pass `CUB_CONFIG` / `CUB_CONTEXT` directly.
-- **Remote Coder / Daytona containers (env-var only):** Export or mint a scoped `ServiceAccount` bearer token for `dev-2` in Cloud Hub and inject it as `CUB_TOKEN` alongside `CONFIGHUB_SPACE=shop-staging` (never inject a personal owner token).
+- **Remote Coder / Daytona containers (env-var only):** Mint a scoped `ServiceAccount` bearer token with classic `cub` (`cub serviceaccount token create <service-account> --space shop-staging`) and inject it as `CUB_TOKEN` alongside `CONFIGHUB_SPACE=shop-staging` (never inject a personal owner token).
 - **Important production wall boundary:** That HTTP `403` is enforced by **ConfigHub** (stopping agents from approving or mutating the `live` Space), **not** by Vercel or Fly.io. Keep raw `VERCEL_TOKEN` / `FLY_API_TOKEN` out of agent sandboxes (which `--in` strips automatically) so only the human owner or approved CI delivers approved changes to the host.
 
 ### Step 3 — Developer #2 (or fresh Coder / Daytona container) joins the Space

@@ -47,7 +47,7 @@
       <svg width="19" height="19" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">MIT v0.99.108 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">MIT v0.99.109 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -119,7 +119,7 @@ cub agent push --cloud --space shop-staging \
     <h3>2. Owner adopts the app and mints a scoped proposer key</h3>
     <pre><code>cub agent adopt . --name shop
 cub agent require-approval shop --variant live --agent dev-2</code></pre>
-    <p>Writes a scoped Ed25519 key (<code>~/.confighub/keys/dev-2.jwk</code>) and scoped <code>cub</code> context (<code>CUB_CONFIG</code> / <code>CUB_CONTEXT</code> for local or Dev Container runs). For remote Coder/Daytona containers where only env vars are injected, mint a scoped <code>ServiceAccount</code> bearer token in Cloud Hub and pass it as <code>CUB_TOKEN</code> alongside <code>CONFIGHUB_SPACE=shop-staging</code>. <strong>Boundary note:</strong> the <code>HTTP 403</code> wall is enforced by ConfigHub, not Vercel or Fly.io — keep raw <code>VERCEL_TOKEN</code> / <code>FLY_API_TOKEN</code> out of agent sandboxes (stripped automatically by <code>--in</code>) so only the owner or approved CI delivers to the host.</p>
+    <p>Writes a scoped Ed25519 key (<code>~/.confighub/keys/dev-2.jwk</code>) and scoped <code>cub</code> context (<code>CUB_CONFIG</code> / <code>CUB_CONTEXT</code> for local or Dev Container runs). For remote Coder/Daytona containers where only env vars are injected, mint a scoped <code>ServiceAccount</code> bearer token via <code>cub serviceaccount token create &lt;service-account&gt; --space shop-staging</code> and pass it as <code>CUB_TOKEN</code> alongside <code>CONFIGHUB_SPACE=shop-staging</code>. <strong>Boundary note:</strong> the <code>HTTP 403</code> wall is enforced by ConfigHub, not Vercel or Fly.io — keep raw <code>VERCEL_TOKEN</code> / <code>FLY_API_TOKEN</code> out of agent sandboxes (stripped automatically by <code>--in</code>) so only the owner or approved CI delivers to the host.</p>
 
     <h3>3. Developer #2 (or fresh Coder / Daytona sandbox) joins the Space</h3>
     <pre><code>cub auth login

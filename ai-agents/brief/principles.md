@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.108` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.109` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that carry the exact same Space from a single laptop to team sandboxes and fleets), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -145,11 +145,11 @@ Your agent's sandbox gets thrown away, so the reason for a setting can't live th
 | **Temporal / Hatchet** | Durable execution (*where did step 47 stop?*) | Knows where execution paused, not whether a proposed config change is still permissible after live head mutated |
 | **ConfigHub Space** | Active operational memory & authority (*why is this 50, who locked it, is rev-2 still valid?*) | Not a secret vault, not a Git host, and not a kernel sandbox — pairs cleanly alongside all three |
 
-**Try the 60-second side-by-side proof offline right now:**
+**Try the 60-second offline cold-handoff rehearsal right now:**
 ```sh
 cub agent story 4-layer --cli
 ```
-Locks `db_max_conns=50`, deletes Sandbox 1, resumes a cold agent in Sandbox 2, proves pre-write hold with reason + stale `rev-2` approval refusal + direct prod write denial (`HTTP 403`), and prints a side-by-side **Git + `CLAUDE.md` baseline** where the exact same reset silently overwrites config.
+Locks `db_max_conns=50` and `approved_revision=rev-2` in an isolated `/tmp` Space, deletes Sandbox 1, resumes a cold agent in fresh Sandbox 2, and verifies real local `PreToolUse` holds on the reset, stale revision reuse, and direct `vercel --prod` (promoting to Cloud Hub adds server-side `HTTP 403` enforcement).
 
 **Two non-negotiable engineering disciplines:**
 - **Fast, zero-daemon, stateless at attach time:** Keep `cub` as a `<7 MB` static Go binary with ~12 ms local hook latency, zero background daemon, and stateless Space attach (`CONFIGHUB_SPACE` + scoped Ed25519 key + `cub agent pull-locks`) so it works natively even when compute attaches per tool call.
