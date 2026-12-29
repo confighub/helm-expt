@@ -1,0 +1,37 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "cloudpirates-redis-0-42-11-default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/redis"
+    confighub.io/chart-version: "0.42.11"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+    objectCount: 5
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 6
+    uploadedManifestFiles: 6
+    separatedSecretFiles: 1
+    semanticObjectMatches: "5/5"
+  semanticNormalizations:
+    - "prune-null-fields"
+    - "leading-blank-line-pruned-by-kustomize"
+  classifications:
+    -
+      identity: "v1|Namespace||redis"
+      classification: "installer-support-object"
+      disposition: "allowed"
+    -
+      identity: "apps/v1|StatefulSet|redis|redis"
+      classification: "leading-blank-line-pruned-by-kustomize"
+      disposition: "allowed"
+      paths:
+        - "spec.template.spec.containers[0].livenessProbe.exec.command[2]"
+        - "spec.template.spec.containers[0].readinessProbe.exec.command[2]"
+      reason: "the chart's probe scripts start with a template-emitted blank first line; the installer's Kustomize round trip prunes that blank line and sh ignores it"
+  result: "pass"
+  evidenceCommand: "node scripts/generate-successor-track.mjs --verify-packages"

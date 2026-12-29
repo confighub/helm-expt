@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "reuse-existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/redis"
+    confighub.io/version: "0.42.11"
+    confighub.io/variant: "reuse-existing-secret"
+spec:
+  renderer: "helm"
+  inputs:
+    sourceLockSHA256: "4d8075eaa604555b93f702fec5d827ec49d982df9018258c602bff4550837f48"
+    dependencyLockSHA256: "68e37f7204c49e004c38ebba5b2848f75f3e67e721851fc052edf897a7c05bd8"
+  outputs:
+    renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+    objectCount: 5
+    deterministicAcrossTwoLocalRenders: true

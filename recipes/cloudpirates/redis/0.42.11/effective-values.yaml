@@ -1,0 +1,16 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "cloudpirates-redis-0-42-11-default"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/redis"
+    confighub.io/chart-version: "0.42.11"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults-with-determinism-pins"
+  defaultValuesSHA256: "5e3647ffa4f03d744cfab85ee92decdc46183c1e165e110640cecf1a316ca87f"
+  mergedValuesCaptured: false
+  values:
+    auth:
+      password: "confighub-redis-password"

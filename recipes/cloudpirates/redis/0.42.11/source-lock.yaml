@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "cloudpirates-redis-0-42-11"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "cloudpirates"
+  repositoryURL: "oci://registry-1.docker.io/cloudpirates/redis"
+  chart: "redis"
+  ref: "cloudpirates/redis"
+  version: "0.42.11"
+  appVersion: "8.12.2"
+  packageSHA256: "595a38bd934e448539ae587ae88f81d36ee282e6e236b43d7c20cb0a078e9b05"
+  packageBytes: 92855
+  capturedAt: "generated-by-successor-track-harness"
