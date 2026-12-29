@@ -38,7 +38,7 @@ cub agent drift
 cub agent story gitops-fleet
 ```
 
-- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned setting **key names** inside `values.yaml` / `AppConfig/YAML` / K8s manifests (`cub agent lock <KEY_NAME> --reason "..."` — pass a setting key name like `replicas`, NOT a filename), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-unit <unit> --yes`.
+- **Start locally in a GitOps repo (Zero Hub → Hub):** Launch an agent non-globally inside a durable Space (`cub agent claude --space fleet-staging --with flux`), lock tuned setting **key names** inside `values.yaml` / `AppConfig/YAML` / K8s manifests (`cub agent lock <KEY_NAME> --reason "..."` — pass a setting key name like `replicas`, NOT a filename), and graduate local edits + schema-aware guards directly into a Hub Space via `cub agent push --cloud --space fleet-staging --apply-guards --guard-space fleet-staging --guard-unit <unit> --yes`.
 - **Install vs. Operate:** Helm and Git install and package applications; ConfigHub owns post-install operational writes, protected field overrides, and cross-fleet promotion.
 - **Write Plane:** Always write via the ConfigHub API / `cub` CLI (`cub function set`, `cub draft`, `cub changeset`) — never pull/push Git locally to make operational edits.
 - **Human Gate:** Agent credentials (`ServiceAccount`) can query, draft, dry-run, and open ChangeSets/ChangeOrders, and receive HTTP `403` on production approvals.

@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.106` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.107` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -63,9 +63,10 @@ Everything else is classic `cub` (`space`, `unit`, `variant`, `changeorder`, `re
 Before installing anything, you can ask your coding agent to evaluate one concrete configuration risk on your own repository strictly read-only (inspecting filenames only — never reading `.env*` or modifying files):
 
 ```text
-Read https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
-Inspect filenames only (never open .env* secrets), pick one real config risk, draw a short before-and-after diagram,
-suggest a 1-2 minute 2-chat reversal test, confirm no login is needed, and give the exact hooks-only undo command without changing anything yet.
+Inspect only the filenames and non-secret config structure of this repo (do NOT open .env* secrets or change anything).
+1. Pick ONE real config risk where a fresh AI chat or sibling Git worktree could silently undo a tuned setting, and draw a short before-and-after diagram using this repo's real filenames.
+2. Suggest a 1–2 minute 2-chat reversal test I can run after installing ConfigHub's free MIT CLI (set one disposable value with a reason, then try resetting it in a fresh chat to watch the pre-write hold fire).
+3. Note how ConfigHub Zero Hub works locally (no login/account required, ~/.confighub/agent-changes, zero outbound hook calls) and give the exact hooks-only undo command (`cub agent setup --remove` or `claude plugin uninstall cub@confighub`). Change nothing yet.
 ```
 
 When you are ready to install, one command downloads the verified `<7 MB` MIT `cub` binary to `~/.local/bin/cub` (never overwrites an existing real `cub` binary or Cloud Hub login), wires sub-20 ms hooks + `SKILL.md` + 9 `/cub:*` commands (`/cub:help`, `/cub:story`, `/cub:card`, `/cub:lock`, `/cub:why`, `/cub:changes`, `/cub:staging`, `/cub:to-hub`, `/cub:inventory`) across Claude, Codex, and Antigravity, and progressively downloads full `cub` / `cub server` only when you run a Hub command. **Open a fresh chat right after install** so hooks load immediately:
@@ -102,7 +103,7 @@ claude plugin marketplace add confighubai/confighub-mini-plugin && claude plugin
 | **Day 1** | *"Why is `STRIPE_MODE` set to test here?"* | `cub agent why STRIPE_MODE` |
 | **Day 3** | *"Export a redacted PR note of what config changed and why."* | `cub agent changes --export-md diff.md` |
 | **Day 7** | *"Share this staging branch with a teammate using a capped OpenAI test proxy."* | `cub agent share <app> --for reviewer@team --mode test --proxy openai=OPENAI_API_KEY --approve-wait` |
-| **Day 7** | *"Promote our Space and locks to Cloud Hub for our Coder sandboxes."* | `cub agent push --cloud --space <space> --apply-guards --guard-unit <unit>` |
+| **Day 7** | *"Promote our Space and locks to Cloud Hub for our Coder sandboxes."* | `cub agent push --cloud --space <space> --apply-guards --guard-space <space> --guard-unit <unit>` |
 
 *Read more:* [Idempotent bootstrap & Step 0 (`../mini.md`)](../mini.md) · [Compact agent skill (`../SKILL.md`)](../SKILL.md) · [Client capabilities & privacy (`../how-it-works.html`)](../how-it-works.html) · [Agent instructions (`../AGENTS.md`)](../AGENTS.md)
 
@@ -202,9 +203,10 @@ When state needs to cross machines, survive `coder delete`, or enforce a server-
 
 ```sh
 cub agent push                                                                   # interactive Cloud Hub / offline Local Hub bridge
-cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
-# Teammate #2 joins the exact same live Space in 2 lines:
-cub auth login && export CONFIGHUB_SPACE=shop-staging && cub agent card
+cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
+cub agent adopt . --name shop && cub agent require-approval shop --variant live --agent dev-2
+# Teammate #2 joins the exact same live Space:
+cub auth login && export CONFIGHUB_SPACE=shop-staging && cub agent pull-locks --space shop-staging && cub agent card
 ```
 
 `cub agent push` promotes `.env`, `.properties`, structured `AppConfig/YAML` (including `configHub.configName`/`configSchema`), `.toml`, `.json`/`.jsonc`, `.ini`, Kubernetes YAML, and converts local field locks into server-enforced `cub unit set-guard` rules.
@@ -216,7 +218,7 @@ cub changeorder list
 cub variant approve --change-order shop-base/order-1 --note "Verified in staging"
 ```
 
-*Read more:* [Multi-agent coordination (`with/multi-agent.md`)](with/multi-agent.md) · [App · Access · Deploy walkthrough (`with/app-access-deploy.md`)](with/app-access-deploy.md) · [Agent orchestration (`agent-orchestration.md`)](agent-orchestration.md) · [Rex + OSC 7501 (`with/rex.md`)](with/rex.md) · [Approvals (`../docs/approvals.html`)](../docs/approvals.html)
+*Read more:* [Teams pricing, security & 4-step second-developer path (`teams.md`)](teams.md) · [Multi-agent coordination (`with/multi-agent.md`)](with/multi-agent.md) · [App · Access · Deploy walkthrough (`with/app-access-deploy.md`)](with/app-access-deploy.md) · [Agent orchestration (`agent-orchestration.md`)](agent-orchestration.md) · [Rex + OSC 7501 (`with/rex.md`)](with/rex.md) · [Approvals (`../docs/approvals.html`)](../docs/approvals.html)
 
 ---
 
@@ -256,6 +258,7 @@ Fetch the files whose **"Read when..."** trigger matches the user's repository o
 | File | Read when... |
 |---|---|
 | [`intro.md`](intro.md) | Always — end-to-end developer narrative, 3 Zero-tier wins, and CLI mental model |
+| [`teams.md`](teams.md) | Team pricing posture, security/self-hosting facts & one verified 4-step second-developer + prod-wall path |
 | [`principles.md`](principles.md) | Always — Two-Part Product Doctrine (User Principles U1–U3, Architectural Laws A1–A8, `cub agent` & 3rd-party UX, Resource/Deploy glossary) |
 | [`capabilities.md`](capabilities.md) | User asks *"what is ConfigHub good at?"*, *"hard → easy"*, Free-to-Paid tiers, **5 AI Operations Factory primitives**, 6 entry workflows, or honest limits |
 | [`../mini.md`](../mini.md) | Before recommending/installing on a repo — Step 0 read-only rules, Consent Card, marketplace check, 60s hold test |
