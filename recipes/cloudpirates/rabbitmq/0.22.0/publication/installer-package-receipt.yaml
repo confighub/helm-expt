@@ -1,0 +1,78 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "cloudpirates-rabbitmq-0-22-0"
+spec:
+  chart:
+    name: "rabbitmq"
+    repository: "cloudpirates"
+    version: "0.22.0"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/cloudpirates/rabbitmq/0.22.0 -o <tmp>/cloudpirates-rabbitmq-0.22.0.tgz"
+    sha256: "20f153180e41ad006779bdd62c17fe5af950549ae7ef699098091ca7c8723ccb"
+  package:
+    name: "cloudpirates-rabbitmq"
+    path: "packages/cloudpirates/rabbitmq/0.22.0"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "14e0dd74529b07595f52362faa257c324d8728816cb72e4cd9ec0bdc716e9fd4"
+        bytes: 298
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981"
+        bytes: 7956
+      -
+        path: "bases/existing-secret/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/existing-secret/upstream.yaml"
+        sha256: "e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393"
+        bytes: 7320
+      -
+        path: "collector/target-facts.sh"
+        sha256: "29f557a03ba54e666f6c08272dec8b2bc13599c8eb96a4067e12e7da71b86aa7"
+        bytes: 2447
+      -
+        path: "installer.yaml"
+        sha256: "9f4731dcff0d56ffb38e31d3c608b84ad3cb406fffc22d854ebef14c8d74aeb7"
+        bytes: 1342
+    version: "0.22.0"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||rabbitmq"
+      base: "default"
+      command: "cub installer setup --pull packages/cloudpirates/rabbitmq/0.22.0 --base default --work-dir <tmp> --non-interactive --namespace rabbitmq"
+      cubInstallObjectCountIncludingSupport: 7
+      helmReleaseObjectCount: 6
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 1
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 6
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 1
+      variant: "default"
+      targetFactMode: "not-required"
+      targetFactsBound: false
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||rabbitmq"
+      base: "existing-secret"
+      command: "cub installer setup --pull packages/cloudpirates/rabbitmq/0.22.0 --base existing-secret --work-dir <tmp> --non-interactive --namespace rabbitmq"
+      cubInstallObjectCountIncludingSupport: 6
+      helmReleaseObjectCount: 5
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 0
+      variant: "existing-secret"
+      targetFactMode: "collector-facts"
+      targetFactsBound: true

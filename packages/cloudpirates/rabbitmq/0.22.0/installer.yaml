@@ -1,0 +1,37 @@
+apiVersion: "installer.confighub.com/v1alpha1"
+kind: "Package"
+metadata:
+  name: "cloudpirates-rabbitmq"
+  version: "v0.22.0"
+spec:
+  bases:
+    -
+      default: true
+      description: "cloudpirates/rabbitmq default variant rendered from cloudpirates/rabbitmq@0.22.0"
+      name: "default"
+      path: "bases/default"
+    -
+      description: "cloudpirates/rabbitmq existing-secret variant rendered from cloudpirates/rabbitmq@0.22.0"
+      name: "existing-secret"
+      path: "bases/existing-secret"
+      externalRequires:
+        -
+          kind: "ClusterFeature"
+          name: "Secret rabbitmq/rabbitmq-consolidated keys rabbitmq-erlang-cookie,rabbitmq-password"
+          namespace: "rabbitmq"
+          suggestedSource: "kubectl -n rabbitmq create secret generic rabbitmq-consolidated --from-literal=rabbitmq-erlang-cookie=<value> --from-literal=rabbitmq-password=<value>"
+  transformers:
+    -
+      description: "Set the namespace on every namespaced resource and on RBAC subjects."
+      invocations:
+        -
+          args:
+            - "{{ .Namespace }}"
+          name: "set-namespace"
+      toolchain: "Kubernetes/YAML"
+      whereResource: ""
+  collector:
+    command: "/bin/sh"
+    args:
+      - "collector/target-facts.sh"
+    description: "Records target-fact bindings and can live-check cluster-visible requirements."

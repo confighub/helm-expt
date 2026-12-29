@@ -7,7 +7,7 @@
     "site/listings/index.json",
     "site/listings/<id>.json"
   ],
-  "count": 641,
+  "count": 656,
   "rows": [
     {
       "id": "aicr-a100-aks-training-v1-5-0-argocd",
@@ -3948,6 +3948,50 @@
       }
     },
     {
+      "id": "aqua-trivy-operator-0-39-0-default",
+      "name": "aqua/trivy-operator",
+      "format": "helm",
+      "version": "0.39.0",
+      "base": "default",
+      "summary": "aqua/trivy-operator 0.39.0, helm, base default: 33 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 33,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:9330ef45e72e9c6696da8627b19f45430fb36dac2ee9a5fb9f9b53d0cecdfd0f",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aqua-trivy-operator-0-39-0-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aqua-trivy-operator-0-39-0-default.json"
+      }
+    },
+    {
+      "id": "aqua-trivy-operator-0-39-0-no-crds",
+      "name": "aqua/trivy-operator",
+      "format": "helm",
+      "version": "0.39.0",
+      "base": "no-crds",
+      "summary": "aqua/trivy-operator 0.39.0, helm, base no-crds: 21 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 21,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:04755625d46d2cd58106d45d2e5628b11316dcfd4666157c1ecde0fa93793f59",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aqua-trivy-operator-0-39-0-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aqua-trivy-operator-0-39-0-no-crds.json"
+      }
+    },
+    {
       "id": "argo-cd-argo-cd-10-1-3-default",
       "name": "argo-cd/argo-cd",
       "format": "helm",
@@ -4077,6 +4121,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-0-no-crds.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-0-no-crds.json"
+      }
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-14-default",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.14",
+      "base": "default",
+      "summary": "argo-cd/argo-cd 10.20.14, helm, base default: 54 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 54,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:480c32bde4e3361a89dca0b98ff7c4a85fb0567a2ca91e9ef1d1c5ff43bf5c97",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-14-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-14-default.json"
+      }
+    },
+    {
+      "id": "argo-cd-argo-cd-10-20-14-no-crds",
+      "name": "argo-cd/argo-cd",
+      "format": "helm",
+      "version": "10.20.14",
+      "base": "no-crds",
+      "summary": "argo-cd/argo-cd 10.20.14, helm, base no-crds: 51 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 51,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:961fa6e987e16d4f0f7984b3519d3d1149cf82c5f923b1ff3bb0099695391e2d",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-14-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-cd-10-20-14-no-crds.json"
       }
     },
     {
@@ -4300,6 +4388,50 @@
       }
     },
     {
+      "id": "argo-cd-argo-events-2-5-1-default",
+      "name": "argo-cd/argo-events",
+      "format": "helm",
+      "version": "2.5.1",
+      "base": "default",
+      "summary": "argo-cd/argo-events 2.5.1, helm, base default: 9 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 9,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-default.json"
+      }
+    },
+    {
+      "id": "argo-cd-argo-events-2-5-1-no-crds",
+      "name": "argo-cd/argo-events",
+      "format": "helm",
+      "version": "2.5.1",
+      "base": "no-crds",
+      "summary": "argo-cd/argo-events 2.5.1, helm, base no-crds: 6 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 6,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-no-crds.json"
+      }
+    },
+    {
       "id": "argo-cd-argo-rollouts-2-40-9-default",
       "name": "argo-cd/argo-rollouts",
       "format": "helm",
@@ -4341,6 +4473,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-40-9-no-crds.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-40-9-no-crds.json"
+      }
+    },
+    {
+      "id": "argo-cd-argo-rollouts-2-44-2-default",
+      "name": "argo-cd/argo-rollouts",
+      "format": "helm",
+      "version": "2.44.2",
+      "base": "default",
+      "summary": "argo-cd/argo-rollouts 2.44.2, helm, base default: 14 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 14,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-default.json"
+      }
+    },
+    {
+      "id": "argo-cd-argo-rollouts-2-44-2-no-crds",
+      "name": "argo-cd/argo-rollouts",
+      "format": "helm",
+      "version": "2.44.2",
+      "base": "no-crds",
+      "summary": "argo-cd/argo-rollouts 2.44.2, helm, base no-crds: 9 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 9,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-no-crds.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-rollouts-2-44-2-no-crds.json"
       }
     },
     {
@@ -4476,6 +4652,28 @@
       }
     },
     {
+      "id": "argo-cd-argocd-image-updater-1-5-4-default",
+      "name": "argo-cd/argocd-image-updater",
+      "format": "helm",
+      "version": "1.5.4",
+      "base": "default",
+      "summary": "argo-cd/argocd-image-updater 1.5.4, helm, base default: 11 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 11,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:31f9118dd2fe52c8dc461a6237d97061f5ece801e87d1c466fc25333bd014924",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-4-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argocd-image-updater-1-5-4-default.json"
+      }
+    },
+    {
       "id": "autoscaler-cluster-autoscaler-9-57-0-controller-default-reviewed",
       "name": "autoscaler/cluster-autoscaler",
       "format": "helm",
@@ -4517,6 +4715,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-57-0-default.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-57-0-default.json"
+      }
+    },
+    {
+      "id": "autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed",
+      "name": "autoscaler/cluster-autoscaler",
+      "format": "helm",
+      "version": "9.61.0",
+      "base": "controller-default-reviewed",
+      "summary": "autoscaler/cluster-autoscaler 9.61.0, helm, base controller-default-reviewed: 8 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 8,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.json"
+      }
+    },
+    {
+      "id": "autoscaler-cluster-autoscaler-9-61-0-default",
+      "name": "autoscaler/cluster-autoscaler",
+      "format": "helm",
+      "version": "9.61.0",
+      "base": "default",
+      "summary": "autoscaler/cluster-autoscaler 9.61.0, helm, base default: 7 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 7,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-default.json"
       }
     },
     {
@@ -4608,6 +4850,50 @@
       }
     },
     {
+      "id": "aws-controllers-k8s-ec2-chart-1-28-0-default",
+      "name": "aws-controllers-k8s/ec2-chart",
+      "format": "helm",
+      "version": "1.28.0",
+      "base": "default",
+      "summary": "aws-controllers-k8s/ec2-chart 1.28.0, helm, base default: 32 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 32,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:b98d84c2cf7159fcaf946782217a221533e1817cb9b50dbcfb66001505312368",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-ec2-chart-1-28-0-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-ec2-chart-1-28-0-default.json"
+      }
+    },
+    {
+      "id": "aws-controllers-k8s-ec2-chart-1-28-0-eks-inference",
+      "name": "aws-controllers-k8s/ec2-chart",
+      "format": "helm",
+      "version": "1.28.0",
+      "base": "eks-inference",
+      "summary": "aws-controllers-k8s/ec2-chart 1.28.0, helm, base eks-inference: 32 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 32,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:b1f7cdea3cad8d74883d06c776925192a601039cd69963fb1436d39d2375ffd0",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-ec2-chart-1-28-0-eks-inference.json"
+      }
+    },
+    {
       "id": "aws-controllers-k8s-eks-chart-1-16-3-default",
       "name": "aws-controllers-k8s/eks-chart",
       "format": "helm",
@@ -4693,6 +4979,50 @@
       "listing": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json",
       "next": {
         "address": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-0-eks-inference.json"
+      }
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-2-default",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.2",
+      "base": "default",
+      "summary": "aws-controllers-k8s/eks-chart 1.29.2, helm, base default: 20 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 20,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "pending/pending",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:02e264d25f01014f51cb07a3854fb2494328ea77d35922a9588e0a2afa846b6e",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-default.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-default.json"
+      }
+    },
+    {
+      "id": "aws-controllers-k8s-eks-chart-1-29-2-eks-inference",
+      "name": "aws-controllers-k8s/eks-chart",
+      "format": "helm",
+      "version": "1.29.2",
+      "base": "eks-inference",
+      "summary": "aws-controllers-k8s/eks-chart 1.29.2, helm, base eks-inference: 20 objects, flattening verdict not-assessed. Stages with evidence: inspection, materialization.",
+      "state": "not-classified",
+      "objectCount": 20,
+      "flatteningVerdict": "not-assessed",
+      "checks": {
+        "inspection": "completed/available",
+        "materialization": "completed/pass",
+        "destination": "not-run/not-run",
+        "post-deployment": "not-run/not-run"
+      },
+      "digest": "sha256:d560746232fb90437e7389ec9ce401aca5ebf6bee9ade2ad94c3ef9551943b30",
+      "listing": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.json",
+      "next": {
+        "address": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.json"
       }
     },
     {

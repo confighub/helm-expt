@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "reuse-existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/redis"
+    confighub.io/version: "0.42.11"
+    confighub.io/variant: "reuse-existing-secret"
+spec:
+  variant: "../../../variants/reuse-existing-secret/variant.yaml"
+  revision: "r001"
+  digestInputs:
+    rendererSHA256: "ba79fcab7c93c102de93969d97ccfcd4b6e07b1276ab45f2fc137c239dce0631"
+    renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+    variantSHA256: "cfb437f7a05a31466ab188c1bb4014fa2c0856b01c26e6748f5dd59e6f6463ef"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 5

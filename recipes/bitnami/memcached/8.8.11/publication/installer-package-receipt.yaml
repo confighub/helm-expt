@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "bitnami-memcached-8-8-11"
+spec:
+  chart:
+    repository: "bitnami"
+    name: "memcached"
+    version: "8.8.11"
+  package:
+    path: "packages/bitnami/memcached/8.8.11"
+    name: "bitnami-memcached"
+    version: "v8.8.11"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "a0e627b593a47a6b6ccf368d8013e188c3ca1b303cfad0fb4cb21844411006ff"
+        bytes: 198
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "f519481772b4210407c0ffcad57dd3cae5519d643a58e83e25c74fd053253d4b"
+        bytes: 5414
+      -
+        path: "installer.yaml"
+        sha256: "50d98062b5600a3277109b6e37b2d66948bf89f2b9d01304a62c2a6b11f65afc"
+        bytes: 588
+  deterministicBundle:
+    command: "cub installer package packages/bitnami/memcached/8.8.11 -o <tmp>/bitnami-memcached-8-8-11.tgz"
+    sha256: "cbc0872f8b96187946c48b47c8885181c63c961b3014254bed9bc94435e23e0f"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/bitnami/memcached/8.8.11 --base default --work-dir <tmp> --non-interactive --namespace memcached"
+      helmReleaseObjectCount: 5
+      cubInstallObjectCountIncludingSupport: 6
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||memcached"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 5
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 0
+        fieldsUnlikeHelmInProbeNamespace: 0

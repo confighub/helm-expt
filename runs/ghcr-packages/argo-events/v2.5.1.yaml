@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "argo-events"
+spec:
+  chart: "argo-cd/argo-events"
+  version: "2.5.1"
+  packagePath: "packages/argo-cd/argo-events/2.5.1"
+  tag: "v2.5.1"
+  reference: "ghcr.io/confighub/workshop-packages/argo-events:v2.5.1"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-events@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+  manifestDigest: "sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+  layerDigest: "sha256:46d5d2d7272d575e6ec481001e3ea1057fe1f9859d248f0f00a2da295fda9222"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba"
+  observedAt: "2026-12-29T13:03:49.344Z"
+status:
+  result: "pass"

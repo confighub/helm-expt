@@ -12,53 +12,11 @@ routed deferral.
 ## Summary
 
 ~~~text
-charts: 26
-work orders: 142
+charts: 22
+work orders: 126
 ~~~
 
 ## Work Orders By Chart
-
-### aqua/trivy-operator@0.32.1
-
-Variants: `default;no-crds`<br>
-Evidence: `live-helm-vs-confighub-parity`<br>
-Feature focus: `-`<br>
-Current state: support=machine-proof-only; production=not-reviewed-for-production; catalog=proof-grade
-
-| Order | Work type | Reviewer | Done when |
-| ---: | --- | --- | --- |
-| 1 | variant-selection | catalog reviewer | A selected variant is named from default;no-crds and the non-selected variants have a written promote/defer reason. |
-| 2 | scan-and-gate-disposition | security reviewer | Every warning is fixed, accepted with rationale, or routed to a narrower base before catalog support. |
-| 3 | selected-live-evidence | operator reviewer | The selected base has linked live evidence, GitOps/OCI evidence, live parity evidence, or a routed deferral with rationale. |
-| 4 | target-scoped-support-decision | catalog owner | A target-scoped support decision exists with supported, deferred, superseded, or blocked outcome. |
-
-### argo-cd/argo-events@2.4.21
-
-Variants: `default;no-crds`<br>
-Evidence: `live-helm-vs-confighub-parity`<br>
-Feature focus: `-`<br>
-Current state: support=machine-proof-only; production=not-reviewed-for-production; catalog=proof-grade
-
-| Order | Work type | Reviewer | Done when |
-| ---: | --- | --- | --- |
-| 1 | variant-selection | catalog reviewer | A selected variant is named from default;no-crds and the non-selected variants have a written promote/defer reason. |
-| 2 | scan-and-gate-disposition | security reviewer | Every warning is fixed, accepted with rationale, or routed to a narrower base before catalog support. |
-| 3 | selected-live-evidence | operator reviewer | The selected base has linked live evidence, GitOps/OCI evidence, live parity evidence, or a routed deferral with rationale. |
-| 4 | target-scoped-support-decision | catalog owner | A target-scoped support decision exists with supported, deferred, superseded, or blocked outcome. |
-
-### argo-cd/argo-rollouts@2.40.9
-
-Variants: `default;no-crds`<br>
-Evidence: `live-helm-vs-confighub-parity`<br>
-Feature focus: `-`<br>
-Current state: support=machine-proof-only; production=not-reviewed-for-production; catalog=proof-grade
-
-| Order | Work type | Reviewer | Done when |
-| ---: | --- | --- | --- |
-| 1 | variant-selection | catalog reviewer | A selected variant is named from default;no-crds and the non-selected variants have a written promote/defer reason. |
-| 2 | scan-and-gate-disposition | security reviewer | Every warning is fixed, accepted with rationale, or routed to a narrower base before catalog support. |
-| 3 | selected-live-evidence | operator reviewer | The selected base has linked live evidence, GitOps/OCI evidence, live parity evidence, or a routed deferral with rationale. |
-| 4 | target-scoped-support-decision | catalog owner | A target-scoped support decision exists with supported, deferred, superseded, or blocked outcome. |
 
 ### argo-cd/argo-workflows@1.0.14
 
@@ -70,20 +28,6 @@ Current state: support=machine-proof-only; production=not-reviewed-for-productio
 | Order | Work type | Reviewer | Done when |
 | ---: | --- | --- | --- |
 | 1 | variant-selection | catalog reviewer | A selected variant is named from default;controller-default-reviewed;minimal-crds and the non-selected variants have a written promote/defer reason. |
-| 2 | scan-and-gate-disposition | security reviewer | Every warning is fixed, accepted with rationale, or routed to a narrower base before catalog support. |
-| 3 | selected-live-evidence | operator reviewer | The selected base has linked live evidence, GitOps/OCI evidence, live parity evidence, or a routed deferral with rationale. |
-| 4 | target-scoped-support-decision | catalog owner | A target-scoped support decision exists with supported, deferred, superseded, or blocked outcome. |
-
-### autoscaler/cluster-autoscaler@9.57.0
-
-Variants: `default;controller-default-reviewed`<br>
-Evidence: `live-helm-vs-confighub-parity`<br>
-Feature focus: `-`<br>
-Current state: support=machine-proof-only; production=not-reviewed-for-production; catalog=proof-grade
-
-| Order | Work type | Reviewer | Done when |
-| ---: | --- | --- | --- |
-| 1 | variant-selection | catalog reviewer | A selected variant is named from default;controller-default-reviewed and the non-selected variants have a written promote/defer reason. |
 | 2 | scan-and-gate-disposition | security reviewer | Every warning is fixed, accepted with rationale, or routed to a narrower base before catalog support. |
 | 3 | selected-live-evidence | operator reviewer | The selected base has linked live evidence, GitOps/OCI evidence, live parity evidence, or a routed deferral with rationale. |
 | 4 | target-scoped-support-decision | catalog owner | A target-scoped support decision exists with supported, deferred, superseded, or blocked outcome. |

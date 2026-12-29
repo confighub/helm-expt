@@ -7,16 +7,16 @@ the status per chart, base variant, derived variant, and Helm feature.
 ## Aggregate Status
 
 ```text
-charts with model support:           208/222
-variant-rich charts:                 151/222
-chart/base rows:                     433
-complete core lane rows:             126/433
-render parity rows:                  433/433
-in-ConfigHub proof rows:             198/433
-local live rows:                     148/433
-GitOps/OCI live pass rows:           139/433
+charts with model support:           216/230
+variant-rich charts:                 155/230
+chart/base rows:                     445
+complete core lane rows:             126/445
+render parity rows:                  445/445
+in-ConfigHub proof rows:             198/445
+local live rows:                     148/445
+GitOps/OCI live pass rows:           139/445
 GitOps/OCI non-pass receipts:        60
-live Helm-vs-ConfigHub pass rows:    139/433
+live Helm-vs-ConfigHub pass rows:    139/445
 live Helm-vs-ConfigHub non-pass receipts: 60
 lifecycle observation rows:          21/21
 selected live parity receipts:       139 pass, 52 watch, 8 blocked

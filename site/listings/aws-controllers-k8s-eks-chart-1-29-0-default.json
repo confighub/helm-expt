@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -494,6 +494,20 @@
           "version": "1.29.0",
           "base": "eks-inference",
           "relation": "other-base"
+        },
+        {
+          "id": "aws-controllers-k8s-eks-chart-1-29-2-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-default.json",
+          "version": "1.29.2",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "aws-controllers-k8s-eks-chart-1-29-2-eks-inference",
+          "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-eks-chart-1-29-2-eks-inference.json",
+          "version": "1.29.2",
+          "base": "eks-inference",
+          "relation": "other-version"
         }
       ]
     },

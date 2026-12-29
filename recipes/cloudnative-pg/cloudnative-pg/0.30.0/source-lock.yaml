@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "cloudnative-pg-cloudnative-pg-0-30-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "cloudnative-pg"
+  repositoryURL: "https://cloudnative-pg.github.io/charts"
+  chart: "cloudnative-pg"
+  ref: "cloudnative-pg/cloudnative-pg"
+  version: "0.30.0"
+  appVersion: "1.31.0"
+  packageSHA256: "993da831f6ef8dd38b8d22da88a4c21fc4d5a520c02a1ceee4cde4f593e77c3c"
+  packageBytes: 229345
+  capturedAt: "generated-by-successor-track-harness"

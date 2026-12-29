@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -113,7 +113,9 @@
         "ghcr": {
           "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor:r001-d50c29ec50f3@sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c",
           "manifestDigest": "sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c",
-          "state": "awaits-workflow-publication",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor/r001-d50c29ec50f3.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor/r001-d50c29ec50f3.yaml",
           "publisher": ".github/workflows/catalog-oci-publish.yml",
           "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-nvidia-nvsentinel-v1-36-0-no-pod-monitor@sha256:d50c29ec50f3c4fb5c3b113d699723c9f21242079d24a12c122ecf476250af6c"
         }

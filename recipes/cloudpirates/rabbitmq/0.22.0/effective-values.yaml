@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "EffectiveValues"
+metadata:
+  name: "cloudpirates-rabbitmq-0-22-0-default"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/rabbitmq"
+    confighub.io/chart-version: "0.22.0"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  profile: "chart-defaults-with-determinism-pins"
+  defaultValuesSHA256: "00b6aa464e8696ef78c342d24f835eb4bb5d0e929ca7f283f080ca121311799d"
+  mergedValuesCaptured: false
+  values:
+    auth:
+      erlangCookie: "confighub-rabbitmq-erlang-cookie"
+      password: "confighub-rabbitmq-password"

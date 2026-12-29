@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "aws-ebs-csi-driver"
+  repositoryURL: "https://kubernetes-sigs.github.io/aws-ebs-csi-driver"
+  chart: "aws-ebs-csi-driver"
+  ref: "aws-ebs-csi-driver/aws-ebs-csi-driver"
+  version: "2.70.0"
+  appVersion: "1.70.0"
+  packageSHA256: "1e775141a78e546d6f80cc445de1dd1eeafaad9e9a4ecd4d0287ad0d18bc9dd1"
+  packageBytes: 36855
+  capturedAt: "generated-by-next80-full-proof-harness"

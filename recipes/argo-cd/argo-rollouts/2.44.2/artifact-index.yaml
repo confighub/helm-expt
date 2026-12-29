@@ -1,0 +1,215 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "argo-cd-argo-rollouts-2.44.2"
+  chart: "argo-cd/argo-rollouts"
+  version: "2.44.2"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "argo-cd/argo-rollouts"
+    version: "2.44.2"
+    appVersion: "v1.11.0"
+    sourceLock: "recipes/argo-cd/argo-rollouts/2.44.2/source-lock.yaml"
+    dependencyLock: "recipes/argo-cd/argo-rollouts/2.44.2/dependency-lock.yaml"
+    repository: "https://argoproj.github.io/argo-helm"
+    packageSHA256: "b18653d5b25ae50e46cf856570d2794a35f81e8affbb843590fd496abf6aff13"
+  recipe:
+    path: "recipes/argo-cd/argo-rollouts/2.44.2/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/argo-cd/argo-rollouts/2.44.2/helm-plan.yaml"
+    chartDossier: "recipes/argo-cd/argo-rollouts/2.44.2/chart-dossier.yaml"
+    controlPoints: "recipes/argo-cd/argo-rollouts/2.44.2/control-points.yaml"
+    valueModel: "recipes/argo-cd/argo-rollouts/2.44.2/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/argo-cd/argo-rollouts/2.44.2/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "cluster-rbac"
+      - "crds"
+      - "dependency-lock"
+      - "extension-slots"
+      - "helm-equivalence"
+      - "rendered-manifest-scan"
+      - "source-lock"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/argo-cd/argo-rollouts/2.44.2/catalog-status.yaml"
+    status: "proof-grade"
+    supportLevel: "machine-proof-only"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "no-crds"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "promote-after-review"
+    userStatus: "proof-grade-ready-for-promotion-review"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "crds;extension-slots"
+    hardGap: "-"
+    nextAction: "run catalog promotion review"
+  installerPackage:
+    path: "packages/argo-cd/argo-rollouts/2.44.2"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2"
+    manifestDigest: "sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+    layerDigest: "sha256:506f038f284172431763db4c4935c761a01fc62402902e6438bedfa6682b510d"
+    publicationReceipt: "runs/ghcr-packages/argo-rollouts/v2.44.2.yaml"
+    name: "argo-rollouts"
+    tag: "v2.44.2"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/argo-rollouts@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+    installer: "packages/argo-cd/argo-rollouts/2.44.2/installer.yaml"
+    receipt: "recipes/argo-cd/argo-rollouts/2.44.2/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "ac9111da6002af603fc9f337b31004cc149fee9b1deca758dd711b22257497fc"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/argo-cd/argo-rollouts/2.44.2/bases/default"
+        default: true
+        description: "argo-cd/argo-rollouts default variant rendered from argo-cd/argo-rollouts@2.44.2"
+      -
+        name: "no-crds"
+        path: "packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds"
+        default: false
+        description: "argo-cd/argo-rollouts no-crds variant rendered from argo-cd/argo-rollouts@2.44.2"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/argo-cd/argo-rollouts/2.44.2/variants/default/variant.yaml"
+      namespace: "argo-rollouts"
+      releaseName: "argo-rollouts"
+      valuesProfile: "recipes/argo-cd/argo-rollouts/2.44.2/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/argo-cd/argo-rollouts/2.44.2/bases/default"
+        default: true
+        description: "argo-cd/argo-rollouts default variant rendered from argo-cd/argo-rollouts@2.44.2"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a --base default --work-dir <tmp> --non-interactive --namespace argo-rollouts"
+        helmReleaseObjectCount: 14
+        cubInstallObjectCountIncludingSupport: 15
+        semanticObjectMatches: "14/14"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||argo-rollouts"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/variant-revision.yaml"
+          digest: "6f069a9385b8b41c7eb085f1d95443385cb53a2fec08c923f62435a1a0e8179a"
+          renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+          renderedObjects: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 14
+          helmObjectCount: 14
+          cubInstallObjectCountIncludingSupport: 15
+          semanticObjectMatches: "14/14"
+          separatedSecretFiles: 0
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "549b16cc4bb9a8f6362750e6383a0810635ac92eefe3cd4bb5c2dbcc9b8f6ba5"
+    -
+      name: "no-crds"
+      variant: "recipes/argo-cd/argo-rollouts/2.44.2/variants/no-crds/variant.yaml"
+      namespace: "argo-rollouts"
+      releaseName: "argo-rollouts"
+      valuesProfile: "recipes/argo-cd/argo-rollouts/2.44.2/effective-values-no-crds.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "no-crds"
+        path: "packages/argo-cd/argo-rollouts/2.44.2/bases/no-crds"
+        default: false
+        description: "argo-cd/argo-rollouts no-crds variant rendered from argo-cd/argo-rollouts@2.44.2"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a --base no-crds --work-dir <tmp> --non-interactive --namespace argo-rollouts"
+        helmReleaseObjectCount: 9
+        cubInstallObjectCountIncludingSupport: 10
+        semanticObjectMatches: "9/9"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||argo-rollouts"
+      revisions:
+        -
+          name: "no-crds-r001"
+          revision: "r001"
+          variantRevision: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/variant-revision.yaml"
+          digest: ""
+          renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+          renderedObjects: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/rendered/object-inventory.yaml"
+          objectCount: 9
+          helmObjectCount: 9
+          cubInstallObjectCountIncludingSupport: ""
+          semanticObjectMatches: "9/9"
+          separatedSecretFiles: ""
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/argo-cd/argo-rollouts/2.44.2/revisions/no-crds/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "fea50ec11b45ccd463017665fdec75f85c5e403c40e63a3d5bd5d22f9df2c585"

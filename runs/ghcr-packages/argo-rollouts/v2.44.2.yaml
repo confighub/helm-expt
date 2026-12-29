@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "argo-rollouts"
+spec:
+  chart: "argo-cd/argo-rollouts"
+  version: "2.44.2"
+  packagePath: "packages/argo-cd/argo-rollouts/2.44.2"
+  tag: "v2.44.2"
+  reference: "ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2"
+  immutableReference: "ghcr.io/confighub/workshop-packages/argo-rollouts@sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+  manifestDigest: "sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+  layerDigest: "sha256:506f038f284172431763db4c4935c761a01fc62402902e6438bedfa6682b510d"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/argo-rollouts:v2.44.2 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:39ed3ab4044a3a6fab7897e308017885eb2f7914e562dc3ff3899e7a4be3d36a"
+  observedAt: "2026-12-29T13:03:49.473Z"
+status:
+  result: "pass"

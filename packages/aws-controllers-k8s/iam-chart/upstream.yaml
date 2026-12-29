@@ -7,10 +7,11 @@ type: helm
 repository: oci://public.ecr.aws/aws-controllers-k8s
 chart: iam-chart
 # The newest chart version packaged here.
-version: 1.7.3
+version: 1.14.0
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:<tag> --space <space>
 name: ack-iam-controller
 # Every version packaged here: its directory, and the tag it is published as.
 versions:
   - {directory: 1.7.3, tag: v1.7.3}
+  - {directory: 1.14.0, tag: v1.14.0}

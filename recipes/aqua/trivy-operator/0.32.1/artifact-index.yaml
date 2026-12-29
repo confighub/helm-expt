@@ -52,18 +52,18 @@ spec:
     deferredVariants:
       []
   proofSummary:
-    adoptionBucket: "promote-after-review"
-    userStatus: "proof-grade-ready-for-promotion-review"
-    strongestEvidence: "live-helm-vs-confighub-parity"
+    adoptionBucket: ""
+    userStatus: ""
+    strongestEvidence: ""
     proofLanes:
       renderParity: "2/2"
       inConfigHub: "2/2"
       localLive: "2/2"
       gitopsLive: "2/2"
       liveParity: "2/2"
-    featureSummary: "crds;extension-slots"
-    hardGap: "-"
-    nextAction: "run catalog promotion review"
+    featureSummary: "none-recorded"
+    hardGap: ""
+    nextAction: ""
   installerPackage:
     path: "packages/aqua/trivy-operator/0.32.1"
     ociRef: "oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.32.1@sha256:7e349c9b338908232ab79a54ece2767575d4cfd2e4a81647d0239b20b99f58d1"

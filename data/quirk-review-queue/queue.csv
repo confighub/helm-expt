@@ -4,6 +4,7 @@ aws-controllers-k8s/ec2-chart@1.28.0,credentials-secrets,build,recipe
 aws-controllers-k8s/eks-chart@1.16.3,credentials-secrets,build,recipe
 aws-controllers-k8s/eks-chart@1.29.0,credentials-secrets,build,recipe
 aws-controllers-k8s/eks-chart@1.29.2,credentials-secrets,build,recipe
+aws-controllers-k8s/iam-chart@1.14.0,credentials-secrets,build,recipe
 aws-controllers-k8s/iam-chart@1.7.3,credentials-secrets,build,recipe
 karpenter/karpenter@1.14.0,credentials-secrets,build,recipe
 nvidia/nvidia-device-plugin@0.19.3,credentials-secrets,build,recipe
@@ -12,7 +13,9 @@ aqua/trivy-operator@0.32.1,secret-material,build,recipe
 aqua/trivy-operator@0.39.0,secret-material,build,recipe
 bitnami/spark@10.0.3,secret-material,build,recipe
 cloudpirates/rabbitmq@0.21.13,secret-material,build,recipe
+cloudpirates/rabbitmq@0.22.0,secret-material,build,recipe
 cloudpirates/redis@0.34.11,secret-material,build,recipe
+cloudpirates/redis@0.42.11,secret-material,build,recipe
 crossplane-stable/crossplane@2.3.1,secret-material,build,recipe
 dex/dex@0.24.0,secret-material,build,recipe
 elastic/eck-operator@3.4.0,secret-material,build,recipe
@@ -45,12 +48,14 @@ aws-controllers-k8s/ec2-chart@1.28.0,extension-slots,sme,extension-slot
 aws-controllers-k8s/eks-chart@1.16.3,extension-slots,sme,extension-slot
 aws-controllers-k8s/eks-chart@1.29.0,extension-slots,sme,extension-slot
 aws-controllers-k8s/eks-chart@1.29.2,extension-slots,sme,extension-slot
+aws-controllers-k8s/iam-chart@1.14.0,extension-slots,sme,extension-slot
 aws-controllers-k8s/iam-chart@1.7.3,extension-slots,sme,extension-slot
 bitnami/apache@11.4.29,extension-slots,sme,extension-slot
 bitnami/contour@21.1.4,extension-slots,sme,extension-slot
 bitnami/elasticsearch@22.1.6,extension-slots,sme,extension-slot
 bitnami/memcached@8.5.5,extension-slots,sme,extension-slot
 bitnami/memcached@8.8.10,extension-slots,sme,extension-slot
+bitnami/memcached@8.8.11,extension-slots,sme,extension-slot
 bitnami/memcached@8.8.8,extension-slots,sme,extension-slot
 bitnami/nginx@24.0.4,extension-slots,sme,extension-slot
 bitnami/nginx@25.0.0,extension-slots,sme,extension-slot
@@ -61,8 +66,11 @@ bitnami/phpmyadmin@20.0.0,extension-slots,sme,extension-slot
 bitnami/spark@10.0.3,extension-slots,sme,extension-slot
 bitnami/zookeeper@13.8.7,extension-slots,sme,extension-slot
 cloudpirates/nginx@0.16.1,extension-slots,sme,extension-slot
+cloudpirates/nginx@0.16.23,extension-slots,sme,extension-slot
 cloudpirates/rabbitmq@0.21.13,extension-slots,sme,extension-slot
+cloudpirates/rabbitmq@0.22.0,extension-slots,sme,extension-slot
 cloudpirates/redis@0.34.11,extension-slots,sme,extension-slot
+cloudpirates/redis@0.42.11,extension-slots,sme,extension-slot
 coredns/coredns@1.45.2,extension-slots,sme,extension-slot
 coredns/coredns@1.50.8,extension-slots,sme,extension-slot
 crossplane-stable/crossplane@2.3.1,extension-slots,sme,extension-slot
@@ -129,6 +137,7 @@ bitnami/mongodb@20.0.23,tpl,sme,extension-slot
 bitnami/mongodb@20.0.26,tpl,sme,extension-slot
 bitnami/postgresql@18.12.28,tpl,sme,extension-slot
 bitnami/postgresql@18.12.33,tpl,sme,extension-slot
+bitnami/postgresql@18.12.34,tpl,sme,extension-slot
 bitnami/postgresql@18.6.10,tpl,sme,extension-slot
 bitnami/postgresql@18.7.0,tpl,sme,extension-slot
 external-secrets/external-secrets@2.10.0,tpl,sme,extension-slot
@@ -156,11 +165,13 @@ autoscaler/cluster-autoscaler@9.61.0,tpl-extension-slots,sme,extension-slot
 aws-ebs-csi-driver/aws-ebs-csi-driver@2.60.1,tpl-extension-slots,sme,extension-slot
 aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1,tpl-extension-slots,sme,extension-slot
 aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0,tpl-extension-slots,sme,extension-slot
+aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0,tpl-extension-slots,sme,extension-slot
 bitnami/apache@11.4.29,tpl-extension-slots,sme,extension-slot
 bitnami/contour@21.1.4,tpl-extension-slots,sme,extension-slot
 bitnami/elasticsearch@22.1.6,tpl-extension-slots,sme,extension-slot
 bitnami/memcached@8.5.5,tpl-extension-slots,sme,extension-slot
 bitnami/memcached@8.8.10,tpl-extension-slots,sme,extension-slot
+bitnami/memcached@8.8.11,tpl-extension-slots,sme,extension-slot
 bitnami/memcached@8.8.8,tpl-extension-slots,sme,extension-slot
 bitnami/opensearch@2.0.10,tpl-extension-slots,sme,extension-slot
 bitnami/phpmyadmin@20.0.0,tpl-extension-slots,sme,extension-slot
@@ -169,9 +180,13 @@ bitnami/zookeeper@13.8.7,tpl-extension-slots,sme,extension-slot
 cloudnative-pg/cloudnative-pg@0.28.2,tpl-extension-slots,sme,extension-slot
 cloudnative-pg/cloudnative-pg@0.29.0,tpl-extension-slots,sme,extension-slot
 cloudnative-pg/cloudnative-pg@0.29.2,tpl-extension-slots,sme,extension-slot
+cloudnative-pg/cloudnative-pg@0.30.0,tpl-extension-slots,sme,extension-slot
 cloudpirates/nginx@0.16.1,tpl-extension-slots,sme,extension-slot
+cloudpirates/nginx@0.16.23,tpl-extension-slots,sme,extension-slot
 cloudpirates/rabbitmq@0.21.13,tpl-extension-slots,sme,extension-slot
+cloudpirates/rabbitmq@0.22.0,tpl-extension-slots,sme,extension-slot
 cloudpirates/redis@0.34.11,tpl-extension-slots,sme,extension-slot
+cloudpirates/redis@0.42.11,tpl-extension-slots,sme,extension-slot
 coredns/coredns@1.45.2,tpl-extension-slots,sme,extension-slot
 coredns/coredns@1.50.8,tpl-extension-slots,sme,extension-slot
 crossplane-stable/crossplane@2.3.1,tpl-extension-slots,sme,extension-slot
@@ -280,6 +295,7 @@ argo-cd/argo-cd@9.5.17,crd-policy,standard,recipe
 aws-controllers-k8s/eks-chart@1.16.3,crd-policy,standard,recipe
 aws-controllers-k8s/eks-chart@1.29.0,crd-policy,standard,recipe
 aws-controllers-k8s/eks-chart@1.29.2,crd-policy,standard,recipe
+aws-controllers-k8s/iam-chart@1.14.0,crd-policy,standard,recipe
 aws-controllers-k8s/iam-chart@1.7.3,crd-policy,standard,recipe
 external-secrets/external-secrets@2.10.0,crd-policy,standard,recipe
 external-secrets/external-secrets@2.15.0,crd-policy,standard,recipe
@@ -310,6 +326,7 @@ bitnami/contour@21.1.4,crds,standard,recipe
 cloudnative-pg/cloudnative-pg@0.28.2,crds,standard,recipe
 cloudnative-pg/cloudnative-pg@0.29.0,crds,standard,recipe
 cloudnative-pg/cloudnative-pg@0.29.2,crds,standard,recipe
+cloudnative-pg/cloudnative-pg@0.30.0,crds,standard,recipe
 elastic/eck-operator@3.4.0,crds,standard,recipe
 external-dns/external-dns@1.21.1,crds,standard,recipe
 fairwinds-stable/vpa@4.11.0,crds,standard,recipe
@@ -366,7 +383,9 @@ bitnami/opensearch@2.0.10,stateful-storage,standard,operate-policy
 bitnami/spark@10.0.3,stateful-storage,standard,operate-policy
 bitnami/zookeeper@13.8.7,stateful-storage,standard,operate-policy
 cloudpirates/rabbitmq@0.21.13,stateful-storage,standard,operate-policy
+cloudpirates/rabbitmq@0.22.0,stateful-storage,standard,operate-policy
 cloudpirates/redis@0.34.11,stateful-storage,standard,operate-policy
+cloudpirates/redis@0.42.11,stateful-storage,standard,operate-policy
 elastic/eck-operator@3.4.0,stateful-storage,standard,operate-policy
 elastic/logstash@8.5.1,stateful-storage,standard,operate-policy
 grafana/pyroscope@2.0.2,stateful-storage,standard,operate-policy

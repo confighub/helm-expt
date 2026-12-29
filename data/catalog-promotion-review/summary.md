@@ -15,29 +15,29 @@ Catalog support must come from explicit catalog-status.yaml files.
 ## Summary
 
 ```text
-recipes reviewed: 222
-machine checks pass: 222
+recipes reviewed: 230
+machine checks pass: 230
 machine checks fail: 0
-proof-grade: 124
-catalog-candidate: 78
+proof-grade: 128
+catalog-candidate: 82
 catalog-supported: 20
 blocked: 0
-default-only recipes: 71
-multi-variant recipes: 151
-recipes with warning gates: 205
+default-only recipes: 75
+multi-variant recipes: 155
+recipes with warning gates: 212
 recipes with non-current executable fixture path: 0
 ```
 
 ## Proof Tiers
 
-- `bespoke-top20`: 122
-- `next80-full`: 92
-- `successor-full`: 8
+- `bespoke-top20`: 124
+- `next80-full`: 94
+- `successor-full`: 12
 
 ## Support Levels
 
-- `machine-proof-only`: 124
-- `promotion-review-needed`: 78
+- `machine-proof-only`: 128
+- `promotion-review-needed`: 82
 - `supported-for-declared-scopes`: 20
 
 ## Catalog Candidates
@@ -60,6 +60,7 @@ proof work.
 | `aws-controllers-k8s/eks-chart@1.16.3` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/eks-chart@1.29.0` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/eks-chart@1.29.2` | 2 | warn | run human catalog promotion review |
+| `aws-controllers-k8s/iam-chart@1.14.0` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/iam-chart@1.7.3` | 2 | warn | run human catalog promotion review |
 | `aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0` | 3 | warn | run human catalog promotion review |
 | `bitnami/mongodb@19.0.9` | 2 | warn | run human catalog promotion review |
@@ -67,7 +68,6 @@ proof work.
 | `bitnami/mongodb@20.0.23` | 2 | warn | run human catalog promotion review |
 | `bitnami/mongodb@20.0.26` | 2 | warn | run human catalog promotion review |
 | `bitnami/nginx@24.0.4` | 2 | warn | run human catalog promotion review |
-| `bitnami/nginx@25.0.0` | 2 | warn | run human catalog promotion review |
 
 ## Main Gaps
 

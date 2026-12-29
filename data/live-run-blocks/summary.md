@@ -24,10 +24,10 @@ guess. Always classify from the actual receipt after a run.
 ## Counts
 
 ```text
-ready-to-run rows:   364
-run blocks:          74  (G/P: 46, K: 28)
-derived predictions: 110
-unknown predictions: 254
+ready-to-run rows:   383
+run blocks:          77  (G/P: 48, K: 29)
+derived predictions: 114
+unknown predictions: 269
 ```
 
 Order: G/P live-parity blocks first (one command classifies both the G and P
@@ -360,297 +360,327 @@ then by predicted residue family and chart family. Blocks are capped at
 
 ## GP-24 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/memcached@8.8.10, bitnami/memcached@8.8.8, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/memcached@8.8.10, bitnami/memcached@8.8.11, bitnami/memcached@8.8.8, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
 | bitnami/memcached@8.8.10 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.10 --base default` | remote-image | medium | light controller — safe within a block |
+| bitnami/memcached@8.8.11 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.11 --base default` | remote-image | medium | light controller — safe within a block |
 | bitnami/memcached@8.8.8 | default | `npm run live-parity:run -- --recipe recipes/bitnami/memcached/8.8.8 --base default` | remote-image | medium | light controller — safe within a block |
 | bitnami/postgresql@18.12.28 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | bitnami/postgresql@18.12.33 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| bitnami/postgresql@18.12.28 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
 ## GP-25 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image / render-input / target-fit (bitnami/postgresql@18.12.33, bitnami/redis@25.5.3, velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted remote-image (bitnami/postgresql@18.12.34, bitnami/postgresql@18.12.28, bitnami/postgresql@18.12.33, bitnami/redis@25.5.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| bitnami/postgresql@18.12.34 | existing-secret | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.34 --base existing-secret` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/postgresql@18.12.28 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.28 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | bitnami/postgresql@18.12.33 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.33 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| bitnami/postgresql@18.12.34 | static-passwords | `npm run live-parity:run -- --recipe recipes/bitnami/postgresql/18.12.34 --base static-passwords` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | bitnami/redis@25.5.3 | prod-us-east | `npm run live-parity:run -- --recipe recipes/bitnami/redis/25.5.3 --base prod-us-east` | remote-image | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| velero/velero@12.1.0 | default | `npm run live-parity:run -- --recipe recipes/velero/velero/12.1.0 --base default` | render-input | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v0-20-0` | target-fit | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v1-0-0` | target-fit | high | light controller — safe within a block |
 
 ## GP-26 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1, aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted render-input / target-fit (velero/velero@12.1.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| velero/velero@12.1.0 | default | `npm run live-parity:run -- --recipe recipes/velero/velero/12.1.0 --base default` | render-input | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v0-20-0` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base aicr-eks-training-v1-0-0` | target-fit | high | light controller — safe within a block |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.59.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.59.0 --base default` | target-fit | high | light controller — safe within a block |
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.68.1 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.68.1 --base default` | target-fit | high | light controller — safe within a block |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default` | target-fit | high | light controller — safe within a block |
-| metrics-server/metrics-server@3.13.1 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base default` | target-prerequisite | medium | light controller — safe within a block |
-| metrics-server/metrics-server@3.14.0 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base default` | target-prerequisite | medium | light controller — safe within a block |
 
 ## GP-27 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-prerequisite / target-runtime (metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0, grafana/alloy@1.11.0, grafana/alloy@1.12.1, grafana/loki@7.1.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-fit / target-prerequisite (aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0, aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0, metrics-server/metrics-server@3.13.1, metrics-server/metrics-server@3.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.69.0 --base default` | target-fit | high | light controller — safe within a block |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | `npm run live-parity:run -- --recipe recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0 --base default` | target-fit | high | light controller — safe within a block |
+| metrics-server/metrics-server@3.13.1 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base default` | target-prerequisite | medium | light controller — safe within a block |
+| metrics-server/metrics-server@3.14.0 | default | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base default` | target-prerequisite | medium | light controller — safe within a block |
 | metrics-server/metrics-server@3.13.1 | external-tls-ca | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.13.1 --base external-tls-ca` | target-prerequisite | medium | light controller — safe within a block |
+
+## GP-28 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-prerequisite / target-runtime (metrics-server/metrics-server@3.14.0, grafana/alloy@1.11.0, grafana/alloy@1.12.1, grafana/loki@7.1.0, grafana/loki@7.3.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
 | metrics-server/metrics-server@3.14.0 | external-tls-ca | `npm run live-parity:run -- --recipe recipes/metrics-server/metrics-server/3.14.0 --base external-tls-ca` | target-prerequisite | medium | light controller — safe within a block |
 | grafana/alloy@1.11.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/alloy/1.11.0 --base default` | target-runtime | medium | light controller — safe within a block |
 | grafana/alloy@1.12.1 | default | `npm run live-parity:run -- --recipe recipes/grafana/alloy/1.12.1 --base default` | target-runtime | medium | light controller — safe within a block |
 | grafana/loki@7.1.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.1.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| grafana/loki@7.3.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.3.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
-## GP-28 — G/P · app
+## GP-29 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with predicted target-runtime / unknown (grafana/loki@7.3.0, aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/ec2-chart@1.28.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/ec2-chart@1.18.4, aws-controllers-k8s/ec2-chart@1.28.0, aws-controllers-k8s/eks-chart@1.16.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| grafana/loki@7.3.0 | default | `npm run live-parity:run -- --recipe recipes/grafana/loki/7.3.0 --base default` | target-runtime | medium | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | aws-controllers-k8s/ec2-chart@1.18.4 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/ec2-chart@1.28.0 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.28.0 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/ec2-chart@1.18.4 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.18.4 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/ec2-chart@1.28.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/ec2-chart/1.28.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| aws-controllers-k8s/eks-chart@1.16.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-29 — G/P · app
+## GP-30 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.16.3, aws-controllers-k8s/eks-chart@1.29.0, aws-controllers-k8s/eks-chart@1.29.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.29.0, aws-controllers-k8s/eks-chart@1.29.2, aws-controllers-k8s/eks-chart@1.16.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| aws-controllers-k8s/eks-chart@1.16.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.29.0 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.29.2 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.2 --base default` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.16.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.16.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
 | aws-controllers-k8s/eks-chart@1.29.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
-
-## GP-30 — G/P · app
-
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/eks-chart@1.29.2, aws-controllers-k8s/iam-chart@1.7.3, cloudnative-pg/cloudnative-pg@0.29.0, cloudnative-pg/cloudnative-pg@0.29.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
-
-**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
-
-| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
-| --- | --- | --- | --- | --- | --- |
 | aws-controllers-k8s/eks-chart@1.29.2 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/eks-chart/1.29.2 --base eks-inference` | unknown | unknown | light controller — safe within a block |
-| aws-controllers-k8s/iam-chart@1.7.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base default` | unknown | unknown | light controller — safe within a block |
-| aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
-| cloudnative-pg/cloudnative-pg@0.29.0 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.0 --base default` | unknown | unknown | light controller — safe within a block |
-| cloudnative-pg/cloudnative-pg@0.29.2 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.2 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-31 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/iam-chart@1.14.0, aws-controllers-k8s/iam-chart@1.7.3, cloudnative-pg/cloudnative-pg@0.29.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| cloudpirates/nginx@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
-| cloudpirates/rabbitmq@0.21.13 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default` | unknown | unknown | light controller — safe within a block |
-| cloudpirates/rabbitmq@0.21.13 | existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret` | unknown | unknown | light controller — safe within a block |
-| cloudpirates/redis@0.34.11 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base default` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
-| cloudpirates/redis@0.34.11 | reuse-existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base reuse-existing-secret` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| aws-controllers-k8s/iam-chart@1.14.0 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.14.0 --base default` | unknown | unknown | light controller — safe within a block |
+| aws-controllers-k8s/iam-chart@1.7.3 | default | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base default` | unknown | unknown | light controller — safe within a block |
+| aws-controllers-k8s/iam-chart@1.14.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.14.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| cloudnative-pg/cloudnative-pg@0.29.0 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.0 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-32 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (coredns/coredns@1.50.8, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudnative-pg/cloudnative-pg@0.29.2, cloudnative-pg/cloudnative-pg@0.30.0, cloudpirates/nginx@0.16.1, cloudpirates/nginx@0.16.23, cloudpirates/rabbitmq@0.21.13); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| coredns/coredns@1.50.8 | default | `npm run live-parity:run -- --recipe recipes/coredns/coredns/1.50.8 --base default` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudnative-pg/cloudnative-pg@0.29.2 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.29.2 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudnative-pg/cloudnative-pg@0.30.0 | default | `npm run live-parity:run -- --recipe recipes/cloudnative-pg/cloudnative-pg/0.30.0 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/nginx@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/nginx@0.16.23 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.23 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/rabbitmq@0.21.13 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-33 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/rabbitmq@0.22.0, cloudpirates/rabbitmq@0.21.13, cloudpirates/redis@0.34.11, cloudpirates/redis@0.42.11); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base default` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/rabbitmq@0.22.0 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.22.0 --base default` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/rabbitmq@0.21.13 | existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/rabbitmq@0.22.0 | existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.22.0 --base existing-secret` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/redis@0.34.11 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base default` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| cloudpirates/redis@0.42.11 | default | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.42.11 --base default` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 
 ## GP-34 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, cloudpirates/redis@0.42.11, coredns/coredns@1.50.8, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| eks/aws-efa-k8s-device-plugin@v0.5.29 | default | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base default` | unknown | unknown | light controller — safe within a block |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
+| cloudpirates/redis@0.34.11 | reuse-existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base reuse-existing-secret` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| cloudpirates/redis@0.42.11 | reuse-existing-secret | `npm run live-parity:run -- --recipe recipes/cloudpirates/redis/0.42.11 --base reuse-existing-secret` | unknown | unknown | stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| coredns/coredns@1.50.8 | default | `npm run live-parity:run -- --recipe recipes/coredns/coredns/1.50.8 --base default` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
 ## GP-35 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.18.8); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base default` | unknown | unknown | light controller — safe within a block |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.18.8 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base default` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base default` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
 
 ## GP-36 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.18.8, karpenter/karpenter@1.14.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| kai-scheduler/kai-scheduler@v0.14.1 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base default` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.16.9 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base default` | unknown | unknown | light controller — safe within a block |
-| kai-scheduler/kai-scheduler@v0.18.8 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base default` | unknown | unknown | light controller — safe within a block |
-| karpenter/karpenter@1.14.0 | crds-managed | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | light controller — safe within a block |
-| karpenter/karpenter@1.14.0 | default | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base default` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | `npm run live-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources` | unknown | unknown | light controller — safe within a block |
+| eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| eks/aws-efa-k8s-device-plugin@v0.5.29 | default | `npm run live-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base default` | unknown | unknown | light controller — safe within a block |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
 
 ## GP-37 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3, kai-scheduler/kai-scheduler@v0.14.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| karpenter/karpenter@1.14.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
-| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
-| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
-| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
-| kubeflow/kubeflow-trainer@2.2.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base default` | unknown | unknown | light controller — safe within a block |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base default` | unknown | unknown | light controller — safe within a block |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | `npm run live-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
 ## GP-38 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.4.0, longhorn/longhorn@1.12.0, longhorn/longhorn@1.12.1, metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.18.8, kai-scheduler/kai-scheduler@v0.14.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| kubeflow/kubeflow-trainer@2.4.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base default` | unknown | unknown | light controller — safe within a block |
-| longhorn/longhorn@1.12.0 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.0 --base default` | unknown | unknown | light controller — safe within a block |
-| longhorn/longhorn@1.12.1 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.1 --base default` | unknown | unknown | light controller — safe within a block |
-| metallb/metallb@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
-| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.18.8 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.14.1 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base default` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.16.9 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base default` | unknown | unknown | light controller — safe within a block |
+| kai-scheduler/kai-scheduler@v0.18.8 | default | `npm run live-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-39 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.19.0, node-feature-discovery/node-feature-discovery@0.20.1, nvidia/cluster-readiness-engine@v0.12.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
-| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
-| node-feature-discovery/node-feature-discovery@0.19.0 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
-| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/cluster-readiness-engine@v0.12.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| karpenter/karpenter@1.14.0 | crds-managed | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | light controller — safe within a block |
+| karpenter/karpenter@1.14.0 | default | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base default` | unknown | unknown | light controller — safe within a block |
+| karpenter/karpenter@1.14.0 | eks-inference | `npm run live-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
+| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
 
 ## GP-40 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/cluster-readiness-engine@v0.12.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.4.0, kubeflow/kubeflow-trainer@2.2.0, longhorn/longhorn@1.12.0, longhorn/longhorn@1.12.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/cluster-readiness-engine@v0.12.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/cluster-readiness-engine@v0.6.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.6.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.17.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.22.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
+| kubeflow/kubeflow-trainer@2.2.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base default` | unknown | unknown | light controller — safe within a block |
+| kubeflow/kubeflow-trainer@2.4.0 | default | `npm run live-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base default` | unknown | unknown | light controller — safe within a block |
+| longhorn/longhorn@1.12.0 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.0 --base default` | unknown | unknown | light controller — safe within a block |
+| longhorn/longhorn@1.12.1 | default | `npm run live-parity:run -- --recipe recipes/longhorn/longhorn/1.12.1 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-41 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0, nvidia/nvidia-device-plugin@0.19.3); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0, node-feature-discovery/node-feature-discovery@0.20.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nodewright@v0.17.1 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.19.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nodewright@v0.22.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvidia-device-plugin@0.19.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| metallb/metallb@0.16.1 | default | `npm run live-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | light controller — safe within a block |
+| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | light controller — safe within a block |
+| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | light controller — safe within a block |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0` | unknown | unknown | light controller — safe within a block |
+| node-feature-discovery/node-feature-discovery@0.19.0 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-42 — G/P · app
 
-**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.20.1, nvidia/cluster-readiness-engine@v0.12.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base nfd-enabled` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.20.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.25.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.9.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run live-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/cluster-readiness-engine@v0.12.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/cluster-readiness-engine@v0.12.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/cluster-readiness-engine@v0.6.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.6.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.17.1 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
 
 ## GP-43 — G/P · app
 
-**Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0, nvidia/nodewright@v0.17.1); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nvsentinel@v1.20.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.25.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.26.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base default` | unknown | unknown | light controller — safe within a block |
-| nvidia/nvsentinel@v1.36.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.17.1 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.19.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nodewright@v0.22.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base default` | unknown | unknown | light controller — safe within a block |
 
 ## GP-44 — G/P · app
 
-**Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvidia-device-plugin@0.19.3 | eks-inference | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base eks-inference` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | `npm run live-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base nfd-enabled` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.20.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.25.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+
+## GP-45 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.9.0 | aicr-eks-training | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base aicr-eks-training` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.20.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.25.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base default` | unknown | unknown | light controller — safe within a block |
+| nvidia/nvsentinel@v1.26.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base default` | unknown | unknown | light controller — safe within a block |
+
+## GP-46 — G/P · app
+
+**Goal:** G/P: run the 5 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.36.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.9.0 | default | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base default` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.20.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.25.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 | nvidia/nvsentinel@v1.26.0 | no-pod-monitor | `npm run live-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base no-pod-monitor` | unknown | unknown | light controller — safe within a block |
 
-## GP-45 — G/P · app
+## GP-47 — G/P · app
 
 **Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -663,7 +693,7 @@ then by predicted residue family and chart family. Blocks are capped at
 | oauth2-proxy/oauth2-proxy@10.7.0 | default | `npm run live-parity:run -- --recipe recipes/oauth2-proxy/oauth2-proxy/10.7.0 --base default` | unknown | unknown | light controller — safe within a block |
 | policy-reporter/policy-reporter@3.10.0 | default | `npm run live-parity:run -- --recipe recipes/policy-reporter/policy-reporter/3.10.0 --base default` | unknown | unknown | light controller — safe within a block |
 
-## GP-46 — G/P · app
+## GP-48 — G/P · app
 
 **Goal:** G/P: run the 4 ready live-parity row(s) with no prior residue signal (first observation) (policy-reporter/policy-reporter@3.9.1, stakater/reloader@2.2.14, stakater/reloader@2.2.16, valkey/valkey@0.11.0); each live-parity command classifies both the G and P cells. Confirm or reclassify from each receipt.
 
@@ -860,207 +890,223 @@ then by predicted residue family and chart family. Blocks are capped at
 
 ## K-14 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/iam-chart@1.7.3, cloudpirates/nginx@0.16.1, cloudpirates/rabbitmq@0.21.13); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (aws-controllers-k8s/iam-chart@1.14.0, aws-controllers-k8s/iam-chart@1.7.3, cloudpirates/nginx@0.16.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| aws-controllers-k8s/iam-chart@1.14.0 | default | `npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.14.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | aws-controllers-k8s/iam-chart@1.7.3 | default | `npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| aws-controllers-k8s/iam-chart@1.14.0 | eks-inference | `npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.14.0 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | aws-controllers-k8s/iam-chart@1.7.3 | eks-inference | `npm run kind-parity:run -- --recipe recipes/aws-controllers-k8s/iam-chart/1.7.3 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | cloudpirates/nginx@0.16.1 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| cloudpirates/rabbitmq@0.21.13 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| cloudpirates/rabbitmq@0.21.13 | existing-secret | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-15 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (cloudpirates/nginx@0.16.23, cloudpirates/rabbitmq@0.21.13, cloudpirates/rabbitmq@0.22.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| cloudpirates/nginx@0.16.23 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/nginx/0.16.23 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| cloudpirates/rabbitmq@0.21.13 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| cloudpirates/rabbitmq@0.22.0 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.22.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| cloudpirates/rabbitmq@0.21.13 | existing-secret | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.21.13 --base existing-secret` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| cloudpirates/rabbitmq@0.22.0 | existing-secret | `npm run kind-parity:run -- --recipe recipes/cloudpirates/rabbitmq/0.22.0 --base existing-secret` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+
+## K-16 — K · app
+
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (cloudpirates/redis@0.34.11, cloudpirates/redis@0.42.11, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
 | cloudpirates/redis@0.34.11 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters); stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| cloudpirates/redis@0.42.11 | default | `npm run kind-parity:run -- --recipe recipes/cloudpirates/redis/0.42.11 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters); stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | cloudpirates/redis@0.34.11 | reuse-existing-secret | `npm run kind-parity:run -- --recipe recipes/cloudpirates/redis/0.34.11 --base reuse-existing-secret` | unknown | unknown | two-cluster kind run (provisions two clusters); stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
+| cloudpirates/redis@0.42.11 | reuse-existing-secret | `npm run kind-parity:run -- --recipe recipes/cloudpirates/redis/0.42.11 --base reuse-existing-secret` | unknown | unknown | two-cluster kind run (provisions two clusters); stateful/heavy — run alone, allow a longer timeout, verify PVC/cluster cleanup |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-
-## K-16 — K · app
-
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
-
-**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
-
-| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
-| --- | --- | --- | --- | --- | --- |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-17 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, eks/aws-efa-k8s-device-plugin@v0.5.29, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| eks/aws-efa-k8s-device-plugin@v0.5.29 | default | `npm run kind-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | default | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-18 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0, dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1, eks/aws-efa-k8s-device-plugin@v0.5.29); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.4.1 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.0 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.0 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1 | gpu-resources | `npm run kind-parity:run -- --recipe recipes/dra-driver-nvidia/dra-driver-nvidia-gpu/0.5.1 --base gpu-resources` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| eks/aws-efa-k8s-device-plugin@v0.5.29 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| eks/aws-efa-k8s-device-plugin@v0.5.29 | default | `npm run kind-parity:run -- --recipe recipes/eks/aws-efa-k8s-device-plugin/v0.5.29 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-19 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.18.8, kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, karpenter/karpenter@1.14.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2, k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| kai-scheduler/kai-scheduler@v0.18.8 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kai-scheduler/kai-scheduler@v0.14.1 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kai-scheduler/kai-scheduler@v0.16.9 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kai-scheduler/kai-scheduler@v0.18.8 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| karpenter/karpenter@1.14.0 | crds-managed | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.19.2 | default | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.19.2 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics@1.21.3 | default | `npm run kind-parity:run -- --recipe recipes/k8s-ephemeral-storage-metrics/k8s-ephemeral-storage-metrics/1.21.3 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-20 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.14.1, kai-scheduler/kai-scheduler@v0.16.9, kai-scheduler/kai-scheduler@v0.18.8); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| karpenter/karpenter@1.14.0 | default | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| karpenter/karpenter@1.14.0 | eks-inference | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.14.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.16.9 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.18.8 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.14.1 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.14.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.16.9 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.16.9 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-21 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0, metallb/metallb@0.16.1, node-feature-discovery/node-feature-discovery@0.19.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kai-scheduler/kai-scheduler@v0.18.8, karpenter/karpenter@1.14.0, kubeflow/kubeflow-trainer@2.2.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| kubeflow/kubeflow-trainer@2.2.0 | default | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| kubeflow/kubeflow-trainer@2.4.0 | default | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| metallb/metallb@0.16.1 | default | `npm run kind-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kai-scheduler/kai-scheduler@v0.18.8 | default | `npm run kind-parity:run -- --recipe recipes/kai-scheduler/kai-scheduler/v0.18.8 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| karpenter/karpenter@1.14.0 | crds-managed | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base crds-managed` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| karpenter/karpenter@1.14.0 | default | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| karpenter/karpenter@1.14.0 | eks-inference | `npm run kind-parity:run -- --recipe recipes/karpenter/karpenter/1.14.0 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-22 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.20.1, node-feature-discovery/node-feature-discovery@0.19.0, nvidia/cluster-readiness-engine@v0.12.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (kubeflow/kubeflow-trainer@2.2.0, kubeflow/kubeflow-trainer@2.4.0, metallb/metallb@0.16.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| node-feature-discovery/node-feature-discovery@0.19.0 | default | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/cluster-readiness-engine@v0.12.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/cluster-readiness-engine@v0.12.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kubeflow/kubeflow-trainer@2.2.0 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kubeflow/kubeflow-trainer@2.4.0 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kubeflow/kubeflow-trainer@2.2.0 | default | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.2.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| kubeflow/kubeflow-trainer@2.4.0 | default | `npm run kind-parity:run -- --recipe recipes/kubeflow/kubeflow-trainer/2.4.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| metallb/metallb@0.16.1 | default | `npm run kind-parity:run -- --recipe recipes/metallb/metallb/0.16.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-23 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (node-feature-discovery/node-feature-discovery@0.19.0, node-feature-discovery/node-feature-discovery@0.20.1); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/cluster-readiness-engine@v0.6.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.6.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nodewright@v0.17.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nodewright@v0.22.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nodewright@v0.17.1 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v0-20-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v0-20-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| node-feature-discovery/node-feature-discovery@0.19.0 | aicr-eks-training-v1-0-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base aicr-eks-training-v1-0-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| node-feature-discovery/node-feature-discovery@0.20.1 | aicr-eks-training-v1-5-0 | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base aicr-eks-training-v1-5-0` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| node-feature-discovery/node-feature-discovery@0.19.0 | default | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.19.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| node-feature-discovery/node-feature-discovery@0.20.1 | default | `npm run kind-parity:run -- --recipe recipes/node-feature-discovery/node-feature-discovery/0.20.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-24 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.19.0, nvidia/nodewright@v0.22.0, nvidia/nvidia-device-plugin@0.19.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/cluster-readiness-engine@v0.12.0, nvidia/cluster-readiness-engine@v0.6.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nodewright@v0.19.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nodewright@v0.22.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvidia-device-plugin@0.19.3 | eks-inference | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base nfd-enabled` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/cluster-readiness-engine@v0.12.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/cluster-readiness-engine@v0.12.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.12.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/cluster-readiness-engine@v0.6.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/cluster-readiness-engine/v0.6.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.17.1 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.19.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-25 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nodewright@v0.22.0, nvidia/nodewright@v0.17.1, nvidia/nodewright@v0.19.0, nvidia/nvidia-device-plugin@0.19.3); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nvsentinel@v1.20.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.25.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.9.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.20.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.22.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.17.1 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.17.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.19.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.19.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nodewright@v0.22.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nodewright/v0.22.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvidia-device-plugin@0.19.3 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-26 — K · app
 
-**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvidia-device-plugin@0.19.3, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.36.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nvsentinel@v1.25.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.26.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.36.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.9.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.20.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvidia-device-plugin@0.19.3 | eks-inference | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base eks-inference` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvidia-device-plugin@0.19.3 | nfd-enabled | `npm run kind-parity:run -- --recipe recipes/nvidia/nvidia-device-plugin/0.19.3 --base nfd-enabled` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.20.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.25.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.36.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-27 — K · app
 
-**Goal:** K: run the 4 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0, nvidia/nvsentinel@v1.9.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
-| nvidia/nvsentinel@v1.25.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.26.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.36.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
-| nvidia/nvsentinel@v1.9.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.9.0 | aicr-eks-training | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base aicr-eks-training` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.20.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.25.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.26.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.36.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 
 ## K-28 — K · app
 
-**Goal:** K: run the 4 ready kind-parity row(s) with no prior residue signal (first observation) (oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0, policy-reporter/policy-reporter@3.9.1, valkey/valkey@0.11.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, nvidia/nvsentinel@v1.20.0, nvidia/nvsentinel@v1.25.0, nvidia/nvsentinel@v1.26.0, nvidia/nvsentinel@v1.36.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
 
 **Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
 
 | Chart | Base | Command | Predicted residue | Confidence | Serial safety |
 | --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.9.0 | default | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.20.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.20.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.25.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.25.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.26.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.26.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+| nvidia/nvsentinel@v1.36.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.36.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
+
+## K-29 — K · app
+
+**Goal:** K: run the 5 ready kind-parity row(s) with no prior residue signal (first observation) (nvidia/nvsentinel@v1.9.0, oauth2-proxy/oauth2-proxy@10.7.0, policy-reporter/policy-reporter@3.10.0, policy-reporter/policy-reporter@3.9.1, valkey/valkey@0.11.0); each kind-parity command classifies the K cell. Confirm or reclassify from each receipt.
+
+**Stop:** Stop when every command in the block has written a committed receipt. If an actual residue differs from the prediction, keep the receipt and let the decision surfaces reclassify — never force the predicted family.
+
+| Chart | Base | Command | Predicted residue | Confidence | Serial safety |
+| --- | --- | --- | --- | --- | --- |
+| nvidia/nvsentinel@v1.9.0 | no-pod-monitor | `npm run kind-parity:run -- --recipe recipes/nvidia/nvsentinel/v1.9.0 --base no-pod-monitor` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | oauth2-proxy/oauth2-proxy@10.7.0 | default | `npm run kind-parity:run -- --recipe recipes/oauth2-proxy/oauth2-proxy/10.7.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | policy-reporter/policy-reporter@3.10.0 | default | `npm run kind-parity:run -- --recipe recipes/policy-reporter/policy-reporter/3.10.0 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |
 | policy-reporter/policy-reporter@3.9.1 | default | `npm run kind-parity:run -- --recipe recipes/policy-reporter/policy-reporter/3.9.1 --base default` | unknown | unknown | two-cluster kind run (provisions two clusters) |

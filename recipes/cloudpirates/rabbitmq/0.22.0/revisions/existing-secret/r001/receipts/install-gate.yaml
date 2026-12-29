@@ -1,0 +1,12 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallGate"
+metadata:
+  name: "existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/rabbitmq"
+    confighub.io/version: "0.22.0"
+    confighub.io/variant: "existing-secret"
+spec:
+  renderedObjectSetSHA256: "e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393"
+  decision: "allow"
+  separatedSecretCount: 0

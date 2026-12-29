@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "cluster-autoscaler"
+spec:
+  chart: "autoscaler/cluster-autoscaler"
+  version: "9.61.0"
+  packagePath: "packages/autoscaler/cluster-autoscaler/9.61.0"
+  tag: "v9.61.0"
+  reference: "ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cluster-autoscaler@sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb"
+  manifestDigest: "sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb"
+  layerDigest: "sha256:503d15ac71714511c88145c678803782be4df540d1b0ddf022873945ba8b13f8"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb"
+  observedAt: "2026-12-29T13:03:49.386Z"
+status:
+  result: "pass"

@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-events.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-events.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "2.5.1",
+      "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-events-2-5-1.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1@sha256:197ed10c7e9200cd9c0302f10ba9e3bc169d36214ace33661248ccd004765dba",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/argo-events:v2.5.1 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "argo-cd-argo-events-2-5-1-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-default.json"
+          },
+          "objectCount": 9,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-events/2.5.1/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0",
+            "objectSetDigest": "sha256:ff98862070655ff1f60e1e913209121220d361b78cf35d8771bd0cb442fc74c0"
+          }
+        },
+        {
+          "base": "no-crds",
+          "default": false,
+          "listing": {
+            "id": "argo-cd-argo-events-2-5-1-no-crds",
+            "url": "https://confighub.github.io/helm-expt/site/listings/argo-cd-argo-events-2-5-1-no-crds.json"
+          },
+          "objectCount": 6,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/argo-cd/argo-events/2.5.1/revisions/no-crds/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd",
+            "objectSetDigest": "sha256:b4f3342dd505dccd2a7c35c6a40a7830f01726030723c4e771618d4a27f462bd"
+          }
+        }
+      ]
+    },
     {
       "version": "2.4.21",
       "page": "https://confighub.github.io/helm-expt/site/charts/argo-cd-argo-events-2-4-21.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "2.4.21",
+        "base": "default",
+        "listing": "argo-cd-argo-events-2-4-21-default"
+      },
+      "to": {
+        "version": "2.5.1",
+        "base": "default",
+        "listing": "argo-cd-argo-events-2-5-1-default"
+      },
+      "added": 4,
+      "removed": 4,
+      "changed": 2,
+      "unchanged": 3,
+      "line": "From 2.4.21 to 2.5.1 on the default base, 2 of 9 objects change, 4 are added and 4 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

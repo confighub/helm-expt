@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:eaf38a775a4e1844de2afd7a082d900cd86d2c35b670fa10ad8be3aa885e03ed",
+      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -113,7 +113,9 @@
         "ghcr": {
           "reference": "oci://ghcr.io/confighub/configs/catalog/catalog-nvidia-cluster-readiness-engine-v0-12-0-default:r001-17a495fb342b@sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c",
           "manifestDigest": "sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c",
-          "state": "awaits-workflow-publication",
+          "state": "published-signed",
+          "receipt": "runs/catalog-oci/catalog-nvidia-cluster-readiness-engine-v0-12-0-default/r001-17a495fb342b.yaml",
+          "receiptUrl": "https://github.com/confighub/helm-expt/blob/main/runs/catalog-oci/catalog-nvidia-cluster-readiness-engine-v0-12-0-default/r001-17a495fb342b.yaml",
           "publisher": ".github/workflows/catalog-oci-publish.yml",
           "verifyCommand": "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/catalog-oci-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/configs/catalog/catalog-nvidia-cluster-readiness-engine-v0-12-0-default@sha256:17a495fb342bb81bf90ce23d2444b487d5fa4d58f31c25509f4e22353d67dc4c"
         }

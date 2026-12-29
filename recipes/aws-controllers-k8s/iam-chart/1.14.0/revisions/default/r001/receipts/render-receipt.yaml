@@ -1,0 +1,24 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "ack-iam-default-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.31.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+  inputs:
+    sourceLockSHA256: "6e2b265daa163154c5e3f2fdcf63745feebb5d2f8e08838b79a263ad7b9fa3f6"
+    dependencyLockSHA256: "8d3f490403c895fbabece6e8b0c96c3d147d1256ddeca847bdf375b499c139ef"
+    effectiveValuesSHA256: "07b2df4200876c61ec7b2f4d6652c4dbd9119eabb051b796495559d09c6775c5"
+  outputs:
+    renderedObjectSetSHA256: "d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7"
+    renderedObjectInventorySHA256: "080375007987901308db376998c2203070202728a7141fac221994f8dcd3a241"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 21
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0

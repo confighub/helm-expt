@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/autoscaler-cluster-autoscaler.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/autoscaler-cluster-autoscaler.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "9.61.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/autoscaler-cluster-autoscaler-9-61-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0@sha256:0710a4f54cd31c8069c10da4103a750a940e3d0e5f7db95000489315f27ebfdb",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cluster-autoscaler:v9.61.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "autoscaler-cluster-autoscaler-9-61-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-default.json"
+          },
+          "objectCount": 7,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa",
+            "objectSetDigest": "sha256:81908875cbc1f552dab616d4843fbef7e57d4021264cd4d9f3817ce0843e04fa"
+          }
+        },
+        {
+          "base": "controller-default-reviewed",
+          "default": false,
+          "listing": {
+            "id": "autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed",
+            "url": "https://confighub.github.io/helm-expt/site/listings/autoscaler-cluster-autoscaler-9-61-0-controller-default-reviewed.json"
+          },
+          "objectCount": 8,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/autoscaler/cluster-autoscaler/9.61.0/revisions/controller-default-reviewed/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b",
+            "objectSetDigest": "sha256:fd2656705465d2e55be087b2c5a399283cfc90215fc21284a9b02c4c04318c5b"
+          }
+        }
+      ]
+    },
     {
       "version": "9.57.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/autoscaler-cluster-autoscaler-9-57-0.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "9.57.0",
+        "base": "default",
+        "listing": "autoscaler-cluster-autoscaler-9-57-0-default"
+      },
+      "to": {
+        "version": "9.61.0",
+        "base": "default",
+        "listing": "autoscaler-cluster-autoscaler-9-61-0-default"
+      },
+      "added": 5,
+      "removed": 5,
+      "changed": 2,
+      "unchanged": 0,
+      "line": "From 9.57.0 to 9.61.0 on the default base, 2 of 7 objects change, 5 are added and 5 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

@@ -28,7 +28,7 @@ Summary:
 
 ```text
 charts: 7
-rendered Helm objects: 60
+rendered Helm objects: 61
 CRDs: 20
 charts with cluster RBAC: 2
 charts with webhooks: 1

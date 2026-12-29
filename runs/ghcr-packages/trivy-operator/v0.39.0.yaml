@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "trivy-operator"
+spec:
+  chart: "aqua/trivy-operator"
+  version: "0.39.0"
+  packagePath: "packages/aqua/trivy-operator/0.39.0"
+  tag: "v0.39.0"
+  reference: "ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/trivy-operator@sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+  manifestDigest: "sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+  layerDigest: "sha256:a7bbc17e61311b00d0fc334dda41a71c848408576493a2a9204d8c2d23650b52"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/trivy-operator:v0.39.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:b7eeeb77ece5f14ae722e37e513f0d7d371d07f6b9309f97e2824f49fce00af7"
+  observedAt: "2026-12-29T13:03:49.429Z"
+status:
+  result: "pass"

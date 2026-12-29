@@ -25,6 +25,7 @@ aws-ebs-csi-driver,2.59.0,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,u
 aws-ebs-csi-driver,2.60.1,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-ebs-csi-driver,2.68.1,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-ebs-csi-driver,2.69.0,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
+aws-ebs-csi-driver,2.70.0,https://kubernetes-sigs.github.io/aws-ebs-csi-driver,unsigned,no-provenance-file
 aws-efa-k8s-device-plugin,v0.5.29,https://aws.github.io/eks-charts,unsigned,no-provenance-file
 cert-manager,v1.20.2,https://charts.jetstack.io,signed,provenance-file-published
 cert-manager,v1.20.5,https://charts.jetstack.io,signed,provenance-file-published
@@ -35,6 +36,7 @@ cert-manager-csi-driver,v0.14.0,https://charts.jetstack.io,unsigned,no-provenanc
 cloudnative-pg,0.28.2,https://cloudnative-pg.github.io/charts,signed,provenance-file-published
 cloudnative-pg,0.29.0,https://cloudnative-pg.github.io/charts,signed,provenance-file-published
 cloudnative-pg,0.29.2,https://cloudnative-pg.github.io/charts,signed,provenance-file-published
+cloudnative-pg,0.30.0,https://cloudnative-pg.github.io/charts,signed,provenance-file-published
 cluster-autoscaler,9.57.0,https://kubernetes.github.io/autoscaler,unsigned,no-provenance-file
 cluster-autoscaler,9.61.0,https://kubernetes.github.io/autoscaler,unsigned,no-provenance-file
 cluster-readiness-engine,v0.12.0,oci://ghcr.io/nvidia,unknown,oci
@@ -77,6 +79,7 @@ gpu-operator,v26.3.3,https://helm.ngc.nvidia.com/nvidia,unsigned,no-provenance-f
 gpu-operator,v26.7.1,https://helm.ngc.nvidia.com/nvidia,unsigned,no-provenance-file
 gpu-operator,v26.7.3,https://helm.ngc.nvidia.com/nvidia,unsigned,no-provenance-file
 grafana,10.5.15,https://grafana.github.io/helm-charts,unsigned,no-provenance-file
+iam-chart,1.14.0,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
 iam-chart,1.7.3,oci://public.ecr.aws/aws-controllers-k8s,unknown,oci
 ingress-nginx,4.15.1,https://kubernetes.github.io/ingress-nginx,unsigned,no-provenance-file
 ingress-nginx,4.15.1-r1,https://kubernetes.github.io/ingress-nginx,unknown,version-not-in-index
@@ -121,6 +124,7 @@ longhorn,1.12.0,https://charts.longhorn.io,unsigned,no-provenance-file
 longhorn,1.12.1,https://charts.longhorn.io,unsigned,no-provenance-file
 memcached,8.5.5,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 memcached,8.8.10,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+memcached,8.8.11,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 memcached,8.8.8,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 metallb,0.16.1,https://metallb.github.io/metallb,unsigned,no-provenance-file
 metricbeat,8.5.1,https://helm.elastic.co,unsigned,no-provenance-file
@@ -138,6 +142,7 @@ nack,0.34.0,https://nats-io.github.io/k8s/helm/charts,unsigned,no-provenance-fil
 nats,2.14.0,https://nats-io.github.io/k8s/helm/charts,unsigned,no-provenance-file
 nfs-subdir-external-provisioner,4.0.18,https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner,unsigned,no-provenance-file
 nginx,0.16.1,oci://registry-1.docker.io/cloudpirates/nginx,unknown,oci
+nginx,0.16.23,oci://registry-1.docker.io/cloudpirates/nginx,unknown,oci
 nginx,24.0.2,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 nginx,24.0.4,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 nginx,25.0.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
@@ -166,6 +171,7 @@ policy-reporter,3.10.0,https://kyverno.github.io/policy-reporter,signed,provenan
 policy-reporter,3.9.1,https://kyverno.github.io/policy-reporter,signed,provenance-file-published
 postgresql,18.12.28,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.12.33,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
+postgresql,18.12.34,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.6.10,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.6.7,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 postgresql,18.7.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
@@ -187,8 +193,10 @@ psmdb-operator,1.23.0,https://percona.github.io/percona-helm-charts,unsigned,no-
 pxc-operator,1.19.1,https://percona.github.io/percona-helm-charts,unsigned,no-provenance-file
 pyroscope,2.0.2,https://grafana.github.io/helm-charts,unsigned,no-provenance-file
 rabbitmq,0.21.13,oci://registry-1.docker.io/cloudpirates/rabbitmq,unknown,oci
+rabbitmq,0.22.0,oci://registry-1.docker.io/cloudpirates/rabbitmq,unknown,oci
 rabbitmq,16.0.14,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 redis,0.34.11,oci://registry-1.docker.io/cloudpirates/redis,unknown,oci
+redis,0.42.11,oci://registry-1.docker.io/cloudpirates/redis,unknown,oci
 redis,25.5.3,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 redis,27.0.0,https://charts.bitnami.com/bitnami,unknown,oci-hosted-chart
 reloader,2.2.12,https://stakater.github.io/stakater-charts,unsigned,no-provenance-file
