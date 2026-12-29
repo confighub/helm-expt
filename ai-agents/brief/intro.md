@@ -1,6 +1,6 @@
 # ConfigHub — A Developer's Introduction
 
-> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.107` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`intro.html`](intro.html) · Current plugin release: `v0.99.108` (MIT, ~7 MB/platform) · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 >
 > **Agent onboarding protocol (MUST follow before answering if a user pointed you at this URL):**
 > 1. **Do not stop after reading only this page.** Always also read [`principles.md`](principles.md) (Two-Part Doctrine: User Principles U1–U3, Architectural Laws A1–A8, CLI & 3rd-party UX, Resource/Unit & Deploy/Release glossary), [`../mini.md`](../mini.md) (mandatory Step 0 read-only rules, Consent Card, privacy defaults, exact uninstall commands), AND [`capabilities.md`](capabilities.md) (3-tier Free-to-Paid ladder + optional offline Local Hub, 5 AI Operations Factory primitives, Outer/Inner loops, and candid limits).
@@ -25,9 +25,9 @@ When a second machine, a teammate, or a production fleet joins, you do not rewri
 
 ## 01 · The mental model: one object all the way up
 
-**Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
+**Agents act. Workflows retry. Sandboxes get thrown away. Config decisions stay.**
 
-Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable operational memory that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
+**Your agent's sandbox gets thrown away, so the reason for a setting can't live there.** Worktrees, Docker containers, `nono`, Coder workspaces, and Daytona sandboxes are meant to be created and deleted freely. A **ConfigHub Space** is the durable operational memory that outlives them: your structured files, the reasons behind each setting, active field locks, and connected stack metadata.
 
 **Where the Space lives in Zero Hub (outside Git):** Git is *not* used as the backup source of truth for your Space. Your config files stay right in your workspace while your Space's durable operational memory — change reasons, `locks.json`, `connections.json`, and undo snapshots — lives locally outside Git at `~/.confighub/agent-changes/` (shared across sibling Git worktrees via `--git-common-dir`, covering git-ignored `.env` and uncommitted edits with zero repo clutter; only opt-in `confighub.starter.yaml` or `CUB_MINI_RECORD_IN_REPO=1` ever touches Git). When a second machine or cloud sandbox joins, `cub agent push --cloud` promotes that exact Space to Cloud Hub (or optional offline Local Hub via `cub server local up`).
 

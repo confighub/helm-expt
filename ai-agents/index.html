@@ -493,7 +493,7 @@
 <span style="color:#a8a29e;"># Later, a fresh chat tries Edit, Write, or `sed -i 's/50/200/' app-config.json`:</span>
 <span style="color:#f87171;">⛔ ConfigHub field lock blocked this edit: DB_MAX_CONNS in app-config.json is locked</span>
    (RDS db.t3.medium ceiling) [locked by owner on 2026-12-29].
-   <span style="color:#86efac;">Agents cannot unlock this — ask the person to run: cub agent lock --unlock DB_MAX_CONNS</span></code></pre>
+   <span style="color:#86efac;">Agents cannot unlock this — ask the person to run: cub agent unlock DB_MAX_CONNS</span></code></pre>
       </div>
     </div>
     <p class="ba-links">
@@ -523,7 +523,7 @@
       </div>
       <div class="pillar">
         <h3>4. Same CLI from laptop to team sandboxes</h3>
-        <p>Start free and offline on one laptop. When a second developer, remote sandbox (<code>nono</code>, Coder, Daytona), or production approval wall joins, promote the exact same Space and locks to Cloud Hub (<a href="brief/teams.html">Teams pricing, security &amp; 4-step path →</a>).</p>
+        <p>Your agent’s sandbox gets thrown away, so the reason for a setting can’t live there. Start free and offline on one laptop; when a second developer, remote sandbox (<code>nono</code>, Coder, Daytona), or production approval wall joins, promote the exact same Space and locks to Cloud Hub (<a href="brief/teams.html">Teams security &amp; 4-step path →</a>).</p>
       </div>
     </div>
 
@@ -533,7 +533,7 @@
   <!-- INSTALL (Per-project + Homebrew + SHA-256 install.sh) -->
   <section class="section" id="install" data-install-tabs aria-labelledby="install-hd">
     <h2 class="section-hd" id="install-hd">Install locally (per-project or global)</h2>
-    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.107</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
+    <p class="section-lead">Open-source MIT · 6.7 MB · <code>v0.99.108</code> · macOS &amp; Linux · ~12 ms local CLI hooks — zero account, zero daemon, zero outbound hook calls.</p>
 
     <div class="tab-strip" role="tablist" aria-label="Choose your coding assistant">
       <button type="button" role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
