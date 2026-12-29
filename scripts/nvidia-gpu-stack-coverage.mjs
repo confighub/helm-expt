@@ -34,9 +34,9 @@
 // v25.10.1/driver-580.126.20 answers what a driver change does to the objects. --value-delta downloads the locked archive, renders one base
 // twice with and without a single changed value, and prints what moved.
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { check, readYaml, repoRoot, sha256File } from "./lib/proof-common.mjs";
@@ -82,7 +82,9 @@ if (mode === "--diff") {
       verifyOne(item);
     }
   } else if (mode === "--verify") {
-    for (const item of items) verifyOne(item);
+    const names = [...new Set(items.map((item) => `${item.chart}@${item.version}`))];
+    if (names.length > 1) await verifySideBySide(names);
+    else for (const item of items) verifyOne(item);
   } else {
     console.log(`Usage:
   node scripts/nvidia-gpu-stack-coverage.mjs [--set <name>] --list | --generate | --repackage | --verify [--only <chart>[@<version>]]
@@ -139,6 +141,38 @@ function verifyOne(item) {
   if (item.targetFacts) targetFacts(item, "--verify");
   if (item.lifecycle) lifecycle(item, "--verify");
   console.log(`checked ${item.canonicalIdentity}@${item.version}`);
+}
+
+// One version's checks read committed files and write only to their own temporary
+// folders, so versions are checked side by side, each in a process of its own.
+// One core is left free. Output is printed a version at a time, and every
+// version runs even when one fails.
+async function verifySideBySide(names) {
+  const jobs = Math.max(1, Math.min(4, availableParallelism() - 1));
+  const setIndex = process.argv.indexOf("--set");
+  const setArgs = setIndex === -1 ? [] : process.argv.slice(setIndex, setIndex + 2);
+  const queue = [...names];
+  const failed = [];
+  const worker = async () => {
+    while (queue.length) {
+      const name = queue.shift();
+      const { status, output } = await new Promise((done) => {
+        const child = spawn(process.execPath, [process.argv[1], ...setArgs, "--verify", "--only", name], {
+          cwd: repoRoot,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+        const chunks = [];
+        child.stdout.on("data", (chunk) => chunks.push(chunk));
+        child.stderr.on("data", (chunk) => chunks.push(chunk));
+        child.on("error", (error) => done({ status: 1, output: `${error.stack}\n` }));
+        child.on("close", (code) => done({ status: code ?? 1, output: Buffer.concat(chunks).toString("utf8") }));
+      });
+      process.stdout.write(output);
+      if (status !== 0) failed.push(name);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(jobs, names.length) }, worker));
+  check(!failed.length, `${set.label}: ${failed.length} of ${names.length} version(s) failed: ${failed.sort().join(", ")}`);
 }
 
 function parseRef(chart, ref) {
