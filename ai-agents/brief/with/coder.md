@@ -30,13 +30,14 @@ Inside a single Coder workspace (`coder create agent-1 --template confighub-agen
 ## 3. Cross-Sandbox Case (Cloud Hub Space — Survives `coder delete`)
 
 Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-1`, `agent-2`) or teammates share a Space across hosts:
-1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply; `--guard-space` defaults to `--space`):
+1. Sign in once (`cub auth login`) and promote local decisions and locks from `agent-1` (preview first with `--dry-run`, or pass `--yes` to apply; `--guard-space` defaults to `--space` and `--guard-unit` matches your config unit slug, e.g. `deploy-config` for `deploy-config.yaml`):
    ```bash
-   cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
+   cub agent push --cloud --space shop-staging --apply-guards --guard-space shop-staging --guard-unit deploy-config --yes
    ```
-2. Provision a scoped Ed25519 proposer identity for `agent-2` (allowed to write staging and open `ChangeOrder` proposals, refused with HTTP `403` on production approval) and pass its scoped token/config into `coder_agent.main.env` via a Coder secret parameter:
+2. Adopt the app into the Hub Space (once per app) and provision a scoped Ed25519 proposer identity for `agent-2` (allowed to write staging and open `ChangeOrder` proposals, refused with HTTP `403` on production approval), then pass its scoped token into `coder_agent.main.env` via a Coder secret parameter:
    ```bash
-   # On the human owner's machine (once per sandbox role — creates ServiceAccount + Ed25519 JWK):
+   # On the human owner's machine (once per app & sandbox role — creates ServiceAccount + Ed25519 JWK):
+   cub agent adopt --space shop-staging
    cub agent require-approval shop --variant live --agent agent-2
    # Mints ~/.confighub/keys/agent-2.jwk + scoped cub context (staging = write, live/prod = HTTP 403).
    # Inject the scoped agent token + Space into coder_agent.main.env (never a personal owner token):
@@ -44,7 +45,7 @@ Zero Hub lives on one host. When two or more ephemeral Coder workspaces (`agent-
    #   CUB_TOKEN       = var.confighub_agent_token   # scoped ServiceAccount (staging write, prod HTTP 403)
    ```
    *(Note on token hygiene: launching from a laptop via `cub agent claude --in ...` automatically strips inherited personal tokens like `CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, and `STRIPE_SECRET_KEY`. Inside a remote Coder/Daytona workspace booted directly with `coder ssh`, inject only a scoped proposer `CUB_TOKEN` via workspace secrets.)*
-3. Inside `agent-2`, developers simply run `claude` or `codex`: startup (`cub agent pull-locks`) and `SessionStart` automatically sync `field-locks` from Cloud Hub Space `shop-staging` over HTTPS using `CUB_TOKEN` into `agent-2`'s local `<7 ms` hook cache (`hub-locks.json`) — so `Edit(deploy-config.yaml)` is held pre-write with `agent-1`'s reason immediately (with zero Git commit needed), while Cloud Hub also enforces server-side guards (`cub unit set-guard`) and HTTP `403` production approval gates. *(Prefer offline Zero Hub without Cloud Hub? Commit `confighub.starter.yaml` and run `cub agent starter apply` instead.)*
+3. Inside `agent-2`, startup checks `cub agent pull-locks --space "$CONFIGHUB_SPACE"` honestly (printing a warning if `CUB_TOKEN` or network sync fails instead of pretending sync succeeded) and syncs promoted Cloud Hub `field-locks` into `agent-2`'s local sub-20 ms hook cache (`hub-locks.json`) — so `Edit(deploy-config.yaml)` or `sed` is held pre-write with `agent-1`'s reason immediately (with zero Git commit needed), while Cloud Hub also enforces server-side guards (`cub unit set-guard`) and HTTP `403` production approval gates. *(Prefer offline Zero Hub without Cloud Hub? Commit `confighub.starter.yaml` via `cub agent starter --save` and run `cub agent starter apply` instead.)*
 
 ## 4. Direct Launch from a Laptop (`--in coder:WORKSPACE` or Local Space)
 
@@ -75,7 +76,7 @@ cub agent sandbox daytona:dev-box --space api-staging -- pytest
 cub agent push --cloud --space api-staging --apply-guards --guard-unit app-config --yes
 ```
 
-- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.105` boot inside Daytona images.
+- **Runnable Daytona helper scripts:** `examples/attach/daytona/bootstrap-sandbox.sh` and `run-safe.sh` automate pinned `v0.99.106` boot inside Daytona images.
 - **Credential hygiene (important distinction):**
   - `--in` / `--with` automatically strip inherited production CLI/API tokens (`CUB_TOKEN`, `VERCEL_TOKEN`, `FLY_API_TOKEN`, `HEROKU_API_KEY`, `STRIPE_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and **automatically refuse boot** if live Stripe keys (`sk_live_*`, `rk_live_*`, `pk_live_*`) appear in your shell or `.env`/`.env.local` (pass `--allow-live` to override).
   - For **OpenAI (`OPENAI_API_KEY`) / Anthropic (`ANTHROPIC_API_KEY`) keys**, which do not use `sk_live_*` prefixes, keep raw upstream keys out of ephemeral sandboxes entirely by issuing a **memory-only, request-capped brokered proxy** via `cub agent share`:

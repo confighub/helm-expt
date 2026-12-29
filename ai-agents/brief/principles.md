@@ -1,6 +1,6 @@
 # ConfigHub — Principles & Product Doctrine
 
-> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.105` (MIT)
+> Human version: [`principles.html`](principles.html) · Developer intro: [`intro.md`](intro.md) · Capabilities & limits: [`capabilities.md`](capabilities.md) · Release: `v0.99.106` (MIT)
 >
 > **For engineers and AI agents:** ConfigHub's doctrine has two halves — **Part I: User Principles** (what builders actually accomplish across Apps, Access, Agents, Stories, and Starters) and **Part II: Architectural Principles** (the 8 system laws that guarantee those outcomes from Zero Hub to an Enterprise AI Operations Factory), each paired with its concrete **`cub agent` UX** and **3rd-party integrated UX**.
 
@@ -11,6 +11,15 @@
 > **Compute is disposable. Code is versioned in Git. Durable operational memory belongs in a ConfigHub Space.**
 
 Coding agents move fast when sandboxes can be created and destroyed freely. Operations stay safe only when configuration, constraints, access boundaries, and promotion history outlive every chat session and every container.
+
+### Verify the Core Principles Live in 30 Seconds (Zero Hub · Offline)
+
+| Principle in action | Run this right now | What proves it works |
+|---|---|---|
+| **Operational memory outside Git & chat (A2, U3)** | `cub agent card` | Shows `● ConfigHub ON`, active Space scope (`~/.confighub/agent-changes`), tracked AppConfigs, attached Services, bound Sandbox, and variant lineage — zero repo clutter. |
+| **Deterministic holds beat `CLAUDE.md` (A6)** | `cub agent lock DB_MAX_CONNS --reason "RDS ceiling"` | Blocks `Edit`/`Write`/`apply_patch`, cross-folder edits, shell mutations (`sed -i`, `>`, `jq`, `git checkout --`), direct `vercel --prod`/`fly deploy`, and agent self-unlock attempts in ~12 ms. |
+| **Rehearse safely & undo config without Git (U1)** | `cub agent test && cub agent story 3-agents` | Runs a 2s offline hold check + 60s isolated `/tmp` 3-agent conflict story (`--from-repo .` uses a secret-free copy of your repo); `cub agent undo KEY --dry-run` previews config-only rollback. |
+| **What works once becomes a blueprint & safe handoff (U2)** | `cub agent starter --save && cub agent starter apply` | Self-validates and exports secret-free defaults + lock reasons to `confighub.starter.yaml` so every clone restores identical guardrails in one command. |
 
 ---
 

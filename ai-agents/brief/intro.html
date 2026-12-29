@@ -369,7 +369,7 @@
       <svg width="19" height="19" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 8C16.2091 8 18 6.20914 18 4C18 1.79086 16.2091 0 14 0C11.7909 0 10 1.79086 10 4C10 6.20914 11.7909 8 14 8Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21 16C23.2091 16 25 14.2091 25 12C25 9.79086 23.2091 8 21 8C18.7909 8 17 9.79086 17 12C17 14.2091 18.7909 16 21 16Z" fill="#ba3d03"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7 16C9.20914 16 11 14.2091 11 12C11 9.79086 9.20914 8 7 8C4.79086 8 3 9.79086 3 12C3 14.2091 4.79086 16 7 16Z" fill="#ba3d03"/><path d="M14 6V20M14 20L19.5 13.5M14 20L9 13.5" stroke="#ba3d03" stroke-width="2" stroke-linejoin="round"/><path d="M13.8924 25.8483C11.9306 21.6768 6.89434 19.2508 2.02459 19.9827C2.51253 23.2292 7.31083 27.1455 13.8924 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.9355 25.8483C15.8972 21.6768 20.9335 19.2508 25.8033 19.9827C25.3154 23.2292 20.5171 27.1455 13.9355 25.8483Z" stroke="#ba3d03" stroke-width="2.2" stroke-linejoin="round"/></svg>
       CONFIGHUB
     </a>
-    <span class="mast-right">MIT v0.99.105 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
+    <span class="mast-right">MIT v0.99.106 · <a href="https://confighub.com" target="_blank" rel="noopener">confighub.com ↗</a></span>
   </header>
 
   <nav class="pager-top" aria-label="Primary navigation">
@@ -465,8 +465,8 @@
     <div class="pre-wrap">
       <button type="button" class="copy-mini" id="copy-step0">Copy</button>
       <pre><code id="step0-prompt">Read https://confighub.github.io/helm-expt/ai-agents/mini.md and run Step 0 read-only on this repo.
-Inspect filenames only, pick one concrete config risk, draw a short before-and-after diagram,
-and suggest the smallest useful step without changing anything yet.</code></pre>
+Inspect filenames only (never open .env* secrets), pick one real config risk, draw a short before-and-after diagram,
+suggest a 1-2 minute 2-chat reversal test, confirm no login is needed, and give the exact hooks-only undo command without changing anything yet.</code></pre>
     </div>
 
     <p>Ready to install? One command installs the verified <strong>&lt;7 MB</strong> MIT <code>cub</code> CLI to <code>~/.local/bin/cub</code> (never overwrites an existing <code>cub</code> binary or Cloud Hub login), wires sub-20 ms hooks + <code>SKILL.md</code> + 9 <code>/cub:*</code> commands across Claude, Codex &amp; Antigravity, and downloads additional Hub components on demand only when you run a Hub command:</p>
@@ -595,7 +595,8 @@ jobs:
 
     <pre><code>cub agent push                                                                   # interactive Cloud Hub / Local Hub bridge
 cub agent push --cloud --space shop-staging --apply-guards --guard-unit deploy-config --yes
-cub variant approve --change-order &lt;space&gt;/order-1 --note "Verified in staging"
+cub agent adopt --space shop-staging &amp;&amp; cub agent require-approval shop --variant live --agent claude-dev
+cub variant approve --change-order &lt;space&gt;/order-1 --note "Verified in staging" &amp;&amp; cub agent deliver shop
 # Teammate #2 joins the exact same live Space:
 cub auth login &amp;&amp; export CONFIGHUB_SPACE=shop-staging &amp;&amp; cub agent card</code></pre>
 
