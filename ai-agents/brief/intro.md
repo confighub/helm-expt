@@ -131,7 +131,7 @@ cub agent lock DB_MAX_CONNS --reason "RDS db.t3.medium ceiling" # lock a setting
 cub agent undo --dry-run                                        # preview config-only rollback without git reset (also: undo KEY --dry-run / undo --all-config --dry-run)
 ```
 
-Across 440 controlled synthetic A/B Claude Code sessions, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks, and `40/40` autonomous production CLI writes were held before execution (full methodology, Codex `apply_patch` receipt, and limits in [`trust.md`](trust.md)).
+Across separate dated Claude Code A/B runs, silent configuration reverts dropped from `144/190` without hooks to `0/190` with hooks (24 Oct 2026, 380 two-session runs), `30/30` two-sandbox runs kept earlier changes vs. `9/30` without (25 Oct 2026), and `40/40` autonomous production writes were held (24 Oct 2026) — alongside a separate 11 Nov 2026 440-session Git + `CLAUDE.md` comparison and an 8/8 Codex `apply_patch` receipt (full linked records and limits in [`trust.md`](trust.md)).
 
 *Read more:* [440-session benchmark & threat model (`trust.md`)](trust.md) · [Codex CLI setup (`../docs/codex.html`)](../docs/codex.html) · [Six live video demos (`demos.html`)](demos.html)
 
