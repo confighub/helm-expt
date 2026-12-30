@@ -47,7 +47,16 @@
 
   <p class="kicker">Multi-agent coordination</p>
   <h1>Three AI tools. Three branches. Zero silent config regressions.</h1>
-  <p class="lead">When Claude Code, Codex CLI, and Antigravity work on the same app in parallel — across laptops or cloud sandboxes — plain Git shows zero merge conflicts while silently shipping broken config. ConfigHub lets parallel agents coordinate through shared config signals, recorded reasons, and holds in one shared space — keeping edits ordered with one human tap for production.</p>
+  <p class="lead"><strong>Chat moves the work; ConfigHub keeps the decisions.</strong> Keep live task coordination on your swarm board or chat; ConfigHub sits underneath as the durable layer for settings, per-value reasons, locks, and human production approvals. Zero Hub shares one ledger across sibling Git worktrees on one machine by default; crossing machines or cloud sandboxes uses <strong>Cloud Hub</strong> or opt-in <code>CUB_MINI_RECORD_IN_REPO=1</code>.</p>
+
+  <div class="warm-box" style="margin:0 0 1.4rem;">
+    <p class="box-kicker">Measured results (sequential cross-worktree &amp; two-sandbox runs)</p>
+    <p style="margin:0.35rem 0 0;">
+      <strong>144/190 → 0/190</strong> silent reverts across sequential cross-worktree runs (24 Oct 2026: <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">evidence</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate/README.md">evaluate</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/README.md">evaluate-kinds</a>).<br>
+      <strong>30/30 vs. 9/30</strong> kept across two sandboxes sharing only Git with <code>CUB_MINI_RECORD_IN_REPO=1</code> (25 Oct 2026: <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/README.md">evaluate-apart</a>).<br>
+      <small style="color:var(--ink-muted)">Note: these records measure sequential handoffs; live 3+ concurrent-agent testing is tracked separately.</small>
+    </p>
+  </div>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Setting up a multi-agent repo?</strong> Hand the dense runbook to Claude, Codex, or Antigravity.</p>

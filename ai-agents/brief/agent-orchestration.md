@@ -1,8 +1,15 @@
 # ConfigHub — Agent Orchestration (Multi-Agent Topology & Blueprints)
 
 > Human page: https://confighub.github.io/helm-expt/ai-agents/brief/agent-orchestration.html
-> Plugin version: `v0.99.112` (MIT, offline ~20 ms hooks, works across Claude Code, Codex CLI, and Google Antigravity)
-> Play David's 3-agent story live (60s, isolated `/tmp` worktrees): `cub agent story 3-agents` (`--setup-only` for 3 real panes, `--cli` for offline hook proof, or `/cub:story 3-agents` in chat)
+> Plugin version: `v0.99.112` (MIT, offline ~12–20 ms hooks, works across Claude Code, Codex CLI, and Google Antigravity)
+> **Scope:** Zero Hub defaults to **one machine** (`~/.confighub/agent-changes`, shared across sibling worktrees via `--git-common-dir`). Crossing machines or remote sandboxes requires **Cloud Hub** (`cub agent push --cloud` / `pull-locks`) or opt-in `CUB_MINI_RECORD_IN_REPO=1` (carries signed reasons through Git).
+> **Core split:** **Chat moves the work; ConfigHub keeps the decisions.** Swarm boards and chat own live coordination (`@mentions`, briefs, claims, heartbeats); ConfigHub is the durable configuration, reason, and approval floor underneath (`docs/swarms-and-durable-config.md`).
+> Play the 3-agent story live (60s, isolated `/tmp` worktrees): `cub agent story 3-agents` (`--setup-only` for 3 real panes, `--cli` for scripted offline hook proof, or `/cub:story 3-agents` in chat)
+
+## Measured Evidence (Sequential Cross-Worktree & Two-Sandbox Runs)
+- **Cross-worktree silent reverts (24 Oct 2026):** `144/190` silent undos without the plugin → **`0/190`** with the pre-write stop on ([`docs/evidence.md`](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md) · [`2026-10-24/evaluate`](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate/README.md) · [`2026-10-24/evaluate-kinds`](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/README.md)).
+- **Two sandboxes sharing only the Git repo (25 Oct 2026, `CUB_MINI_RECORD_IN_REPO=1`):** **`30/30`** kept with the plugin vs. `9/30` without ([`2026-10-25/evaluate-apart`](https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/README.md)).
+- *(Scope note: both records measure sequential handoffs across worktrees/sandboxes; live 3+ concurrent-agent testing is tracked separately.)*
 
 ## Architecture: Three Layers
 1. **Layer 3 — Agent Boards & Orchestrators (`c3agent`, Claude Squad, Conductor, Rex):** coordinate work in flight and isolate code branches.

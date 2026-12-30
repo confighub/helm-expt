@@ -154,7 +154,7 @@
 
   <p class="kicker">Deep Reference · Agent Orchestration</p>
   <h1>Every agent, every machine, always in sync.</h1>
-  <p class="lead">When parallel coding agents run across git worktrees, disposable sandboxes (<code>c3agent</code>, <code>google/ax</code>, Daytona), or remote hosts, they silently overwrite each other's config and lose tuned settings on teardown. ConfigHub is the single structured source of truth underneath every agent — with ~20 ms pre-write holds, schema checks, and human production approvals.</p>
+  <p class="lead"><strong>Scope up front:</strong> Zero Hub defaults to <strong>one machine</strong> (sharing <code>~/.confighub/agent-changes</code> across sibling git worktrees via <code>--git-common-dir</code>); crossing machines or remote sandboxes (<code>c3agent</code>, <code>google/ax</code>, Coder, Daytona) uses <strong>Cloud Hub</strong> — or opt-in <code>CUB_MINI_RECORD_IN_REPO=1</code>, which carries signed reasons through Git. <strong>Chat moves the work; ConfigHub keeps the decisions</strong> — pairing with your swarm board as the durable configuration, reason, and approval floor underneath (~12–20 ms local pre-write holds, schema checks, and human production approvals).</p>
 
   <div class="agent-strip">
     <p class="agent-strip-text"><strong>Wiring multi-agent orchestration?</strong> Hand the complete topology and blueprint spec to your agent.</p>
@@ -366,7 +366,16 @@
   </div>
 
   <h2 class="section-hd">What teams try first — and where each hits a wall</h2>
-  <p class="section-sub">Parallel agents across worktrees, sandboxes, and CI work best when they coordinate through shared config signals in a shared space — instead of brittle chat chatter or handoff files.</p>
+  <p class="section-sub"><strong>Chat moves the work; ConfigHub keeps the decisions.</strong> A shared swarm message board or orchestrator owns live task coordination (briefs, <code>@mentions</code>, claims, heartbeats); ConfigHub sits underneath as the durable layer for settings, per-value reasons, locks, and production approvals (<a href="../docs/swarms-and-durable-config.html">Swarm Board vs. ConfigHub split →</a>).</p>
+
+  <div class="warm-box" style="margin:0 0 1.4rem;">
+    <p class="box-kicker">Measured results (sequential cross-worktree &amp; two-sandbox runs)</p>
+    <p style="margin:0.35rem 0 0;">
+      <strong>Cross-worktree silent reverts (24 Oct 2026):</strong> a later agent silently undid an earlier agent’s change in <strong>144 of 190 runs</strong> without the plugin and <strong>0 of 190 runs</strong> with the pre-write stop on (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/evidence.md">evidence</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate/README.md">evaluate</a> · <a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-24/evaluate-kinds/README.md">evaluate-kinds</a>).<br>
+      <strong>Two sandboxes sharing only Git (25 Oct 2026, <code>CUB_MINI_RECORD_IN_REPO=1</code>):</strong> the earlier change was kept in <strong>30 of 30 runs</strong> with the plugin vs. <strong>9 of 30</strong> without (<a href="https://github.com/confighubai/confighub-mini-plugin/blob/main/docs/runs/2026-10-25/evaluate-apart/README.md">evaluate-apart record</a>).<br>
+      <small style="color:var(--ink-muted)">Note: these records measure sequential handoffs across worktrees/sandboxes (one session finishes, then another starts); a live 3+ concurrent-agent benchmark is tracked separately.</small>
+    </p>
+  </div>
 
   <div class="table-scroll">
 <table class="tbl-clean">

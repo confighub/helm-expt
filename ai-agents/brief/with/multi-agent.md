@@ -1,7 +1,9 @@
 # Multi-Agent Coordination (Claude + Codex + Antigravity) — Agent Runbook
 
 Human guide: `https://confighub.github.io/helm-expt/ai-agents/brief/with/multi-agent.html`
-Target: Coordinate multiple coding-agent harnesses across separate worktrees, laptops, and cloud sandboxes with automatic per-session attribution, ChangeSet ordering, and server-enforced production approval.
+Target: Keep live task coordination on your swarm board or chat (**chat moves the work; ConfigHub keeps the decisions**) while ConfigHub provides durable config memory, cross-worktree locks, automatic per-session attribution, ChangeSet ordering, and server-enforced production approval.
+Scope: Zero Hub defaults to one machine (`--git-common-dir` across sibling worktrees); crossing machines requires Cloud Hub or opt-in `CUB_MINI_RECORD_IN_REPO=1`.
+Measured evidence (sequential runs): `144/190 → 0/190` silent reverts across worktrees (24 Oct 2026, `docs/evidence.md`) and `30/30` vs. `9/30` across two sandboxes sharing only Git (25 Oct 2026, `docs/runs/2026-10-25/evaluate-apart/README.md`). Live 3+ concurrent-agent testing is tracked separately.
 
 ## 1. Automatic 3-Harness Identity (`v0.99.63+`)
 
@@ -83,8 +85,8 @@ cub unit list
 
 ## 6. Play David's 3-Agent Story Live (60s) & Cloud Sandbox Integrations
 
-- **Interactive AI-led 3-worktree story (`v0.99.112`):** `cub agent story 3-agents` (or `--setup-only` to drive `wt-claude`, `wt-codex`, and `wt-antigravity` in 3 panes; `--cli` for real offline Codex + Antigravity pre-write hook proof; or `/cub:story 3-agents` / *"Walk me through David's 3-agent story live"* in chat). Composes with `--in nono|coder:WS|daytona:SB` and `--with STACK`.
-- **Runnable 3-agent offline script:** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py`)
+- **Interactive 3-worktree story (`v0.99.112`):** `cub agent story 3-agents` (or `--setup-only` to drive `wt-claude`, `wt-codex`, and `wt-antigravity` in 3 panes; `--cli` for scripted offline Codex + Antigravity pre-write hook proof; or `/cub:story 3-agents` in chat). Composes with `--in nono|coder:WS|daytona:SB` and `--with STACK`.
+- **Scripted 3-worktree offline hook proof (not live LLM sessions):** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/multi-agent-worktrees` (`python3 examples/multi-agent-worktrees/run-demo.py` — sends deterministic hook JSON events sequentially to verify cross-worktree locks)
 - **Coder workspaces (intra- & cross-sandbox durable Spaces):** `https://confighub.github.io/helm-expt/ai-agents/brief/with/coder.md` · `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/coder`
 - **Daytona sandboxes (safe boot, diff capture & durable Spaces):** `https://github.com/confighubai/confighub-mini-plugin/tree/main/examples/attach/daytona`
 - `confighubai/agent-layers` (`roles/sandbox-space` vendored at `v0.99.112` with 30s `SessionStart` timeout)
