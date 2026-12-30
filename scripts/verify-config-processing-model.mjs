@@ -28,7 +28,7 @@ import {
 } from "./lib/nimservice-entries.mjs";
 import { nimServiceLiteralConfigOciProblem } from "./lib/nimservice-publication.mjs";
 import { helmOpenQuestionFor } from "./lib/helm-open-questions.mjs";
-import { readEntryCounts, withEntryCounts } from "./lib/model-entry-counts.mjs";
+import { countedModelPage } from "./lib/model-entry-counts.mjs";
 import {
   NVIDIA_LITERAL_BUNDLE_CHARTS,
   literalConfigOciProblem,
@@ -132,7 +132,7 @@ for (const text of [
 }
 // The entry counts on the model page are read from the Catalog, so they can't drift.
 requireCondition(
-  withEntryCounts(documents.vocabulary, readEntryCounts(root)) === documents.vocabulary,
+  countedModelPage(root, documents.vocabulary) === documents.vocabulary,
   "the model page's entry counts are stale; run npm run model:entry-counts",
 );
 
