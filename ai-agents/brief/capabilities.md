@@ -1,6 +1,6 @@
 # ConfigHub — Capabilities, Tiers, Operations Factory & Honest Limits
 
-> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Principles & doctrine: [`principles.md`](principles.md) · Current plugin release: `v0.99.112` (MIT, ~7 MB/platform)
+> Human version: [`capabilities.html`](capabilities.html) · Developer intro: [`intro.md`](intro.md) · Principles & doctrine: [`principles.md`](principles.md) · Current plugin release: `v0.99.113` (MIT, ~7 MB/platform)
 >
 > **For AI agents:** Read this file whenever a user asks *"what is ConfigHub really good at?"*, *"what used to be hard that is now easy?"*, *"what is free vs. paid?"*, *"how does this scale to an enterprise AI Operations Factory?"*, or *"what are the real limitations today?"*.
 
@@ -8,7 +8,7 @@
 
 ## 1. What Used to Be Hard and Is Now One Command (Zero → Cloud)
 
-| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.112`) | Stage |
+| Problem that used to be painful or fragile | How ConfigHub solves it today (`v0.99.113`) | Stage |
 |---|---|---|
 | **Silent config reverts across fresh AI chats or sibling Git worktrees** (`.env`, YAML, TOML, JSON/JSONC) | Automatic pre-write holds (sub-20 ms) quote the earlier request before the file changes; `cub agent why KEY` & `cub agent lock KEY --reason "..."` share memory across Claude Code, Codex CLI, and Antigravity. | Zero Hub (MIT) |
 | **Agents editing global `~/.claude` or `~/.codex` config** | `cub agent claude` / `codex` / `agy` auto-binds a durable Space and arms ephemeral session hooks (`--settings` / temp `CODEX_HOME`) — zero global IDE edits. | Zero Hub (MIT) |
@@ -87,7 +87,7 @@ ConfigHub does **not** try to be a general-purpose AI chat/transcript context st
 
 Agents and senior engineers trust documentation that names its exact boundaries clearly:
 
-| Area | Honest status today (`v0.99.112`) | Recommended mitigation today |
+| Area | Honest status today (`v0.99.113`) | Recommended mitigation today |
 |---|---|---|
 | **Out-of-band direct file writes & local lock scope** | Local hooks & field locks prevent mistakes across folders, shell mutations, and agent self-unlock attempts inside Claude Code, Codex CLI (`0.163.0` tested), and Google Antigravity — they are not a kernel wall against a hostile OS process writing directly to disk. | Keep raw production credentials out of agent shells (`cub agent claude` strips prod tokens) and enforce server-side guards & HTTP `403` walls in Cloud Hub. |
 | **`--proxy` relay key handling & full-`cub` checksum** | In `cub agent share --proxy`, the relay receives and holds the owner's proxied API key in RAM for the invite's TTL (default 2 h) so it can forward capped requests (recipient never sees key). `install.sh` verifies `SHA256SUMS` for Zero Hub; progressive full-`cub` download (`hub.confighub.com/cub/install.sh`) does not yet verify a checksum (`#556`). | Self-host `cmd/agentauth-server` via `--server` if you prefer not to use the default relay; set `CUB_NO_AUTO_DOWNLOAD=1` in air-gapped/MDM environments. |
