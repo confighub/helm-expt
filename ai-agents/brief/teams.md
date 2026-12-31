@@ -1,6 +1,6 @@
 # ConfigHub for Teams — Pricing, Security & Second-Developer Path
 
-> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.112` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
+> Human version: [`teams.html`](teams.html) · Plugin release: `v0.99.113` · Base URL: `https://confighub.github.io/helm-expt/ai-agents/`
 
 Zero Hub is free and MIT open source forever on a single laptop. When a second developer, a remote sandbox (Coder / Daytona / CI), or a production approval wall joins, you promote the exact same local **Space** to **Cloud Hub** with no rewrite.
 
