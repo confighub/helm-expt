@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-redis.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-redis.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "0.42.11",
+      "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-redis-0-42-11.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "cloudpirates-redis-0-42-11-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-default.json"
+          },
+          "objectCount": 5,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2",
+            "objectSetDigest": "sha256:80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+          }
+        },
+        {
+          "base": "reuse-existing-secret",
+          "default": false,
+          "listing": {
+            "id": "cloudpirates-redis-0-42-11-reuse-existing-secret",
+            "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-reuse-existing-secret.json"
+          },
+          "objectCount": 5,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b",
+            "objectSetDigest": "sha256:f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+          }
+        }
+      ]
+    },
     {
       "version": "0.34.11",
       "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-redis-0-34-11.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "0.34.11",
+        "base": "default",
+        "listing": "cloudpirates-redis-0-34-11-default"
+      },
+      "to": {
+        "version": "0.42.11",
+        "base": "default",
+        "listing": "cloudpirates-redis-0-42-11-default"
+      },
+      "added": 5,
+      "removed": 5,
+      "changed": 0,
+      "unchanged": 0,
+      "line": "From 0.34.11 to 0.42.11 on the default base, none of the 5 objects changes, 5 are added and 5 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

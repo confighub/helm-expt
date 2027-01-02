@@ -14,21 +14,21 @@ supported, that choice must be tracked as its own chart-recipe-variant row in `d
 ## Headline
 
 ```text
-charts: 230
-supported (Level 2, all 6): 216
+charts: 238
+supported (Level 2, all 6): 224
 not yet supported: 14
-variant-rich (enhancement, >1 variant): 155
+variant-rich (enhancement, >1 variant): 161
 ```
 
 ## Per-criterion coverage (the 6 support criteria)
 
-- `render_equivalent`: 230/230
-- `behaviorally_complete`: 224/230
-- `readable`: 222/230
-- `usable`: 230/230
-- `verifiable`: 230/230
-- `honestly_scoped`: 230/230
-- _enhancement_ `variant_complete`: 155/230  (not a support criterion)
+- `render_equivalent`: 238/238
+- `behaviorally_complete`: 232/238
+- `readable`: 230/238
+- `usable`: 238/238
+- `verifiable`: 238/238
+- `honestly_scoped`: 238/238
+- _enhancement_ `variant_complete`: 161/238  (not a support criterion)
 
 ## Gap by criterion (how many charts each one blocks)
 
@@ -39,14 +39,14 @@ variant-rich (enhancement, >1 variant): 155
 
 | Chart | Score | Missing support criteria |
 | --- | ---: | --- |
-| `aws-controllers-k8s/iam-chart@1.14.0` | 5/6 | readable |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0` | 5/6 | readable |
-| `bitnami/memcached@8.8.11` | 5/6 | readable |
-| `bitnami/postgresql@18.12.34` | 5/6 | readable |
-| `cloudnative-pg/cloudnative-pg@0.30.0` | 5/6 | readable |
-| `cloudpirates/nginx@0.16.23` | 5/6 | readable |
-| `cloudpirates/rabbitmq@0.22.0` | 5/6 | readable |
-| `cloudpirates/redis@0.42.11` | 5/6 | readable |
+| `argo-cd/argo-cd@10.21.2` | 5/6 | readable |
+| `argo-cd/argo-rollouts@2.44.3` | 5/6 | readable |
+| `bitnami/memcached@8.8.12` | 5/6 | readable |
+| `bitnami/nginx@25.2.23` | 5/6 | readable |
+| `bitnami/postgresql@19.0.0` | 5/6 | readable |
+| `cloudpirates/rabbitmq@0.22.1` | 5/6 | readable |
+| `cloudpirates/redis@0.42.16` | 5/6 | readable |
+| `coredns/coredns@1.50.10` | 5/6 | readable |
 | `external-secrets/external-secrets@2.10.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.15.0` | 5/6 | behaviorally_complete |
 | `external-secrets/external-secrets@2.5.0` | 5/6 | behaviorally_complete |

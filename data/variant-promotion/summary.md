@@ -23,7 +23,7 @@ Status values:
 | Status | Rows |
 | --- | ---: |
 | blocked | 2 |
-| missing-confighub-proof | 247 |
+| missing-confighub-proof | 261 |
 | proven | 179 |
 | proven-with-watch | 17 |
 
@@ -32,7 +32,7 @@ Matrix values:
 | Matrix value | Rows |
 | --- | ---: |
 | no | 2 |
-| todo | 247 |
+| todo | 261 |
 | watch | 17 |
 | yes | 179 |
 
@@ -76,14 +76,14 @@ show the changeset-bound path passing.
 | `argo-cd/argo-cd@10.20.14/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.9/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.20.9/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-cd@10.21.2/default` | missing-confighub-proof | run the ConfigHub proof lane first |
+| `argo-cd/argo-cd@10.21.2/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.7.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@10.7.0/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-cd@9.5.17/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-events@2.5.1/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-events@2.5.1/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
 | `argo-cd/argo-rollouts@2.44.2/default` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `argo-cd/argo-rollouts@2.44.2/no-crds` | missing-confighub-proof | run the ConfigHub proof lane first |
-| `argo-cd/argocd-image-updater@1.5.0/default` | missing-confighub-proof | run the ConfigHub proof lane first |
 
 ## Regenerate
 

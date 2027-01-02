@@ -15,29 +15,29 @@ Catalog support must come from explicit catalog-status.yaml files.
 ## Summary
 
 ```text
-recipes reviewed: 230
-machine checks pass: 230
+recipes reviewed: 238
+machine checks pass: 238
 machine checks fail: 0
-proof-grade: 128
-catalog-candidate: 82
+proof-grade: 131
+catalog-candidate: 87
 catalog-supported: 20
 blocked: 0
-default-only recipes: 75
-multi-variant recipes: 155
-recipes with warning gates: 212
+default-only recipes: 77
+multi-variant recipes: 161
+recipes with warning gates: 220
 recipes with non-current executable fixture path: 0
 ```
 
 ## Proof Tiers
 
-- `bespoke-top20`: 124
-- `next80-full`: 94
-- `successor-full`: 12
+- `bespoke-top20`: 127
+- `next80-full`: 97
+- `successor-full`: 14
 
 ## Support Levels
 
-- `machine-proof-only`: 128
-- `promotion-review-needed`: 82
+- `machine-proof-only`: 131
+- `promotion-review-needed`: 87
 - `supported-for-declared-scopes`: 20
 
 ## Catalog Candidates
@@ -53,6 +53,7 @@ proof work.
 | `argo-cd/argo-cd@10.20.0` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.20.14` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.20.9` | 2 | warn | run human catalog promotion review |
+| `argo-cd/argo-cd@10.21.2` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@10.7.0` | 2 | warn | run human catalog promotion review |
 | `argo-cd/argo-cd@9.5.17` | 2 | warn | run human catalog promotion review |
 | `aws-controllers-k8s/ec2-chart@1.18.4` | 2 | warn | run human catalog promotion review |
@@ -67,7 +68,6 @@ proof work.
 | `bitnami/mongodb@19.1.0` | 2 | warn | run human catalog promotion review |
 | `bitnami/mongodb@20.0.23` | 2 | warn | run human catalog promotion review |
 | `bitnami/mongodb@20.0.26` | 2 | warn | run human catalog promotion review |
-| `bitnami/nginx@24.0.4` | 2 | warn | run human catalog promotion review |
 
 ## Main Gaps
 

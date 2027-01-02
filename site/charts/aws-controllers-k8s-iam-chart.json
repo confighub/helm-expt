@@ -8,10 +8,59 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart.html",
   "counts": {
-    "versions": 1,
-    "bases": 2
+    "versions": 2,
+    "bases": 4
   },
   "versions": [
+    {
+      "version": "1.14.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart-1-14-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0@sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "aws-controllers-k8s-iam-chart-1-14-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-14-0-default.json"
+          },
+          "objectCount": 21,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7",
+            "objectSetDigest": "sha256:d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7"
+          }
+        },
+        {
+          "base": "eks-inference",
+          "default": false,
+          "listing": {
+            "id": "aws-controllers-k8s-iam-chart-1-14-0-eks-inference",
+            "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.json"
+          },
+          "objectCount": 21,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190",
+            "objectSetDigest": "sha256:1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190"
+          }
+        }
+      ]
+    },
     {
       "version": "1.7.3",
       "page": "https://confighub.github.io/helm-expt/site/charts/aws-controllers-k8s-iam-chart-1-7-3.html",
@@ -62,7 +111,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "1.7.3",
+        "base": "default",
+        "listing": "aws-controllers-k8s-iam-chart-1-7-3-default"
+      },
+      "to": {
+        "version": "1.14.0",
+        "base": "default",
+        "listing": "aws-controllers-k8s-iam-chart-1-14-0-default"
+      },
+      "added": 2,
+      "removed": 0,
+      "changed": 18,
+      "unchanged": 1,
+      "line": "From 1.7.3 to 1.14.0 on the default base, 18 of 19 objects change and 2 are added."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

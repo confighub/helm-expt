@@ -8,17 +8,17 @@ bespoke per chart — see `data/catalog-promotion-wave2/variant-work-orders.yaml
 ## Headline
 
 ```text
-charts: 230
-charts needing variant work: 149
-charts already variant-complete: 81
-total variants to build: 184
+charts: 238
+charts needing variant work: 156
+charts already variant-complete: 82
+total variants to build: 192
 ```
 
 ## Build volume by dimension (highest-leverage first)
 
-- `existing-secret`: 91 charts
+- `existing-secret`: 95 charts
 - `no-crds`: 61 charts
-- `ha`: 28 charts
+- `ha`: 32 charts
 - `ingress-tls`: 3 charts
 - `tls`: 1 charts
 
@@ -33,6 +33,7 @@ total variants to build: 184
 | `argo-cd/argo-cd@10.20.0` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.20.14` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.20.9` | 2 | existing-secret, ha |
+| `argo-cd/argo-cd@10.21.2` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@10.7.0` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@9.5.15` | 2 | existing-secret, ha |
 | `argo-cd/argo-cd@9.5.17` | 2 | existing-secret, ha |
@@ -54,6 +55,7 @@ total variants to build: 184
 | `bitnami/memcached@8.5.5` | 1 | existing-secret |
 | `bitnami/memcached@8.8.10` | 1 | existing-secret |
 | `bitnami/memcached@8.8.11` | 1 | existing-secret |
+| `bitnami/memcached@8.8.12` | 1 | existing-secret |
 | `bitnami/memcached@8.8.8` | 1 | existing-secret |
 | `bitnami/mysql@14.0.3` | 2 | ha |
 | `bitnami/nginx@24.0.2` | 2 | existing-secret |
@@ -61,6 +63,7 @@ total variants to build: 184
 | `bitnami/nginx@25.0.0` | 2 | existing-secret |
 | `bitnami/nginx@25.2.19` | 2 | existing-secret |
 | `bitnami/nginx@25.2.22` | 2 | existing-secret |
+| `bitnami/nginx@25.2.23` | 2 | existing-secret |
 | `bitnami/opensearch@2.0.10` | 3 | existing-secret |
 | `bitnami/phpmyadmin@20.0.0` | 2 | existing-secret |
 | `bitnami/postgresql@18.12.28` | 2 | ha |
@@ -69,6 +72,7 @@ total variants to build: 184
 | `bitnami/postgresql@18.6.10` | 2 | ha |
 | `bitnami/postgresql@18.6.7` | 2 | ha |
 | `bitnami/postgresql@18.7.0` | 2 | ha |
+| `bitnami/postgresql@19.0.0` | 2 | ha |
 | `bitnami/rabbitmq@16.0.14` | 2 | ha |
 | `bitnami/spark@10.0.3` | 3 | existing-secret |
 | `bitnami/zookeeper@13.8.7` | 3 | existing-secret |
@@ -78,9 +82,12 @@ total variants to build: 184
 | `cloudnative-pg/cloudnative-pg@0.30.0` | 1 | existing-secret, no-crds |
 | `cloudpirates/rabbitmq@0.21.13` | 2 | ha |
 | `cloudpirates/rabbitmq@0.22.0` | 2 | ha |
+| `cloudpirates/rabbitmq@0.22.1` | 2 | ha |
 | `cloudpirates/redis@0.34.11` | 2 | ha |
 | `cloudpirates/redis@0.42.11` | 2 | ha |
+| `cloudpirates/redis@0.42.16` | 2 | ha |
 | `coredns/coredns@1.45.2` | 1 | existing-secret |
+| `coredns/coredns@1.50.10` | 1 | existing-secret |
 | `coredns/coredns@1.50.8` | 1 | existing-secret |
 | `crossplane-stable/crossplane@2.3.1` | 1 | existing-secret |
 | `dex/dex@0.24.0` | 1 | existing-secret |

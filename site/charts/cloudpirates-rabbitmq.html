@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cloudpirates/rabbitmq Helm chart · ConfigHub Workshop</title>
-  <meta name="description" content="The ConfigHub Workshop Catalog holds one version and 2 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
+  <meta name="description" content="The ConfigHub Workshop Catalog holds two versions and 4 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
   <link rel="canonical" href="https://confighub.github.io/helm-expt/site/charts/cloudpirates-rabbitmq.html">
   <link rel="sitemap" type="application/xml" href="https://confighub.github.io/helm-expt/site/sitemap.xml">
   <link rel="alternate" type="text/plain" href="https://confighub.github.io/helm-expt/site/llms.txt" title="ConfigHub Workshop LLM index">
   <meta property="og:title" content="cloudpirates/rabbitmq Helm chart · ConfigHub Workshop">
-  <meta property="og:description" content="The ConfigHub Workshop Catalog holds one version and 2 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
+  <meta property="og:description" content="The ConfigHub Workshop Catalog holds two versions and 4 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://confighub.github.io/helm-expt/site/charts/cloudpirates-rabbitmq.html">
   <style>
@@ -728,7 +728,7 @@
     .cw-mobile-nav { display: block; }
   }</style>
 </head>
-<body data-chart-page="cloudpirates/rabbitmq" data-chart-description="The ConfigHub Workshop Catalog holds one version and 2 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
+<body data-chart-page="cloudpirates/rabbitmq" data-chart-description="The ConfigHub Workshop Catalog holds two versions and 4 bases of the Helm chart cloudpirates/rabbitmq. See what changes between them, then use one in ConfigHub.">
 <a class="cw-skip" href="#cw-content">Skip to content</a>
 <div class="cw-header" role="banner"><div class="site-chrome"><nav class="topbar"><a class="brand" href="../index.html" title="Home"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 7h-2v7H9.5v-4h-3v4H3.5V7h-2L8 1.5z"/></svg>ConfigHub Workshop</a><span class="site-purpose">UNOFFICIAL CATALOG</span><span class="navlinks"><a href="../packages.html">Packages</a><a href="../../ai-agents/">Coding Agents</a><a href="../charts/index.html">Configs</a><a href="../stack.html">Stacks</a><a href="../apps.html">Apps</a><a href="../plugins.html">Plugins</a><a href="../guides.html">Guides</a><a href="../docs.html">Docs</a><a class="nav-cta" href="../confighub.html">ConfigHub Server</a></span></nav></div></div>
 <div class="cw-layout no-toc">
@@ -756,19 +756,19 @@
   <header>
     
     <h1>Find, compare and use cloudpirates/rabbitmq</h1>
-    <p class="lead">The Catalog holds one version of the Helm chart cloudpirates/rabbitmq, with 2 bases. That version is 0.21.13. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
-    <p data-chart-what>Filed under Databases and messaging. Its newest listing records the role queue service. <span data-chart-rationale>The retained StatefulSet runs RabbitMQ; credential and persistence requirements remain base-specific.</span></p>
-    <p data-chart-run-state>The Catalog pre-rendered all 2 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
+    <p class="lead">The Catalog holds two versions of the Helm chart cloudpirates/rabbitmq, with 4 bases across them. The newest is 0.22.0. Each packaged preset pre-renders explicit Kubernetes YAML, and loading its OCI bundle into ConfigHub creates a shared base for environment variants.</p>
+    <p data-chart-what>Filed under Databases and messaging. Use these pre-rendered manifests alongside upstream Helm or GitOps to inspect exact RBAC rules, CRDs, hook Jobs, and version-to-version YAML diffs before upgrading.</p>
+    <p data-chart-run-state>The Catalog pre-rendered all 4 presets to plain Kubernetes YAML and recorded SHA-256 digests you can inspect or diff with no account. Static rendering and package checks ran offline; live cluster deployment has not been executed here, so verify CRDs, hooks, and Secrets before applying.</p>
     <p class="entry-steps-link"><a href="#use-in-confighub">Use this entry in ConfigHub</a> in five steps, from fetching its exact objects to promoting a change.</p>
     <p><a href="#versions">Pick a version</a> · <a href="#see-what-changes">See what changes</a> · <a href="./index.html">Back to the Catalog</a></p>
     <p class="chart-guide-links"><strong>Guides.</strong> <a href="../d/docs/user/workshop-stack-from-catalog-guide.html">Make a stack from Catalog entries</a> shows how to combine this chart with others and check them together.</p>
   </header>
   <main>
     <section class="at-a-glance" aria-label="At a glance">
-      <p><strong>What it is.</strong> <code>cloudpirates/rabbitmq</code> 0.21.13, pre-rendered as 5 Kubernetes objects in its <code>default</code> preset.</p>
-      <p><strong>Install cloudpirates-rabbitmq into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13 --space cloudpirates-rabbitmq --namespace default</code></p>
+      <p><strong>What it is.</strong> <code>cloudpirates/rabbitmq</code> 0.22.0, pre-rendered as 6 Kubernetes objects in its <code>default</code> preset.</p>
+      <p><strong>Install cloudpirates-rabbitmq into ConfigHub.</strong> <code>cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.22.0 --space cloudpirates-rabbitmq --namespace rabbitmq</code></p>
       <p>Needs a ConfigHub sign-in (<code>cub auth login</code>). Nothing reaches a cluster until you <a href="../packages.html#run-it">release it</a>. <a href="../packages.html">How packages work</a>.</p>
-      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
+      <p><strong>Inspect YAML.</strong> <a href="https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml">Read rendered YAML on GitHub</a> (zero install).</p>
       <p><strong>Render it locally (no account).</strong> Pull locally with <code>cub installer</code>. <a href="#use-in-confighub">Five steps below</a>.</p>
       
       <p><strong>Which to use.</strong> Package to install into ConfigHub; YAML to read or apply by hand.</p>
@@ -778,8 +778,23 @@
       <h2 id="versions">Pick a version and a preset</h2>
       <p>Versions are listed newest first. Click Read YAML in any row to inspect the exact Kubernetes objects on GitHub, or pass the JSON record to your AI agent.</p>
       <p>Flattening (rendering once to plain YAML) shows whether manifests deliver directly via OCI, Argo CD, Flux, or kubectl, or carry a plan for ordered CRD and Secret setup.</p>
+      <article class="chart-version" data-chart-version="0.22.0">
+        <h3 id="version-0-22-0">0.22.0 <span class="status good">newest</span></h3>
+        <p>2 rendered presets. The installer package has a reserved reference and is not published yet. <a href="./cloudpirates-rabbitmq-0-22-0.html">Open version detail page for 0.22.0</a>.</p>
+        <div class="card"><table>
+        <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
+        <tbody><tr><td>default <span class="status">default</span></td><td>6</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/cloudpirates/rabbitmq/0.22.0/effective-values.yaml">Values</a> · <a href="../listings/cloudpirates-rabbitmq-0-22-0-default.json">JSON</a></td></tr><tr><td>existing-secret</td><td>5</td><td>not-assessed</td><td>Not published</td><td>None</td><td><a href="https://github.com/confighub/helm-expt/blob/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/release-objects.yaml">Read YAML</a> · <a href="https://github.com/confighub/helm-expt/blob/main/recipes/cloudpirates/rabbitmq/0.22.0/effective-values-existing-secret.yaml">Values</a> · <a href="../listings/cloudpirates-rabbitmq-0-22-0-existing-secret.json">JSON</a></td></tr></tbody>
+      </table></div>
+      <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; vertical-align: top; }
+        td { overflow-wrap: break-word; }
+        td code, td a { overflow-wrap: anywhere; }
+        th { color: var(--muted); font-weight: 600; }
+      </style>
+      </article>
       <article class="chart-version" data-chart-version="0.21.13">
-        <h3 id="version-0-21-13">0.21.13 <span class="status good">newest</span></h3>
+        <h3 id="version-0-21-13">0.21.13</h3>
         <p>2 rendered presets. The installer package is published and signed. <a href="./cloudpirates-rabbitmq-0-21-13.html">Open version detail page for 0.21.13</a>.</p>
         <div class="card"><table>
         <thead><tr><th>Preset</th><th>K8s objects</th><th>Flattening &amp; GitOps status</th><th>OCI bundle</th><th>Review flag</th><th>Inspect</th></tr></thead>
@@ -801,13 +816,13 @@
       <form class="chart-compare-control" data-compare-control hidden>
         <fieldset>
           <legend>Before</legend>
-          <label>Version <select name="from-version"><option value="0.21.13" selected>0.21.13</option></select></label>
+          <label>Version <select name="from-version"><option value="0.22.0">0.22.0</option><option value="0.21.13" selected>0.21.13</option></select></label>
           <label>Base <select name="from-base"><option value="default" selected>default (default)</option><option value="existing-secret">existing-secret</option></select></label>
         </fieldset>
         <fieldset>
           <legend>After</legend>
-          <label>Version <select name="to-version"><option value="0.21.13" selected>0.21.13</option></select></label>
-          <label>Base <select name="to-base"><option value="default">default (default)</option><option value="existing-secret" selected>existing-secret</option></select></label>
+          <label>Version <select name="to-version"><option value="0.22.0" selected>0.22.0</option><option value="0.21.13">0.21.13</option></select></label>
+          <label>Base <select name="to-base"><option value="default" selected>default (default)</option><option value="existing-secret">existing-secret</option></select></label>
         </fieldset>
         <button class="button primary" type="submit">Compare</button>
       </form>
@@ -819,19 +834,23 @@
 <span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-21-13-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># fetch the second retained file</span>
-<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-21-13-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/existing-secret/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-22-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the two listings</span>
-<span class="term-prompt">$</span> shasum -a 256 cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-21-13-existing-secret.yaml
+<span class="term-prompt">$</span> shasum -a 256 cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-22-0-default.yaml
 ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-rabbitmq-0-21-13-default.yaml
-61cb8f47b5980bf4ee52494d096afd2b28b8f36c329de3d05549ba728356d576  cloudpirates-rabbitmq-0-21-13-existing-secret.yaml
+df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981  cloudpirates-rabbitmq-0-22-0-default.yaml
 
 <span class="term-comment"># count what changes</span>
-<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-21-13-existing-secret.yaml --summary
+<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-22-0-default.yaml --summary
 
 <span class="term-comment"># list every changed field</span>
-<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-21-13-existing-secret.yaml</code></pre></div>
-      
+<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-22-0-default.yaml</code></pre></div>
+      <h3 id="stored-summaries">Read one line for each version step</h3>
+      <p>These lines are the only diff content this page stores. Each one was computed when the site was generated, by the same code, on the default base of both versions.</p>
+      <ul class="chart-summaries">
+        <li data-chart-summary="0.21.13/default 0.22.0/default">From 0.21.13 to 0.22.0 on the default base, none of the 5 objects changes, 6 are added and 5 are removed. <a href="?from=0.21.13%2Fdefault&amp;to=0.22.0%2Fdefault#see-what-changes" data-compare-from="0.21.13/default" data-compare-to="0.22.0/default">Compute this diff</a>.</li>
+      </ul>
     </section>
     <script src="../js-yaml-4.1.0.min.js"></script>
     <script type="module" src="../chart-compare.js"></script>
@@ -839,45 +858,51 @@ ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-r
     <section class="entry-steps" aria-labelledby="use-in-confighub">
       <h2 id="use-in-confighub">Use this entry in ConfigHub</h2>
       <p>Every Catalog entry follows the same five-step model across Helm, NVIDIA AICR, Timoni, and YAML, whether run by you or your agent. Steps 1 and 2 inspect and diff rendered objects locally with no account; steps 3 to 5 load a ConfigHub base, customize variants, and deliver via OCI.</p>
-      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 0.21.13, the newest version, on its default base.</p>
-      <div data-entry-steps="cloudpirates-rabbitmq-0-21-13-default">
-        <details class="entry-inputs" data-entry-inputs="cloudpirates-rabbitmq-0-21-13-default" open>
+      <p><a href="../try.html#install-cub">Install the cub CLI</a> before running <code>cub</code> commands. Only step 2 needs a plugin: <code>cub config diff</code> comes from <code>cub plugin install confighub/cub-workshop@v0.6.61</code>. Command syntax for step 3 comes from a <a href="../d/docs/user/live-walk-cub-package-install-2026-11-26.html">recorded run (2026-11-26)</a>, and for steps 4 and 5 from a <a href="../d/docs/user/live-walk-entry-deploy-promote-2026-11-27.html">recorded run (2026-11-27)</a>. It applies to this entry only where a step badge says Run. These are the steps for 0.22.0, the newest version, on its default base.</p>
+      <div data-entry-steps="cloudpirates-rabbitmq-0-22-0-default">
+        <details class="entry-inputs" data-entry-inputs="cloudpirates-rabbitmq-0-22-0-default" open>
         <summary>What is fixed, and what you supply</summary>
         <p><strong>Fixed when this entry was built.</strong> These went into the build, so the objects already carry them. To change one, build the entry again from its source.</p>
-        <ul class="entry-inputs-list"><li><code>chart</code> is <code>cloudpirates/rabbitmq</code></li><li><code>version</code> is <code>0.21.13</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/cloudpirates/rabbitmq/0.21.13/effective-values.yaml</code></li><li><code>namespace</code> is <code>default</code></li><li><code>releaseName</code> is <code>rabbitmq</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
+        <ul class="entry-inputs-list"><li><code>chart</code> is <code>cloudpirates/rabbitmq</code></li><li><code>version</code> is <code>0.22.0</code></li><li><code>base</code> is <code>default</code></li><li><code>valuesProfile</code> is <code>recipes/cloudpirates/rabbitmq/0.22.0/effective-values.yaml</code></li><li><code>namespace</code> is <code>rabbitmq</code></li><li><code>releaseName</code> is <code>rabbitmq</code></li><li><code>capabilityProfile</code> is <code>{&quot;apiVersions&quot;:[],&quot;kubeVersion&quot;:&quot;1.30.0&quot;}</code></li></ul>
         <p><strong>Yours to supply or check.</strong> The listing records no input for the destination. The Catalog has not ruled one out for your cluster.</p>
       </details>
-        <span id="plan"></span><details class="entry-inputs" id="plan-cloudpirates-rabbitmq-0-21-13-default" data-entry-plan="cloudpirates-rabbitmq-0-21-13-default" open>
+        <span id="plan"></span><details class="entry-inputs" id="plan-cloudpirates-rabbitmq-0-22-0-default" data-entry-plan="cloudpirates-rabbitmq-0-22-0-default" open>
         <summary>This entry's plan, and how to test it</summary>
         <p>The record lists no plan step for this entry.</p>
-        <p><strong>Test the install steps yourself.</strong> <a href="../sh/cloudpirates-rabbitmq-0-21-13/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
+        <p><strong>Test the install steps yourself.</strong> <a href="../sh/cloudpirates-rabbitmq-0-22-0/default/try.sh">This script</a> carries them out with <code>kubectl</code> on a cluster you choose, with no account. Read it first and use a throwaway cluster. The Catalog has no recorded run of this script.</p>
         
         
         <p><a href="../config.html#why-routes">Read what a plan is, and why some entries have one</a>.</p>
       </details>
         <div class="entry-step" data-step="get-objects" data-state="run-for-this-entry">
           <h3>1. Get the exact objects <span class="status good">Run for this entry</span></h3>
-          <p>The Catalog rendered this entry and retains its 5 objects in one file.</p>
+          <p>The Catalog rendered this entry and retains its 6 objects in one file.</p>
           <p>An upload can create more Units than the objects counted here. The installer renders a Namespace, and the upload adds a Unit that holds the installer record.</p>
           <p class="install-cub-note installer-command-note"><strong>Here is what the command does.</strong> cub installer is an open-source plugin for the cub CLI. cub installer setup pulls a catalog package and writes its Kubernetes files locally, leaving delivery to kubectl, Argo CD or Flux. The generated scripts stop before doing any work when the plugin or <code>kustomize</code> is missing.</p>
   <pre class="terminal-body"><code><span class="term-comment"># fetch the retained objects for this entry</span>
-<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-21-13-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/default/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-22-0-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># check the bytes against the listing</span>
-<span class="term-prompt">$</span> shasum -a 256 cloudpirates-rabbitmq-0-21-13-default.yaml
-ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-rabbitmq-0-21-13-default.yaml
+<span class="term-prompt">$</span> shasum -a 256 cloudpirates-rabbitmq-0-22-0-default.yaml
+df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981  cloudpirates-rabbitmq-0-22-0-default.yaml
 
 <span class="term-comment"># render this base from the signed package; step 3 can upload this directory</span>
-<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --work-dir ./cloudpirates-rabbitmq-0-21-13-default --non-interactive --namespace default</code></pre>
+<span class="term-prompt">$</span> cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.22.0@sha256:3893302e4fbb1bc084146dc1d0550056f5ca62232756dfe1a84c3dc57296cfe8 --base default --work-dir ./cloudpirates-rabbitmq-0-22-0-default --non-interactive --namespace rabbitmq</code></pre>
         </div>
         <div class="entry-step" data-step="compare" data-state="not-run-for-this-entry">
           <h3>2. Compare with another version or base <span class="status open">Not run for this entry</span></h3>
-          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret.</p>
+          <p>The listing records no comparison for this entry. The commands run on the retained files, with no account. This version has one other base in the Catalog, existing-secret. The Catalog holds one other version, 0.21.13.</p>
           <pre class="terminal-body"><code><span class="term-comment"># fetch the existing-secret base of the same version</span>
-<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-21-13-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/existing-secret/r001/rendered/release-objects.yaml
+<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-22-0-existing-secret.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/release-objects.yaml
 
 <span class="term-comment"># list what differs between the two bases</span>
-<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-21-13-existing-secret.yaml --summary</code></pre>
+<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-22-0-default.yaml cloudpirates-rabbitmq-0-22-0-existing-secret.yaml --summary
+
+<span class="term-comment"># fetch the default base at version 0.21.13</span>
+<span class="term-prompt">$</span> curl -fsSL -o cloudpirates-rabbitmq-0-21-13-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/rabbitmq/0.21.13/revisions/default/r001/rendered/release-objects.yaml
+
+<span class="term-comment"># list what changed from 0.21.13 to 0.22.0</span>
+<span class="term-prompt">$</span> cub config diff cloudpirates-rabbitmq-0-21-13-default.yaml cloudpirates-rabbitmq-0-22-0-default.yaml --summary</code></pre>
         </div>
         <div class="entry-step" data-step="upload" data-state="not-run-for-this-entry">
           <h3>3. Upload it as a variant <span class="status open">Not run for this entry</span></h3>
@@ -890,10 +915,10 @@ ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-r
 <span class="term-prompt">$</span> cub auth login
 
 <span class="term-comment"># put the signed package into a Space in one command: it pulls, renders and uploads</span>
-<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.21.13@sha256:8337f77a74ca90b01e8255c58f797feb6544d7c96d66276fa17efd720d776a78 --base default --space &lt;your-space&gt; --namespace default --non-interactive
+<span class="term-prompt">$</span> cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.22.0@sha256:3893302e4fbb1bc084146dc1d0550056f5ca62232756dfe1a84c3dc57296cfe8 --base default --space &lt;your-space&gt; --namespace rabbitmq --non-interactive
 
 <span class="term-comment"># or, to name the Component yourself, upload step 1's directory instead</span>
-<span class="term-prompt">$</span> cub installer upload --work-dir ./cloudpirates-rabbitmq-0-21-13-default --space &lt;your-space&gt; --component &lt;your-component&gt;
+<span class="term-prompt">$</span> cub installer upload --work-dir ./cloudpirates-rabbitmq-0-22-0-default --space &lt;your-space&gt; --component &lt;your-component&gt;
 
 <span class="term-comment"># list the Units the upload created</span>
 <span class="term-prompt">$</span> cub unit list --space &lt;your-space&gt;</code></pre>
@@ -925,13 +950,14 @@ ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-r
 <span class="term-prompt">$</span> cub release publish &lt;your-space&gt;-dev</code></pre>
         </div>
       </div>
-      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/cloudpirates-rabbitmq-0-21-13-default.json">cloudpirates-rabbitmq-0-21-13-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
+      <aside class="agent-note" aria-label="For agents"><span class="agent-note-label">For agents</span> These steps are the <code>nextSteps</code> array of <a href="../listings/cloudpirates-rabbitmq-0-22-0-default.json">cloudpirates-rabbitmq-0-22-0-default.json</a>. Each state was read from <code>flattened.retainedObjects</code>, <code>flattened.inventory</code>, <code>source.ociRef</code>, <code>oci.bundles</code>, <code>oci.runtimes</code>, <code>lifecycle.promotion</code>, <code>lifecycle.coverage</code> and <code>variants.known</code> in the same listing. A command marked <code>needsAccount</code> there contacts ConfigHub. A step&#39;s <code>notes</code> hold its cautions, <code>carries</code> lists the CRDs the base brings, and <code>liveWalk</code> links the dated log that ran its commands.</aside>
     </section>
     <section aria-labelledby="other-bases" class="chart-other-bases">
       <h2 id="other-bases">Use another version or base</h2>
       <p>Every other base carries the same five steps, with its own states and commands, on the page of its version.</p>
       <ul>
-        <li><a href="./cloudpirates-rabbitmq-0-21-13.html#use-in-confighub">The same five steps on the page for 0.21.13</a> cover the base existing-secret.</li>
+        <li><a href="./cloudpirates-rabbitmq-0-22-0.html#use-in-confighub">The same five steps on the page for 0.22.0</a> cover the base existing-secret.</li>
+        <li><a href="./cloudpirates-rabbitmq-0-21-13.html#use-in-confighub">The same five steps on the page for 0.21.13</a> cover the bases default, existing-secret.</li>
       </ul>
     </section>
 
@@ -946,7 +972,7 @@ ada74ec4e4df444071b63172777c84c055018a602978642ae044453ae74a30df  cloudpirates-r
       <h2 id="technical-notes">Technical notes and disclaimers</h2>
       <ul>
         <li>The script does not run the steps the plan names for an upgrade or a delete.</li>
-        <li>The Catalog publishes no plain objects for this entry, because its verdict is unsafe-to-flatten. It has no plain-objects test.</li>
+        <li>The Catalog has not decided how this entry is kept, so it has no plain-objects test.</li>
       </ul>
     </section>
   </main>

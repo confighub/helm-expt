@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-nginx.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-nginx.html",
   "counts": {
-    "versions": 1,
-    "bases": 1
+    "versions": 2,
+    "bases": 2
   },
   "versions": [
+    {
+      "version": "0.16.23",
+      "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-nginx-0-16-23.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.23@sha256:62e0b0f8a47a2549c8f593b30cfb66bddd09c8091639c694ebdd195b9acc405a",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.23 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "cloudpirates-nginx-0-16-23-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-nginx-0-16-23-default.json"
+          },
+          "objectCount": 3,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a",
+            "objectSetDigest": "sha256:2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a"
+          }
+        }
+      ]
+    },
     {
       "version": "0.16.1",
       "page": "https://confighub.github.io/helm-expt/site/charts/cloudpirates-nginx-0-16-1.html",
@@ -44,7 +75,25 @@
       ]
     }
   ],
-  "summaries": [],
+  "summaries": [
+    {
+      "from": {
+        "version": "0.16.1",
+        "base": "default",
+        "listing": "cloudpirates-nginx-0-16-1-default"
+      },
+      "to": {
+        "version": "0.16.23",
+        "base": "default",
+        "listing": "cloudpirates-nginx-0-16-23-default"
+      },
+      "added": 3,
+      "removed": 3,
+      "changed": 0,
+      "unchanged": 0,
+      "line": "From 0.16.1 to 0.16.23 on the default base, none of the 3 objects changes, 3 are added and 3 are removed."
+    }
+  ],
   "compare": {
     "computedOnDemand": true,
     "core": {

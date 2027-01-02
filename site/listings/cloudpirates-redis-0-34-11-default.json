@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
+      "sha256": "sha256:3f3ce89a42560e132a9954691d4db0d16cfd8dc814246eee14f713617621e06d",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -481,6 +481,14 @@
         {
           "comment": "list what differs between the two bases",
           "command": "cub config diff cloudpirates-redis-0-34-11-default.yaml cloudpirates-redis-0-34-11-reuse-existing-secret.yaml --summary"
+        },
+        {
+          "comment": "fetch the default base at version 0.42.11",
+          "command": "curl -fsSL -o cloudpirates-redis-0-42-11-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 0.34.11 to 0.42.11",
+          "command": "cub config diff cloudpirates-redis-0-34-11-default.yaml cloudpirates-redis-0-42-11-default.yaml --summary"
         }
       ],
       "siblings": [
@@ -490,6 +498,20 @@
           "version": "0.34.11",
           "base": "reuse-existing-secret",
           "relation": "other-base"
+        },
+        {
+          "id": "cloudpirates-redis-0-42-11-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-default.json",
+          "version": "0.42.11",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "cloudpirates-redis-0-42-11-reuse-existing-secret",
+          "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-reuse-existing-secret.json",
+          "version": "0.42.11",
+          "base": "reuse-existing-secret",
+          "relation": "other-version"
         }
       ]
     },

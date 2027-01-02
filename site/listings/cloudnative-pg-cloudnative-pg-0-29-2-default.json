@@ -5,12 +5,12 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
+      "sha256": "sha256:3f3ce89a42560e132a9954691d4db0d16cfd8dc814246eee14f713617621e06d",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
       "path": "data/base-variant-records/records/cloudnative-pg-cloudnative-pg-0-29-2-default.yaml",
-      "sha256": "sha256:03e8dea07981493fc419370ad25e0343ab388cf394a8386ceb3c313715c9db8d",
+      "sha256": "sha256:dbe99f0935d583734a30951efab6be76c9b94597c01a267e4343d7d48c24c799",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records/cloudnative-pg-cloudnative-pg-0-29-2-default.yaml"
     },
     "recordKind": "BaseVariantRecord",
@@ -242,8 +242,8 @@
         "declared": "todo"
       },
       "lifecycle_observation": {
-        "status": "not_checked",
-        "declared": "todo"
+        "status": "not_applicable",
+        "declared": "n/a"
       },
       "gitops_oci_live": {
         "status": "not_checked",
@@ -477,6 +477,13 @@
           "id": "cloudnative-pg-cloudnative-pg-0-29-0-default",
           "url": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-29-0-default.json",
           "version": "0.29.0",
+          "base": "default",
+          "relation": "other-version"
+        },
+        {
+          "id": "cloudnative-pg-cloudnative-pg-0-30-0-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-30-0-default.json",
+          "version": "0.30.0",
           "base": "default",
           "relation": "other-version"
         }

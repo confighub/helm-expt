@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/cloudnative-pg-cloudnative-pg.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/cloudnative-pg-cloudnative-pg.html",
   "counts": {
-    "versions": 3,
-    "bases": 4
+    "versions": 4,
+    "bases": 5
   },
   "versions": [
+    {
+      "version": "0.30.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/cloudnative-pg-cloudnative-pg-0-30-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.30.0@sha256:4ca070dd837bc0af5d5996987c56cdf6b9af3ed0debf4ad0295d4e00f25ef244",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.30.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "cloudnative-pg-cloudnative-pg-0-30-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-30-0-default.json"
+          },
+          "objectCount": 22,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32",
+            "objectSetDigest": "sha256:d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32"
+          }
+        }
+      ]
+    },
     {
       "version": "0.29.2",
       "page": "https://confighub.github.io/helm-expt/site/charts/cloudnative-pg-cloudnative-pg-0-29-2.html",
@@ -125,6 +156,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "0.29.2",
+        "base": "default",
+        "listing": "cloudnative-pg-cloudnative-pg-0-29-2-default"
+      },
+      "to": {
+        "version": "0.30.0",
+        "base": "default",
+        "listing": "cloudnative-pg-cloudnative-pg-0-30-0-default"
+      },
+      "added": 0,
+      "removed": 0,
+      "changed": 14,
+      "unchanged": 8,
+      "line": "From 0.29.2 to 0.30.0 on the default base, 14 of 22 objects change."
+    },
     {
       "from": {
         "version": "0.29.0",

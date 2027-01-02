@@ -4,16 +4,16 @@ This report checks the rendered default configuration for every catalog chart an
 
 Broad permissions are sometimes necessary, especially for operators and platform services. The purpose of this report is to show where those permissions occur so a team can decide whether each one is appropriate for its use.
 
-Scanned **208** default renders; **164** ship RBAC; **121** contain at least one broad/risky rule by these conservative heuristics.
+Scanned **214** default renders; **167** ship RBAC; **123** contain at least one broad/risky rule by these conservative heuristics.
 
 Findings across the catalog:
 
 | Finding | Charts | Meaning |
 | --- | ---: | --- |
-| `full-wildcard` | 16 | a rule grants `*` verbs on `*` resources (admin-like) |
-| `secret-read` | 115 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
+| `full-wildcard` | 17 | a rule grants `*` verbs on `*` resources (admin-like) |
+| `secret-read` | 117 | a rule can read Secrets (`get`/`list`/`watch` or `*`) |
 | `priv-escalation` | 2 | a rule has `escalate`/`bind`/`impersonate` |
-| `all-resources` | 16 | a rule targets `*` resources (non-wildcard verbs) |
+| `all-resources` | 17 | a rule targets `*` resources (non-wildcard verbs) |
 
 ## Charts to review first
 
@@ -29,6 +29,7 @@ Findings across the catalog:
 | `argo-cd/argo-cd/10.20.0` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
 | `argo-cd/argo-cd/10.20.14` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
 | `argo-cd/argo-cd/10.20.9` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
+| `argo-cd/argo-cd/10.21.2` | 2 | 6 | 8 | `all-resources`, `full-wildcard`, `secret-read` |
 | `jetstack/cert-manager/v1.20.2` | 13 | 4 | 8 | `secret-read` |
 | `jetstack/cert-manager/v1.20.5` | 13 | 4 | 8 | `secret-read` |
 | `jetstack/cert-manager/v1.21.0` | 13 | 3 | 8 | `secret-read` |
@@ -43,8 +44,7 @@ Findings across the catalog:
 | `kyverno/kyverno/3.9.0` | 16 | 4 | 4 | `secret-read` |
 | `haproxytech/kubernetes-ingress/1.52.0` | 1 | 0 | 3 | `all-resources`, `secret-read` |
 | `kedacore/keda/2.19.0` | 4 | 1 | 3 | `all-resources`, `secret-read` |
-| `minio-operator/operator/7.1.1` | 1 | 0 | 3 | `full-wildcard`, `secret-read` |
-| _… and 96 more_ | | | | |
+| _… and 98 more_ | | | | |
 
 ## What happens after a finding
 

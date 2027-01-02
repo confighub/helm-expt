@@ -5,7 +5,7 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
+      "sha256": "sha256:3f3ce89a42560e132a9954691d4db0d16cfd8dc814246eee14f713617621e06d",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "record": {
@@ -475,15 +475,32 @@
     {
       "id": "compare",
       "label": "Compare with another version or base",
-      "state": "not-available",
-      "summary": "The Catalog holds no other version or base of this entry's source in the same format.",
+      "state": "not-run-for-this-entry",
+      "summary": "The listing records no comparison for this entry. The commands run on the retained files, with no account.",
       "basis": [
         "variants.known",
         "source.name",
         "flattened.format"
       ],
-      "commands": [],
-      "unblock": "A second entry for cloudpirates/nginx in this format would give this step a sibling."
+      "commands": [
+        {
+          "comment": "fetch the default base at version 0.16.23",
+          "command": "curl -fsSL -o cloudpirates-nginx-0-16-23-default.yaml https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/release-objects.yaml"
+        },
+        {
+          "comment": "list what changes from 0.16.1 to 0.16.23",
+          "command": "cub config diff cloudpirates-nginx-0-16-1-default.yaml cloudpirates-nginx-0-16-23-default.yaml --summary"
+        }
+      ],
+      "siblings": [
+        {
+          "id": "cloudpirates-nginx-0-16-23-default",
+          "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-nginx-0-16-23-default.json",
+          "version": "0.16.23",
+          "base": "default",
+          "relation": "other-version"
+        }
+      ]
     },
     {
       "id": "upload",

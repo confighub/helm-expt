@@ -96948,6 +96948,563 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "aws-controllers-k8s-iam-chart-1-14-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/iam-chart",
+          "sourceVersion": "1.14.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/iam-chart",
+          "version": "1.14.0",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0@sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "c034a0fc330eba5a38248cd5dcd6d5689051cd7d1f148bab873cb0d21ba1ff5a",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 21,
+          "digest": "d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7",
+            "record": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/iam-chart@1.14.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/iam-chart",
+            "version=1.14.0",
+            "base=default",
+            "valuesProfile=recipes/aws-controllers-k8s/iam-chart/1.14.0/effective-values.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-iam",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aws-controllers-k8s-iam-chart-1-14-0-eks-inference",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-controllers-k8s/iam-chart",
+          "sourceVersion": "1.14.0",
+          "base": "eks-inference"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-controllers-k8s/iam-chart",
+          "version": "1.14.0",
+          "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0@sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399",
+          "selection": {
+            "name": "eks-inference",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "eks-inference",
+          "revision": "r001",
+          "digest": "52d05a345d01e6fbcb1f2a7a617d63660648d922a34b7533e6083479b7a5baba",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/object-inventory.yaml",
+          "objectCount": 21,
+          "digest": "1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190",
+            "record": "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-controllers-k8s/iam-chart@1.14.0/eks-inference; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/release-objects.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml",
+                "recipes/aws-controllers-k8s/iam-chart/1.14.0/revisions/eks-inference/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-controllers-k8s/iam-chart",
+            "version=1.14.0",
+            "base=eks-inference",
+            "valuesProfile=recipes/aws-controllers-k8s/iam-chart/1.14.0/effective-values-eks-inference.yaml",
+            "namespace=ack-system",
+            "releaseName=ack-iam",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.31.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "aws-creds",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "credentials"
+                ],
+                "name": "aws-creds",
+                "namespace": "ack-system",
+                "purpose": "AWS shared credentials file; the Deployment mounts the Secret volume read-only at /var/run/secrets/aws and AWS_SHARED_CREDENTIALS_FILE points at /var/run/secrets/aws/credentials"
+              }
+            },
+            {
+              "name": "requiredValues-1",
+              "type": "requiredValues",
+              "required": true,
+              "details": {
+                "installerInput": "awsRegion",
+                "path": "aws.region",
+                "purpose": "AWS region for the controller; deliberately the confighubplaceholder sentinel because the region belongs to the environment, not the chart",
+                "source": "platform-profile",
+                "stage": "pre-apply"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "ack-system/aws-creds",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS shared credentials file; the Deployment mounts the Secret volume read-only at /var/run/secrets/aws and AWS_SHARED_CREDENTIALS_FILE points at /var/run/secrets/aws/credentials"
+              },
+              {
+                "id": "aws.region",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "AWS region for the controller; deliberately the confighubplaceholder sentinel because the region belongs to the environment, not the chart"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "credentials"
+                  ],
+                  "name": "aws-creds",
+                  "namespace": "ack-system",
+                  "purpose": "AWS shared credentials file; the Deployment mounts the Secret volume read-only at /var/run/secrets/aws and AWS_SHARED_CREDENTIALS_FILE points at /var/run/secrets/aws/credentials"
+                }
+              ],
+              "requiredValues": [
+                {
+                  "installerInput": "awsRegion",
+                  "path": "aws.region",
+                  "purpose": "AWS region for the controller; deliberately the confighubplaceholder sentinel because the region belongs to the environment, not the chart",
+                  "source": "platform-profile",
+                  "stage": "pre-apply"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "ack-system/aws-creds",
+              "aws.region"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "ack-system/aws-creds",
+            "aws.region"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "aws-controllers-k8s-iam-chart-1-7-3-default",
         "labels": {
           "sourceType": "helm",
@@ -99097,6 +99654,252 @@
           "deliveryProtected": [],
           "records": [
             "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+          "sourceVersion": "2.70.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+          "version": "2.70.0",
+          "record": "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.70.0@sha256:5571e4e50cd63f98a7ddcab2ba84ced72c5a59b844a8532f1d9bcb37b39a0fa5",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "f73958c93795dbe2a57466882dd120bcf7e7df24a637ffafda77e744f6a8c290",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 19,
+          "digest": "8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c",
+            "record": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml",
+                "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml",
+                "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=aws-ebs-csi-driver/aws-ebs-csi-driver",
+            "version=2.70.0",
+            "base=default",
+            "valuesProfile=recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/effective-values.yaml",
+            "namespace=aws-ebs-csi-driver",
+            "releaseName=aws-ebs-csi-driver",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.yaml"
           ],
           "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
         },
@@ -101906,6 +102709,252 @@
           "deliveryProtected": [],
           "records": [
             "data/helm-render-intents/intents/bitnami-memcached-8-8-10-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "bitnami-memcached-8-8-11-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "bitnami/memcached",
+          "sourceVersion": "8.8.11",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "bitnami/memcached",
+          "version": "8.8.11",
+          "record": "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/memcached:v8.8.11@sha256:df0cc5c60e50fcec8433c89df3e4b064fac9d6b0c0018ec65bf3d0aeac849239",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "2bfa11c3d60a1198530ad962ab914e4222d5709a8ac179cefdea6f6c98740552",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/bitnami/memcached/8.8.11/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/bitnami/memcached/8.8.11/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/bitnami/memcached/8.8.11/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 5,
+          "digest": "f519481772b4210407c0ffcad57dd3cae5519d643a58e83e25c74fd053253d4b",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/bitnami/memcached/8.8.11/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "f519481772b4210407c0ffcad57dd3cae5519d643a58e83e25c74fd053253d4b",
+            "record": "recipes/bitnami/memcached/8.8.11/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "bitnami/memcached@8.8.11/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml",
+                "recipes/bitnami/memcached/8.8.11/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/bitnami/memcached/8.8.11/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml",
+                "recipes/bitnami/memcached/8.8.11/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=bitnami/memcached",
+            "version=8.8.11",
+            "base=default",
+            "valuesProfile=recipes/bitnami/memcached/8.8.11/effective-values.yaml",
+            "namespace=memcached",
+            "releaseName=memcached",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/bitnami-memcached-8-8-11-default.yaml"
           ],
           "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
         },
@@ -110536,6 +111585,534 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "bitnami-postgresql-18-12-34-existing-secret",
+        "labels": {
+          "sourceType": "helm",
+          "component": "bitnami/postgresql",
+          "sourceVersion": "18.12.34",
+          "base": "existing-secret"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "bitnami/postgresql",
+          "version": "18.12.34",
+          "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.34@sha256:4393e60c4320484558e29e524b31b8beb6cb52fd3b34fabfa4e2fdceae4c0647",
+          "selection": {
+            "name": "existing-secret",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "existing-secret",
+          "revision": "r001",
+          "digest": "c3583c69f03340bc7f5d68ed86b5474fc75ad70fffe259fbba4f3d0fdbca174a",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/rendered/object-inventory.yaml",
+          "objectCount": 6,
+          "digest": "22418ddf923a5116da757e7ffe6b448f0320088fe9111e9cb1b3371bad32ae42",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "22418ddf923a5116da757e7ffe6b448f0320088fe9111e9cb1b3371bad32ae42",
+            "record": "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "bitnami/postgresql@18.12.34/existing-secret; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/rendered/release-objects.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/existing-secret/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=bitnami/postgresql",
+            "version=18.12.34",
+            "base=existing-secret",
+            "valuesProfile=recipes/bitnami/postgresql/18.12.34/effective-values-existing-secret.yaml",
+            "namespace=postgresql",
+            "releaseName=postgresql",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "postgresql-auth",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "postgres-password"
+                ],
+                "name": "postgresql-auth",
+                "namespace": "postgresql",
+                "purpose": "PostgreSQL administrator password"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "postgresql/postgresql-auth",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "PostgreSQL administrator password"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "postgres-password"
+                  ],
+                  "name": "postgresql-auth",
+                  "namespace": "postgresql",
+                  "purpose": "PostgreSQL administrator password"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "postgresql/postgresql-auth"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "postgresql/postgresql-auth"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-existing-secret.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "yes"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "yes",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "bitnami-postgresql-18-12-34-static-passwords",
+        "labels": {
+          "sourceType": "helm",
+          "component": "bitnami/postgresql",
+          "sourceVersion": "18.12.34",
+          "base": "static-passwords"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "bitnami/postgresql",
+          "version": "18.12.34",
+          "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/postgresql:v18.12.34@sha256:4393e60c4320484558e29e524b31b8beb6cb52fd3b34fabfa4e2fdceae4c0647",
+          "selection": {
+            "name": "static-passwords",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "static-passwords",
+          "revision": "r001",
+          "digest": "d0cb0a7ea7519c7fb3b53940ff513fe7ff92e59b869a9040c8ed2d53088afdaa",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/rendered/object-inventory.yaml",
+          "objectCount": 7,
+          "digest": "00d57fe68c188bc54b0ab1b87d907a5c0f1f264ce95ecb221af2a497cfeab6ff",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "00d57fe68c188bc54b0ab1b87d907a5c0f1f264ce95ecb221af2a497cfeab6ff",
+            "record": "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "bitnami/postgresql@18.12.34/static-passwords; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/rendered/release-objects.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml",
+                "recipes/bitnami/postgresql/18.12.34/revisions/static-passwords/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=bitnami/postgresql",
+            "version=18.12.34",
+            "base=static-passwords",
+            "valuesProfile=recipes/bitnami/postgresql/18.12.34/effective-values.yaml",
+            "namespace=postgresql",
+            "releaseName=postgresql",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/bitnami-postgresql-18-12-34-static-passwords.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "bitnami-postgresql-18-6-10-existing-secret",
         "labels": {
           "sourceType": "helm",
@@ -116893,6 +118470,252 @@
           "renderParity": "yes",
           "confighubScanOps": "todo",
           "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "cloudnative-pg-cloudnative-pg-0-30-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudnative-pg/cloudnative-pg",
+          "sourceVersion": "0.30.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudnative-pg/cloudnative-pg",
+          "version": "0.30.0",
+          "record": "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudnative-pg:v0.30.0@sha256:4ca070dd837bc0af5d5996987c56cdf6b9af3ed0debf4ad0295d4e00f25ef244",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "77f775d45dd3f8d0e0a63303add614f7c6d9bc0df731aa90d958dd55cf2a0535",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 22,
+          "digest": "d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32",
+            "record": "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudnative-pg/cloudnative-pg@0.30.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml",
+                "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml",
+                "recipes/cloudnative-pg/cloudnative-pg/0.30.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudnative-pg/cloudnative-pg",
+            "version=0.30.0",
+            "base=default",
+            "valuesProfile=recipes/cloudnative-pg/cloudnative-pg/0.30.0/effective-values.yaml",
+            "namespace=cnpg-system",
+            "releaseName=cloudnative-pg",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudnative-pg-cloudnative-pg-0-30-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
           "lifecycleObserved": "todo",
           "gitopsOciLive": "todo",
           "liveDualParity": "todo",
@@ -117128,6 +118951,252 @@
             "publicationReceiptSha256": "sha256:e7b615c0788a104564230b6f3718e7b7a31094b76544d32fa8d1157798a914dc",
             "routes": [],
             "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "cloudpirates-nginx-0-16-23-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudpirates/nginx",
+          "sourceVersion": "0.16.23",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudpirates/nginx",
+          "version": "0.16.23",
+          "record": "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-nginx:v0.16.23@sha256:62e0b0f8a47a2549c8f593b30cfb66bddd09c8091639c694ebdd195b9acc405a",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "a8251fec009dff9c6244f823313b75182942fdf26fec67e5316f82510b3156a9",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 3,
+          "digest": "2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a",
+            "record": "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudpirates/nginx@0.16.23/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml",
+                "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml",
+                "recipes/cloudpirates/nginx/0.16.23/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudpirates/nginx",
+            "version=0.16.23",
+            "base=default",
+            "valuesProfile=recipes/cloudpirates/nginx/0.16.23/effective-values.yaml",
+            "namespace=nginx",
+            "releaseName=nginx",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudpirates-nginx-0-16-23-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
           },
           "configHubReleaseOci": {
             "status": "not-recorded-for-this-base",
@@ -117713,6 +119782,536 @@
       "apiVersion": "catalog.confighub.com/v1alpha1",
       "kind": "BaseVariantRecord",
       "metadata": {
+        "name": "cloudpirates-rabbitmq-0-22-0-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudpirates/rabbitmq",
+          "sourceVersion": "0.22.0",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudpirates/rabbitmq",
+          "version": "0.22.0",
+          "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.22.0@sha256:3893302e4fbb1bc084146dc1d0550056f5ca62232756dfe1a84c3dc57296cfe8",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "ec141f52987e49fe3415805da4f99032149e379ebe59a26769de57487f1ec54e",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 6,
+          "digest": "df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981",
+            "record": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudpirates/rabbitmq@0.22.0/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudpirates/rabbitmq",
+            "version=0.22.0",
+            "base=default",
+            "valuesProfile=recipes/cloudpirates/rabbitmq/0.22.0/effective-values.yaml",
+            "namespace=rabbitmq",
+            "releaseName=rabbitmq",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "cloudpirates-rabbitmq-0-22-0-existing-secret",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudpirates/rabbitmq",
+          "sourceVersion": "0.22.0",
+          "base": "existing-secret"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudpirates/rabbitmq",
+          "version": "0.22.0",
+          "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-rabbitmq:v0.22.0@sha256:3893302e4fbb1bc084146dc1d0550056f5ca62232756dfe1a84c3dc57296cfe8",
+          "selection": {
+            "name": "existing-secret",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "existing-secret",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/object-inventory.yaml",
+          "objectCount": 5,
+          "digest": "e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393",
+            "record": "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudpirates/rabbitmq@0.22.0/existing-secret; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/release-objects.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml",
+                "recipes/cloudpirates/rabbitmq/0.22.0/revisions/existing-secret/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudpirates/rabbitmq",
+            "version=0.22.0",
+            "base=existing-secret",
+            "valuesProfile=recipes/cloudpirates/rabbitmq/0.22.0/effective-values-existing-secret.yaml",
+            "namespace=rabbitmq",
+            "releaseName=rabbitmq",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "rabbitmq-consolidated",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "rabbitmq-erlang-cookie",
+                  "rabbitmq-password"
+                ],
+                "name": "rabbitmq-consolidated",
+                "namespace": "rabbitmq",
+                "purpose": "Required by an explicit pod Secret key reference"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "rabbitmq/rabbitmq-consolidated",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Required by an explicit pod Secret key reference"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "rabbitmq-erlang-cookie",
+                    "rabbitmq-password"
+                  ],
+                  "name": "rabbitmq-consolidated",
+                  "namespace": "rabbitmq",
+                  "purpose": "Required by an explicit pod Secret key reference"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "rabbitmq/rabbitmq-consolidated"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "rabbitmq/rabbitmq-consolidated"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudpirates-rabbitmq-0-22-0-existing-secret.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
         "name": "cloudpirates-redis-0-34-11-default",
         "labels": {
           "sourceType": "helm",
@@ -118204,6 +120803,534 @@
             "publicationReceiptSha256": "sha256:a151a7ab564c48f6574f4386a457be7d61e09e9075e95538d450dad1e1e5da3c",
             "routes": [],
             "note": "The receipt and publication receipt declare these route files; this binding does not prove a remote pullback or route execution."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "cloudpirates-redis-0-42-11-default",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudpirates/redis",
+          "sourceVersion": "0.42.11",
+          "base": "default"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudpirates/redis",
+          "version": "0.42.11",
+          "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7",
+          "selection": {
+            "name": "default",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "default",
+          "revision": "r001",
+          "digest": "3473ff3fb9817f21e60df17dac9cdcfb55cb8f8429356b2e539e019ad10b235b",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/object-inventory.yaml",
+          "objectCount": 5,
+          "digest": "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2",
+            "record": "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudpirates/redis@0.42.11/default; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "No destination answer is available yet because target facts or lifecycle handling are incomplete.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "pending",
+              "resultState": "pending",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+              ],
+              "nextAction": "Choose the destination, record its facts, and resolve the required lifecycle work before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudpirates/redis",
+            "version=0.42.11",
+            "base=default",
+            "valuesProfile=recipes/cloudpirates/redis/0.42.11/effective-values.yaml",
+            "namespace=redis",
+            "releaseName=redis",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [],
+          "installTimeStatus": "not-yet-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "gap",
+            "items": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "gap",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "gap",
+            "declared": {},
+            "requirementRefs": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "gap",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-default.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
+          },
+          "configHubReleaseOci": {
+            "status": "not-recorded-for-this-base",
+            "note": "No current ConfigHub Space release OCI receipt is recorded for this exact base."
+          },
+          "argoCd": "not-recorded-for-this-base",
+          "flux": "not-recorded-for-this-base",
+          "direct": "not-recorded-for-this-base",
+          "historicalGitopsOciStatus": "todo"
+        },
+        "policy": {
+          "profile": "catalog-standard",
+          "productionAdds": [
+            "workflow-approval"
+          ]
+        },
+        "evidence": {
+          "renderParity": "yes",
+          "confighubScanOps": "todo",
+          "localKind": "todo",
+          "lifecycleObserved": "n/a",
+          "gitopsOciLive": "todo",
+          "liveDualParity": "todo",
+          "twoClusterKind": "todo",
+          "variantPromotion": "missing-confighub-proof"
+        },
+        "operations": {
+          "resourceClass": "not-yet-classified",
+          "ownerClass": "not-yet-classified",
+          "changeCadence": "not-yet-classified"
+        }
+      },
+      "status": {
+        "level": "available",
+        "claim": "The Helm source record, committed rendered objects, revision digest, routes, target facts, and proof-lane statuses are indexed here.",
+        "limits": [
+          "This record does not claim that the base has been uploaded to a live ConfigHub Space.",
+          "The inputs still required at installation are not yet fully recorded for every Helm configuration.",
+          "A multi-preset installer package OCI is not the same as a single literal configuration OCI."
+        ]
+      }
+    },
+    {
+      "apiVersion": "catalog.confighub.com/v1alpha1",
+      "kind": "BaseVariantRecord",
+      "metadata": {
+        "name": "cloudpirates-redis-0-42-11-reuse-existing-secret",
+        "labels": {
+          "sourceType": "helm",
+          "component": "cloudpirates/redis",
+          "sourceVersion": "0.42.11",
+          "base": "reuse-existing-secret"
+        }
+      },
+      "spec": {
+        "source": {
+          "type": "helm",
+          "name": "cloudpirates/redis",
+          "version": "0.42.11",
+          "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml",
+          "packageOciRef": "oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7",
+          "selection": {
+            "name": "reuse-existing-secret",
+            "kind": "catalog-preset",
+            "provider": "Config Workshop",
+            "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+          }
+        },
+        "baseVariant": {
+          "name": "reuse-existing-secret",
+          "revision": "r001",
+          "digest": "",
+          "digestRole": "helm-variant-revision",
+          "digestRecord": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/variant-revision.yaml"
+        },
+        "configuration": {
+          "format": "kubernetes-yaml",
+          "objects": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml",
+          "inventory": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/object-inventory.yaml",
+          "objectCount": 5,
+          "digest": "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b",
+          "digestRole": "canonical-object-set",
+          "digestRecord": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/variant-revision.yaml"
+        },
+        "processing": {
+          "sourceIntent": {
+            "status": "recorded",
+            "record": "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+          },
+          "materialization": {
+            "method": "helm-render",
+            "status": "captured",
+            "outputDigest": "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b",
+            "record": "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/variant-revision.yaml"
+          },
+          "flattening": {
+            "status": "not-assessed",
+            "verdict": "not-assessed",
+            "action": "assessment-required",
+            "scope": "cloudpirates/redis@0.42.11/reuse-existing-secret; recheck after source, lifecycle-sensitive variant, destination, or delivery-runtime changes",
+            "record": ""
+          },
+          "boundaries": [
+            "Helm rendered the pinned chart and values into the exact objects retained by this base."
+          ]
+        },
+        "assessment": {
+          "stages": [
+            {
+              "id": "inspection",
+              "question": "What do I have?",
+              "answer": "Inspect the helm source, choices, locks, and any existing output before selecting a destination.",
+              "requiredInputs": [
+                "The chart and values, a rendered object set, or a package that contains them"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": false,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "available",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/object-inventory.yaml"
+              ],
+              "nextAction": "Inspect or compare the source and exact files before choosing a destination."
+            },
+            {
+              "id": "materialization",
+              "question": "What will it produce?",
+              "answer": "Run the recorded Helm render step to produce the exact Kubernetes objects for this configuration.",
+              "requiredInputs": [
+                "The pinned chart, version, values, namespace, release name, and render capabilities"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": false,
+              "deploymentRequired": false,
+              "evidenceState": "completed",
+              "resultState": "pass",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml",
+                "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/variant-revision.yaml"
+              ],
+              "nextAction": "Review the exact object set and its digest."
+            },
+            {
+              "id": "destination",
+              "question": "Can this destination accept it?",
+              "answer": "The destination has not been checked for this exact configuration. A recorded source or render result is not a destination pass.",
+              "requiredInputs": [
+                "The exact candidate configuration",
+                "The selected destination and its current APIs, prerequisites, policies, credentials, controllers, and hardware facts"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": false,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [
+                "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+              ],
+              "nextAction": "Choose a destination and check its APIs, prerequisites, policies, credentials, controllers, and hardware before apply."
+            },
+            {
+              "id": "post-deployment",
+              "question": "Did it work?",
+              "answer": "No post-deployment result is recorded for this exact configuration. Publication, upload, or rendering is not proof that it ran correctly.",
+              "requiredInputs": [
+                "The exact delivered revision and destination",
+                "Live controller, resource, health, runtime, drift, and rollback observations required by the claim"
+              ],
+              "catalogMatchRequired": false,
+              "sourceIntentRequired": true,
+              "destinationAccessRequired": true,
+              "deploymentRequired": true,
+              "evidenceState": "not-run",
+              "resultState": "not-run",
+              "records": [],
+              "nextAction": "Deliver the exact revision, then record controller, resource, health, runtime, drift, and rollback results separately."
+            }
+          ]
+        },
+        "inputs": {
+          "fixedAtBuildTime": [
+            "chart=cloudpirates/redis",
+            "version=0.42.11",
+            "base=reuse-existing-secret",
+            "valuesProfile=recipes/cloudpirates/redis/0.42.11/effective-values-reuse-existing-secret.yaml",
+            "namespace=redis",
+            "releaseName=redis",
+            "capabilityProfile={\"apiVersions\":[],\"kubeVersion\":\"1.30.0\"}"
+          ],
+          "installTime": [
+            {
+              "name": "redis-existing-secret",
+              "type": "requiredSecrets",
+              "required": true,
+              "details": {
+                "keys": [
+                  "redis-password"
+                ],
+                "name": "redis-existing-secret",
+                "namespace": "redis",
+                "purpose": "Required by an explicit pod Secret key reference"
+              }
+            }
+          ],
+          "installTimeStatus": "partly-declared"
+        },
+        "lifecycle": {
+          "requirements": {
+            "status": "recorded",
+            "items": [
+              {
+                "id": "redis/redis-existing-secret",
+                "origin": "base",
+                "type": "target-fact",
+                "detail": "Required by an explicit pod Secret key reference"
+              }
+            ],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+            ]
+          },
+          "routeIntent": {
+            "status": "required-at-destination",
+            "routes": [],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+            ]
+          },
+          "targetFacts": {
+            "status": "recorded",
+            "declared": {
+              "requiredSecrets": [
+                {
+                  "keys": [
+                    "redis-password"
+                  ],
+                  "name": "redis-existing-secret",
+                  "namespace": "redis",
+                  "purpose": "Required by an explicit pod Secret key reference"
+                }
+              ]
+            },
+            "requirementRefs": [
+              "redis/redis-existing-secret"
+            ],
+            "records": [
+              "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+            ]
+          },
+          "resolution": {
+            "status": "awaits-variant-and-target",
+            "rule": "Re-resolve after a lifecycle-sensitive variant change, destination assignment, or delivery-runtime change; bind the result to the exact configuration digest.",
+            "records": []
+          }
+        },
+        "ownership": {
+          "status": "partly-declared",
+          "sourceControlled": [
+            "Fields produced from the recorded chart values and render context"
+          ],
+          "variantControlled": [
+            "Post-render object fields recorded in ConfigHub after upload"
+          ],
+          "targetSupplied": [
+            "redis/redis-existing-secret"
+          ],
+          "deliveryProtected": [],
+          "records": [
+            "data/helm-render-intents/intents/cloudpirates-redis-0-42-11-reuse-existing-secret.yaml"
+          ],
+          "rule": "Re-evaluate ownership when the source, variant, destination, or delivery behavior changes; overlapping source and variant edits require review."
+        },
+        "delivery": {
+          "literalConfigOci": {
+            "status": "not-published-in-this-record",
+            "note": "The installer package contains several preset configurations. A literal OCI bundle for this one base needs its own publication receipt."
           },
           "configHubReleaseOci": {
             "status": "not-recorded-for-this-base",

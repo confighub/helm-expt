@@ -18,20 +18,20 @@ Source of record: [variant-promotion/status.csv](../variant-promotion/status.csv
 
 | Owner class | Variants | Meaning |
 | --- | ---: | --- |
-| `run-proof` | 266 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
+| `run-proof` | 280 | A clone exists (or a prerequisite proof can run); record or rerun the proof. Engineering/CI. |
 | `catalog-modeling` | 0 | Needs catalog/model work before promotion is meaningful. |
 | `not-applicable-if-any` | 179 | Promotion does not apply to this variant. |
 
 | Readiness | Variants |
 | --- | ---: |
-| `blocked-needs-confighub-proof` | 247 |
+| `blocked-needs-confighub-proof` | 261 |
 | `promotion-proven` | 179 |
 | `watch-grade` | 17 |
 | `blocked-proof-failed` | 2 |
 
 | Promotion state | Variants |
 | --- | ---: |
-| `todo` | 247 |
+| `todo` | 261 |
 | `yes` | 179 |
 | `watch` | 17 |
 | `no` | 2 |
@@ -74,7 +74,7 @@ were recorded before the changeset-bound add-new-units server fix. The next acti
 | bitnami/redis@27.0.0 | reuse-existing-secret | runs/cl-redis-27-0-0-reuse-existing-secret-confighub-proof/latest/variant-promotion-receipt.yaml |
 | grafana/grafana@10.5.15 | static-passwords | runs/grafana-confighub-proof/latest/variant-promotion-receipt.yaml |
 
-## Blocked — needs the ConfigHub proof first (247)
+## Blocked — needs the ConfigHub proof first (261)
 
 No ConfigHub upload proof exists yet, so there is no clone to promote.
 
@@ -92,6 +92,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | argo-cd/argo-cd@10.20.14 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.9 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.20.9 | no-crds | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.21.2 | default | run the ConfigHub proof lane first |
+| argo-cd/argo-cd@10.21.2 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.7.0 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@10.7.0 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-cd@9.5.17 | no-crds | run the ConfigHub proof lane first |
@@ -99,6 +101,8 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | argo-cd/argo-events@2.5.1 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argo-rollouts@2.44.2 | default | run the ConfigHub proof lane first |
 | argo-cd/argo-rollouts@2.44.2 | no-crds | run the ConfigHub proof lane first |
+| argo-cd/argo-rollouts@2.44.3 | default | run the ConfigHub proof lane first |
+| argo-cd/argo-rollouts@2.44.3 | no-crds | run the ConfigHub proof lane first |
 | argo-cd/argocd-image-updater@1.5.0 | default | run the ConfigHub proof lane first |
 | argo-cd/argocd-image-updater@1.5.1 | default | run the ConfigHub proof lane first |
 | argo-cd/argocd-image-updater@1.5.4 | default | run the ConfigHub proof lane first |
@@ -126,6 +130,7 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | default | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.10 | default | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.11 | default | run the ConfigHub proof lane first |
+| bitnami/memcached@8.8.12 | default | run the ConfigHub proof lane first |
 | bitnami/memcached@8.8.8 | default | run the ConfigHub proof lane first |
 | bitnami/mongodb@20.0.23 | existing-secret-replicaset | run the ConfigHub proof lane first |
 | bitnami/mongodb@20.0.23 | static-passwords | run the ConfigHub proof lane first |
@@ -135,12 +140,16 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | bitnami/nginx@25.2.19 | http-clusterip | run the ConfigHub proof lane first |
 | bitnami/nginx@25.2.22 | existing-tls-ingress | run the ConfigHub proof lane first |
 | bitnami/nginx@25.2.22 | http-clusterip | run the ConfigHub proof lane first |
+| bitnami/nginx@25.2.23 | existing-tls-ingress | run the ConfigHub proof lane first |
+| bitnami/nginx@25.2.23 | http-clusterip | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.28 | existing-secret | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.28 | static-passwords | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.33 | existing-secret | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.33 | static-passwords | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.34 | existing-secret | run the ConfigHub proof lane first |
 | bitnami/postgresql@18.12.34 | static-passwords | run the ConfigHub proof lane first |
+| bitnami/postgresql@19.0.0 | existing-secret | run the ConfigHub proof lane first |
+| bitnami/postgresql@19.0.0 | static-passwords | run the ConfigHub proof lane first |
 | cloudnative-pg/cloudnative-pg@0.29.0 | default | run the ConfigHub proof lane first |
 | cloudnative-pg/cloudnative-pg@0.29.2 | default | run the ConfigHub proof lane first |
 | cloudnative-pg/cloudnative-pg@0.30.0 | default | run the ConfigHub proof lane first |
@@ -150,10 +159,15 @@ No ConfigHub upload proof exists yet, so there is no clone to promote.
 | cloudpirates/rabbitmq@0.21.13 | existing-secret | run the ConfigHub proof lane first |
 | cloudpirates/rabbitmq@0.22.0 | default | run the ConfigHub proof lane first |
 | cloudpirates/rabbitmq@0.22.0 | existing-secret | run the ConfigHub proof lane first |
+| cloudpirates/rabbitmq@0.22.1 | default | run the ConfigHub proof lane first |
+| cloudpirates/rabbitmq@0.22.1 | existing-secret | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.34.11 | default | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.34.11 | reuse-existing-secret | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.42.11 | default | run the ConfigHub proof lane first |
 | cloudpirates/redis@0.42.11 | reuse-existing-secret | run the ConfigHub proof lane first |
+| cloudpirates/redis@0.42.16 | default | run the ConfigHub proof lane first |
+| cloudpirates/redis@0.42.16 | reuse-existing-secret | run the ConfigHub proof lane first |
+| coredns/coredns@1.50.10 | default | run the ConfigHub proof lane first |
 | coredns/coredns@1.50.8 | default | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | aicr-eks-training | run the ConfigHub proof lane first |
 | dra-driver-nvidia/dra-driver-nvidia-gpu@0.4.1 | default | run the ConfigHub proof lane first |

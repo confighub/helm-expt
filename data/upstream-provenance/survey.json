@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-29T13:57:33.400Z",
+  "observedAt": "2027-01-02T12:31:42.270Z",
   "changesSinceLastSurvey": [],
   "method": "For each retained chart, the upstream repository index was read for that exact version's tarball URL, and a HEAD request asked whether a Helm provenance file sits beside it. No signature was verified and nothing was downloaded.",
   "repositories": 68,
@@ -90,6 +90,18 @@
       "detail": ""
     },
     {
+      "lock": "recipes/argo-cd/argo-cd/10.21.2/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argo-cd",
+      "version": "10.21.2",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-cd-10.21.2/argo-cd-10.21.2.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
       "lock": "recipes/argo-cd/argo-cd/10.7.0/source-lock.yaml",
       "repositoryURL": "https://argoproj.github.io/argo-helm",
       "chart": "argo-cd",
@@ -168,6 +180,18 @@
       "version": "2.44.2",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.44.2/argo-rollouts-2.44.2.tgz",
+      "provStatus": 200,
+      "provenance": "signed",
+      "reason": "provenance-file-published",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/argo-cd/argo-rollouts/2.44.3/source-lock.yaml",
+      "repositoryURL": "https://argoproj.github.io/argo-helm",
+      "chart": "argo-rollouts",
+      "version": "2.44.3",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/argoproj/argo-helm/releases/download/argo-rollouts-2.44.3/argo-rollouts-2.44.3.tgz",
       "provStatus": 200,
       "provenance": "signed",
       "reason": "provenance-file-published",
@@ -466,6 +490,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/memcached/8.8.12/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "memcached",
+      "version": "8.8.12",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/memcached:8.8.12",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/memcached/8.8.8/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "memcached",
@@ -598,6 +633,17 @@
       "detail": ""
     },
     {
+      "lock": "recipes/bitnami/nginx/25.2.23/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "nginx",
+      "version": "25.2.23",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/nginx:25.2.23",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
       "lock": "recipes/bitnami/opensearch/2.0.10/source-lock.yaml",
       "repositoryURL": "https://charts.bitnami.com/bitnami",
       "chart": "opensearch",
@@ -681,6 +727,17 @@
       "version": "18.7.0",
       "sourceType": "HelmChart",
       "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:18.7.0",
+      "provenance": "unknown",
+      "reason": "oci-hosted-chart",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/bitnami/postgresql/19.0.0/source-lock.yaml",
+      "repositoryURL": "https://charts.bitnami.com/bitnami",
+      "chart": "postgresql",
+      "version": "19.0.0",
+      "sourceType": "HelmChart",
+      "tarball": "oci://registry-1.docker.io/bitnamicharts/postgresql:19.0.0",
       "provenance": "unknown",
       "reason": "oci-hosted-chart",
       "detail": ""
@@ -829,6 +886,16 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudpirates/rabbitmq/0.22.1/source-lock.yaml",
+      "repositoryURL": "oci://registry-1.docker.io/cloudpirates/rabbitmq",
+      "chart": "rabbitmq",
+      "version": "0.22.1",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/cloudpirates/redis/0.34.11/source-lock.yaml",
       "repositoryURL": "oci://registry-1.docker.io/cloudpirates/redis",
       "chart": "redis",
@@ -849,12 +916,34 @@
       "detail": ""
     },
     {
+      "lock": "recipes/cloudpirates/redis/0.42.16/source-lock.yaml",
+      "repositoryURL": "oci://registry-1.docker.io/cloudpirates/redis",
+      "chart": "redis",
+      "version": "0.42.16",
+      "sourceType": "HelmChart",
+      "provenance": "unknown",
+      "reason": "oci",
+      "detail": ""
+    },
+    {
       "lock": "recipes/coredns/coredns/1.45.2/source-lock.yaml",
       "repositoryURL": "https://coredns.github.io/helm",
       "chart": "coredns",
       "version": "1.45.2",
       "sourceType": "HelmChart",
       "tarball": "https://github.com/coredns/helm/releases/download/coredns-1.45.2/coredns-1.45.2.tgz",
+      "provStatus": 404,
+      "provenance": "unsigned",
+      "reason": "no-provenance-file",
+      "detail": ""
+    },
+    {
+      "lock": "recipes/coredns/coredns/1.50.10/source-lock.yaml",
+      "repositoryURL": "https://coredns.github.io/helm",
+      "chart": "coredns",
+      "version": "1.50.10",
+      "sourceType": "HelmChart",
+      "tarball": "https://github.com/coredns/helm/releases/download/coredns-1.50.10/coredns-1.50.10.tgz",
       "provStatus": 404,
       "provenance": "unsigned",
       "reason": "no-provenance-file",
