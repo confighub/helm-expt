@@ -1,0 +1,40 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "reuse-existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/redis"
+    confighub.io/version: "0.42.16"
+    confighub.io/variant: "reuse-existing-secret"
+spec:
+  result: "pass"
+  regularHelm:
+    renderedSHA256: "38d5e2a08d320c2356d40b03e572da10b5c99660ab1e6eaee18d94f5db815f80"
+    objectCount: 5
+  cubInstall:
+    objectCountIncludingSupport: 6
+    semanticObjectMatches: "5/5"
+    allowedCubOnlyObjects:
+      - "v1|Namespace||redis"
+  semanticNormalizations:
+    - "leading-blank-line-pruned-by-kustomize"
+  classifications:
+    -
+      identity: "apps/v1|StatefulSet|redis|redis"
+      classification: "leading-blank-line-pruned-by-kustomize"
+      disposition: "allowed"
+      paths:
+        - "spec.template.spec.containers[0].livenessProbe.exec.command[2]"
+        - "spec.template.spec.containers[0].readinessProbe.exec.command[2]"
+      reason: "the chart's probe scripts start with a template-emitted blank first line; the installer's Kustomize round trip prunes that blank line and sh ignores it"
+      evidence:
+        corpus: "data/successor-track/corpus.yaml"
+        corpusSHA256: "15a3422625722996cce0b4f0c6f0b85672deffbbf9adb96b416fba31446ebc2e"
+        sourceLock: "recipes/cloudpirates/redis/0.42.16/source-lock.yaml"
+        sourceLockSHA256: "42fbdd5796127adbc0671f6484a0ff762b0304bbe6443c742f57ac9161ded9f0"
+        retainedDefaultReceipt: "recipes/cloudpirates/redis/0.42.16/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+        retainedDefaultReceiptSHA256: "6fd76087200b5258d78951bbb57fcfaf23f102aa7d8767ce9b542e7b957e82ca"
+        retainedDefaultRenderedObjects: "recipes/cloudpirates/redis/0.42.16/revisions/default/r001/rendered/release-objects.yaml"
+        chartRef: "cloudpirates/redis"
+        chartVersion: "0.42.16"
+        renderedSHA256: "e2c22e1e624b5bd1e97ba2a5e0b4e4be36dda5ce6f0cd47547a8398d1ef789b3"

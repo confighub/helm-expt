@@ -1,0 +1,100 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "cloudpirates-redis-0-42-16"
+spec:
+  chart:
+    name: "redis"
+    repository: "cloudpirates"
+    version: "0.42.16"
+  deterministicBundle:
+    byteIdenticalAcrossTwoLocalBundles: true
+    command: "cub installer package packages/cloudpirates/redis/0.42.16 -o <tmp>/cloudpirates-redis-0.42.16.tgz"
+    sha256: "5e99410bd5e591b06876ae2440f0f15e056b3e6b5d3a86ba47ea0c3395eff1e8"
+  package:
+    name: "cloudpirates-redis"
+    path: "packages/cloudpirates/redis/0.42.16"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "c79e05807a2120e59296d640a22839e34c283a834039cfc48ec6cba5e51fdd80"
+        bytes: 296
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "e2c22e1e624b5bd1e97ba2a5e0b4e4be36dda5ce6f0cd47547a8398d1ef789b3"
+        bytes: 7819
+      -
+        path: "bases/reuse-existing-secret/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/reuse-existing-secret/upstream.yaml"
+        sha256: "38d5e2a08d320c2356d40b03e572da10b5c99660ab1e6eaee18d94f5db815f80"
+        bytes: 7690
+      -
+        path: "collector/target-facts.sh"
+        sha256: "3fc439fd784fe4d318e9b5dced8d3f66a5f77831bc43134f0e68e59f10e2759c"
+        bytes: 2334
+      -
+        path: "installer.yaml"
+        sha256: "95acac19d8d2b881756434707d8174ee91980df2a24904c02786c0f8638046ad"
+        bytes: 2111
+    version: "0.42.16"
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||redis"
+      base: "default"
+      command: "cub installer setup --pull packages/cloudpirates/redis/0.42.16 --base default --work-dir <tmp> --non-interactive --namespace redis"
+      cubInstallObjectCountIncludingSupport: 6
+      helmReleaseObjectCount: 5
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 2
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 5
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 1
+      variant: "default"
+      targetFactMode: "not-required"
+      targetFactsBound: false
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||redis"
+      base: "reuse-existing-secret"
+      command: "cub installer setup --pull packages/cloudpirates/redis/0.42.16 --base reuse-existing-secret --work-dir <tmp> --non-interactive --namespace redis"
+      cubInstallObjectCountIncludingSupport: 6
+      helmReleaseObjectCount: 5
+      normalizationClassifications:
+        -
+          classification: "leading-blank-line-pruned-by-kustomize"
+          disposition: "allowed"
+          evidence:
+            chartRef: "cloudpirates/redis"
+            chartVersion: "0.42.16"
+            corpus: "data/successor-track/corpus.yaml"
+            corpusSHA256: "15a3422625722996cce0b4f0c6f0b85672deffbbf9adb96b416fba31446ebc2e"
+            renderedSHA256: "e2c22e1e624b5bd1e97ba2a5e0b4e4be36dda5ce6f0cd47547a8398d1ef789b3"
+            retainedDefaultReceipt: "recipes/cloudpirates/redis/0.42.16/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+            retainedDefaultReceiptSHA256: "6fd76087200b5258d78951bbb57fcfaf23f102aa7d8767ce9b542e7b957e82ca"
+            retainedDefaultRenderedObjects: "recipes/cloudpirates/redis/0.42.16/revisions/default/r001/rendered/release-objects.yaml"
+            sourceLock: "recipes/cloudpirates/redis/0.42.16/source-lock.yaml"
+            sourceLockSHA256: "42fbdd5796127adbc0671f6484a0ff762b0304bbe6443c742f57ac9161ded9f0"
+          identity: "apps/v1|StatefulSet|redis|redis"
+          paths:
+            - "spec.template.spec.containers[0].livenessProbe.exec.command[2]"
+            - "spec.template.spec.containers[0].readinessProbe.exec.command[2]"
+          reason: "the chart's probe scripts start with a template-emitted blank first line; the installer's Kustomize round trip prunes that blank line and sh ignores it"
+      semanticNormalizations:
+        - "leading-blank-line-pruned-by-kustomize"
+      semanticObjectMatches: "5/5"
+      separatedSecretCount: 0
+      variant: "reuse-existing-secret"
+      targetFactMode: "collector-facts"
+      targetFactsBound: true
