@@ -1,0 +1,19 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "argo-cd-argo-cd-10.21.2"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "argo-cd"
+  repositoryURL: "https://argoproj.github.io/argo-helm"
+  chart: "argo-cd"
+  version: "10.21.2"
+  appVersion: "v3.6.7"
+  packageSHA256: "1ad015a37b4aae9baa6062b7f425e809d75508baae5174c55cbb99ab90517975"
+  packageBytes: 263914
+  exactArtifact:
+    url: "https://github.com/argoproj/argo-helm/releases/download/argo-cd-10.21.2/argo-cd-10.21.2.tgz"
+    sha256: "1ad015a37b4aae9baa6062b7f425e809d75508baae5174c55cbb99ab90517975"
+    resolution: "artifact-addressed"
+  evidence:
+    exactArtifactRenderReceipt: "revisions/default/r001/receipts/render-receipt.yaml"

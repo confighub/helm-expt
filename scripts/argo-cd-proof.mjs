@@ -29,6 +29,7 @@ const versionExpectations = {
   "10.20.0": { defaultObjects: 54, noCrdsObjects: 51 },
   "10.20.9": { defaultObjects: 54, noCrdsObjects: 51 },
   "10.20.14": { defaultObjects: 54, noCrdsObjects: 51 },
+  "10.21.2": { defaultObjects: 54, noCrdsObjects: 51 },
 };
 const expected = reviewedExpectations("argo-cd", chart.version, versionExpectations, import.meta.url);
 
