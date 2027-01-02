@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "bitnami-memcached-8-8-12"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "bitnami"
+  repositoryURL: "https://charts.bitnami.com/bitnami"
+  chart: "memcached"
+  ref: "bitnami/memcached"
+  version: "8.8.12"
+  appVersion: "1.6.47"
+  packageSHA256: "bacb56e90103d9f3d4370496f66784445c325e60207ca441566fbe799fb33e01"
+  packageBytes: 54302
+  capturedAt: "generated-by-next80-full-proof-harness"
