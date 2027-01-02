@@ -1,0 +1,70 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "argo-cd-argo-rollouts-2-44-3"
+spec:
+  chart:
+    repository: "argo-cd"
+    name: "argo-rollouts"
+    version: "2.44.3"
+  deterministicBundle:
+    command: "cub installer package packages/argo-cd/argo-rollouts/2.44.3 -o <tmp>/argo-cd-argo-rollouts-2.44.3.tgz"
+    sha256: "5a8ebd58610ad93cc9a5f0da4cc2ac68a65d6ee70912b180a4aae815d1ac94a9"
+    byteIdenticalAcrossTwoLocalBundles: true
+  package:
+    path: "packages/argo-cd/argo-rollouts/2.44.3"
+    name: "argo-cd-argo-rollouts"
+    version: "2.44.3"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "d1f0b71f292202c1869a9d1c8edfcb27cd0f677d384d40ebd7e4b64e2bcc6317"
+        bytes: 202
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "214a2e26becb6cdd88beec3419f73b9995c3704181199efcced4143d109f1a5b"
+        bytes: 1112383
+      -
+        path: "bases/no-crds/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/no-crds/upstream.yaml"
+        sha256: "34dabc5b6bc8d6bfde19b1eca571de64ff00bb4c37a53943c4ea1baad6e519bf"
+        bytes: 13929
+      -
+        path: "installer.yaml"
+        sha256: "3176bc72098215fdaee1e206ecf2923bbe5b85658f347c3f2198d5ec1d504fd2"
+        bytes: 758
+  setupChecks:
+    -
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argo-rollouts"
+      base: "default"
+      command: "cub installer setup --pull packages/argo-cd/argo-rollouts/2.44.3 --base default --work-dir <tmp> --non-interactive --namespace argo-rollouts"
+      cubInstallObjectCountIncludingSupport: 17
+      helmReleaseObjectCount: 16
+      namespaceMove:
+        fieldsUnlikeHelmInProbeNamespace: 0
+        namespaceDependentFields: 2
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        objectsInProbeNamespace: 6
+        objectsLeftInRenderedNamespace: 0
+        probeNamespace: "namespace-move-check"
+      semanticObjectMatches: "16/16"
+      separatedSecretCount: 0
+      variant: "default"
+    -
+      variant: "no-crds"
+      base: "no-crds"
+      command: "cub installer setup --pull packages/argo-cd/argo-rollouts/2.44.3 --base no-crds --work-dir <tmp> --non-interactive --namespace argo-rollouts"
+      helmReleaseObjectCount: 11
+      cubInstallObjectCountIncludingSupport: 12
+      semanticObjectMatches: "11/11"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||argo-rollouts"

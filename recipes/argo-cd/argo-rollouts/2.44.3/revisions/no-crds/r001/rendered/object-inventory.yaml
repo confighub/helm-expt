@@ -1,0 +1,79 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "argo-cd-argo-rollouts-2.44.3-no-crds-r001"
+  labels:
+    confighub.io/chart: "argo-cd/argo-rollouts"
+    confighub.io/version: "2.44.3"
+    confighub.io/variant: "no-crds"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "34dabc5b6bc8d6bfde19b1eca571de64ff00bb4c37a53943c4ea1baad6e519bf"
+  objectCount: 11
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|argo-rollouts|argo-rollouts"
+      kind: "Deployment"
+      name: "argo-rollouts"
+      namespace: "argo-rollouts"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||argo-rollouts"
+      kind: "ClusterRoleBinding"
+      name: "argo-rollouts"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||argo-rollouts"
+      kind: "ClusterRole"
+      name: "argo-rollouts"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||argo-rollouts-aggregate-to-admin"
+      kind: "ClusterRole"
+      name: "argo-rollouts-aggregate-to-admin"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||argo-rollouts-aggregate-to-edit"
+      kind: "ClusterRole"
+      name: "argo-rollouts-aggregate-to-edit"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||argo-rollouts-aggregate-to-view"
+      kind: "ClusterRole"
+      name: "argo-rollouts-aggregate-to-view"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|RoleBinding|argo-rollouts|argo-rollouts-leader-election"
+      kind: "RoleBinding"
+      name: "argo-rollouts-leader-election"
+      namespace: "argo-rollouts"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|Role|argo-rollouts|argo-rollouts-leader-election"
+      kind: "Role"
+      name: "argo-rollouts-leader-election"
+      namespace: "argo-rollouts"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|argo-rollouts|argo-rollouts-config"
+      kind: "ConfigMap"
+      name: "argo-rollouts-config"
+      namespace: "argo-rollouts"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|argo-rollouts|argo-rollouts-notification-configmap"
+      kind: "ConfigMap"
+      name: "argo-rollouts-notification-configmap"
+      namespace: "argo-rollouts"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|argo-rollouts|argo-rollouts"
+      kind: "ServiceAccount"
+      name: "argo-rollouts"
+      namespace: "argo-rollouts"
