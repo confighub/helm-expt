@@ -11,20 +11,4 @@ spec:
     each version published since its last run and removes the version from
     this list; an entry whose receipt exists fails the chain until it is
     removed.
-  packages:
-    - chart: "aws-controllers-k8s/iam-chart"
-      version: "1.14.0"
-    - chart: "aws-ebs-csi-driver/aws-ebs-csi-driver"
-      version: "2.70.0"
-    - chart: "bitnami/memcached"
-      version: "8.8.11"
-    - chart: "bitnami/postgresql"
-      version: "18.12.34"
-    - chart: "cloudnative-pg/cloudnative-pg"
-      version: "0.30.0"
-    - chart: "cloudpirates/nginx"
-      version: "0.16.23"
-    - chart: "cloudpirates/rabbitmq"
-      version: "0.22.0"
-    - chart: "cloudpirates/redis"
-      version: "0.42.11"
+  packages: []

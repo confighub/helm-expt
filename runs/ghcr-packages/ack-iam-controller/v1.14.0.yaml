@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "ack-iam-controller"
+spec:
+  chart: "aws-controllers-k8s/iam-chart"
+  version: "1.14.0"
+  packagePath: "packages/aws-controllers-k8s/iam-chart/1.14.0"
+  tag: "v1.14.0"
+  reference: "ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0"
+  immutableReference: "ghcr.io/confighub/workshop-packages/ack-iam-controller@sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399"
+  manifestDigest: "sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399"
+  layerDigest: "sha256:4ec81cae6b790ba5866c6b693b3580767f1bc6af5f78033611e711c6854ceedd"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399"
+  observedAt: "2027-01-02T11:46:37.796Z"
+status:
+  result: "pass"
