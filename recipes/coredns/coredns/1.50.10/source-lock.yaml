@@ -1,0 +1,15 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "SourceLock"
+metadata:
+  name: "coredns-coredns-1-50-10"
+spec:
+  sourceType: "HelmChart"
+  repositoryName: "coredns"
+  repositoryURL: "https://coredns.github.io/helm"
+  chart: "coredns"
+  ref: "coredns/coredns"
+  version: "1.50.10"
+  appVersion: "1.14.7"
+  packageSHA256: "7204e9f92f805e7b405ea04c66ce9d1aff68758fcc83a4877a58cac05403cdc5"
+  packageBytes: 26866
+  capturedAt: "generated-by-next80-full-proof-harness"

@@ -1,0 +1,52 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "InstallerPackageReceipt"
+metadata:
+  name: "coredns-coredns-1-50-10"
+spec:
+  chart:
+    repository: "coredns"
+    name: "coredns"
+    version: "1.50.10"
+  package:
+    path: "packages/coredns/coredns/1.50.10"
+    name: "coredns-coredns"
+    version: "v1.50.10"
+    sourceFiles:
+      -
+        path: "README.md"
+        sha256: "f0a59d9142d415a9ea40e05073c86c13370bd318bc02848cbf1e70a1a2281e51"
+        bytes: 197
+      -
+        path: "bases/default/kustomization.yaml"
+        sha256: "44d52637f259f73730afd3a41d7350391387456ab7c418f201eec1ef73720153"
+        bytes: 99
+      -
+        path: "bases/default/upstream.yaml"
+        sha256: "b31a824d74885b38e39e3df6163fd9e36ad3725cbc7d28e4ee0d96de87b8b34a"
+        bytes: 5921
+      -
+        path: "installer.yaml"
+        sha256: "e3b533abe3a665e72536b844ec8a02240ab241b2689d9ebf2c8c8da0e4f9679a"
+        bytes: 584
+  deterministicBundle:
+    command: "cub installer package packages/coredns/coredns/1.50.10 -o <tmp>/coredns-coredns-1-50-10.tgz"
+    sha256: "7d888ef5af9959bd8be637d595cc6709cf89e4f64d2f2e0d6b470bf31154696f"
+    byteIdenticalAcrossTwoLocalBundles: true
+  setupChecks:
+    -
+      variant: "default"
+      base: "default"
+      command: "cub installer setup --pull packages/coredns/coredns/1.50.10 --base default --work-dir <tmp> --non-interactive --namespace coredns"
+      helmReleaseObjectCount: 6
+      cubInstallObjectCountIncludingSupport: 7
+      semanticObjectMatches: "6/6"
+      separatedSecretCount: 0
+      allowedCubOnlyObjects:
+        - "v1|Namespace||coredns"
+      namespaceMove:
+        probeNamespace: "namespace-move-check"
+        objectsInProbeNamespace: 4
+        objectsLeftInRenderedNamespace: 0
+        namespaceFieldsStillNamingRenderedNamespace: 0
+        namespaceDependentFields: 1
+        fieldsUnlikeHelmInProbeNamespace: 0
