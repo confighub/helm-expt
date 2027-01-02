@@ -1,0 +1,25 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "nginx-existing-tls-ingress-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  renderer:
+    name: "helm"
+    version: "v4.1.4+g05fa379"
+    kubeVersion: "1.30.0"
+    flags:
+      - "--include-crds"
+      - "--skip-tests"
+      - "--no-hooks"
+  inputs:
+    sourceLockSHA256: "179fca72c5d604d8964fd610c26b2bfceb0a29a8bee96f3f4823e5c25d186b25"
+    dependencyLockSHA256: "210eb403e28ad25d973f17871cd0c62818c1ed40e99b59c863842814c8dfc147"
+    effectiveValuesSHA256: "29a2b4c4568b6b3c3453b231ea52decca03e713b49002f3c47447ae27e5c788c"
+  outputs:
+    renderedObjectSetSHA256: "a797c63008fd26711429f1a9d796f83e9f189418e95c7329515b6a0e1aa49d7c"
+    renderedObjectInventorySHA256: "6913593ac899401c70ec781f356273b8ceac634c0b62f97624d17661f9651c4c"
+    deterministicAcrossTwoLocalRenders: true
+    objectCount: 6
+    renderedSecretCount: 0
+    secretCountSeparatedByCubInstall: 0
