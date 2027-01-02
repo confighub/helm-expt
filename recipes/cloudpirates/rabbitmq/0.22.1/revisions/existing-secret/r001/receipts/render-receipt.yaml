@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/rabbitmq"
+    confighub.io/version: "0.22.1"
+    confighub.io/variant: "existing-secret"
+spec:
+  renderer: "helm"
+  inputs:
+    sourceLockSHA256: "e4eb14bb733d38dc5231a8db04df1eac8feaf7e34d3e938291a3de68cca49bc0"
+    dependencyLockSHA256: "548d8889b487313d63e95ee68cea8665adbdf771fd4a9aeb051fa12980c2d6eb"
+  outputs:
+    renderedObjectSetSHA256: "ee7cce118673b07c86daa9e13dbb3f905ff47ca1ad0488378a262b4f96dcc3ca"
+    objectCount: 5
+    deterministicAcrossTwoLocalRenders: true

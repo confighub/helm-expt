@@ -1,0 +1,28 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Recipe"
+metadata:
+  labels:
+    confighub.io/chart-ref: "cloudpirates/rabbitmq"
+    confighub.io/chart-version: "0.22.1"
+    confighub.io/proof-tier: "successor-full"
+  name: "cloudpirates-rabbitmq"
+  version: "0.22.1"
+spec:
+  chartRef:
+    dependencyLock: "dependency-lock.yaml"
+    sourceLock: "source-lock.yaml"
+  currentExecutableFixture:
+    installerPackage: "packages/cloudpirates/rabbitmq/0.22.1"
+    setupCommand:
+      - "cub"
+      - "installer"
+      - "setup"
+      - "--pull"
+      - "packages/cloudpirates/rabbitmq/0.22.1"
+      - "--non-interactive"
+      - "--namespace"
+      - "rabbitmq"
+  importMode: "render-and-vendor"
+  variants:
+    - "variants/default/variant.yaml"
+    - "variants/existing-secret/variant.yaml"
