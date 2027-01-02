@@ -16,7 +16,7 @@ Two forms: [skills.csv](./skills.csv) (spreadsheet) and
 
 ## Coverage
 
-130 of 230 charts have at least one applicable skill. A chart
+130 of 238 charts have at least one applicable skill. A chart
 with none is a plain chart that needs no special playbook.
 
 | Skill | Charts |
@@ -46,6 +46,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | argo-cd/argo-cd@10.20.0 | 0 | none | — |
 | argo-cd/argo-cd@10.20.14 | 0 | none | — |
 | argo-cd/argo-cd@10.20.9 | 0 | none | — |
+| argo-cd/argo-cd@10.21.2 | 0 | none | — |
 | argo-cd/argo-cd@10.7.0 | 0 | none | — |
 | argo-cd/argo-cd@9.5.15 | 1 | live-parity | live |
 | argo-cd/argo-cd@9.5.17 | 1 | live-parity | live |
@@ -53,6 +54,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | argo-cd/argo-events@2.5.1 | 0 | none | — |
 | argo-cd/argo-rollouts@2.40.9 | 1 | live-parity | live |
 | argo-cd/argo-rollouts@2.44.2 | 0 | none | — |
+| argo-cd/argo-rollouts@2.44.3 | 0 | none | — |
 | argo-cd/argo-workflows@1.0.14 | 2 | hook-and-secret-lifecycle | hooks:1; live |
 | argo-cd/argocd-image-updater@1.2.2 | 1 | live-parity | live |
 | argo-cd/argocd-image-updater@1.5.0 | 0 | none | — |
@@ -77,8 +79,9 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/contour@21.1.4 | 4 | hook-and-secret-lifecycle | hooks:1; generated-facts; crds; lookup; live |
 | bitnami/elasticsearch@22.1.6 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/memcached@8.5.5 | 1 | live-parity | live |
-| bitnami/memcached@8.8.10 | 2 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage |
-| bitnami/memcached@8.8.11 | 0 | none | — |
+| bitnami/memcached@8.8.10 | 0 | none | — |
+| bitnami/memcached@8.8.11 | 2 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage |
+| bitnami/memcached@8.8.12 | 0 | none | — |
 | bitnami/memcached@8.8.8 | 0 | none | — |
 | bitnami/mongodb@19.0.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/mongodb@19.0.9 | 1 | live-parity | live |
@@ -91,6 +94,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/nginx@25.0.0 | 1 | live-parity | live |
 | bitnami/nginx@25.2.19 | 0 | none | — |
 | bitnami/nginx@25.2.22 | 0 | none | — |
+| bitnami/nginx@25.2.23 | 0 | none | — |
 | bitnami/opensearch@2.0.10 | 1 | live-parity | live |
 | bitnami/phpmyadmin@20.0.0 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/postgresql@18.12.28 | 0 | none | — |
@@ -99,6 +103,7 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/postgresql@18.6.10 | 1 | live-parity | live |
 | bitnami/postgresql@18.6.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/postgresql@18.7.0 | 1 | live-parity | live |
+| bitnami/postgresql@19.0.0 | 0 | none | — |
 | bitnami/rabbitmq@16.0.14 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/redis@25.5.3 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | bitnami/redis@27.0.0 | 1 | live-parity | live |
@@ -106,15 +111,18 @@ playbooks. A chart almost always also keeps its lifecycle-route facts in
 | bitnami/zookeeper@13.8.7 | 3 | hook-and-secret-lifecycle | generated-facts; lookup; stateful-storage; live |
 | cloudnative-pg/cloudnative-pg@0.28.2 | 1 | live-parity | live |
 | cloudnative-pg/cloudnative-pg@0.29.0 | 0 | none | — |
-| cloudnative-pg/cloudnative-pg@0.29.2 | 4 | serious-chart-playbooks | crds+webhooks; generated-facts; webhooks; crds |
-| cloudnative-pg/cloudnative-pg@0.30.0 | 0 | none | — |
+| cloudnative-pg/cloudnative-pg@0.29.2 | 0 | none | — |
+| cloudnative-pg/cloudnative-pg@0.30.0 | 4 | serious-chart-playbooks | crds+webhooks; generated-facts; webhooks; crds |
 | cloudpirates/nginx@0.16.1 | 0 | none | — |
 | cloudpirates/nginx@0.16.23 | 0 | none | — |
 | cloudpirates/rabbitmq@0.21.13 | 0 | none | — |
 | cloudpirates/rabbitmq@0.22.0 | 0 | none | — |
+| cloudpirates/rabbitmq@0.22.1 | 0 | none | — |
 | cloudpirates/redis@0.34.11 | 0 | none | — |
 | cloudpirates/redis@0.42.11 | 0 | none | — |
+| cloudpirates/redis@0.42.16 | 0 | none | — |
 | coredns/coredns@1.45.2 | 1 | live-parity | live |
+| coredns/coredns@1.50.10 | 0 | none | — |
 | coredns/coredns@1.50.8 | 2 | hook-and-secret-lifecycle | generated-facts |
 | crossplane-stable/crossplane@2.3.1 | 1 | live-parity | live |
 | descheduler/descheduler@0.36.0 | 1 | live-parity | live |

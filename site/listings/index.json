@@ -16,18 +16,18 @@
   "generatedFrom": {
     "catalog": {
       "path": "data/base-variant-records/records.json",
-      "sha256": "sha256:7074d4a324bbf044528cc549486e896e91318597c5a09a7dec543ab661814aec",
+      "sha256": "sha256:3f3ce89a42560e132a9954691d4db0d16cfd8dc814246eee14f713617621e06d",
       "url": "https://github.com/confighub/helm-expt/blob/main/data/base-variant-records/records.json"
     },
     "recordKind": "BaseVariantRecord"
   },
   "counts": {
-    "listings": 656,
+    "listings": 668,
     "formats": {
       "aicr": 177,
       "configuration-oci": 1,
       "cub-installer": 1,
-      "helm": 434,
+      "helm": 446,
       "kubara": 1,
       "kubernetes-yaml": 39,
       "sveltos": 1,
@@ -3558,6 +3558,40 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "aws-controllers-k8s-iam-chart-1-14-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-14-0-default.json",
+      "name": "aws-controllers-k8s/iam-chart",
+      "format": "helm",
+      "version": "1.14.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:d9006fdaef5df16bbeb23a7d0816afe5f4d82f8f1256cc2c424ecced481720c7",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "aws-controllers-k8s-iam-chart-1-14-0-eks-inference",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-14-0-eks-inference.json",
+      "name": "aws-controllers-k8s/iam-chart",
+      "format": "helm",
+      "version": "1.14.0",
+      "base": "eks-inference",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 21,
+      "digest": "sha256:1667fc30ffd2a9cdbba183c7c4831a96cc8488d16e6db76856b92475e853a190",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "aws-controllers-k8s-iam-chart-1-7-3-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/aws-controllers-k8s-iam-chart-1-7-3-default.json",
       "name": "aws-controllers-k8s/iam-chart",
@@ -3689,6 +3723,23 @@
       },
       "objectCount": 21,
       "digest": "sha256:0f7cc6b909040a3f42d51ec61f02cf14202a987860f6a4df7c2e9b215ed43488",
+      "flatteningVerdict": "not-assessed",
+      "images": 6,
+      "imagesNamedByTag": 6
+    },
+    {
+      "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.json",
+      "name": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+      "format": "helm",
+      "version": "2.70.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 19,
+      "digest": "sha256:8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c",
       "flatteningVerdict": "not-assessed",
       "images": 6,
       "imagesNamedByTag": 6
@@ -3859,6 +3910,23 @@
       },
       "objectCount": 5,
       "digest": "sha256:7e031a461ec8e93e549b9c956241b6f2a77f8a445cf06b9c33340641e9d88e41",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
+      "id": "bitnami-memcached-8-8-11-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-memcached-8-8-11-default.json",
+      "name": "bitnami/memcached",
+      "format": "helm",
+      "version": "8.8.11",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:f519481772b4210407c0ffcad57dd3cae5519d643a58e83e25c74fd053253d4b",
       "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 1
@@ -4408,6 +4476,40 @@
       "imagesNamedByTag": 0
     },
     {
+      "id": "bitnami-postgresql-18-12-34-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-34-existing-secret.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.34",
+      "base": "existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:22418ddf923a5116da757e7ffe6b448f0320088fe9111e9cb1b3371bad32ae42",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "bitnami-postgresql-18-12-34-static-passwords",
+      "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-12-34-static-passwords.json",
+      "name": "bitnami/postgresql",
+      "format": "helm",
+      "version": "18.12.34",
+      "base": "static-passwords",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 7,
+      "digest": "sha256:00d57fe68c188bc54b0ab1b87d907a5c0f1f264ce95ecb221af2a497cfeab6ff",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
       "id": "bitnami-postgresql-18-6-10-existing-secret",
       "url": "https://confighub.github.io/helm-expt/site/listings/bitnami-postgresql-18-6-10-existing-secret.json",
       "name": "bitnami/postgresql",
@@ -4787,6 +4889,23 @@
       "imagesNamedByTag": 1
     },
     {
+      "id": "cloudnative-pg-cloudnative-pg-0-30-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudnative-pg-cloudnative-pg-0-30-0-default.json",
+      "name": "cloudnative-pg/cloudnative-pg",
+      "format": "helm",
+      "version": "0.30.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 22,
+      "digest": "sha256:d2206d9c94004a3c95e92e9c9e8c4dc4934de3c5b810ffab7d7ce3f7ae31ad32",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 1
+    },
+    {
       "id": "cloudpirates-nginx-0-16-1-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-nginx-0-16-1-default.json",
       "name": "cloudpirates/nginx",
@@ -4800,6 +4919,23 @@
       "objectCount": 3,
       "digest": "sha256:0ab5bf40e30391f43bb673d8e3f97c3d427ae2b2dda8d007dfd38464ad820e9b",
       "flatteningVerdict": "safe-to-flatten",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "cloudpirates-nginx-0-16-23-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-nginx-0-16-23-default.json",
+      "name": "cloudpirates/nginx",
+      "format": "helm",
+      "version": "0.16.23",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 3,
+      "digest": "sha256:2274f2cc023c30b54b8a5d4769b8705aa5f48676b552d365073011ee76c4299a",
+      "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
     },
@@ -4848,6 +4984,40 @@
       "imagesNamedByTag": 0
     },
     {
+      "id": "cloudpirates-rabbitmq-0-22-0-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-rabbitmq-0-22-0-default.json",
+      "name": "cloudpirates/rabbitmq",
+      "format": "helm",
+      "version": "0.22.0",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 6,
+      "digest": "sha256:df72e498d0ef1090ebbaebfb71913e0e0bd88cdf99f80c13b87930382981b981",
+      "flatteningVerdict": "not-assessed",
+      "images": 2,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "cloudpirates-rabbitmq-0-22-0-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-rabbitmq-0-22-0-existing-secret.json",
+      "name": "cloudpirates/rabbitmq",
+      "format": "helm",
+      "version": "0.22.0",
+      "base": "existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:e4d7b593056b136a082bd7334f0ee7fe719bf05e0a7bf8cd2645bb99c8017393",
+      "flatteningVerdict": "not-assessed",
+      "images": 2,
+      "imagesNamedByTag": 0
+    },
+    {
       "id": "cloudpirates-redis-0-34-11-default",
       "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-34-11-default.json",
       "name": "cloudpirates/redis",
@@ -4888,6 +5058,40 @@
       "objectCount": 5,
       "digest": "sha256:20d5f7bbb74bb3ce73370a164c2915bcc4d9fd70316fecedbafd5445d08bead1",
       "flatteningVerdict": "safe-to-flatten",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "cloudpirates-redis-0-42-11-default",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-default.json",
+      "name": "cloudpirates/redis",
+      "format": "helm",
+      "version": "0.42.11",
+      "base": "default",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2",
+      "flatteningVerdict": "not-assessed",
+      "images": 1,
+      "imagesNamedByTag": 0
+    },
+    {
+      "id": "cloudpirates-redis-0-42-11-reuse-existing-secret",
+      "url": "https://confighub.github.io/helm-expt/site/listings/cloudpirates-redis-0-42-11-reuse-existing-secret.json",
+      "name": "cloudpirates/redis",
+      "format": "helm",
+      "version": "0.42.11",
+      "base": "reuse-existing-secret",
+      "discovery": {
+        "status": "not-classified",
+        "roles": []
+      },
+      "objectCount": 5,
+      "digest": "sha256:f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b",
+      "flatteningVerdict": "not-assessed",
       "images": 1,
       "imagesNamedByTag": 0
     },

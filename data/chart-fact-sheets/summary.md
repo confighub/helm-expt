@@ -306,7 +306,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** add at least one user-shaped variant before catalog promotion
 
-## cloudnative-pg/cloudnative-pg@0.29.2
+## cloudnative-pg/cloudnative-pg@0.30.0
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -726,7 +726,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## bitnami/memcached@8.8.10
+## bitnami/memcached@8.8.11
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -894,7 +894,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review limitation before promotion: existing-secret (chart ships no Secret toggle)
 
-## aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0
+## aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -1026,7 +1026,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** review chart analysis and create a recipe candidate
 
-## aws-controllers-k8s/iam-chart@1.7.3
+## aws-controllers-k8s/iam-chart@1.14.0
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
 - **Support (claim):** review-needed
@@ -1050,7 +1050,7 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** run catalog promotion review
 
-## cloudpirates/nginx@0.16.1
+## cloudpirates/nginx@0.16.23
 
 - **Status:** Needs a better base (`needs-better-base-variant`)
 - **Support (claim):** not-yet-user-ready
@@ -1062,29 +1062,29 @@ After any apply, the honest check is **cub-scout** — `object-set-matches`,
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
 - **Next action:** add at least one user-shaped variant before catalog promotion
 
-## cloudpirates/rabbitmq@0.21.13
+## cloudpirates/rabbitmq@0.22.0
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
-- **Support (claim):** not-yet-public-catalog-proof-ready
-- **Evidence depth:** proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)
+- **Support (claim):** review-needed
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
 - **You must provide/decide:** an existing Secret for some bases (built)
 - **Quirks & disposition:** existing-secret;extension-slots — exact rendered objects with render parity and receipts; extension slots routed to reviewed bases
 - **Skill:** none ()
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** run catalog promotion review
+- **Next action:** review chart analysis and create a recipe candidate
 
-## cloudpirates/redis@0.34.11
+## cloudpirates/redis@0.42.11
 
 - **Status:** works-with-operator-review (`works-with-operator-review`)
-- **Support (claim):** not-yet-public-catalog-proof-ready
-- **Evidence depth:** proof-grade-ready-for-promotion-review (render parity 2/2, local live 0/2, live parity 0/2)
+- **Support (claim):** review-needed
+- **Evidence depth:** not-in-current-catalog-lane (render parity 2/2, local live 0/2, live parity 0/2)
 - **Recommended base:** `default`
 - **You must provide/decide:** an existing Secret for some bases (built)
 - **Quirks & disposition:** existing-secret;extension-slots — exact rendered objects with render parity and receipts; extension slots routed to reviewed bases
 - **Skill:** none ()
 - **Post-apply check:** After apply, confirm convergence with cub-scout (`object-set-matches`, `prerequisites-met`, `workloads-converged`) — "created" is not "working". `prerequisites-met` will flag the missing prerequisite before you debug pods.
-- **Next action:** run catalog promotion review
+- **Next action:** review chart analysis and create a recipe candidate
 
 ## crossplane-stable/crossplane@2.3.1
 

@@ -1,0 +1,44 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "cloudpirates-redis-0-42-16-default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/redis"
+    confighub.io/chart-version: "0.42.16"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "e2c22e1e624b5bd1e97ba2a5e0b4e4be36dda5ce6f0cd47547a8398d1ef789b3"
+  objectCount: 5
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|StatefulSet|redis|redis"
+      kind: "StatefulSet"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|redis|redis-config"
+      kind: "ConfigMap"
+      name: "redis-config"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|Secret|redis|redis"
+      kind: "Secret"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|redis|redis"
+      kind: "Service"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|redis|redis-headless"
+      kind: "Service"
+      name: "redis-headless"
+      namespace: "redis"

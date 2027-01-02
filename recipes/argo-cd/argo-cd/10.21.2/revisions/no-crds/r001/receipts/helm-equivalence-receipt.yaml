@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "HelmEquivalenceReceipt"
+metadata:
+  name: "argo-cd-no-crds-r001"
+spec:
+  variantRevision: "../variant-revision.yaml"
+  regularHelm:
+    renderedSHA256: "ea2302fd0e7121ef65a2577b67109ee2b0fde680ade18e79dca4a181cb1d564f"
+    objectCount: 51
+  cubInstall:
+    objectCountIncludingSecretsAndSupportObjects: 52
+    uploadedManifestFiles: 52
+    separatedSecretFiles: 2
+    semanticObjectMatches: "51/51"
+  semanticNormalizations:
+    - "prune-null-fields"
+  classifications:
+    -
+      identity: "v1|Namespace||argocd"
+      classification: "installer-support-object"
+      disposition: "allowed"
+  result: "pass"
+  evidenceCommand: "npm run argo-cd:compare"

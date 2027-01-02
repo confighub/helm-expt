@@ -1,10 +1,10 @@
 # Container images in the catalog
 
-Read from the committed rendered objects of 478 of 656 entries. 178 entry(s) retain no single object file to read.
+Read from the committed rendered objects of 490 of 668 entries. 178 entry(s) retain no single object file to read.
 
-- 358 distinct images across 903 references.
-- 71 references are pinned by digest.
-- 832 are named by a tag, which can answer to different bytes later.
+- 369 distinct images across 922 references.
+- 80 references are pinned by digest.
+- 842 are named by a tag, which can answer to different bytes later.
 
 This index says what the objects name. It resolves nothing: `cub config check <file> --images` asks the registry what a tag answers to now.
 

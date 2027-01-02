@@ -60,9 +60,9 @@ bytes: the GitHub build writes the published name and tag into its
 
 | Count | Value |
 | --- | ---: |
-| Installer packages | 222 |
+| Installer packages | 230 |
 | Public catalog packages | 122 |
-| Published and signed on GitHub's registry | 221 |
+| Published and signed on GitHub's registry | 229 |
 | Not yet published on GitHub's registry | 1 |
 | Also in the earlier Google registry | 180 |
 | Earlier copies with signature receipts | 180 |
@@ -81,8 +81,8 @@ bytes: the GitHub build writes the published name and tag into its
 | autoscaler/vertical-pod-autoscaler@0.9.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/vertical-pod-autoscaler:v0.9.0@sha256:e16dcf411cf4ec428b98df74c123d0134277e9875e827bf2d72f2d9a3fd60454` |
 | aws-controllers-k8s/ec2-chart@1.28.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-ec2-controller:v1.28.0@sha256:8084addb4118410e5730fd150e7e3cbe0fcef29b8d0834b88f127d4c179350dc` |
 | aws-controllers-k8s/eks-chart@1.29.2 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-eks-controller:v1.29.2@sha256:5beb52dd503b3c720b67e48b80ef4f10f039c401e4fbc5b37960887fcf0616d7` |
-| aws-controllers-k8s/iam-chart@1.7.3 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.7.3@sha256:08ebdbbe384f2aca21fc0bc6cefd42d5ec546f6bf696ebc33e58de2d50bfd243` |
-| aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.69.0@sha256:1c702bf5853606777d6287fefddf4481834851d7dbb9aa17085fb12742b84514` |
+| aws-controllers-k8s/iam-chart@1.14.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/ack-iam-controller:v1.14.0@sha256:731caf89ed30bc3f2d6ae2c6ed700808b2507e60825b4d3da825f2450fb53399` |
+| aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0 | `cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.70.0 --space <space>` | `oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.70.0@sha256:5571e4e50cd63f98a7ddcab2ba84ced72c5a59b844a8532f1d9bcb37b39a0fa5` |
 
 ## Files
 

@@ -8,10 +8,41 @@
   "url": "https://confighub.github.io/helm-expt/site/charts/aws-ebs-csi-driver-aws-ebs-csi-driver.json",
   "page": "https://confighub.github.io/helm-expt/site/charts/aws-ebs-csi-driver-aws-ebs-csi-driver.html",
   "counts": {
-    "versions": 4,
-    "bases": 6
+    "versions": 5,
+    "bases": 7
   },
   "versions": [
+    {
+      "version": "2.70.0",
+      "page": "https://confighub.github.io/helm-expt/site/charts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0.html",
+      "defaultBase": "default",
+      "package": {
+        "published": true,
+        "signed": true,
+        "ociRef": "oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.70.0@sha256:5571e4e50cd63f98a7ddcab2ba84ced72c5a59b844a8532f1d9bcb37b39a0fa5",
+        "installCommand": "cub package install oci://ghcr.io/confighub/workshop-packages/aws-ebs-csi-driver:v2.70.0 --space <space>"
+      },
+      "bases": [
+        {
+          "base": "default",
+          "default": true,
+          "listing": {
+            "id": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default",
+            "url": "https://confighub.github.io/helm-expt/site/listings/aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default.json"
+          },
+          "objectCount": 19,
+          "verdict": "not-assessed",
+          "published": false,
+          "flagged": false,
+          "objects": {
+            "path": "recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/release-objects.yaml",
+            "url": "https://raw.githubusercontent.com/confighub/helm-expt/main/recipes/aws-ebs-csi-driver/aws-ebs-csi-driver/2.70.0/revisions/default/r001/rendered/release-objects.yaml",
+            "sha256": "sha256:8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c",
+            "objectSetDigest": "sha256:8f10f27d59dfef8a201f1460ef7befc7a67ad156a5e4ce171d89477531a1f41c"
+          }
+        }
+      ]
+    },
     {
       "version": "2.69.0",
       "page": "https://confighub.github.io/helm-expt/site/charts/aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0.html",
@@ -174,6 +205,23 @@
     }
   ],
   "summaries": [
+    {
+      "from": {
+        "version": "2.69.0",
+        "base": "default",
+        "listing": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-69-0-default"
+      },
+      "to": {
+        "version": "2.70.0",
+        "base": "default",
+        "listing": "aws-ebs-csi-driver-aws-ebs-csi-driver-2-70-0-default"
+      },
+      "added": 0,
+      "removed": 2,
+      "changed": 19,
+      "unchanged": 0,
+      "line": "From 2.69.0 to 2.70.0 on the default base, 19 of 21 objects change and 2 are removed."
+    },
     {
       "from": {
         "version": "2.68.1",

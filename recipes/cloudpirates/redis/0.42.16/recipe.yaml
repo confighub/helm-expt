@@ -1,0 +1,28 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "Recipe"
+metadata:
+  labels:
+    confighub.io/chart-ref: "cloudpirates/redis"
+    confighub.io/chart-version: "0.42.16"
+    confighub.io/proof-tier: "successor-full"
+  name: "cloudpirates-redis"
+  version: "0.42.16"
+spec:
+  chartRef:
+    dependencyLock: "dependency-lock.yaml"
+    sourceLock: "source-lock.yaml"
+  currentExecutableFixture:
+    installerPackage: "packages/cloudpirates/redis/0.42.16"
+    setupCommand:
+      - "cub"
+      - "installer"
+      - "setup"
+      - "--pull"
+      - "packages/cloudpirates/redis/0.42.16"
+      - "--non-interactive"
+      - "--namespace"
+      - "redis"
+  importMode: "render-and-vendor"
+  variants:
+    - "variants/default/variant.yaml"
+    - "variants/reuse-existing-secret/variant.yaml"

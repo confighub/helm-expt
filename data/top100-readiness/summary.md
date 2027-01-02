@@ -23,17 +23,17 @@ source-reviewed hook routes not yet maintained: 8
 | User question | Count | Answer |
 | --- | ---: | --- |
 | What can a user try from the public catalog now? | 20 | Use the catalog entry, then check the exact base and proof lane before making a stronger claim. |
-| What works as a proof but is not promoted yet? | 34 | The recipe/package proof exists and useful variants exist; run catalog review and selected live lanes. |
+| What works as a proof but is not promoted yet? | 32 | The recipe/package proof exists and useful variants exist; run catalog review and selected live lanes. |
 | What should not be shown as a real catalog offer yet? | 44 | The default render proves the mechanism, but a realistic user-shaped base variant is still needed. |
 | What needs a decision before promotion? | 7 | A named limitation such as existing-secret, HA, or CRD routing must be supported, disclosed, or deferred. |
-| What is outside the maintained top-100 lane? | 17 | Use top-500 reconnaissance and create a recipe candidate first. |
+| What is outside the maintained top-100 lane? | 19 | Use top-500 reconnaissance and create a recipe candidate first. |
 
 ## Practical Buckets
 
 | Question | Count | Read it as | Next move |
 | --- | ---: | --- | --- |
 | Which charts are already public catalog entries? | 20 | Use the catalog, then check exact base status before claiming a lane. | Open `CATALOG.md`, the per-chart catalog page, `base-outcomes.csv`, and the production next-action queue. |
-| Which proof-grade charts are closest to promotion? | 34 | Recipe/package proof and multiple variants exist, but catalog review is not done. | Run catalog promotion review and add live lanes for selected bases. |
+| Which proof-grade charts are closest to promotion? | 32 | Recipe/package proof and multiple variants exist, but catalog review is not done. | Run catalog promotion review and add live lanes for selected bases. |
 | Which charts need a useful user-shaped variant first? | 44 | The default render proves the mechanism, but it is not yet a good catalog offer. | Add one or more realistic base variants before promotion. |
 | Which charts need a limitation or compatibility decision first? | 7 | A known gap or target compatibility issue affects the recommended path. | Decide whether to support, disclose, defer, or refuse that capability for the named scope. |
 
@@ -42,10 +42,10 @@ source-reviewed hook routes not yet maintained: 8
 | Workstream | Rows | Start with | Done when | First examples |
 | --- | ---: | --- | --- | --- |
 | Use the public catalog | 20 | Open `CATALOG.md` and `data/top20-base-readiness/start-here.md`. | The user chooses a base, checks its proof lane, and avoids production claims until a support decision exists. | `argo-cd/argo-cd@9.5.15`<br>`bitnami/mongodb@19.0.7`<br>`bitnami/mysql@14.0.3`<br>`bitnami/nginx@24.0.2`<br>`bitnami/postgresql@18.6.7` |
-| Promote proof-grade charts | 34 | Run catalog review on the closest proof-grade rows. | A chart has reviewed variants, live evidence for selected bases, and an updated catalog status. | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
-| Design user-shaped variants | 44 | Add one realistic base variant that a Helm user would actually pick. | The chart stops being default-only and moves into promotion review or limitation review. | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6` |
+| Promote proof-grade charts | 32 | Run catalog review on the closest proof-grade rows. | A chart has reviewed variants, live evidence for selected bases, and an updated catalog status. | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
+| Design user-shaped variants | 44 | Add one realistic base variant that a Helm user would actually pick. | The chart stops being default-only and moves into promotion review or limitation review. | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.30.0`<br>`fluent/fluent-bit@0.57.6` |
 | Resolve limitations and compatibility blockers | 7 | Decide whether to support, disclose, defer, or refuse the named gap for the target scope. | The catalog page, compatibility decision, or hard-gap row agrees on the supported path. | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4` |
-| Expand live evidence | 52 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
+| Expand live evidence | 52 | Select rows that only have render parity and add local, GitOps, or live Helm-vs-ConfigHub evidence. | The strongest evidence moves beyond render parity for the selected chart/base. | `traefik/traefik@41.4.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.30.0`<br>`prometheus-community/prometheus-blackbox-exporter@11.18.0`<br>`stakater/reloader@2.2.16` |
 | Promote reviewed hook routes | 8 | Open `data/hook-route-candidates/summary.md` and choose one candidate route. | The route has a maintained lifecycle receipt, runtime observation path, or explicit blocker. | `k8s-dashboard/kubernetes-dashboard@7.14.0`<br>`gitlab/gitlab@10.0.0`<br>`bitnami/kafka@32.4.3`<br>`bitnami/minio@17.0.21`<br>`datadog/datadog@3.214.0` |
 
 ## Proof-Focus Rows
@@ -96,8 +96,8 @@ for the reviewed source-route inventory.
 | --- | ---: | --- | --- |
 | `limitation-decision-first` | 7 | A named capability gap or target compatibility issue affects the recommended path. Decide whether to support, disclose, defer, or refuse it for the named scope. | You need an operator/product compatibility decision before presenting the chart as supported. |
 | `needs-useful-variant` | 44 | The proof mechanism works, but the current default-only path is not yet a compelling catalog offer. | You are deciding which realistic base variants users would actually want. |
-| `not-ready` | 17 | The chart is outside the current maintained proof lane. | Use source analysis only; do not present it as catalog support. |
-| `promote-after-review` | 34 | Recipe/package proof and multiple variants exist. It is a good candidate for catalog review and selected live lanes. | You are expanding the catalog or choosing the next charts for live evidence. |
+| `not-ready` | 19 | The chart is outside the current maintained proof lane. | Use source analysis only; do not present it as catalog support. |
+| `promote-after-review` | 32 | Recipe/package proof and multiple variants exist. It is a good candidate for catalog review and selected live lanes. | You are expanding the catalog or choosing the next charts for live evidence. |
 | `try-from-public-catalog` | 20 | A public catalog entry exists and at least one base has live evidence. Check the exact base lane before making a broader claim. | You want a maintained public example and can choose a base with the needed proof lane. |
 
 ## Hard Gap Buckets
@@ -114,10 +114,10 @@ for the reviewed source-route inventory.
 | Adoption bucket | Rows | Rows with named hard gaps | Meaning |
 | --- | ---: | ---: | --- |
 | `try-from-public-catalog` | 20 | 9 | The catalog has reviewed bases; the hard gap usually points to another path that still needs support or disclosure. |
-| `promote-after-review` | 34 | 0 | No named hard gap currently blocks promotion review. |
+| `promote-after-review` | 32 | 0 | No named hard gap currently blocks promotion review. |
 | `needs-useful-variant` | 44 | 6 | Add realistic variants first; any named hard gap should shape those variants or be disclosed. |
 | `limitation-decision-first` | 7 | 7 | The named gap blocks the next promotion decision until it is supported, disclosed, or deferred. |
-| `not-ready` | 17 | 0 | Outside the maintained proof lane. |
+| `not-ready` | 19 | 0 | Outside the maintained proof lane. |
 
 A hard gap is a capability warning, not an automatic failure. A top-20 catalog
 chart can have a hard gap for an additional path such as HA or existing-secret
@@ -131,9 +131,9 @@ decision before catalog promotion.
 | Status | Count | Meaning |
 | --- | ---: | --- |
 | `catalog-supported-with-live-evidence` | 20 | Top-20 catalog entry with at least one live proof lane. |
-| `not-in-current-catalog-lane` | 17 | Not part of the maintained top-100 proof lane. |
+| `not-in-current-catalog-lane` | 19 | Not part of the maintained top-100 proof lane. |
 | `proof-grade-needs-user-shaped-variant` | 44 | Proof-grade chart whose current path is too default-only for catalog promotion. |
-| `proof-grade-ready-for-promotion-review` | 34 | Recipe/package proof exists and variants exist; needs human catalog promotion review. |
+| `proof-grade-ready-for-promotion-review` | 32 | Recipe/package proof exists and variants exist; needs human catalog promotion review. |
 | `proof-grade-with-named-limitation` | 7 | Proof-grade chart with a named capability gap, target compatibility issue, or operator decision. |
 
 ## Strongest Evidence Per Chart
@@ -170,7 +170,7 @@ decision before catalog promotion.
 | Backlog | First rows |
 | --- | --- |
 | Promotion review | `external-dns/external-dns@1.21.1`<br>`kedacore/keda@2.19.0`<br>`prometheus-community/kube-state-metrics@7.4.0`<br>`elastic/eck-operator@3.4.0`<br>`nats/nats@2.14.0` |
-| User-shaped variants | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.29.2`<br>`fluent/fluent-bit@0.57.6` |
+| User-shaped variants | `traefik/traefik@41.4.0`<br>`gitlab/gitlab-runner@0.89.0`<br>`kyverno/kyverno@3.9.0`<br>`cloudnative-pg/cloudnative-pg@0.30.0`<br>`fluent/fluent-bit@0.57.6` |
 | Named limitation review | `bitnami/elasticsearch@22.1.6`<br>`bitnami/spark@10.0.3`<br>`bitnami/zookeeper@13.8.7`<br>`bitnami/phpmyadmin@20.0.0`<br>`bitnami/contour@21.1.4` |
 
 ## First Rows
@@ -201,7 +201,7 @@ decision before catalog promotion.
 | `external-dns/external-dns@1.21.1` | `promote-after-review` | `live-helm-vs-confighub-parity` | 3 | run catalog promotion review | - | `catalog-promotion-review` |
 | `gitlab/gitlab-runner@0.89.0` | `needs-useful-variant` | `in-confighub-proof` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
 | `kyverno/kyverno@3.9.0` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
-| `cloudnative-pg/cloudnative-pg@0.29.2` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | `needs-useful-variant` | `render-parity` | 1 | add at least one user-shaped variant before catalog promotion | - | `user-shaped-variant-backlog` |
 
 ## Files
 

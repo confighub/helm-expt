@@ -1,0 +1,50 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "coredns-coredns-1-50-10-default-r001"
+  labels:
+    confighub.io/chart-ref: "coredns/coredns"
+    confighub.io/chart-version: "1.50.10"
+    confighub.io/proof-tier: "next80-full"
+    confighub.io/variant: "default"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "b31a824d74885b38e39e3df6163fd9e36ad3725cbc7d28e4ee0d96de87b8b34a"
+  objectCount: 6
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|Deployment|coredns|coredns"
+      kind: "Deployment"
+      name: "coredns"
+      namespace: "coredns"
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRoleBinding||coredns"
+      kind: "ClusterRoleBinding"
+      name: "coredns"
+      namespace: ""
+    -
+      apiVersion: "rbac.authorization.k8s.io/v1"
+      identity: "rbac.authorization.k8s.io/v1|ClusterRole||coredns"
+      kind: "ClusterRole"
+      name: "coredns"
+      namespace: ""
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|coredns|coredns"
+      kind: "ConfigMap"
+      name: "coredns"
+      namespace: "coredns"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|coredns|coredns"
+      kind: "ServiceAccount"
+      name: "coredns"
+      namespace: "coredns"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|coredns|coredns"
+      kind: "Service"
+      name: "coredns"
+      namespace: "coredns"

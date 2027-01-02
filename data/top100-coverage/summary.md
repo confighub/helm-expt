@@ -32,9 +32,9 @@ average coverage: 85%
 | --- | ---: |
 | `try-from-public-catalog` | 20 |
 | `needs-useful-variant` | 44 |
-| `promote-after-review` | 34 |
+| `promote-after-review` | 32 |
 | `limitation-decision-first` | 7 |
-| `not-ready` | 17 |
+| `not-ready` | 19 |
 
 ## Lowest Coverage Rows
 
@@ -46,12 +46,12 @@ average coverage: 85%
 | `autoscaler/cluster-autoscaler@9.61.0` | 75% | `promote-after-review` | run catalog promotion review |
 | `aws-controllers-k8s/ec2-chart@1.28.0` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `aws-controllers-k8s/eks-chart@1.29.2` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
-| `aws-controllers-k8s/iam-chart@1.7.3` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
-| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.69.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
-| `cloudnative-pg/cloudnative-pg@0.29.2` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
-| `cloudpirates/nginx@0.16.1` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
-| `cloudpirates/rabbitmq@0.21.13` | 75% | `promote-after-review` | run catalog promotion review |
-| `cloudpirates/redis@0.34.11` | 75% | `promote-after-review` | run catalog promotion review |
+| `aws-controllers-k8s/iam-chart@1.14.0` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
+| `aws-ebs-csi-driver/aws-ebs-csi-driver@2.70.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `cloudpirates/nginx@0.16.23` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
+| `cloudpirates/rabbitmq@0.22.0` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
+| `cloudpirates/redis@0.42.11` | 75% | `not-ready` | review chart analysis and create a recipe candidate |
 | `coredns/coredns@1.50.8` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `dex/dex@0.24.0` | 75% | `needs-useful-variant` | add at least one user-shaped variant before catalog promotion |
 | `dra-driver-nvidia/dra-driver-nvidia-gpu@0.5.1` | 75% | `not-ready` | review chart analysis and create a recipe candidate |

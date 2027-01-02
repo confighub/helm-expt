@@ -1,0 +1,43 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderedObjectInventory"
+metadata:
+  name: "cloudpirates-redis-0.42.16-reuse-existing-secret-r001"
+  labels:
+    confighub.io/chart: "cloudpirates/redis"
+    confighub.io/version: "0.42.16"
+    confighub.io/variant: "reuse-existing-secret"
+spec:
+  source: "rendered/release-objects.yaml"
+  sourceSHA256: "38d5e2a08d320c2356d40b03e572da10b5c99660ab1e6eaee18d94f5db815f80"
+  objectCount: 5
+  objects:
+    -
+      apiVersion: "apps/v1"
+      identity: "apps/v1|StatefulSet|redis|redis"
+      kind: "StatefulSet"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|ConfigMap|redis|redis-config"
+      kind: "ConfigMap"
+      name: "redis-config"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|ServiceAccount|redis|redis"
+      kind: "ServiceAccount"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|redis|redis"
+      kind: "Service"
+      name: "redis"
+      namespace: "redis"
+    -
+      apiVersion: "v1"
+      identity: "v1|Service|redis|redis-headless"
+      kind: "Service"
+      name: "redis-headless"
+      namespace: "redis"

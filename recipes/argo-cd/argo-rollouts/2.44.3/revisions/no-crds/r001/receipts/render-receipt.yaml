@@ -1,0 +1,17 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "RenderReceipt"
+metadata:
+  name: "no-crds-r001"
+  labels:
+    confighub.io/chart: "argo-cd/argo-rollouts"
+    confighub.io/version: "2.44.3"
+    confighub.io/variant: "no-crds"
+spec:
+  renderer: "helm"
+  inputs:
+    sourceLockSHA256: "5020185308a646219b4fbec34617b43f86c38546c5c180423aabaa1428d31749"
+    dependencyLockSHA256: "28e31bfc5aa2e76ac85c13e5449ce529c973ada5ada44c077946f7f73b9c116a"
+  outputs:
+    renderedObjectSetSHA256: "34dabc5b6bc8d6bfde19b1eca571de64ff00bb4c37a53943c4ea1baad6e519bf"
+    objectCount: 11
+    deterministicAcrossTwoLocalRenders: true

@@ -1,0 +1,233 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "ChartArtifactIndex"
+metadata:
+  name: "cloudpirates-redis-0.42.11"
+  chart: "cloudpirates/redis"
+  version: "0.42.11"
+  generatedBy: "scripts/generate-chart-catalogs.mjs"
+spec:
+  doctrine: "1 Helm chart version -> 1 core recipe -> N variants -> M variant revisions -> package bases -> receipts"
+  chart:
+    ref: "cloudpirates/redis"
+    version: "0.42.11"
+    appVersion: "8.12.2"
+    sourceLock: "recipes/cloudpirates/redis/0.42.11/source-lock.yaml"
+    dependencyLock: "recipes/cloudpirates/redis/0.42.11/dependency-lock.yaml"
+    repository: "oci://registry-1.docker.io/cloudpirates/redis"
+    packageSHA256: "595a38bd934e448539ae587ae88f81d36ee282e6e236b43d7c20cb0a078e9b05"
+    licenses:
+      chart:
+        evidence: "artifacthub license annotation read from the pulled chart"
+        spdx: "Apache-2.0"
+      images:
+        -
+          component: "redis"
+          note: "Redis 8 tri-license; AGPLv3 is the open-source option; image digest-pinned by the chart default"
+          spdx: "RSALv2 OR SSPLv1 OR AGPL-3.0-only"
+  recipe:
+    path: "recipes/cloudpirates/redis/0.42.11/recipe.yaml"
+    importMode: "render-and-vendor"
+    helmPlan: "recipes/cloudpirates/redis/0.42.11/helm-plan.yaml"
+    chartDossier: "recipes/cloudpirates/redis/0.42.11/chart-dossier.yaml"
+    controlPoints: "recipes/cloudpirates/redis/0.42.11/control-points.yaml"
+    valueModel: "recipes/cloudpirates/redis/0.42.11/value-model.yaml"
+    weirdnessAndMitigations: ""
+    helmPainReport: "recipes/cloudpirates/redis/0.42.11/helm-pain-report.yaml"
+    controlPointCategories:
+      - "capability-profile"
+      - "dependency-lock"
+      - "extension-slots"
+      - "generated-facts"
+      - "helm-equivalence"
+      - "lifecycle-policy"
+      - "rendered-manifest-scan"
+      - "secret-material"
+      - "source-lock"
+      - "stateful-storage"
+      - "target-facts"
+      - "tpl-extension-slots"
+      - "variant-revision"
+  catalogStatus:
+    path: "recipes/cloudpirates/redis/0.42.11/catalog-status.yaml"
+    status: "catalog-candidate"
+    supportLevel: "promotion-review-needed"
+    supportedScopes:
+      []
+    productionReadiness: "not-reviewed-for-production"
+    supportedVariants:
+      []
+    candidateVariants:
+      - "default"
+      - "reuse-existing-secret"
+    deferredVariants:
+      []
+  proofSummary:
+    adoptionBucket: "not-ready"
+    userStatus: "not-in-current-catalog-lane"
+    strongestEvidence: "render-parity"
+    proofLanes:
+      renderParity: "2/2"
+      inConfigHub: "0/2"
+      localLive: "0/2"
+      gitopsLive: "0/2"
+      liveParity: "0/2"
+    featureSummary: "extension-slots"
+    hardGap: "-"
+    nextAction: "review chart analysis and create a recipe candidate"
+  installerPackage:
+    path: "packages/cloudpirates/redis/0.42.11"
+    ociRef: "oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+    taggedOciRef: "oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11"
+    manifestDigest: "sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+    layerDigest: "sha256:89627532264453b5bfdf0c94ca1c33d73166baa748900d43fd0166d6e6eae0b6"
+    publicationReceipt: "runs/ghcr-packages/cloudpirates-redis/v0.42.11.yaml"
+    name: "cloudpirates-redis"
+    tag: "v0.42.11"
+    installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11 --space <space>"
+    signatureVerifyCommand: "cosign verify --certificate-identity-regexp '^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/confighub/workshop-packages/cloudpirates-redis@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+    installer: "packages/cloudpirates/redis/0.42.11/installer.yaml"
+    receipt: "recipes/cloudpirates/redis/0.42.11/publication/installer-package-receipt.yaml"
+    deterministicBundleSHA256: "3a5e6c1f682a1ec9abe4c54c53b9685e5f186d97ab4148ba80305670df5e2fa7"
+    deterministicAcrossTwoLocalBundles: true
+    bases:
+      -
+        name: "default"
+        path: "packages/cloudpirates/redis/0.42.11/bases/default"
+        default: true
+        description: "cloudpirates/redis default variant rendered from cloudpirates/redis@0.42.11"
+      -
+        name: "reuse-existing-secret"
+        path: "packages/cloudpirates/redis/0.42.11/bases/reuse-existing-secret"
+        default: false
+        description: "cloudpirates/redis reuse-existing-secret variant rendered from cloudpirates/redis@0.42.11"
+  variants:
+    -
+      name: "default"
+      variant: "recipes/cloudpirates/redis/0.42.11/variants/default/variant.yaml"
+      namespace: "redis"
+      releaseName: "redis"
+      valuesProfile: "recipes/cloudpirates/redis/0.42.11/effective-values.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        {}
+      targetFactSummary: "none"
+      packageBase:
+        name: "default"
+        path: "packages/cloudpirates/redis/0.42.11/bases/default"
+        default: true
+        description: "cloudpirates/redis default variant rendered from cloudpirates/redis@0.42.11"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7 --base default --work-dir <tmp> --non-interactive --namespace redis"
+        helmReleaseObjectCount: 5
+        cubInstallObjectCountIncludingSupport: 6
+        semanticObjectMatches: "5/5"
+        separatedSecretCount: 1
+        allowedCubOnlyObjects:
+          - "v1|Namespace||redis"
+      revisions:
+        -
+          name: "default-r001"
+          revision: "r001"
+          variantRevision: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/variant-revision.yaml"
+          digest: "3473ff3fb9817f21e60df17dac9cdcfb55cb8f8429356b2e539e019ad10b235b"
+          renderedObjectSetSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+          renderedObjects: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/rendered/object-inventory.yaml"
+          objectCount: 5
+          helmObjectCount: 5
+          cubInstallObjectCountIncludingSupport: 6
+          semanticObjectMatches: "5/5"
+          separatedSecretFiles: 1
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/receipts/scan-receipt.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/default/r001/receipts/install-gate.yaml"
+              result: "warn"
+              renderedObjectSetSHA256: "80f2274eff490883e1be933719c43be2ec9f3bec397b0b3a78dd7362686e16c2"
+    -
+      name: "reuse-existing-secret"
+      variant: "recipes/cloudpirates/redis/0.42.11/variants/reuse-existing-secret/variant.yaml"
+      namespace: "redis"
+      releaseName: "redis"
+      valuesProfile: "recipes/cloudpirates/redis/0.42.11/effective-values-reuse-existing-secret.yaml"
+      capabilityProfile:
+        apiVersions:
+          []
+        kubeVersion: "1.30.0"
+      hookPolicy: "no-hooks"
+      targetFacts:
+        requiredSecrets:
+          -
+            keys:
+              - "redis-password"
+            name: "redis-existing-secret"
+            namespace: "redis"
+            purpose: "Required by an explicit pod Secret key reference"
+      targetFactSummary: "required Secret redis/redis-existing-secret keys redis-password"
+      packageBase:
+        name: "reuse-existing-secret"
+        path: "packages/cloudpirates/redis/0.42.11/bases/reuse-existing-secret"
+        default: false
+        description: "cloudpirates/redis reuse-existing-secret variant rendered from cloudpirates/redis@0.42.11"
+      setupCheck:
+        command: "cub installer setup --pull oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7 --base reuse-existing-secret --work-dir <tmp> --non-interactive --namespace redis"
+        helmReleaseObjectCount: 5
+        cubInstallObjectCountIncludingSupport: 6
+        semanticObjectMatches: "5/5"
+        separatedSecretCount: 0
+        allowedCubOnlyObjects:
+          - "v1|Namespace||redis"
+      revisions:
+        -
+          name: "reuse-existing-secret-r001"
+          revision: "r001"
+          variantRevision: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/variant-revision.yaml"
+          digest: ""
+          renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+          renderedObjects: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/release-objects.yaml"
+          objectInventory: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/rendered/object-inventory.yaml"
+          objectCount: 5
+          helmObjectCount: 5
+          cubInstallObjectCountIncludingSupport: ""
+          semanticObjectMatches: "5/5"
+          separatedSecretFiles: ""
+          receipts:
+            render:
+              kind: "RenderReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/receipts/render-receipt.yaml"
+              result: "recorded"
+              renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+            helmEquivalence:
+              kind: "HelmEquivalenceReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/receipts/helm-equivalence-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+            scan:
+              kind: "ScanReceipt"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/receipts/scan-receipt.yaml"
+              result: "pass"
+              renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"
+            installGate:
+              kind: "InstallGate"
+              path: "recipes/cloudpirates/redis/0.42.11/revisions/reuse-existing-secret/r001/receipts/install-gate.yaml"
+              result: "allow"
+              renderedObjectSetSHA256: "f37f7491f0401158b9ba06ebbadbfd486263fde827179c1f075130b99351b28b"

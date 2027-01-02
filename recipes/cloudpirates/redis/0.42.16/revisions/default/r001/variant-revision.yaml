@@ -1,0 +1,23 @@
+apiVersion: "helm-expt.confighub.com/v1alpha1"
+kind: "VariantRevision"
+metadata:
+  name: "default-r001"
+  labels:
+    confighub.io/chart-ref: "cloudpirates/redis"
+    confighub.io/chart-version: "0.42.16"
+    confighub.io/proof-tier: "successor-full"
+    confighub.io/variant: "default"
+spec:
+  variant: "../../../variants/default/variant.yaml"
+  revision: "r001"
+  digest: "757977bd8628c2d9671a136a02980e77dcbfa4f4121effccd4cf3bfbea315287"
+  digestInputs:
+    recipeSHA256: "930052d04cbdd5129dbdc7f79291cf3d61447ca3977be4517d8401e6aa8980f8"
+    variantSHA256: "ad841a51bcdcf11c92609e985c3763bed2ae1a0db90ed1d5005619790fe32d29"
+    effectiveValuesSHA256: "2f45d664cb92de529b5e4fc915a8866c7a635f36e9160652e693732a0a10dde2"
+    rendererSHA256: "5c7201e34962ec7b6216bef8811ca3569ea9e9632f53c90247d215523f0de22b"
+    renderedObjectSetSHA256: "e2c22e1e624b5bd1e97ba2a5e0b4e4be36dda5ce6f0cd47547a8398d1ef789b3"
+  rendered:
+    releaseObjects: "rendered/release-objects.yaml"
+    objectInventory: "rendered/object-inventory.yaml"
+    objectCount: 5

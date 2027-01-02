@@ -342,7 +342,7 @@ spec:
       repositoryURL: "https://charts.bitnami.com/bitnami"
       chart: "memcached"
       ref: "bitnami/memcached"
-      version: "8.8.11"
+      version: "8.8.12"
       namespace: "memcached"
       proofFocus: "cache workload, Service, simple scale knobs"
     - rank: 68
@@ -379,7 +379,7 @@ spec:
       repositoryURL: "https://argoproj.github.io/argo-helm"
       chart: "argo-rollouts"
       ref: "argo-cd/argo-rollouts"
-      version: "2.44.2"
+      version: "2.44.3"
       namespace: "argo-rollouts"
       proofFocus: "rollout controller, CRDs, RBAC"
     - rank: 73
@@ -459,7 +459,8 @@ spec:
       repositoryURL: "https://coredns.github.io/helm"
       chart: "coredns"
       ref: "coredns/coredns"
-      version: "1.50.8"
+      version: "1.50.10"
+      namespace: "coredns"
       proofFocus: "DNS deployment, Service, config"
     - rank: 84
       repository: "descheduler"

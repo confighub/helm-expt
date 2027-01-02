@@ -1,0 +1,26 @@
+apiVersion: "evidence.confighub.com/v1alpha1"
+kind: "GhcrPackagePublicationReceipt"
+metadata:
+  name: "cloudpirates-redis"
+spec:
+  chart: "cloudpirates/redis"
+  version: "0.42.11"
+  packagePath: "packages/cloudpirates/redis/0.42.11"
+  tag: "v0.42.11"
+  reference: "ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11"
+  immutableReference: "ghcr.io/confighub/workshop-packages/cloudpirates-redis@sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+  manifestDigest: "sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+  layerDigest: "sha256:89627532264453b5bfdf0c94ca1c33d73166baa748900d43fd0166d6e6eae0b6"
+  installCommand: "cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:v0.42.11 --space <space>"
+  publisher: ".github/workflows/packages-publish.yml"
+  signature:
+    result: "verified"
+    identityRegexp: "^https://github.com/confighub/helm-expt/.github/workflows/packages-publish.yml@refs/heads/main$"
+    issuer: "https://token.actions.githubusercontent.com"
+    command: "cosign verify --certificate-identity-regexp <identity> --certificate-oidc-issuer <issuer> <immutable reference>"
+  anonymousPull:
+    result: "pass"
+    digest: "sha256:65bc9f14081a067a3db90cc8b219146172c7a7634bf5ea5228950b0d8509a4f7"
+  observedAt: "2027-01-02T11:46:40.681Z"
+status:
+  result: "pass"

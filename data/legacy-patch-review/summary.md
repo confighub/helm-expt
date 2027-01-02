@@ -6,7 +6,7 @@ It does not claim old-version support yet.
 ## Summary
 
 ```text
-recipes reviewed: 230
+recipes reviewed: 238
 legacy patch lanes open: 20
 old versions selected: 0
 ```

@@ -14,7 +14,7 @@ the detailed proof lanes, production decisions, or per-chart catalog pages.
 | Answer | Charts | Meaning |
 | --- | ---: | --- |
 | yes-public-catalog | 20 | Public catalog entry exists. Choose a base and check the lane you need. |
-| not-yet-public-catalog-proof-ready | 34 | Proof exists and variants look useful, but catalog promotion review is not done. |
+| not-yet-public-catalog-proof-ready | 32 | Proof exists and variants look useful, but catalog promotion review is not done. |
 | not-yet-user-ready | 44 | The current proof is too default-shaped; design a useful base variant first. |
 | decision-needed-first | 7 | A named gap must be supported, disclosed, deferred, or blocked before promotion. |
 
@@ -99,7 +99,7 @@ or a limitation decision before they should be treated as catalog offers.
 | `external-dns/external-dns@1.21.1` | `not-yet-public-catalog-proof-ready` | `live-helm-vs-confighub-parity` | Run catalog promotion review and add selected live lanes for the base a user would actually try. |
 | `gitlab/gitlab-runner@0.89.0` | `not-yet-user-ready` | `in-confighub-proof` | Design at least one useful base variant before catalog promotion. |
 | `kyverno/kyverno@3.9.0` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
-| `cloudnative-pg/cloudnative-pg@0.29.2` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
+| `cloudnative-pg/cloudnative-pg@0.30.0` | `not-yet-user-ready` | `render-parity` | Design at least one useful base variant before catalog promotion. |
 | `fluent/fluent-bit@0.57.6` | `not-yet-user-ready` | `live-helm-vs-confighub-parity` | Design at least one useful base variant before catalog promotion. |
 | `runix/pgadmin4@1.62.0` | `not-yet-user-ready` | `live-helm-vs-confighub-parity` | Design at least one useful base variant before catalog promotion. |
 | `nfs-subdir-external-provisioner/nfs-subdir-external-provisioner@4.0.18` | `not-yet-user-ready` | `in-confighub-proof` | Design at least one useful base variant before catalog promotion. |

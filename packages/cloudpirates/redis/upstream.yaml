@@ -7,7 +7,7 @@ type: helm
 repository: oci://registry-1.docker.io/cloudpirates/redis
 chart: redis
 # The newest chart version packaged here.
-version: 0.42.11
+version: 0.42.16
 # Where it is published, and the command that installs a version:
 #   cub package install oci://ghcr.io/confighub/workshop-packages/cloudpirates-redis:<tag> --space <space>
 name: cloudpirates-redis
@@ -15,3 +15,4 @@ name: cloudpirates-redis
 versions:
   - {directory: 0.34.11, tag: v0.34.11}
   - {directory: 0.42.11, tag: v0.42.11}
+  - {directory: 0.42.16, tag: v0.42.16}
